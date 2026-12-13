@@ -1,6 +1,6 @@
 IPA: ipa/DichManHinh.ipa
-  kích thước: 416935 byte (0.40 MiB)
-  sha256: b9eb17206eaf7d3df3a07babbd457edc2c3baac586b30f1cdc94d101b14b2f73
+  kích thước: 434478 byte (0.41 MiB)
+  sha256: ba74e17425a330438b5fdae12338f6e93d3c5b827687cf08409f566e703490e2
   đạt  kích thước dưới 30 MiB
   đạt  file zip hợp lệ, mọi mục đọc được
   đạt  mọi mục nằm trong Payload/
@@ -47,7 +47,7 @@ Nội dung (8 mục):
        3585  Payload/DichManHinh.app/AppIcon60x60@2x.png
        4275  Payload/DichManHinh.app/AppIcon76x76@2x~ipad.png
       65008  Payload/DichManHinh.app/Assets.car
-    1397672  Payload/DichManHinh.app/DichManHinh
+    1445448  Payload/DichManHinh.app/DichManHinh
        1968  Payload/DichManHinh.app/Info.plist
           8  Payload/DichManHinh.app/PkgInfo
 KẾT QUẢ: IPA đạt mọi kiểm tra tĩnh
@@ -57,4 +57,4 @@ lipo: arm64
     minos 16.0
       sdk 18.5
 /Users/runner/work/_temp/ipa-check/Payload/DichManHinh.app: code object is not signed at all
-b9eb17206eaf7d3df3a07babbd457edc2c3baac586b30f1cdc94d101b14b2f73  ipa/DichManHinh.ipa
+ba74e17425a330438b5fdae12338f6e93d3c5b827687cf08409f566e703490e2  ipa/DichManHinh.ipa
