@@ -20,7 +20,7 @@ INSTRUMENTATION_STATUS: test=pipeline
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 85.498
+Time: 83.179
 
 OK (1 test)
 
@@ -55,15 +55,15 @@ pipeline video_text_r block [105,682][975,876] x3: ОНА ПОЗВОНИЛА С�
 pipeline video_text_r block [106,935][975,1593] x15: Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.
 pipeline video_text_r block [959,1555][1017,1596] x1: Lưu
 pipeline video_text_r block [105,1598][978,1729] x3: ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.
-pipeline video_text_ru.jpg ms=45394 report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+pipeline video_text_ru.jpg ms=42288 report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
 saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_text_ru.json (1678 bytes)
-han cell '妇好吧' conf=7 reads=[好吧, 好吧] -> '好吧' crop=190,700,376,767 x1
-han cell '制謝' conf=18 reads=[亚, , 謝謝] -> '制謝' crop=190,1310,375,1380 x1
-han cell '不要' conf=30 reads=[不, 不要] -> '不要' crop=189,1433,375,1502 x1
-han cell '不用' conf=31 reads=[不用] -> '不用' crop=218,1802,399,1870 x1
-han cell '真的' conf=32 reads=[真的] -> '真的' crop=218,1678,402,1747 x1
-han cell '不對' conf=42 reads=[不對] -> '不對' crop=189,943,375,1012 x1
-han cell '好的' conf=55 reads=[好的] -> '好的' crop=189,576,374,645 x1
+han cell '妇好吧' first=妇好吧:22/34/7 reads=[好吧:90/72, 好吧:84/42] -> '好吧' crop=190,700,376,767 x1
+han cell '制謝' first=制謝:18/21 reads=[亚:17(thiếu), -, 謝謝:83/82] -> '謝謝' crop=190,1310,375,1380 x1
+han cell '不要' first=不要:51/30 reads=[不:85(thiếu), 不要:82/49] -> '不要' crop=189,1433,375,1502 x1
+han cell '不用' first=不用:45/31 reads=[不用:89/56] -> '不用' crop=218,1802,399,1870 x1
+han cell '真的' first=真的:32/92 reads=[真的:44/83] -> '真的' crop=218,1678,402,1747 x1
+han cell '不對' first=不對:83/42 reads=[不對:87/71] -> '不對' crop=189,943,375,1012 x1
+han cell '好的' first=好的:88/55 reads=[好的:87/88] -> '好的' crop=189,576,374,645 x1
 pipeline video_table_ block [299,410][785,468] x1: Từ cơ bản hay dùng
 pipeline video_table_ block [700,565][852,630] x1: Vâng!
 pipeline video_table_ block [447,570][638,636] x1: hảo tơ
@@ -84,7 +84,7 @@ pipeline video_table_ block [720,1062][951,1134] x1: Không có
 pipeline video_table_ block [437,1184][863,1251] x1: khửa i Có thể
 pipeline video_table_ block [182,1192][415,1255] x1: 可以
 pipeline video_table_ block [451,1307][928,1372] x1: xia xia Cám ơn !
-pipeline video_table_ block [200,1318][365,1372] x1: 制謝
+pipeline video_table_ block [200,1318][365,1372] x1: 謝謝
 pipeline video_table_ block [546,1430][643,1492] x1: dao
 pipeline video_table_ block [718,1432][975,1496] x1: Không cần
 pipeline video_table_ block [199,1441][365,1494] x1: 不要
@@ -100,19 +100,19 @@ pipeline video_table_ block [228,1810][389,1862] x1: 不用
 pipeline video_table_ block [225,1918][418,1982] x1: 不行
 pipeline video_table_ block [446,1920][642,1986] x1: pu xíng
 pipeline video_table_ block [715,1925][1025,1993] x1: Không đGýE
-pipeline video_table_zh.jpg ms=40000 report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
+pipeline video_table_zh.jpg ms=40673 report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
 saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_table_zh.json (1883 bytes)
 lab-out:
 total 28
-drwxr-xr-x  3 runner runner  4096 Dec 13 11:13 .
-drwxr-xr-x 11 runner runner  4096 Dec 13 11:11 ..
--rw-r--r--  1 runner runner   724 Dec 13 11:13 instrument-pipeline.txt
-drwxr-xr-x  2 runner runner  4096 Dec 13 11:13 lab
--rw-r--r--  1 runner runner 12100 Dec 13 11:13 logcat-pipeline.txt
+drwxr-xr-x  3 runner runner  4096 Dec 13 11:28 .
+drwxr-xr-x 12 runner runner  4096 Dec 13 11:26 ..
+-rw-r--r--  1 runner runner   724 Dec 13 11:28 instrument-pipeline.txt
+drwxr-xr-x  2 runner runner  4096 Dec 13 11:28 lab
+-rw-r--r--  1 runner runner 12256 Dec 13 11:28 logcat-pipeline.txt
 
 lab-out/lab:
 total 16
-drwxr-xr-x 2 runner runner 4096 Dec 13 11:13 .
-drwxr-xr-x 3 runner runner 4096 Dec 13 11:13 ..
--rw-r--r-- 1 runner runner 1883 Dec 13 11:13 pipeline_video_table_zh.json
--rw-r--r-- 1 runner runner 1678 Dec 13 11:13 pipeline_video_text_ru.json
+drwxr-xr-x 2 runner runner 4096 Dec 13 11:28 .
+drwxr-xr-x 3 runner runner 4096 Dec 13 11:28 ..
+-rw-r--r-- 1 runner runner 1883 Dec 13 11:28 pipeline_video_table_zh.json
+-rw-r--r-- 1 runner runner 1678 Dec 13 11:28 pipeline_video_text_ru.json
