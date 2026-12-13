@@ -32,11 +32,11 @@ Daemon will be stopped at the end of the build
 > Task :app:dexBuilderRelease UP-TO-DATE
 > Task :app:desugarReleaseFileDependencies UP-TO-DATE
 > Task :app:mergeReleaseStartupProfile UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs
 > Task :app:mergeExtDexRelease UP-TO-DATE
 > Task :app:mergeDexRelease UP-TO-DATE
-> Task :app:mergeReleaseNativeLibs
-> Task :app:mergeReleaseArtProfile UP-TO-DATE
 > Task :app:stripReleaseDebugSymbols
+> Task :app:mergeReleaseArtProfile UP-TO-DATE
 > Task :app:mergeReleaseGlobalSynthetics UP-TO-DATE
 > Task :app:compileReleaseArtProfile UP-TO-DATE
 > Task :app:mergeReleaseShaders UP-TO-DATE
@@ -54,11 +54,11 @@ Daemon will be stopped at the end of the build
 > Task :app:validateSigningRelease UP-TO-DATE
 > Task :app:writeReleaseAppMetadata UP-TO-DATE
 > Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
-> Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797161259459.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797161735800.json
 
-BUILD SUCCESSFUL in 13s
+BUILD SUCCESSFUL in 11s
 52 actionable tasks: 9 executed, 43 up-to-date

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.LocalAiSmokeTest" tests="3" skipped="3" failures="0" errors="0" timestamp="2026-12-13T11:27:08" hostname="runnervm5g69j" time="0.005">
+<testsuite name="com.dichmanhinh.screentranslator.LocalAiSmokeTest" tests="3" skipped="3" failures="0" errors="0" timestamp="2026-12-13T11:35:10" hostname="runnervm5g69j" time="0.004">
   <properties/>
-  <testcase name="gemma4" classname="com.dichmanhinh.screentranslator.LocalAiSmokeTest" time="0.002">
+  <testcase name="gemma4" classname="com.dichmanhinh.screentranslator.LocalAiSmokeTest" time="0.003">
     <skipped/>
   </testcase>
   <testcase name="hyMtQ8" classname="com.dichmanhinh.screentranslator.LocalAiSmokeTest" time="0.0">
