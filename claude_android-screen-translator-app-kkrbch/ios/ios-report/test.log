@@ -1,0 +1,666 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project DichManHinh.xcodeproj -scheme DichManHinh -destination "platform=iOS Simulator,id=C3E4CD78-C7F2-4735-B598-5748956C1BC7" -derivedDataPath /Users/runner/work/_temp/derived -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/_temp/Test.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/Test.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C3E4CD78-C7F2-4735-B598-5748956C1BC7, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:C3E4CD78-C7F2-4735-B598-5748956C1BC7, OS:18.5, name:iPhone 16 }
+2026-12-13 11:17:49.423788+0000 DichManHinh[9438:32653] [library] load_eligibility_plist: Failed to open /Users/runner/Library/Developer/CoreSimulator/Devices/C3E4CD78-C7F2-4735-B598-5748956C1BC7/data/Containers/Data/Application/089FB051-4E0A-4565-B59C-4D3BE4FF16B2/private/var/db/eligibilityd/eligibility.plist: No such file or directory(2)
+Test Suite 'All tests' started at 2026-12-13 11:17:50.480.
+Test Suite 'DichManHinhTests.xctest' started at 2026-12-13 11:17:50.482.
+Test Suite 'GoogleTranslatorLiveTests' started at 2026-12-13 11:17:50.483.
+Test Case '-[DichManHinhTests.GoogleTranslatorLiveTests testLiveTranslateChineseAndEnglishToVietnamese]' started.
+LIVE gtx: [Optional("cảm ơn bạn"), Optional("Chào buổi sáng"), Optional("Không")]
+Test Case '-[DichManHinhTests.GoogleTranslatorLiveTests testLiveTranslateChineseAndEnglishToVietnamese]' passed (0.179 seconds).
+Test Suite 'GoogleTranslatorLiveTests' passed at 2026-12-13 11:17:50.663.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.179 (0.180) seconds
+Test Suite 'GoogleTranslatorNetworkTests' started at 2026-12-13 11:17:50.663.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testBlankAndEmptyInput]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testBlankAndEmptyInput]' passed (0.003 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testGroupsBySourceLanguageAndUsesGet]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testGroupsBySourceLanguageAndUsesGet]' passed (0.004 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testInvalidBodyIsReportedAsRateLimited]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testInvalidBodyIsReportedAsRateLimited]' passed (0.008 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testLineCountMismatchFallsBackToSingleRequests]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testLineCountMismatchFallsBackToSingleRequests]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testLongTextIsSentInSeveralGetRequests]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testLongTextIsSentInSeveralGetRequests]' passed (0.077 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testManyParagraphsAreBatchedUnderLimit]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testManyParagraphsAreBatchedUnderLimit]' passed (0.004 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testNetworkErrorIsPropagated]' started.
+2026-12-13 11:17:50.764775+0000 DichManHinh[9438:33199] [Default] Task <1895F75F-5311-4F86-A31B-F4EE94258757>.<1> finished with error [-1009] Error Domain=NSURLErrorDomain Code=-1009 "(null)" UserInfo={_NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <1895F75F-5311-4F86-A31B-F4EE94258757>.<1>"
+), _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <1895F75F-5311-4F86-A31B-F4EE94258757>.<1>}
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testNetworkErrorIsPropagated]' passed (0.003 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testOneFailedBatchDoesNotBreakOthers]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testOneFailedBatchDoesNotBreakOthers]' passed (0.037 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testRateLimitIsRetriedThenReported]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testRateLimitIsRetriedThenReported]' passed (0.038 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testRedirectToBlockPageIsRateLimitWithoutRetry]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testRedirectToBlockPageIsRateLimitWithoutRetry]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testRetrySucceedsAfterTemporaryRateLimit]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorNetworkTests testRetrySucceedsAfterTemporaryRateLimit]' passed (0.015 seconds).
+Test Suite 'GoogleTranslatorNetworkTests' passed at 2026-12-13 11:17:50.859.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.193 (0.196) seconds
+Test Suite 'GoogleTranslatorTests' started at 2026-12-13 11:17:50.859.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testBatchesStayUnderGetLimit]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testBatchesStayUnderGetLimit]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testEncodingMatchesFormEncoding]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testEncodingMatchesFormEncoding]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testHugeSentenceIsHardSplit]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testHugeSentenceIsHardSplit]' passed (0.032 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testLongTextIsSplitAtSentences]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testLongTextIsSplitAtSentences]' passed (0.004 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testParseResponse]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testParseResponse]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testShortTextIsSingleRequest]' started.
+Test Case '-[DichManHinhTests.GoogleTranslatorTests testShortTextIsSingleRequest]' passed (0.001 seconds).
+Test Suite 'GoogleTranslatorTests' passed at 2026-12-13 11:17:50.905.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.043 (0.046) seconds
+Test Suite 'LangRoutingTests' started at 2026-12-13 11:17:50.905.
+Test Case '-[DichManHinhTests.LangRoutingTests testCodeMapping]' started.
+Test Case '-[DichManHinhTests.LangRoutingTests testCodeMapping]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.LangRoutingTests testFixedSourceLanguage]' started.
+Test Case '-[DichManHinhTests.LangRoutingTests testFixedSourceLanguage]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.LangRoutingTests testMixedVietnameseChineseScreen]' started.
+Test Case '-[DichManHinhTests.LangRoutingTests testMixedVietnameseChineseScreen]' passed (0.001 seconds).
+Test Suite 'LangRoutingTests' passed at 2026-12-13 11:17:50.910.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'LanguageRulesTests' started at 2026-12-13 11:17:50.910.
+Test Case '-[DichManHinhTests.LanguageRulesTests testConfidentLatinLanguage]' started.
+Test Case '-[DichManHinhTests.LanguageRulesTests testConfidentLatinLanguage]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.LanguageRulesTests testMixedCyrillicAndLatinFollowsDominantScript]' started.
+Test Case '-[DichManHinhTests.LanguageRulesTests testMixedCyrillicAndLatinFollowsDominantScript]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.LanguageRulesTests testRussianIsNotMistakenForKazakh]' started.
+Test Case '-[DichManHinhTests.LanguageRulesTests testRussianIsNotMistakenForKazakh]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.LanguageRulesTests testScriptWinsForCjk]' started.
+Test Case '-[DichManHinhTests.LanguageRulesTests testScriptWinsForCjk]' passed (0.000 seconds).
+Test Case '-[DichManHinhTests.LanguageRulesTests testVietnameseOnlyLettersRescueShortPhrases]' started.
+Test Case '-[DichManHinhTests.LanguageRulesTests testVietnameseOnlyLettersRescueShortPhrases]' passed (0.000 seconds).
+Test Suite 'LanguageRulesTests' passed at 2026-12-13 11:17:50.916.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'OcrMergerTests' started at 2026-12-13 11:17:50.916.
+Test Case '-[DichManHinhTests.OcrMergerTests testBaseLineIsCutAtWideGap]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testBaseLineIsCutAtWideGap]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testCjkSegmentDropsListNumberAndNeighbourCell]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testCjkSegmentDropsListNumberAndNeighbourCell]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testCjkSegmentWithTouchingLatinCell]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testCjkSegmentWithTouchingLatinCell]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testCjkSentenceKeepsEmbeddedLatin]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testCjkSentenceKeepsEmbeddedLatin]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testEstimatedTokensWhenLineHasNoTokenBoxes]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testEstimatedTokensWhenLineHasNoTokenBoxes]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testFusedBaseLineLosesOnlyTheHanJunk]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testFusedBaseLineLosesOnlyTheHanJunk]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testJoinRowsMergesSplitLineButNotCells]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testJoinRowsMergesSplitLineButNotCells]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testMergeTakesHanFromCjkPassAndTheRestFromBase]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testMergeTakesHanFromCjkPassAndTheRestFromBase]' passed (0.016 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testMergeWithoutCjkPassKeepsBaseLines]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testMergeWithoutCjkPassKeepsBaseLines]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testMissingBoxesFallBackToEstimate]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testMissingBoxesFallBackToEstimate]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testSharedWordBoxIsDividedBetweenTokens]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testSharedWordBoxIsDividedBetweenTokens]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testTableRowsBecomeSeparateUnits]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testTableRowsBecomeSeparateUnits]' passed (0.004 seconds).
+Test Case '-[DichManHinhTests.OcrMergerTests testTokenRangesSplitAtScriptBoundaries]' started.
+Test Case '-[DichManHinhTests.OcrMergerTests testTokenRangesSplitAtScriptBoundaries]' passed (0.001 seconds).
+Test Suite 'OcrMergerTests' passed at 2026-12-13 11:17:50.953.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.032 (0.038) seconds
+Test Suite 'OcrQualityTests' started at 2026-12-13 11:17:50.954.
+Test Case '-[DichManHinhTests.OcrQualityTests testDetectsCyrillicMisreadAsLatin]' started.
+Test Case '-[DichManHinhTests.OcrQualityTests testDetectsCyrillicMisreadAsLatin]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OcrQualityTests testDoesNotFlagNormalText]' started.
+Test Case '-[DichManHinhTests.OcrQualityTests testDoesNotFlagNormalText]' passed (0.003 seconds).
+Test Case '-[DichManHinhTests.OcrQualityTests testScriptRatios]' started.
+Test Case '-[DichManHinhTests.OcrQualityTests testScriptRatios]' passed (0.001 seconds).
+Test Suite 'OcrQualityTests' passed at 2026-12-13 11:17:50.967.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.013) seconds
+Test Suite 'OverlayLayoutTests' started at 2026-12-13 11:17:50.967.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testAutoSizeIsCappedForHugeBoxes]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testAutoSizeIsCappedForHugeBoxes]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testBlockNearBottomIsPushedUpInsideImage]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testBlockNearBottomIsPushedUpInsideImage]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testFixedSizeUsesStyleSize]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testFixedSizeUsesStyleSize]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testLongTextShrinksToFit]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testLongTextShrinksToFit]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testMetricsScaleWithImage]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testMetricsScaleWithImage]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testNarrowBoxGetsMinimumWidthInsideImage]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testNarrowBoxGetsMinimumWidthInsideImage]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testShortTextKeepsOriginalBoxAndCoversIt]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testShortTextKeepsOriginalBoxAndCoversIt]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OverlayLayoutTests testVeryLongTextGrowsDownAtMinimumSize]' started.
+Test Case '-[DichManHinhTests.OverlayLayoutTests testVeryLongTextGrowsDownAtMinimumSize]' passed (0.001 seconds).
+Test Suite 'OverlayLayoutTests' passed at 2026-12-13 11:17:50.994.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.010 (0.027) seconds
+Test Suite 'OverlayStyleTests' started at 2026-12-13 11:17:50.995.
+Test Case '-[DichManHinhTests.OverlayStyleTests testColours]' started.
+Test Case '-[DichManHinhTests.OverlayStyleTests testColours]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.OverlayStyleTests testDecodingIsTolerant]' started.
+Test Case '-[DichManHinhTests.OverlayStyleTests testDecodingIsTolerant]' passed (0.015 seconds).
+Test Case '-[DichManHinhTests.OverlayStyleTests testDefaults]' started.
+Test Case '-[DichManHinhTests.OverlayStyleTests testDefaults]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OverlayStyleTests testOutlineIsForcedWithoutBackground]' started.
+Test Case '-[DichManHinhTests.OverlayStyleTests testOutlineIsForcedWithoutBackground]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.OverlayStyleTests testSaveAndLoadRoundTrip]' started.
+Test Case '-[DichManHinhTests.OverlayStyleTests testSaveAndLoadRoundTrip]' passed (0.011 seconds).
+Test Suite 'OverlayStyleTests' passed at 2026-12-13 11:17:51.025.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.029 (0.030) seconds
+Test Suite 'ParagraphBuilderTests' started at 2026-12-13 11:17:51.025.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testBulletsStartNewParagraph]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testBulletsStartNewParagraph]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testCaptionIsGroupedIntoWholeSentences]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testCaptionIsGroupedIntoWholeSentences]' passed (0.003 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testCenteredParagraphKeepsNamesTogether]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testCenteredParagraphKeepsNamesTogether]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testCenteredTextIsMerged]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testCenteredTextIsMerged]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testDifferentFontSizesAreNotMerged]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testDifferentFontSizesAreNotMerged]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testFixOcrCase]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testFixOcrCase]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testFuriganaIsSkipped]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testFuriganaIsSkipped]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testGroupRowsKeepsSentenceTogether]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testGroupRowsKeepsSentenceTogether]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testGroupRowsSplitsMergedTableRows]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testGroupRowsSplitsMergedTableRows]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testJoinHandlesHyphenAndCjk]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testJoinHandlesHyphenAndCjk]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testParagraphNextToButtonsStillMerges]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testParagraphNextToButtonsStillMerges]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testRealOcrQuirksStillMerge]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testRealOcrQuirksStillMerge]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testRubyElementsAreRemoved]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testRubyElementsAreRemoved]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSentenceEndDetection]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSentenceEndDetection]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSeparatedLinesStaySeparate]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSeparatedLinesStaySeparate]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSideBySideColumnsAreNotMerged]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSideBySideColumnsAreNotMerged]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSplitByScriptSeparatesHanAndPhonetic]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testSplitByScriptSeparatesHanAndPhonetic]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testTranslatableText]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testTranslatableText]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testVocabularyTableRowsAreNotMerged]' started.
+Test Case '-[DichManHinhTests.ParagraphBuilderTests testVocabularyTableRowsAreNotMerged]' passed (0.003 seconds).
+Test Suite 'ParagraphBuilderTests' passed at 2026-12-13 11:17:51.097.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.023 (0.072) seconds
+Test Suite 'PixelBufferTests' started at 2026-12-13 11:17:51.097.
+Test Case '-[DichManHinhTests.PixelBufferTests testBackgroundWinsOverTextStrokes]' started.
+Test Case '-[DichManHinhTests.PixelBufferTests testBackgroundWinsOverTextStrokes]' passed (0.011 seconds).
+Test Case '-[DichManHinhTests.PixelBufferTests testBlend]' started.
+Test Case '-[DichManHinhTests.PixelBufferTests testBlend]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.PixelBufferTests testOutOfBoundsRect]' started.
+Test Case '-[DichManHinhTests.PixelBufferTests testOutOfBoundsRect]' passed (0.001 seconds).
+Test Suite 'PixelBufferTests' passed at 2026-12-13 11:17:51.111.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Suite 'RubyFinderTests' started at 2026-12-13 11:17:51.111.
+Test Case '-[DichManHinhTests.RubyFinderTests testDescenderTouchingGlyphIsSplitAtValley]' started.
+Test Case '-[DichManHinhTests.RubyFinderTests testDescenderTouchingGlyphIsSplitAtValley]' passed (0.020 seconds).
+Test Case '-[DichManHinhTests.RubyFinderTests testFilledBufferNoLongerHasRuby]' started.
+Test Case '-[DichManHinhTests.RubyFinderTests testFilledBufferNoLongerHasRuby]' passed (0.039 seconds).
+Test Case '-[DichManHinhTests.RubyFinderTests testPlainLinesHaveNoRuby]' started.
+Test Case '-[DichManHinhTests.RubyFinderTests testPlainLinesHaveNoRuby]' passed (0.148 seconds).
+Test Case '-[DichManHinhTests.RubyFinderTests testRubyAboveGlyphsIsFound]' started.
+Test Case '-[DichManHinhTests.RubyFinderTests testRubyAboveGlyphsIsFound]' passed (0.037 seconds).
+Test Case '-[DichManHinhTests.RubyFinderTests testUpperPartOfGlyphIsNotRuby]' started.
+Test Case '-[DichManHinhTests.RubyFinderTests testUpperPartOfGlyphIsNotRuby]' passed (0.007 seconds).
+Test Suite 'RubyFinderTests' passed at 2026-12-13 11:17:51.364.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.252 (0.253) seconds
+Test Suite 'TextPrepTests' started at 2026-12-13 11:17:51.365.
+Test Case '-[DichManHinhTests.TextPrepTests testAllCapsDetection]' started.
+Test Case '-[DichManHinhTests.TextPrepTests testAllCapsDetection]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.TextPrepTests testLegitimateTextIsKept]' started.
+Test Case '-[DichManHinhTests.TextPrepTests testLegitimateTextIsKept]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.TextPrepTests testMixedScriptLookalikesAreFixed]' started.
+Test Case '-[DichManHinhTests.TextPrepTests testMixedScriptLookalikesAreFixed]' passed (0.010 seconds).
+Test Case '-[DichManHinhTests.TextPrepTests testRussianVideoNoiseIsRemoved]' started.
+Test Case '-[DichManHinhTests.TextPrepTests testRussianVideoNoiseIsRemoved]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.TextPrepTests testSentenceCase]' started.
+Test Case '-[DichManHinhTests.TextPrepTests testSentenceCase]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.TextPrepTests testSpacesBetweenHanAreRemoved]' started.
+Test Case '-[DichManHinhTests.TextPrepTests testSpacesBetweenHanAreRemoved]' passed (0.001 seconds).
+Test Suite 'TextPrepTests' passed at 2026-12-13 11:17:51.380.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.014 (0.015) seconds
+Test Suite 'TranslationPipelineTests' started at 2026-12-13 11:17:51.380.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testCancellationIsPropagated]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testCancellationIsPropagated]' passed (0.004 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testEverythingAlreadyInTargetLanguage]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testEverythingAlreadyInTargetLanguage]' passed (0.003 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testFixedSourceLanguage]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testFixedSourceLanguage]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testMixedScreenIsRoutedPerParagraph]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testMixedScreenIsRoutedPerParagraph]' passed (0.003 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testNetworkErrorMessage]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testNetworkErrorMessage]' passed (0.005 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testNoTextAndUnreadable]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testNoTextAndUnreadable]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testPartialFailureStillShowsTheRest]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testPartialFailureStillShowsTheRest]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testProperNameLabelIsKept]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testProperNameLabelIsKept]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testRateLimitMessage]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testRateLimitMessage]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.TranslationPipelineTests testUnchangedTranslationIsNotShown]' started.
+Test Case '-[DichManHinhTests.TranslationPipelineTests testUnchangedTranslationIsNotShown]' passed (0.015 seconds).
+Test Suite 'TranslationPipelineTests' passed at 2026-12-13 11:17:51.425.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.038 (0.045) seconds
+Test Suite 'UiLabelsTests' started at 2026-12-13 11:17:51.425.
+Test Case '-[DichManHinhTests.UiLabelsTests testBrandLabelInLocalizedNavBarIsKept]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testBrandLabelInLocalizedNavBarIsKept]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testForeignRowIsStillTranslated]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testForeignRowIsStillTranslated]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testKnownFeatureNamesAreKept]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testKnownFeatureNamesAreKept]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testKnownNameAloneIsKept]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testKnownNameAloneIsKept]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testOneTargetSiblingIsNotEnough]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testOneTargetSiblingIsNotEnough]' passed (0.001 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testOnlySingleCapitalizedWordsOnTheSameRow]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testOnlySingleCapitalizedWordsOnTheSameRow]' passed (0.010 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testRowWithForeignPhraseIsStillTranslated]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testRowWithForeignPhraseIsStillTranslated]' passed (0.002 seconds).
+Test Case '-[DichManHinhTests.UiLabelsTests testUnknownCapitalizedNameInLocalizedRowIsKept]' started.
+Test Case '-[DichManHinhTests.UiLabelsTests testUnknownCapitalizedNameInLocalizedRowIsKept]' passed (0.002 seconds).
+Test Suite 'UiLabelsTests' passed at 2026-12-13 11:17:51.447.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.019 (0.022) seconds
+Test Suite 'VisionFixtureTests' started at 2026-12-13 11:17:51.447.
+Test Case '-[DichManHinhTests.VisionFixtureTests testChineseTableCellsAreRead]' started.
+2026-12-13 11:17:52.094051+0000 DichManHinh[9438:33139] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-13 11:17:52.094583+0000 DichManHinh[9438:33139] Errors found! Invalidating cache...
+2026-12-13 11:17:52.726462+0000 DichManHinh[9438:33139] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-13 11:17:52.726941+0000 DichManHinh[9438:33139] Errors found! Invalidating cache...
+2026-12-13 11:17:54.708269+0000 DichManHinh[9438:33142] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.709692+0000 DichManHinh[9438:33142] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.711339+0000 DichManHinh[9438:33142] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.761511+0000 DichManHinh[9438:33440] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.762701+0000 DichManHinh[9438:33142] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.763865+0000 DichManHinh[9438:33440] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.765122+0000 DichManHinh[9438:33142] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.766216+0000 DichManHinh[9438:33440] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:17:54.767452+0000 DichManHinh[9438:33142] [Query] Error for queryMetaDataSync: 2
+BAOCAO[ocr-video_table_zh.txt] ảnh video_table_zh 1080x1626: 8.40 giây, 35 khối, unreadable=false
+BAOCAO[ocr-video_table_zh.txt] lượt tự nhận diện: 61 dòng
+BAOCAO[ocr-video_table_zh.txt]   lượt CJK 1: xoá thêm 12 vùng phiên âm, đọc được 43 dòng
+BAOCAO[ocr-video_table_zh.txt]   lượt CJK 2: xoá thêm 5 vùng phiên âm, đọc được 36 dòng
+BAOCAO[ocr-video_table_zh.txt] lượt chinese: 36 dòng, 17 vùng phiên âm
+BAOCAO[ocr-video_table_zh.txt]   chính: "Từ cơ bản hay dùng" 1.0 (274,28,519,60) [Từ@274-356 cơ@364-431 bản@439-544 hay@551-649 dùng@656-792]
+BAOCAO[ocr-video_table_zh.txt]   chính: "1" 1.0 (28,189,56,60) [1@28-84]
+BAOCAO[ocr-video_table_zh.txt]   chính: "hão" 1.0 (196,165,67,28) [hão@196-263]
+BAOCAO[ocr-video_table_zh.txt]   chính: "好" 0.5 (193,200,74,53) [好@193-266]
+BAOCAO[ocr-video_table_zh.txt]   chính: "hão" 1.0 (200,287,63,28) [hão@200-263]
+BAOCAO[ocr-video_table_zh.txt]   chính: "bù" 1.0 (207,410,46,28) [bù@207-252]
+BAOCAO[ocr-video_table_zh.txt]   chính: "de" 1.0 (312,165,42,32) [de@312-354]
+BAOCAO[ocr-video_table_zh.txt]   chính: "的" 1.0 (298,196,70,60) [的@298-368]
+BAOCAO[ocr-video_table_zh.txt]   chính: "ba" 1.0 (312,287,42,28) [ba@312-354]
+BAOCAO[ocr-video_table_zh.txt]   chính: "吧" 1.0 (295,315,74,60) [吧@295-368]
+BAOCAO[ocr-video_table_zh.txt]   chính: "shì" 1.0 (309,406,49,32) [shì@309-358]
+BAOCAO[ocr-video_table_zh.txt]   chính: "是" 1.0 (291,431,70,67) [是@291-361]
+BAOCAO[ocr-video_table_zh.txt]   chính: "dui" 1.0 (305,533,56,28) [dui@305-361]
+BAOCAO[ocr-video_table_zh.txt]   chính: "hảo tơ" 1.0 (431,196,203,53) [hảo@431-550 tơ@557-635]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Vâng !" 1.0 (694,175,172,68) [Vâng@694-835 !@843-866]
+BAOCAO[ocr-video_table_zh.txt]   chính: "hảo ba" 1.0 (428,319,207,53) [hảo@428-551 ba@558-635]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Được thôi !" 1.0 (694,301,305,63) [Được@694-851 thôi@859-970 !@977-999]
+BAOCAO[ocr-video_table_zh.txt]   chính: "3" 1.0 (21,431,56,67) [3@21-77]
+BAOCAO[ocr-video_table_zh.txt]   chính: "4°" 1.0 (18,554,137,67) [4°@18-154]
+BAOCAO[ocr-video_table_zh.txt]   chính: "méi" 1.0 (200,652,63,35) [méi@200-263]
+BAOCAO[ocr-video_table_zh.txt]   chính: "yõu" 1.0 (298,655,63,32) [yõu@298-361]
+BAOCAO[ocr-video_table_zh.txt]   chính: "5 °" 1.0 (21,676,133,70) [5@21-100 °@109-154]
+BAOCAO[ocr-video_table_zh.txt]   chính: "殳" 0.5 (214,683,49,63) [殳@214-263]
+BAOCAO[ocr-video_table_zh.txt]   chính: "G。苛以" 0.3 (20,772,351,129) [G。@20-197 苛以@197-371]
+BAOCAO[ocr-video_table_zh.txt]   chính: "pú sư" 1.0 (445,442,175,63) [pú@445-532 sư@539-621]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Pây bút: Sách Trung Đài" 1.0 (463,519,193,18) [Pây@463-497 bút:@499-533 Sách@535-574 Trung@576-624 Đài@627-656]
+BAOCAO[ocr-video_table_zh.txt]   chính: "pú tuây" 1.0 (417,564,235,63) [pú@417-496 tuây@504-652]
+BAOCAO[ocr-video_table_zh.txt]   chính: "may daน" 0.5 (403,680,259,67) [may@403-535 daน@543-663]
+BAOCAO[ocr-video_table_zh.txt]   chính: "khửa ỉ Có thể" 1.0 (424,795,452,71) [khửa@424-593 ỉ@602-681 Có@690-770 thể@779-877]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Không phải" 1.0 (694,427,298,65) [Không@694-868 phải@875-993]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Không đu" 1.0 (694,553,256,61) [Không@694-871 đu@878-950]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Không có" 1.0 (694,675,250,67) [Không@694-876 có@883-944]
+BAOCAO[ocr-video_table_zh.txt]   chính: "xiè" 1.0 (203,901,53,28) [xiè@203-256]
+BAOCAO[ocr-video_table_zh.txt]   chính: "xiè" 1.0 (305,901,53,28) [xiè@305-358]
+BAOCAO[ocr-video_table_zh.txt]   chính: "謝謝" 0.3 (196,925,168,67) [謝謝@196-365]
+BAOCAO[ocr-video_table_zh.txt]   chính: "xia xỉa" 1.0 (431,929,200,53) [xia@431-528 xỉa@535-631]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Cám ơn !" 1.0 (697,924,243,59) [Cám@697-817 ơn@823-908 !@914-940]
+BAOCAO[ocr-video_table_zh.txt]   chính: "8。罘矍" 0.3 (17,1014,355,106) [8。@17-208 罘矍@206-372]
+BAOCAO[ocr-video_table_zh.txt]   chính: "15 N" 1.0 (940,1013,88,32) [15@940-994 N@998-1027]
+BAOCAO[ocr-video_table_zh.txt]   chính: "pú dao" 1.0 (428,1051,210,63) [pú@428-515 dao@522-638]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Không cần" 1.0 (694,1051,281,60) [Không@694-874 cần@881-975]
+BAOCAO[ocr-video_table_zh.txt]   chính: "9" 1.0 (21,1167,67,67) [9@21-88]
+BAOCAO[ocr-video_table_zh.txt]   chính: "罘類" 0.3 (196,1139,175,95) [罘類@196-372]
+BAOCAO[ocr-video_table_zh.txt]   chính: "pu xẻng" 1.0 (414,1170,238,67) [pu@414-489 xẻng@498-652]
+BAOCAO[ocr-video_table_zh.txt]   chính: "KhôNg muốa" 1.0 (687,1173,344,65) [KhôNg@687-869 muốa@876-1031]
+BAOCAO[ocr-video_table_zh.txt]   chính: "10 ." 1.0 (0,1290,207,63) [10@0-126 .@134-207]
+BAOCAO[ocr-video_table_zh.txt]   chính: "zhen" 1.0 (224,1272,70,18) [zhen@224-295]
+BAOCAO[ocr-video_table_zh.txt]   chính: "de" 1.0 (337,1265,46,32) [de@337-382]
+BAOCAO[ocr-video_table_zh.txt]   chính: "自" 0.5 (238,1307,46,39) [自@238-284]
+BAOCAO[ocr-video_table_zh.txt]   chính: "的" 1.0 (298,1297,98,60) [的@298-396]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Trân tơ" 1.0 (417,1295,232,56) [Trân@417-567 tơ@573-649]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Thật đấy" 1.0 (691,1300,239,64) [Thật@691-825 đấy@832-929]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Lưu" 1.0 (954,1377,67,28) [Lưu@954-1020]
+BAOCAO[ocr-video_table_zh.txt]   chính: "yòng" 1.0 (316,1391,88,32) [yòng@316-403]
+BAOCAO[ocr-video_table_zh.txt]   chính: "11 0" 1.0 (0,1412,217,60) [11@0-120 0@127-217]
+BAOCAO[ocr-video_table_zh.txt]   chính: "不乍" 0.3 (207,1405,179,67) [不乍@207-386]
+BAOCAO[ocr-video_table_zh.txt]   chính: "pú dung Không cân" 1.0 (379,1426,593,50) [pú@379-491 dung@497-685 Không@691-872 cân@879-972]
+BAOCAO[ocr-video_table_zh.txt]   chính: "xíng" 1.0 (323,1510,77,42) [xíng@323-400]
+BAOCAO[ocr-video_table_zh.txt]   chính: "12。不行" 0.3 (0,1527,389,68) [12。@0-223 不行@223-389]
+BAOCAO[ocr-video_table_zh.txt]   chính: "pu xíng" 1.0 (386,1545,256,53) [pu@386-505 xíng@512-642]
+BAOCAO[ocr-video_table_zh.txt]   chính: "Không đgha s®" 1.0 (683,1547,376,67) [Không@683-873 đgha@880-1007 s®@1014-1059]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Tu co ban hay dung" 0.5 (274,28,519,60) [Tu@274-366 co@369-433 ban@437-546 hay@549-651 dung@654-792]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "1。好的" 0.3 (25,189,347,67) [1。@25-201 好的@201-372]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "hio to" 0.5 (431,196,203,53) [hio@431-559 to@561-635]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Vang！" 0.5 (694,175,176,64) [Vang！@694-870]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "2。好吧" 0.3 (21,308,347,70) [2。@21-196 好吧@196-368]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "hio ba" 0.5 (428,319,207,53) [hio@428-553 ba@556-635]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Dugc thoi！" 0.5 (694,301,305,65) [Dugc@694-862 thoi！@865-1000]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "3。不是" 0.5 (21,431,347,70) [3。@21-196 不是@196-368]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "pui su" 0.3 (445,442,175,63) [pui@445-534 su@537-621]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Khong ph：" 0.3 (694,427,302,65) [Khong@694-885 ph：@889-996]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Pay but: Sich Trung Dai" 0.5 (463,519,193,18) [Pay@463-499 but:@497-535 Sich@533-578 Trung@576-629 Dai@627-656]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "4。不對" 0.5 (18,554,347,70) [4。@18-202 不對@202-365]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "pu tuay" 0.5 (417,564,235,63) [pu@417-506 tuay@509-652]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Khong d" 0.3 (694,552,257,62) [Khong@694-881 d@884-951]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "5。" 0.5 (21,676,154,70) [5。@21-175]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "沒有 may dau" 0.3 (164,675,517,80) [沒有@164-386 may@389-543 dau@547-681]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Khong co" 0.5 (683,675,260,66) [Khong@683-883 co@886-944]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "◎°可以" 0.3 (21,802,354,99) [◎°@21-207 可以@207-375]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "khirai Co the" 0.5 (407,799,466,63) [khirai@407-685 Co@688-779 the@783-873]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "謝謝" 0.5 (196,929,168,63) [謝謝@196-365]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "xia xia" 0.5 (431,925,200,57) [xia@431-531 xia@534-631]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Cam on！" 0.5 (698,925,242,56) [Cam@698-826 on！@829-940]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "15N" 0.5 (940,1013,88,32) [15N@940-1027]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "8。不要" 0.3 (21,1044,365,70) [8。@21-196 不要@196-386]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "pui dao" 0.5 (414,1051,224,63) [pui@414-518 dao@522-638]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Khong can" 0.5 (694,1051,281,60) [Khong@694-883 can@887-975]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "9。不想" 0.5 (21,1167,351,67) [9。@21-197 不想@197-372]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "pu xeng" 0.5 (414,1170,238,67) [pu@414-500 xeng@504-652]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Khong mtda" 0.3 (687,1173,344,66) [Khong@687-879 mtda@882-1031]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "10。真的Tran to" 0.3 (0,1290,649,67) [10。@0-231 真的@231-421 Tran@421-571 to@575-649]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "That day" 0.5 (691,1300,239,64) [That@691-827 day@830-929]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "LUU" 0.5 (954,1377,67,28) [LUU@954-1020]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "11。不用" 0.3 (0,1412,400,67) [11。@0-226 不用@226-400]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "pui dung Khong can" 0.5 (403,1419,572,67) [pui@403-497 dung@502-681 Khong@686-882 can@887-975]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "12。不行 pu xing" 0.3 (0,1531,673,74) [12。@0-231 不行@231-409 pu@414-511 xing@516-673]
+BAOCAO[ocr-video_table_zh.txt]   cjk: "Khong d9uce" 0.3 (676,1543,379,71) [Khong@676-885 d9uce@889-1056]
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (199,163,66,32)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (310,164,47,32)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (311,286,44,34)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (305,408,54,33)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (208,654,57,31)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (210,776,142,29)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (203,898,158,32)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (207,1021,159,29)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (191,1140,186,32)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (338,1266,47,31)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (235,1388,156,34)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (236,1511,120,32)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (199,286,66,32)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (207,408,48,33)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (207,531,155,31)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (299,654,64,30)
+BAOCAO[ocr-video_table_zh.txt]   phiên âm: (217,1266,79,31)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Từ cơ bản hay dùng" (274,28,519,60)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "1。好的" (25,189,347,67)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "hảo tơ" (431,196,203,53)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Vâng !" (694,175,172,68)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "2。好吧" (21,308,347,70)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "hảo ba" (428,319,207,53)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Được thôi !" (694,301,305,63)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "3。不是" (21,431,347,70)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "pú sư" (445,442,175,63)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Không phải" (694,427,298,65)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Pây bút: Sách Trung Đài" (463,519,193,18)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "4。不對" (18,554,347,70)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "pú tuây" (417,564,235,63)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Không đu" (694,553,256,61)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "5 °" (21,676,133,70)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "沒有" (164,675,222,75)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "may daน Không có" (403,675,540,72)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "◎°可以" (21,802,354,99)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "khửa ỉ Có thể" (424,795,452,71)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "謝謝" (196,929,168,63)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "xia xỉa" (431,929,200,53)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Cám ơn !" (697,924,243,59)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "15 N" (940,1013,88,32)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "8。不要" (21,1044,365,70)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "pú dao" (428,1051,210,63)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Không cần" (694,1051,281,60)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "9。不想" (21,1167,351,67)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "pu xẻng" (414,1170,238,67)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "KhôNg muốa" (687,1173,344,65)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "10。真的" (0,1290,421,67)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Trân tơ" (417,1295,232,56)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Thật đấy" (691,1300,239,64)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Lưu" (954,1377,67,28)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "11。不用" (0,1412,400,67)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "pú dung Không cân" (379,1426,593,50)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "12。不行" (0,1531,409,74)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "pu xíng" (386,1545,256,53)
+BAOCAO[ocr-video_table_zh.txt]   dòng: "Không đgha s®" (683,1547,376,67)
+BAOCAO[ocr-video_table_zh.txt] --- khối (35)
+BAOCAO[ocr-video_table_zh.txt] [1] "Từ cơ bản hay dùng" (274,28,519,60)
+BAOCAO[ocr-video_table_zh.txt] [1] "Vâng !" (694,175,172,68)
+BAOCAO[ocr-video_table_zh.txt] [1] "1。好的" (25,189,347,67)
+BAOCAO[ocr-video_table_zh.txt] [1] "hảo tơ" (431,196,203,53)
+BAOCAO[ocr-video_table_zh.txt] [1] "Được thôi !" (694,301,305,63)
+BAOCAO[ocr-video_table_zh.txt] [1] "2。好吧" (21,308,347,70)
+BAOCAO[ocr-video_table_zh.txt] [1] "hảo ba" (428,319,207,53)
+BAOCAO[ocr-video_table_zh.txt] [1] "Không phải" (694,427,298,65)
+BAOCAO[ocr-video_table_zh.txt] [1] "3。不是" (21,431,347,70)
+BAOCAO[ocr-video_table_zh.txt] [1] "pú sư" (445,442,175,63)
+BAOCAO[ocr-video_table_zh.txt] [1] "Pây bút: Sách Trung Đài" (463,519,193,18)
+BAOCAO[ocr-video_table_zh.txt] [1] "Không đu" (694,553,256,61)
+BAOCAO[ocr-video_table_zh.txt] [1] "4。不對" (18,554,347,70)
+BAOCAO[ocr-video_table_zh.txt] [1] "pú tuây" (417,564,235,63)
+BAOCAO[ocr-video_table_zh.txt] [2] "may daน Không có khửa ỉ Có thể" (403,675,540,191)
+BAOCAO[ocr-video_table_zh.txt] [1] "沒有" (164,675,222,75)
+BAOCAO[ocr-video_table_zh.txt] [1] "◎°可以" (21,802,354,99)
+BAOCAO[ocr-video_table_zh.txt] [1] "Cám ơn !" (697,924,243,59)
+BAOCAO[ocr-video_table_zh.txt] [1] "xia xỉa" (431,929,200,53)
+BAOCAO[ocr-video_table_zh.txt] [1] "謝謝" (196,929,168,63)
+BAOCAO[ocr-video_table_zh.txt] [1] "8。不要" (21,1044,365,70)
+BAOCAO[ocr-video_table_zh.txt] [1] "pú dao" (428,1051,210,63)
+BAOCAO[ocr-video_table_zh.txt] [1] "Không cần" (694,1051,281,60)
+BAOCAO[ocr-video_table_zh.txt] [1] "9。不想" (21,1167,351,67)
+BAOCAO[ocr-video_table_zh.txt] [1] "pu xẻng" (414,1170,238,67)
+BAOCAO[ocr-video_table_zh.txt] [1] "KhôNg muốa" (687,1173,344,65)
+BAOCAO[ocr-video_table_zh.txt] [1] "10。真的" (0,1290,421,67)
+BAOCAO[ocr-video_table_zh.txt] [1] "Trân tơ" (417,1295,232,56)
+BAOCAO[ocr-video_table_zh.txt] [1] "Thật đấy" (691,1300,239,64)
+BAOCAO[ocr-video_table_zh.txt] [1] "Lưu" (954,1377,67,28)
+BAOCAO[ocr-video_table_zh.txt] [1] "11。不用" (0,1412,400,67)
+BAOCAO[ocr-video_table_zh.txt] [1] "pú dung Không cân" (379,1426,593,50)
+BAOCAO[ocr-video_table_zh.txt] [1] "12。不行" (0,1531,409,74)
+BAOCAO[ocr-video_table_zh.txt] [1] "pu xíng" (386,1545,256,53)
+BAOCAO[ocr-video_table_zh.txt] [1] "Không đgha s®" (683,1547,376,67)
+BAOCAO[ocr-video_table_zh-words.txt] đọc đúng 2/12 ô chữ Hán thành khối riêng: 沒有 謝謝
+BAOCAO[ocr-video_table_zh-words.txt] thiếu: 好的 好吧 不是 不對 可以 不要 不想 真的 不用 不行
+Test Case '-[DichManHinhTests.VisionFixtureTests testChineseTableCellsAreRead]' passed (8.469 seconds).
+Test Case '-[DichManHinhTests.VisionFixtureTests testEndToEndWithFakeTranslator]' started.
+BAOCAO[pipeline-video_table_zh-fake.txt] trạng thái ok, 35 đoạn, gửi dịch 13, lỗi 0, vẽ 13 khối, thông báo: -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Từ cơ bản hay dùng" (274,28,519,60) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Vâng !" (694,175,172,68) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "1。好的" (25,189,347,67) -> "Bản dịch của: 1。好的"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "hảo tơ" (431,196,203,53) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Được thôi !" (694,301,305,63) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "2。好吧" (21,308,347,70) -> "Bản dịch của: 2。好吧"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "hảo ba" (428,319,207,53) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Không phải" (694,427,298,65) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "3。不是" (21,431,347,70) -> "Bản dịch của: 3。不是"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "pú sư" (445,442,175,63) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Pây bút: Sách Trung Đài" (463,519,193,18) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Không đu" (694,553,256,61) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "4。不對" (18,554,347,70) -> "Bản dịch của: 4。不對"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "pú tuây" (417,564,235,63) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [2] "may daน Không có khửa ỉ Có thể" (403,675,540,191) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "沒有" (164,675,222,75) -> "Bản dịch của: 沒有"
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "◎°可以" (21,802,354,99) -> "Bản dịch của: ◎°可以"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Cám ơn !" (697,924,243,59) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "xia xỉa" (431,929,200,53) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "謝謝" (196,929,168,63) -> "Bản dịch của: 謝謝"
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "8。不要" (21,1044,365,70) -> "Bản dịch của: 8。不要"
+BAOCAO[pipeline-video_table_zh-fake.txt] und translate:auto [1] "pú dao" (428,1051,210,63) -> "Bản dịch của: pú dao"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Không cần" (694,1051,281,60) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "9。不想" (21,1167,351,67) -> "Bản dịch của: 9。不想"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "pu xẻng" (414,1170,238,67) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "KhôNg muốa" (687,1173,344,65) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "10。真的" (0,1290,421,67) -> "Bản dịch của: 10。真的"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Trân tơ" (417,1295,232,56) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Thật đấy" (691,1300,239,64) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Lưu" (954,1377,67,28) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "11。不用" (0,1412,400,67) -> "Bản dịch của: 11。不用"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "pú dung Không cân" (379,1426,593,50) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] zh translate:zh-CN [1] "12。不行" (0,1531,409,74) -> "Bản dịch của: 12。不行"
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "pu xíng" (386,1545,256,53) -> -
+BAOCAO[pipeline-video_table_zh-fake.txt] vi skip-target [1] "Không đgha s®" (683,1547,376,67) -> -
+2026-12-13 11:18:02.135967+0000 DichManHinh[9438:33441] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:18:02.138820+0000 DichManHinh[9438:33441] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:18:02.141288+0000 DichManHinh[9438:33441] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:18:02.545341+0000 DichManHinh[9438:33199] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:18:02.546667+0000 DichManHinh[9438:33199] [Query] Error for queryMetaDataSync: 2
+2026-12-13 11:18:02.547919+0000 DichManHinh[9438:33199] [Query] Error for queryMetaDataSync: 2
+BAOCAO[ocr-video_text_ru.txt] ảnh video_text_ru 1080x1092: 2.22 giây, 3 khối, unreadable=false
+BAOCAO[ocr-video_text_ru.txt] lượt tự nhận diện: 23 dòng
+BAOCAO[ocr-video_text_ru.txt]   chính: "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ" 1.0 (120,21,847,57) [ОНА@120-248 ПОЗВОНИЛА@255-612 СОПЕРНИЦЕ@619-967]
+BAOCAO[ocr-video_text_ru.txt]   chính: "ПРЯМО ПЕРЕД СВАДЬБОЙ - И" 1.0 (122,90,836,77) [ПРЯМО@122-337 ПЕРЕД@345-535 СВАДЬБОЙ@543-849 -@856-898 И@906-958]
+BAOCAO[ocr-video_text_ru.txt]   chính: "ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ" 1.0 (94,174,892,61) [ЖИЗНЬ@94-300 ИЗМЕНИЛАСЬ@308-704 НА@712-788 57@796-864 ЛЕТ@872-986]
+BAOCAO[ocr-video_text_ru.txt]   chính: "Николай Губенко готовился жениться на" 1.0 (134,273,817,46) [Николай@134-310 Губенко@314-480 готовился@485-690 жениться@694-895 на@899-951]
+BAOCAO[ocr-video_text_ru.txt]   chính: "актрисе Марианне Вертинской. Заявление" 1.0 (111,322,859,40) [актрисе@111-276 Марианне@281-491 Вертинской.@496-751 Заявление@756-969]
+BAOCAO[ocr-video_text_ru.txt]   chính: "подали, свидетелем должен был стать сам" 1.0 (113,361,855,53) [подали,@113-269 свидетелем@273-518 должен@522-683 был@688-771 стать@775-888 сам@892-967]
+BAOCAO[ocr-video_text_ru.txt]   chính: "Владимир Высоцкий. Но за несколько дней" 1.0 (103,406,876,48) [Владимир@103-314 Высоцкий.@318-539 Но@543-599 за@603-649 несколько@653-869 дней@873-979]
+BAOCAO[ocr-video_text_ru.txt]   chính: "до свадьбы раздался звонок. Жанна" 1.0 (176,452,727,42) [до@176-228 свадьбы@234-407 раздался@412-601 звонок.@607-764 Жанна@769-904]
+BAOCAO[ocr-video_text_ru.txt]   chính: "Болотова, дружившая с Губенко ещё со" 1.0 (148,497,788,42) [Болотова,@148-342 дружившая@348-589 с@594-615 Губенко@621-789 ещё@794-883 со@888-936]
+BAOCAO[ocr-video_text_ru.txt]   chính: "студенческих лет, позвонила сопернице и/ 20" 1.0 (115,546,908,40) [студенческих@115-395 лет,@400-480 позвонила@485-700 сопернице@705-930 и/@935-970 20@975-1024]
+BAOCAO[ocr-video_text_ru.txt]   chính: "произнесла одну фразу: как он может" 1.0 (162,586,760,40) [произнесла@162-402 одну@407-507 фразу:@512-647 как@652-727 он@732-782 может@787-922]
+BAOCAO[ocr-video_text_ru.txt]   chính: "жениться, если у нас любовь? Свадьба" 1.0 (150,627,777,52) [жениться,@150-361 если@365-461 у@465-496 нас@500-576 любовь?@580-756 Свадьба@760-927]
+BAOCAO[ocr-video_text_ru.txt]   chính: "сорвалась. Так начался роман, который" 1.0 (144,675,793,45) [сорвалась.@144-363 Так@369-442 начался@448-611 роман,@617-757 который@763-936]
+BAOCAO[ocr-video_text_ru.txt]   chính: "продлился пятьдесят семь лет. А ведь путь5" 1.0 (111,723,887,40) [продлился@111-331 пятьдесят@336-541 семь@546-646 лет.@651-731 А@736-771 ведь@776-876 путь5@881-998]
+BAOCAO[ocr-video_text_ru.txt]   chính: "Губенко начинался в одесских катакомбах," 1.0 (108,767,871,43) [Губенко@108-275 начинался@280-495 в@500-527 одесских@533-721 катакомбах,@726-979]
+BAOCAO[ocr-video_text_ru.txt]   chính: "где он потерял мать. Детдомовец," 1.0 (202,809,683,48) [где@202-273 он@277-333 потерял@337-502 мать.@507-617 Детдомовец,@622-885]
+BAOCAO[ocr-video_text_ru.txt]   chính: "мечтавший об актёрстве, стал последним" 1.0 (122,851,836,56) [мечтавший@122-354 об@358-408 актёрстве,@412-628 стал@633-725 последним@729-958]
+BAOCAO[ocr-video_text_ru.txt]   chính: "министром культуры СССР." 1.0 (268,904,551,38) [министром@268-495 культуры@499-694 СССР.@698-819]
+BAOCAO[ocr-video_text_ru.txt]   chính: "Lưu" 0.3 (951,911,71,31) [Lưu@951-1021]
+BAOCAO[ocr-video_text_ru.txt]   chính: "ПОСТАВЬТЕ ЛАЙК," 1.0 (100,930,381,63) [ПОСТАВЬТЕ@100-339 ЛАЙК,@344-481]
+BAOCAO[ocr-video_text_ru.txt]   chính: "если ВЫ считаете, что" 1.0 (522,946,460,46) [если@522-636 ВЫ@641-708 считаете,@712-907 что@911-982]
+BAOCAO[ocr-video_text_ru.txt]   chính: "настоящую любовь стоит отстаивать, даже" 1.0 (113,989,857,51) [настоящую@113-342 любовь@347-498 стоит@503-620 отстаивать,@624-854 даже@858-970]
+BAOCAO[ocr-video_text_ru.txt]   chính: "когда кажется, что уже слишком поздно." 1.0 (134,1045,819,38) [когда@134-248 кажется,@253-433 что@438-505 уже@509-595 слишком@600-785 поздно.@789-953]
+BAOCAO[ocr-video_text_ru.txt]   dòng: "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ" (120,21,847,57)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "ПРЯМО ПЕРЕД СВАДЬБОЙ - И" (122,90,836,77)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ" (94,174,892,61)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "Николай Губенко готовился жениться на" (134,273,817,46)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "актрисе Марианне Вертинской. Заявление" (111,322,859,40)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "подали, свидетелем должен был стать сам" (113,361,855,53)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "Владимир Высоцкий. Но за несколько дней" (103,406,876,48)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "до свадьбы раздался звонок. Жанна" (176,452,727,42)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "Болотова, дружившая с Губенко ещё со" (148,497,788,42)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "студенческих лет, позвонила сопернице и/ 20" (115,546,908,40)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "произнесла одну фразу: как он может" (162,586,760,40)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "жениться, если у нас любовь? Свадьба" (150,627,777,52)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "сорвалась. Так начался роман, который" (144,675,793,45)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "продлился пятьдесят семь лет. А ведь путь5" (111,723,887,40)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "Губенко начинался в одесских катакомбах," (108,767,871,43)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "где он потерял мать. Детдомовец," (202,809,683,48)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "мечтавший об актёрстве, стал последним" (122,851,836,56)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "министром культуры СССР." (268,904,551,38)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "Lưu" (951,911,71,31)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "ПОСТАВЬТЕ ЛАЙК," (100,930,381,63)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "если ВЫ считаете, что" (522,946,460,46)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "настоящую любовь стоит отстаивать, даже" (113,989,857,51)
+BAOCAO[ocr-video_text_ru.txt]   dòng: "когда кажется, что уже слишком поздно." (134,1045,819,38)
+BAOCAO[ocr-video_text_ru.txt] --- khối (3)
+BAOCAO[ocr-video_text_ru.txt] [21] "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ - И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и/ 20 произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь5 Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР. если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно." (94,21,929,1062)
+BAOCAO[ocr-video_text_ru.txt] [1] "Lưu" (951,911,71,31)
+BAOCAO[ocr-video_text_ru.txt] [1] "ПОСТАВЬТЕ ЛАЙК," (100,930,381,63)
+BAOCAO[pipeline-video_text_ru-fake.txt] trạng thái ok, 3 đoạn, gửi dịch 2, lỗi 0, vẽ 2 khối, thông báo: -
+BAOCAO[pipeline-video_text_ru-fake.txt] ru translate:ru [21] "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ - И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и 20 произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь5 Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР. если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно." (94,21,929,1062) -> "Bản dịch của: ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ - И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и 20 произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь5 Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР. если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно."
+BAOCAO[pipeline-video_text_ru-fake.txt] vi skip-target [1] "Lưu" (951,911,71,31) -> -
+BAOCAO[pipeline-video_text_ru-fake.txt] ru translate:ru [1] "ПОСТАВЬТЕ ЛАЙК," (100,930,381,63) -> "BẢN DỊCH CỦA: ПОСТАВЬТЕ ЛАЙК,"
+Test Case '-[DichManHinhTests.VisionFixtureTests testEndToEndWithFakeTranslator]' passed (2.927 seconds).
+Test Case '-[DichManHinhTests.VisionFixtureTests testEndToEndWithGoogleTranslate]' started.
+BAOCAO[pipeline-video_table_zh-live.txt] trạng thái ok, 35 đoạn, gửi dịch 13, lỗi 0, vẽ 12 khối, thông báo: -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Từ cơ bản hay dùng" (274,28,519,60) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Vâng !" (694,175,172,68) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "1。好的" (25,189,347,67) -> "1. Được rồi"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "hảo tơ" (431,196,203,53) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Được thôi !" (694,301,305,63) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "2。好吧" (21,308,347,70) -> "2. được rồi"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "hảo ba" (428,319,207,53) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Không phải" (694,427,298,65) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "3。不是" (21,431,347,70) -> "3. Không"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "pú sư" (445,442,175,63) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Pây bút: Sách Trung Đài" (463,519,193,18) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Không đu" (694,553,256,61) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "4。不對" (18,554,347,70) -> "4. Sai"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "pú tuây" (417,564,235,63) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [2] "may daน Không có khửa ỉ Có thể" (403,675,540,191) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "沒有" (164,675,222,75) -> "Không"
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "◎°可以" (21,802,354,99) -> "◎°Có"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Cám ơn !" (697,924,243,59) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "xia xỉa" (431,929,200,53) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "謝謝" (196,929,168,63) -> "cảm ơn bạn"
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "8。不要" (21,1044,365,70) -> "8. Đừng"
+BAOCAO[pipeline-video_table_zh-live.txt] und translate:auto [1] "pú dao" (428,1051,210,63) -> "pú dao"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Không cần" (694,1051,281,60) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "9。不想" (21,1167,351,67) -> "9. Không muốn"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "pu xẻng" (414,1170,238,67) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "KhôNg muốa" (687,1173,344,65) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "10。真的" (0,1290,421,67) -> "10. Thật đấy"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Trân tơ" (417,1295,232,56) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Thật đấy" (691,1300,239,64) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Lưu" (954,1377,67,28) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "11。不用" (0,1412,400,67) -> "11. Không cần"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "pú dung Không cân" (379,1426,593,50) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] zh translate:zh-CN [1] "12。不行" (0,1531,409,74) -> "12. không"
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "pu xíng" (386,1545,256,53) -> -
+BAOCAO[pipeline-video_table_zh-live.txt] vi skip-target [1] "Không đgha s®" (683,1547,376,67) -> -
+BAOCAO[pipeline-video_text_ru-live.txt] trạng thái ok, 3 đoạn, gửi dịch 2, lỗi 0, vẽ 2 khối, thông báo: -
+BAOCAO[pipeline-video_text_ru-live.txt] ru translate:ru [21] "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ - И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и 20 произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь5 Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР. если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно." (94,21,929,1062) -> "Cô ấy gọi là đối thủ ngay trước đám cưới - VÀ cuộc sống đã thay đổi trong 57 năm Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô. nếu BẠN tin rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ đã quá muộn."
+BAOCAO[pipeline-video_text_ru-live.txt] vi skip-target [1] "Lưu" (951,911,71,31) -> -
+BAOCAO[pipeline-video_text_ru-live.txt] ru translate:ru [1] "ПОСТАВЬТЕ ЛАЙК," (100,930,381,63) -> "THÍCH NÓ"
+Test Case '-[DichManHinhTests.VisionFixtureTests testEndToEndWithGoogleTranslate]' passed (6.586 seconds).
+Test Case '-[DichManHinhTests.VisionFixtureTests testLanguageDetectionOnDevice]' started.
+Test Case '-[DichManHinhTests.VisionFixtureTests testLanguageDetectionOnDevice]' passed (0.019 seconds).
+Test Case '-[DichManHinhTests.VisionFixtureTests testRussianVideoTextIsReadAsCyrillic]' started.
+Test Case '-[DichManHinhTests.VisionFixtureTests testRussianVideoTextIsReadAsCyrillic]' passed (0.011 seconds).
+Test Case '-[DichManHinhTests.VisionFixtureTests testVisionSupportsTheScriptsWeNeed]' started.
+BAOCAO[vision-languages.txt] en-US
+BAOCAO[vision-languages.txt] fr-FR
+BAOCAO[vision-languages.txt] it-IT
+BAOCAO[vision-languages.txt] de-DE
+BAOCAO[vision-languages.txt] es-ES
+BAOCAO[vision-languages.txt] pt-BR
+BAOCAO[vision-languages.txt] zh-Hans
+BAOCAO[vision-languages.txt] zh-Hant
+BAOCAO[vision-languages.txt] yue-Hans
+BAOCAO[vision-languages.txt] yue-Hant
+BAOCAO[vision-languages.txt] ko-KR
+BAOCAO[vision-languages.txt] ja-JP
+BAOCAO[vision-languages.txt] ru-RU
+BAOCAO[vision-languages.txt] uk-UA
+BAOCAO[vision-languages.txt] th-TH
+BAOCAO[vision-languages.txt] vi-VT
+BAOCAO[vision-languages.txt] ar-SA
+BAOCAO[vision-languages.txt] ars-SA
+Test Case '-[DichManHinhTests.VisionFixtureTests testVisionSupportsTheScriptsWeNeed]' passed (0.002 seconds).
+Test Suite 'VisionFixtureTests' passed at 2026-12-13 11:18:09.468.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 18.014 (18.021) seconds
+Test Suite 'DichManHinhTests.xctest' passed at 2026-12-13 11:18:09.480.
+	 Executed 112 tests, with 0 failures (0 unexpected) in 18.872 (18.998) seconds
+Test Suite 'All tests' passed at 2026-12-13 11:18:09.480.
+	 Executed 112 tests, with 0 failures (0 unexpected) in 18.872 (19.001) seconds
+2026-12-13 11:18:10.268 xcodebuild[7556:26883] [MT] IDETestOperationsObserverDebug: 55.283 elapsed -- Testing started completed.
+2026-12-13 11:18:10.269 xcodebuild[7556:26883] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-13 11:18:10.269 xcodebuild[7556:26883] [MT] IDETestOperationsObserverDebug: 55.283 sec, +55.283 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/Test.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

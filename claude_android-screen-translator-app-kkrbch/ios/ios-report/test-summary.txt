@@ -1,0 +1,18 @@
+KIỂM THỬ: 112 test, 112 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.GoogleTranslatorLiveTests: 1 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.GoogleTranslatorNetworkTests: 11 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.GoogleTranslatorTests: 6 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.LangRoutingTests: 3 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.LanguageRulesTests: 5 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.OcrMergerTests: 13 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.OcrQualityTests: 3 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.OverlayLayoutTests: 8 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.OverlayStyleTests: 5 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.ParagraphBuilderTests: 19 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.PixelBufferTests: 3 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.RubyFinderTests: 5 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.TextPrepTests: 6 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.TranslationPipelineTests: 10 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.UiLabelsTests: 8 đạt, 0 hỏng, 0 bỏ qua
+  DichManHinhTests.VisionFixtureTests: 6 đạt, 0 hỏng, 0 bỏ qua
+Chậm nhất: DichManHinhTests.VisionFixtureTests.testChineseTableCellsAreRead 8.5s; DichManHinhTests.VisionFixtureTests.testEndToEndWithGoogleTranslate 6.6s; DichManHinhTests.VisionFixtureTests.testEndToEndWithFakeTranslator 2.9s; DichManHinhTests.GoogleTranslatorLiveTests.testLiveTranslateChineseAndEnglishToVietnamese 0.2s; DichManHinhTests.RubyFinderTests.testPlainLinesHaveNoRuby 0.1s

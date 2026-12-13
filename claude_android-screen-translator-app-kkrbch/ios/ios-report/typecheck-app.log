@@ -1,0 +1,14 @@
+ios/DichManHinh/Platform/VisionOcrEngine.swift:51:56: warning: capture of 'self' with non-sendable type 'VisionOcrEngine' in a '@Sendable' closure
+ 23 | /// 3. Chữ Hán có phiên âm (pinyin/furigana) in nhỏ phía trên bị đọc sai: tìm dải phiên âm theo điểm
+ 24 | ///    ảnh (`RubyFinder`), xoá đi trên một bản sao rồi mới chạy lượt chuyên.
+ 25 | final class VisionOcrEngine: OcrRecognizing {
+    |             `- note: class 'VisionOcrEngine' does not conform to the 'Sendable' protocol
+ 26 |     /// Nhóm chữ CJK cần một lượt nhận dạng riêng.
+ 27 |     enum CjkGroup: String {
+    :
+ 49 |             queue.async {
+ 50 |                 do {
+ 51 |                     continuation.resume(returning: try self.recognizeSync(image, source: source))
+    |                                                        `- warning: capture of 'self' with non-sendable type 'VisionOcrEngine' in a '@Sendable' closure
+ 52 |                 } catch {
+ 53 |                     continuation.resume(throwing: error)

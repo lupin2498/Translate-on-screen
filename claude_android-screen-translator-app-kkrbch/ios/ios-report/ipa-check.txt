@@ -1,0 +1,60 @@
+IPA: ipa/DichManHinh.ipa
+  kích thước: 416935 byte (0.40 MiB)
+  sha256: b9eb17206eaf7d3df3a07babbd457edc2c3baac586b30f1cdc94d101b14b2f73
+  đạt  kích thước dưới 30 MiB
+  đạt  file zip hợp lệ, mọi mục đọc được
+  đạt  mọi mục nằm trong Payload/
+  đạt  đúng một ứng dụng Payload/DichManHinh.app/ (thấy: ['Payload/DichManHinh.app/'])
+Info.plist:
+  CFBundleIdentifier = 'com.dichmanhinh.screentranslator'
+  CFBundleDisplayName = 'Dịch Màn Hình'
+  CFBundleName = 'DichManHinh'
+  CFBundleExecutable = 'DichManHinh'
+  CFBundleShortVersionString = '1.0'
+  CFBundleVersion = '1'
+  MinimumOSVersion = '16.0'
+  UIDeviceFamily = [1, 2]
+  CFBundleSupportedPlatforms = ['iPhoneOS']
+  DTPlatformName = 'iphoneos'
+  DTPlatformVersion = '18.5'
+  DTXcode = '1640'
+  DTSDKName = 'iphoneos18.5'
+  NSPhotoLibraryUsageDescription = 'Dịch Màn Hình cần xem Thư viện ảnh để lấy ảnh chụp màn hình mới nhất và dịch chữ trên ảnh đó.'
+  NSPhotoLibraryAddUsageDescription = 'Dịch Màn Hình cần quyền thêm ảnh để lưu ảnh đã dịch vào Thư viện ảnh.'
+  đạt  CFBundleIdentifier = com.dichmanhinh.screentranslator
+  đạt  CFBundleDisplayName = Dịch Màn Hình
+  đạt  CFBundleShortVersionString = 1.0
+  đạt  CFBundleVersion = 1
+  đạt  MinimumOSVersion = 16.0
+  đạt  UIDeviceFamily = iPhone + iPad
+  đạt  CFBundleSupportedPlatforms = iPhoneOS
+  đạt  có chuỗi xin quyền xem Thư viện ảnh
+  đạt  có chuỗi xin quyền thêm ảnh
+  đạt  có file thực thi Payload/DichManHinh.app/DichManHinh
+  đạt  file thực thi có quyền chạy (mode 0o755)
+Mach-O:
+  Payload/DichManHinh.app/DichManHinh: cpu=0x100000c nền tảng=iOS minos=16.0.0 loại=2
+  đạt  Payload/DichManHinh.app/DichManHinh: kiến trúc arm64
+  đạt  Payload/DichManHinh.app/DichManHinh: dựng cho iOS thiết bị thật (không phải Simulator)
+  đạt  Payload/DichManHinh.app/DichManHinh: chỉ một kiến trúc
+  đạt  có ít nhất một file Mach-O
+  đạt  Info.plist khai báo biểu tượng ({'CFBundleIconFiles': ['AppIcon60x60'], 'CFBundleIconName': 'AppIcon'})
+  đạt  có Assets.car
+  đạt  có ảnh biểu tượng AppIcon*.png (2 file)
+  đạt  không lẫn file kiểm thử/ảnh mẫu ([])
+Chữ ký: không có _CodeSignature; không có embedded.mobileprovision (IPA chưa ký: cần ký lại khi cài)
+Nội dung (8 mục):
+       3585  Payload/DichManHinh.app/AppIcon60x60@2x.png
+       4275  Payload/DichManHinh.app/AppIcon76x76@2x~ipad.png
+      65008  Payload/DichManHinh.app/Assets.car
+    1397672  Payload/DichManHinh.app/DichManHinh
+       1968  Payload/DichManHinh.app/Info.plist
+          8  Payload/DichManHinh.app/PkgInfo
+KẾT QUẢ: IPA đạt mọi kiểm tra tĩnh
+--- công cụ của Xcode
+lipo: arm64
+ platform IOS
+    minos 16.0
+      sdk 18.5
+/Users/runner/work/_temp/ipa-check/Payload/DichManHinh.app: code object is not signed at all
+b9eb17206eaf7d3df3a07babbd457edc2c3baac586b30f1cdc94d101b14b2f73  ipa/DichManHinh.ipa
