@@ -157,11 +157,24 @@ object HanCells {
     fun dropWhenUnread(p: Piece): Boolean = p.minConf < VERY_LOW_CONF
 
     /**
+     * Một cách đọc của ô: các chữ CJK, độ tin cậy của từng chữ, và [complete] = các ký tự đọc được có
+     * phủ hết nét chữ của ô không (đọc "不" cho ô "不要" thì nửa ô còn lại không có ký tự nào phủ).
+     */
+    class Reading(val text: String, val confs: List<Float>, val complete: Boolean = true) {
+        override fun toString() = if (text.isEmpty()) "-" else
+            text + ":" + confs.joinToString("/") { (it * 100).toInt().toString() } + if (complete) "" else "(thiếu)"
+    }
+
+    /** Cách đọc lần đầu (cả màn hình) của một mảnh. */
+    fun readingOf(p: Piece): Reading = reading(p.han, null, 0)
+
+    /**
      * Chữ CJK đọc được trên ảnh cắt của một ô, theo thứ tự từ trái sang phải. Ảnh nhỏ có lúc bị bộ
      * nhận dạng tách thành hai "dòng" chồng nhau ("不" và "不要"): ký tự đè lên ký tự đã có thì chỉ
-     * giữ ký tự tin cậy hơn.
+     * giữ ký tự tin cậy hơn. [inkColumns] = các cột có mực của ô (cùng hệ toạ độ với [symbols]),
+     * dùng để biết cách đọc có bỏ sót chữ nào không; [tol] = sai số cho phép của khung ký tự.
      */
-    fun readingOf(symbols: List<OcrGlyph>): String {
+    fun readingOf(symbols: List<OcrGlyph>, inkColumns: IntArray? = null, tol: Int = 0): Reading {
         val kept = ArrayList<OcrGlyph>()
         for (g in symbols.filter { cls(it) == true && it.width > 0 }.sortedBy { it.left }) {
             val last = kept.lastOrNull()
@@ -169,7 +182,29 @@ object HanCells {
                 if (g.conf > last.conf) kept[kept.size - 1] = g
             } else kept.add(g)
         }
-        return kept.joinToString("") { g -> g.text.filter { isCjkLetter(it) } }
+        return reading(kept, inkColumns, tol)
+    }
+
+    private fun reading(glyphs: List<OcrGlyph>, inkColumns: IntArray?, tol: Int): Reading {
+        val sb = StringBuilder()
+        val confs = ArrayList<Float>()
+        for (g in glyphs) for (c in g.text) if (isCjkLetter(c)) { sb.append(c); confs.add(g.conf) }
+        var complete = true
+        if (inkColumns != null && inkColumns.isNotEmpty() && glyphs.isNotEmpty()) {
+            val missed = inkColumns.count { x -> glyphs.none { x >= it.left - tol && x < it.right + tol } }
+            complete = missed <= MAX_UNCOVERED * inkColumns.size
+        }
+        return Reading(sb.toString(), confs, complete)
+    }
+
+    /** Cách đọc bỏ sót quá tỉ lệ này số cột có mực của ô thì coi là đọc thiếu chữ. */
+    private const val MAX_UNCOVERED = 0.3f
+
+    /** Các cột có mực (toạ độ ảnh gốc) trong khung sát nét chữ [box] của vùng tìm [s]. */
+    fun inkColumns(gray: ByteArray, s: Search, box: IntArray): IntArray {
+        val out = ArrayList<Int>()
+        for (x in box[0] until box[2]) if (colHasInk(gray, s.width, x, box[1], box[3])) out.add(s.left + x)
+        return out.toIntArray()
     }
 
     /** Ô chữ Hán ngắn mà cách đọc lần đầu đáng ngờ. */
@@ -307,19 +342,44 @@ object HanCells {
         )
     }
 
+    /** Lần đọc lại phải tin cậy cỡ này mới được sửa một chữ của lần đọc đầu khi chỉ có một mình nó. */
+    private const val STRONG_CONF = 0.7f
+
     /**
-     * Chọn cách đọc cuối cùng của ô. [first] = lần đọc đầu (cả màn hình), [a]/[b] = hai lần đọc lại
-     * trên ảnh cắt sát (b = null nếu chưa đọc), [c] = lần đọc thứ ba để phân xử (null nếu không có).
-     * Trả về chữ Hán của ô, "" nếu ô không có chữ Hán nào (lần đầu là đọc nhầm), null nếu cần đọc thêm.
+     * [r] sửa lần đọc đầu [first] đúng ở chỗ lần đầu thiếu tin cậy: cùng số chữ, có chữ trùng nhau, và
+     * mọi chữ khác nhau đều là chữ lần đầu đọc thiếu tin cậy còn lần đọc lại thì đọc rõ ("制謝" -> "謝謝").
      */
-    fun decide(first: String, a: String, b: String?, c: String? = null): String? {
-        if (a == first && a.isNotEmpty()) return first
-        if (b == null) return null
-        if (a == b) return a // hai lần đọc lại trùng nhau: tin (kể cả cùng rỗng = không có chữ Hán)
-        if (b == first && b.isNotEmpty()) return first
-        if (c == null) return null
-        if (c.isNotEmpty() && (c == a || c == b)) return c
-        return first
+    fun repairs(first: Reading, r: Reading): Boolean {
+        if (r.text.isEmpty() || r.text.length != first.text.length || r.text == first.text) return false
+        if (r.confs.size != r.text.length || first.confs.size != first.text.length) return false
+        var same = 0
+        for (i in r.text.indices) {
+            if (r.text[i] == first.text[i]) { same++; continue }
+            if (first.confs[i] >= LOW_CONF || r.confs[i] < STRONG_CONF) return false
+        }
+        return same > 0
+    }
+
+    /**
+     * Chọn cách đọc cuối cùng của ô. [first] = lần đọc đầu (cả màn hình), [reads] = các lần đọc lại
+     * trên ảnh cắt sát đã có, [more] = còn cách đọc lại khác chưa thử.
+     * Trả về chữ Hán của ô, "" nếu ô không có chữ Hán nào (lần đầu là đọc nhầm), null nếu cần đọc thêm.
+     *
+     * Căn cứ, theo thứ tự: (1) một lần đọc lại trùng lần đầu; (2) hai lần đọc lại trùng nhau; (3) một
+     * lần đọc lại sửa đúng chỗ lần đầu thiếu tin cậy ([repairs]). Lần đọc thiếu chữ không được tính.
+     */
+    fun decide(first: Reading, reads: List<Reading>, more: Boolean): String? {
+        val valid = reads.filter { it.text.isNotEmpty() && it.complete }
+        if (first.text.isNotEmpty() && valid.any { it.text == first.text }) return first.text
+        val agreed = valid.groupBy { it.text }.filter { it.value.size >= 2 }
+            .maxByOrNull { e -> e.value.size + e.value.sumOf { r -> (r.confs.minOrNull() ?: 0f).toDouble() } / 100 }
+        if (agreed != null) return agreed.key
+        valid.firstOrNull { repairs(first, it) }?.let { return it.text }
+        // Không cách đọc nào thấy chữ Hán (thử ít nhất ba cách nếu có): lần đầu là đọc nhầm
+        val none = reads.all { it.text.isEmpty() }
+        if (none && reads.size >= 3) return ""
+        if (more) return null
+        return if (none && reads.size >= 2) "" else first.text
     }
 
     /**

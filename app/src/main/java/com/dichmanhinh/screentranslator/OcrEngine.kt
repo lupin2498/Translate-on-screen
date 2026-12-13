@@ -285,7 +285,11 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         val cells = pieces.filter { it.piece in kept && HanCells.isDoubtful(it.piece) }
             .sortedBy { it.piece.minConf }.take(MAX_CELLS)
         val reread = HashMap<HanCells.Piece, TextLine?>()
-        for (c in cells) reread[c.piece] = rereadCell(bitmap, s, c.piece, c.symbols, latinWords)
+        val budget = intArrayOf(MAX_CELL_READS)
+        for (c in cells) {
+            if (budget[0] <= 0) break
+            reread[c.piece] = rereadCell(bitmap, s, c.piece, c.symbols, latinWords, budget)
+        }
         val out = ArrayList<TextLine>()
         for (src in pieces) {
             val p = src.piece
@@ -298,16 +302,20 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
     /**
      * Đọc lại một ô chữ Hán trên ảnh cắt sát nét chữ của riêng ô đó (xem [HanCells]). Trả về dòng thay
      * cho ô (chữ đã sửa, khung sát nét chữ), hoặc null nếu ở đó thật ra không có chữ Hán nào.
+     * [budget] = số lần nhận dạng còn được dùng cho cả màn hình (trừ dần).
      */
     private suspend fun rereadCell(
-        bitmap: Bitmap, s: Script, p: HanCells.Piece, lineGlyphs: List<OcrGlyph>, latinWords: List<OcrGlyph>
+        bitmap: Bitmap, s: Script, p: HanCells.Piece, lineGlyphs: List<OcrGlyph>, latinWords: List<OcrGlyph>,
+        budget: IntArray
     ): TextLine? {
-        val first = p.hanText
+        val first = HanCells.readingOf(p)
         val sr = HanCells.searchRect(p, lineGlyphs, latinWords, bitmap.width, bitmap.height)
         if (sr.width < 8 || sr.height < 8) return p.line
         val px = IntArray(sr.width * sr.height)
         bitmap.getPixels(px, 0, sr.width, sr.left, sr.top, sr.width, sr.height)
-        val box = HanCells.tightBox(LineImage.lumaGray(px, sr.width, sr.height), sr) ?: return p.line
+        val searchGray = LineImage.lumaGray(px, sr.width, sr.height)
+        val box = HanCells.tightBox(searchGray, sr) ?: return p.line
+        val ink = HanCells.inkColumns(searchGray, sr, box)
         val c = HanCells.cropRect(sr, box, bitmap.width, bitmap.height)
         val cw = c[2] - c[0]
         val ch = c[3] - c[1]
@@ -315,19 +323,29 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         val cpx = IntArray(cw * ch)
         bitmap.getPixels(cpx, 0, cw, c[0], c[1], cw, ch)
         // Chữ nhỏ thì phóng to để mỗi chữ cao khoảng 48 điểm ảnh trở lên (chữ đủ lớn thì giữ nguyên:
-        // đo trên ảnh mẫu, phóng to chữ cao ~50 điểm ảnh làm kết quả kém đi)
+        // đo trên ảnh mẫu, phóng to chữ cao ~50 điểm ảnh không làm kết quả tốt hơn)
         val bh = box[3] - box[1]
-        var scale = if (bh >= 32) 1 else min(3, (48 + bh - 1) / max(1, bh))
-        while (scale < 4 && min(cw, ch) * scale < 32) scale++
+        var base = if (bh >= 32) 1 else min(3, (48 + bh - 1) / max(1, bh))
+        while (base < 4 && min(cw, ch) * base < 32) base++
+        val maxScale = max(base, CELL_MAX_GLYPH / max(1, bh))
+        val tol = max(2, (0.1f * bh).toInt())
 
-        suspend fun read(gray: ByteArray?): String? {
+        /** Đọc ảnh cắt đã chuẩn hoá [gray] (null = ảnh gốc) ở tỉ lệ [scale]; null nếu bộ nhận dạng lỗi. */
+        suspend fun read(gray: ByteArray?, scale: Int): HanCells.Reading? {
             val src = if (gray != null) {
                 Bitmap.createBitmap(LineImage.toArgbPadded(gray, cw, ch, 0), cw, ch, Bitmap.Config.ARGB_8888)
             } else Bitmap.createBitmap(bitmap, c[0], c[1], cw, ch)
             val img = if (scale == 1) src else Bitmap.createScaledBitmap(src, cw * scale, ch * scale, true)
             // Bị huỷ giữa chừng thì không thu hồi ảnh ngay (bộ nhận dạng có thể còn đang đọc nó)
             val reading = try {
-                HanCells.readingOf(richLinesOf(recognizer(s).process(InputImage.fromBitmap(img, 0)).await()).flatMap { it.symbols })
+                val syms = richLinesOf(recognizer(s).process(InputImage.fromBitmap(img, 0)).await()).flatMap { it.symbols }
+                // Khung ký tự về toạ độ ảnh gốc để so với các cột có mực của ô
+                HanCells.readingOf(
+                    syms.map { g ->
+                        g.copy(left = c[0] + g.left / scale, top = c[1] + g.top / scale,
+                            right = c[0] + (g.right + scale - 1) / scale, bottom = c[1] + (g.bottom + scale - 1) / scale)
+                    }, ink, tol
+                )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -338,22 +356,30 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
             return reading
         }
 
-        // Ba cách chuẩn hoá ảnh, đọc lần lượt cho tới khi đủ căn cứ chọn (thường chỉ cần 1-2 lần)
-        val readers = ArrayList<suspend () -> String?>()
-        readers.add { read(LineImage.lumaGray(cpx, cw, ch)) }
-        LineImage.analyze(cpx, cw, ch)?.let { colors -> readers.add { read(LineImage.textGray(cpx, cw, ch, colors, 0)) } }
-        readers.add { read(null) }
-        val got = ArrayList<String>()
+        // Các cách chuẩn hoá ảnh/tỉ lệ, xếp theo độ chính xác đo trên ảnh mẫu; đọc lần lượt cho tới khi
+        // đủ căn cứ chọn (thường chỉ cần 1-2 lần)
+        val colors = LineImage.analyze(cpx, cw, ch)
+        val tried = HashSet<String>()
+        val reads = ArrayList<HanCells.Reading>()
         var result: String? = null
-        for (r in readers) {
-            got.add(r() ?: "")
-            result = HanCells.decide(first, got[0], got.getOrNull(1), got.getOrNull(2))
+        for ((i, v) in CELL_VARIANTS.withIndex()) {
+            if (budget[0] <= 0) break
+            val scale = min(base * v.second, maxScale)
+            if (!tried.add("${v.first}$scale")) continue
+            val gray: ByteArray? = when (v.first) {
+                "luma" -> LineImage.lumaGray(cpx, cw, ch)
+                "text" -> (if (colors != null) LineImage.textGray(cpx, cw, ch, colors, 0) else null) ?: continue
+                else -> null
+            }
+            budget[0]--
+            reads.add(read(gray, scale) ?: continue)
+            result = HanCells.decide(first, reads, more = i < CELL_VARIANTS.size - 1)
             if (result != null) break
         }
-        val final = result ?: first
+        val final = result ?: HanCells.decide(first, reads, more = false) ?: first.text
         android.util.Log.d(
             "ScreenTranslator",
-            "han cell '$first' conf=${(p.minConf * 100).toInt()} reads=$got -> '$final' crop=${c.joinToString(",")} x$scale"
+            "han cell '${first.text}' first=$first reads=$reads -> '$final' crop=${c.joinToString(",")} x$base"
         )
         val left = sr.left + box[0]
         val top = sr.top + box[1]
@@ -362,7 +388,7 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         return when {
             // Không lần đọc lại nào thấy chữ Hán: lần đầu là đọc nhầm (nếu chính nó cũng rất thiếu tin cậy)
             final.isEmpty() -> if (HanCells.dropWhenUnread(p)) null else p.line
-            final == first -> TextLine(p.line.text, left, top, right, bottom)
+            final == first.text -> TextLine(p.line.text, left, top, right, bottom)
             else -> TextLine(final, left, top, right, bottom)
         }
     }
@@ -582,8 +608,20 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         const val ROW_MARGIN_X = 0.8f
         const val ROW_MARGIN_Y = 0.12f
 
-        /** Số ô chữ Hán tối đa đọc lại trên một màn hình (mỗi ô 1-3 lần nhận dạng ảnh nhỏ). */
+        /** Số ô chữ Hán tối đa đọc lại trên một màn hình (mỗi ô thường 1-2 lần nhận dạng ảnh nhỏ). */
         const val MAX_CELLS = 12
+
+        /** Tổng số lần nhận dạng ảnh nhỏ tối đa cho việc đọc lại ô chữ Hán trên một màn hình. */
+        const val MAX_CELL_READS = 30
+
+        /** Không phóng ảnh ô tới mức chữ cao quá chừng này (điểm ảnh). */
+        const val CELL_MAX_GLYPH = 220
+
+        /**
+         * Các cách đọc lại một ô: (cách chuẩn hoá ảnh, hệ số phóng). Số ô đọc đúng trên 12 ô của ảnh mẫu
+         * (cắt tay): luma x1 12, text x1 12, raw x1 11, luma x2 11, raw x2 11, text x3 12.
+         */
+        val CELL_VARIANTS = listOf("luma" to 1, "text" to 1, "raw" to 1, "luma" to 2, "raw" to 2, "text" to 3)
     }
 
     /** Vùng bao quanh các dòng chữ rác, nới rộng để lấy cả tiêu đề/dòng lân cận. */
