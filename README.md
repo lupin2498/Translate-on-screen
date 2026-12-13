@@ -1,6 +1,7 @@
 # Dịch Màn Hình (Screen Translator)
 
 Ứng dụng Android dịch chữ trên màn hình (tương tự *Translate On Screen – EZ Screen Translator*).
+Có thêm bản iOS dịch theo ảnh chụp màn hình (thư mục [`ios/`](ios/README.md)).
 
 - Nút nổi trên mọi ứng dụng: **chạm** để dịch toàn màn hình, **nhấn giữ** để chọn vùng cần dịch.
 - Hỗ trợ cả hai chế độ chia sẻ của Android 14+: **Toàn bộ màn hình** và **Một ứng dụng**.
@@ -59,6 +60,13 @@ GitHub Actions tự build sau mỗi lần push:
 
 Yêu cầu Android 8.0 trở lên.
 
+Bản iOS (iPhone/iPad, iOS 16.0 trở lên):
+
+- [`ipa/DichManHinh.ipa`](ipa/DichManHinh.ipa) – bộ cài **chưa ký**: phải ký lại bằng AltStore,
+  Sideloadly, TrollStore hoặc tài khoản Apple Developer rồi mới cài được, xem
+  [hướng dẫn](ios/README.md#cài-bộ-cài-ipa-chưa-ký). iOS không cho vẽ đè lên ứng dụng khác nên bản
+  iOS không có nút nổi: chụp màn hình rồi mở ứng dụng để dịch ảnh vừa chụp.
+
 ## Kiểm thử tự động
 
 Workflow `E2E emulator` chạy trên emulator Android 14, 15, 16 với các kịch bản: dịch toàn màn hình,
@@ -68,6 +76,9 @@ màn hình cài đặt, đoạn văn tự xuống dòng, video học tiếng Tru
 (`./gradlew testDebugUnitTest`) kiểm tra ghép đoạn, nhận diện chữ rác, định tuyến ngôn ngữ, chuẩn hoá
 ảnh dòng chữ, tách/đọc lại ô chữ Hán, nhãn giao diện, chia lô yêu cầu dịch, dựng prompt và đọc kết
 quả của AI.
+
+Workflow `iOS` (máy macOS) kiểm tra kiểu, chạy XCTest trên Simulator (phần lõi và nhận dạng chữ
+bằng Vision trên ảnh mẫu), dựng bản Release cho thiết bị thật, đóng gói và kiểm tra tĩnh file IPA.
 
 Workflow `OCR lab` (chạy tay) ghi lại kết quả thô của ML Kit và của cả đường OCR trên ảnh mẫu để
 phân tích khi cần chỉnh thuật toán.
