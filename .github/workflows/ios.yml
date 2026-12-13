@@ -1,0 +1,62 @@
+# Bản iOS: (tạm thời) thăm dò OCR của Vision trên ảnh mẫu để thiết kế bước nhận dạng nhiều lượt.
+name: iOS
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Thăm dò OCR Vision
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Môi trường
+        run: |
+          sw_vers
+          uname -m
+          sysctl -n hw.ncpu hw.memsize
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
+          for t in xcodegen xcbeautify jq python3 sips; do command -v "$t" || echo "$t: không có"; done
+
+      - name: Thăm dò trên macOS
+        run: |
+          mkdir -p probe
+          xcrun swiftc -O ios/ci/ocr_probe.swift -o "$RUNNER_TEMP/probe-mac"
+          for f in video_table_zh video_text_ru; do
+            "$RUNNER_TEMP/probe-mac" "$PWD/ios/Fixtures/$f.jpg" | tee "probe/mac-$f.txt"
+          done
+
+      - name: Thăm dò trên iOS Simulator
+        run: |
+          UDID=$(python3 ios/ci/pick_simulator.py)
+          xcrun -sdk iphonesimulator swiftc -O -target "$(uname -m)-apple-ios16.0-simulator" \
+            ios/ci/ocr_probe.swift -o "$RUNNER_TEMP/probe-sim"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          for f in video_table_zh video_text_ru; do
+            xcrun simctl spawn "$UDID" "$RUNNER_TEMP/probe-sim" "$PWD/ios/Fixtures/$f.jpg" | tee "probe/sim-$f.txt"
+          done
+
+      - name: Lưu kết quả vào ci-reports
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-report.sh ios-probe probe
