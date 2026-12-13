@@ -39,6 +39,8 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         val tesseractLang: String?,
         val tesseractLines: Int,
         val droppedGarbage: Int,
+        /** Số ô chữ Hán đã đọc lại riêng (cắt sát nét chữ). */
+        val hanCells: Int = 0,
     )
 
     @Volatile
@@ -114,14 +116,19 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
 
         // Dòng chữ của bộ chữ chính + dòng La-tinh; bỏ phiên âm pinyin/furigana nằm trên chữ Hán
         val primary = forced ?: bestScript(results)
-        val latinRaw = linesOf(results[Script.LATIN])
-        val primaryLines = if (primary != null) primaryLinesOf(results[primary], primary, bitmap, latinRaw)
-        else emptyList()
+        val latinRich = richLinesOf(results[Script.LATIN])
+        val latinRaw = latinRich.map { it.line }
+        val prim = if (primary != null) {
+            primaryLinesOf(results[primary], primary, bitmap, latinRaw, latinRich.flatMap { it.words })
+        } else Primary(emptyList(), 0)
+        val primaryLines = prim.lines
         val hanBoxes = primaryLines.filter { ParagraphBuilder.hasHan(it.text) }
-        val latin = ParagraphBuilder.removeRuby(latinRaw, hanBoxes)
+        val latinKept = ParagraphBuilder.removeRuby(latinRaw, hanBoxes).toHashSet()
         var lines = if (primary != null) {
-            mergeScripts(ParagraphBuilder.removeRuby(primaryLines, hanBoxes), primary, latin)
-        } else latin
+            mergeScripts(
+                ParagraphBuilder.removeRuby(primaryLines, hanBoxes), primary, latinRich.filter { it.line in latinKept }
+            )
+        } else latinRich.map { it.line }.filter { it in latinKept }
 
         // Chữ Kirin bị ML Kit đọc thành chữ La-tinh rác -> đọc lại bằng Tesseract
         val misread = lines.filter { OcrQuality.isMisreadLine(it.text) }
@@ -198,21 +205,44 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
             tesseractLang = useTessLang,
             tesseractLines = rowsRead + tessAccepted.size,
             droppedGarbage = garbage,
+            hanCells = prim.cells,
         )
         return (ParagraphBuilder.build(lines) + tessParagraphs(tessAccepted))
             .filter { ParagraphBuilder.isTranslatable(it.text) }
             .map { OcrBlock(it.text, Rect(it.left, it.top, it.right, it.bottom), it.lines) }
     }
 
-    /** Các dòng của kết quả ML Kit. */
-    private fun linesOf(text: Text?): List<TextLine> {
-        val out = ArrayList<TextLine>()
+    /** Dòng của bộ chữ chính và số ô chữ Hán đã đọc lại riêng. */
+    private class Primary(val lines: List<TextLine>, val cells: Int)
+
+    /** Dòng ML Kit kèm khung và độ tin cậy của từng từ, từng ký tự. */
+    private class MlLine(val line: TextLine, val words: List<OcrGlyph>, val symbols: List<OcrGlyph>)
+
+    /** Các dòng của kết quả ML Kit (toạ độ cộng thêm [dx], [dy] khi ảnh là một vùng cắt). */
+    private fun richLinesOf(text: Text?, dx: Int = 0, dy: Int = 0): List<MlLine> {
+        val out = ArrayList<MlLine>()
         text ?: return out
         for (block in text.textBlocks) {
             for (line in block.lines) {
                 val box = line.boundingBox ?: continue
                 val t = line.text.trim()
-                if (t.isNotEmpty()) out.add(TextLine(t, box.left, box.top, box.right, box.bottom))
+                if (t.isEmpty()) continue
+                val words = ArrayList<OcrGlyph>()
+                val symbols = ArrayList<OcrGlyph>()
+                for (e in line.elements) {
+                    e.boundingBox?.let {
+                        words.add(OcrGlyph(e.text, e.confidence, it.left + dx, it.top + dy, it.right + dx, it.bottom + dy))
+                    }
+                    var first = true
+                    for (sym in e.symbols) {
+                        val sb = sym.boundingBox ?: continue
+                        symbols.add(
+                            OcrGlyph(sym.text, sym.confidence, sb.left + dx, sb.top + dy, sb.right + dx, sb.bottom + dy, first)
+                        )
+                        first = false
+                    }
+                }
+                out.add(MlLine(TextLine(t, box.left + dx, box.top + dy, box.right + dx, box.bottom + dy), words, symbols))
             }
         }
         return out
@@ -221,27 +251,120 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
     /**
      * Dòng của bộ chữ chính (Trung/Nhật/Hàn/Devanagari). Bộ chữ Trung có lúc gộp nhiều hàng của một
      * bảng thành một "dòng" cao bất thường: cắt vùng đó theo từng hàng (vị trí hàng lấy từ các dòng
-     * chữ La-tinh) và nhận dạng lại từng dải. Dòng trộn chữ Hán với phiên âm thì tách theo bộ chữ.
+     * chữ La-tinh) và nhận dạng lại từng dải. Dòng trộn chữ Hán với phiên âm thì tách theo bộ chữ
+     * (theo khung từng ký tự); ô chữ Hán ngắn mà cách đọc đáng ngờ thì đọc lại riêng ô đó.
      */
     private suspend fun primaryLinesOf(
-        text: Text?, s: Script, bitmap: Bitmap, latin: List<TextLine>
-    ): List<TextLine> {
-        val raw = linesOf(text)
-        if (raw.isEmpty()) return raw
-        val med = raw.map { it.height }.sorted()[raw.size / 2]
-        val out = ArrayList<TextLine>()
-        for (l in raw) {
+        text: Text?, s: Script, bitmap: Bitmap, latin: List<TextLine>, latinWords: List<OcrGlyph>
+    ): Primary {
+        val raw = richLinesOf(text)
+        if (raw.isEmpty()) return Primary(emptyList(), 0)
+        val med = raw.map { it.line.height }.sorted()[raw.size / 2]
+        class Src(val piece: HanCells.Piece, val symbols: List<OcrGlyph>)
+        val pieces = ArrayList<Src>()
+        for (ml in raw) {
+            val l = ml.line
+            var src = listOf(ml)
             if (l.height > 1.7f * med) {
                 val bands = rowBands(l, latin)
                 if (bands.size >= 2) {
                     android.util.Log.i("ScreenTranslator", "re-ocr multi-row line '${l.text.take(40)}' bands=${bands.size}")
-                    for (b in bands) out.addAll(reocr(bitmap, s, b))
-                    continue
+                    src = bands.flatMap { reocr(bitmap, s, it) }
                 }
             }
-            out.addAll(ParagraphBuilder.splitByScript(l))
+            for (m in src) {
+                for (p in HanCells.split(m.line, m.symbols)) {
+                    // Chữ Hán do chữ La-tinh kế bên bị đọc nhầm ("不用西"): bỏ
+                    val t = HanCells.trimCovered(p, latinWords) ?: continue
+                    pieces.add(Src(t, m.symbols))
+                }
+            }
         }
-        return out
+        val kept = HanCells.dedupe(pieces.map { it.piece }).toHashSet()
+        // Đọc lại các ô đáng ngờ nhất trước; giới hạn số ô để không làm chậm màn hình nhiều chữ
+        val cells = pieces.filter { it.piece in kept && HanCells.isDoubtful(it.piece) }
+            .sortedBy { it.piece.minConf }.take(MAX_CELLS)
+        val reread = HashMap<HanCells.Piece, TextLine?>()
+        for (c in cells) reread[c.piece] = rereadCell(bitmap, s, c.piece, c.symbols, latinWords)
+        val out = ArrayList<TextLine>()
+        for (src in pieces) {
+            val p = src.piece
+            if (p !in kept) continue
+            if (reread.containsKey(p)) reread[p]?.let { out.add(it) } else out.add(p.line)
+        }
+        return Primary(out, cells.size)
+    }
+
+    /**
+     * Đọc lại một ô chữ Hán trên ảnh cắt sát nét chữ của riêng ô đó (xem [HanCells]). Trả về dòng thay
+     * cho ô (chữ đã sửa, khung sát nét chữ), hoặc null nếu ở đó thật ra không có chữ Hán nào.
+     */
+    private suspend fun rereadCell(
+        bitmap: Bitmap, s: Script, p: HanCells.Piece, lineGlyphs: List<OcrGlyph>, latinWords: List<OcrGlyph>
+    ): TextLine? {
+        val first = p.hanText
+        val sr = HanCells.searchRect(p, lineGlyphs, latinWords, bitmap.width, bitmap.height)
+        if (sr.width < 8 || sr.height < 8) return p.line
+        val px = IntArray(sr.width * sr.height)
+        bitmap.getPixels(px, 0, sr.width, sr.left, sr.top, sr.width, sr.height)
+        val box = HanCells.tightBox(LineImage.lumaGray(px, sr.width, sr.height), sr) ?: return p.line
+        val c = HanCells.cropRect(sr, box, bitmap.width, bitmap.height)
+        val cw = c[2] - c[0]
+        val ch = c[3] - c[1]
+        if (cw < 8 || ch < 8) return p.line
+        val cpx = IntArray(cw * ch)
+        bitmap.getPixels(cpx, 0, cw, c[0], c[1], cw, ch)
+        // Chữ nhỏ thì phóng to để mỗi chữ cao khoảng 48 điểm ảnh trở lên (chữ đủ lớn thì giữ nguyên:
+        // đo trên ảnh mẫu, phóng to chữ cao ~50 điểm ảnh làm kết quả kém đi)
+        val bh = box[3] - box[1]
+        var scale = if (bh >= 32) 1 else min(3, (48 + bh - 1) / max(1, bh))
+        while (scale < 4 && min(cw, ch) * scale < 32) scale++
+
+        suspend fun read(gray: ByteArray?): String? {
+            val src = if (gray != null) {
+                Bitmap.createBitmap(LineImage.toArgbPadded(gray, cw, ch, 0), cw, ch, Bitmap.Config.ARGB_8888)
+            } else Bitmap.createBitmap(bitmap, c[0], c[1], cw, ch)
+            val img = if (scale == 1) src else Bitmap.createScaledBitmap(src, cw * scale, ch * scale, true)
+            // Bị huỷ giữa chừng thì không thu hồi ảnh ngay (bộ nhận dạng có thể còn đang đọc nó)
+            val reading = try {
+                HanCells.readingOf(richLinesOf(recognizer(s).process(InputImage.fromBitmap(img, 0)).await()).flatMap { it.symbols })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
+            }
+            if (img !== src) img.recycle()
+            src.recycle()
+            return reading
+        }
+
+        // Ba cách chuẩn hoá ảnh, đọc lần lượt cho tới khi đủ căn cứ chọn (thường chỉ cần 1-2 lần)
+        val readers = ArrayList<suspend () -> String?>()
+        readers.add { read(LineImage.lumaGray(cpx, cw, ch)) }
+        LineImage.analyze(cpx, cw, ch)?.let { colors -> readers.add { read(LineImage.textGray(cpx, cw, ch, colors, 0)) } }
+        readers.add { read(null) }
+        val got = ArrayList<String>()
+        var result: String? = null
+        for (r in readers) {
+            got.add(r() ?: "")
+            result = HanCells.decide(first, got[0], got.getOrNull(1), got.getOrNull(2))
+            if (result != null) break
+        }
+        val final = result ?: first
+        android.util.Log.d(
+            "ScreenTranslator",
+            "han cell '$first' conf=${(p.minConf * 100).toInt()} reads=$got -> '$final' crop=${c.joinToString(",")} x$scale"
+        )
+        val left = sr.left + box[0]
+        val top = sr.top + box[1]
+        val right = sr.left + box[2]
+        val bottom = sr.top + box[3]
+        return when {
+            // Không lần đọc lại nào thấy chữ Hán: lần đầu là đọc nhầm (nếu chính nó cũng rất thiếu tin cậy)
+            final.isEmpty() -> if (HanCells.dropWhenUnread(p)) null else p.line
+            final == first -> TextLine(p.line.text, left, top, right, bottom)
+            else -> TextLine(final, left, top, right, bottom)
+        }
     }
 
     /** Chia khung [l] thành các dải ngang theo vị trí các hàng chữ La-tinh nằm trong nó. */
@@ -264,7 +387,7 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
     }
 
     /** Nhận dạng lại một vùng nhỏ của ảnh bằng bộ chữ [s]. */
-    private suspend fun reocr(bitmap: Bitmap, s: Script, r: Rect): List<TextLine> {
+    private suspend fun reocr(bitmap: Bitmap, s: Script, r: Rect): List<MlLine> {
         val left = max(0, r.left - 4)
         val top = max(0, r.top - 4)
         val right = min(bitmap.width, r.right + 4)
@@ -272,9 +395,7 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         if (right - left < 8 || bottom - top < 8) return emptyList()
         val crop = Bitmap.createBitmap(bitmap, left, top, right - left, bottom - top)
         return try {
-            val res = recognizer(s).process(InputImage.fromBitmap(crop, 0)).await()
-            linesOf(res).map { TextLine(it.text, it.left + left, it.top + top, it.right + left, it.bottom + top) }
-                .flatMap { ParagraphBuilder.splitByScript(it) }
+            richLinesOf(recognizer(s).process(InputImage.fromBitmap(crop, 0)).await(), left, top)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -350,11 +471,16 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
 
     /**
      * Dòng có chữ của bộ chữ chính lấy từ bộ nhận dạng chuyên; dòng chữ La-tinh lấy từ bộ La-tinh,
-     * trừ chỗ chồng lên dòng của bộ chữ chính (bộ La-tinh đọc chữ Hán thành rác).
+     * trừ chỗ chồng lên dòng của bộ chữ chính (bộ La-tinh đọc chữ Hán thành rác): ở dòng như vậy chỉ
+     * bỏ các từ đè lên chữ Hán, phần còn lại (phiên âm, nghĩa nằm cùng hàng) vẫn giữ.
      */
-    private fun mergeScripts(primary: List<TextLine>, s: Script, latin: List<TextLine>): List<TextLine> {
+    private fun mergeScripts(primary: List<TextLine>, s: Script, latin: List<MlLine>): List<TextLine> {
         val scriptLines = primary.filter { hasScript(it.text, s) }
-        val latinKept = latin.filter { l -> scriptLines.none { overlap(it, l) >= 0.3f } }
+        val latinKept = ArrayList<TextLine>()
+        for (l in latin) {
+            if (scriptLines.none { overlap(it, l.line) >= 0.3f }) latinKept.add(l.line)
+            else latinKept.addAll(HanCells.cutAround(l.words, scriptLines).filter { ParagraphBuilder.isTranslatable(it.text) })
+        }
         val extra = primary.filter { p ->
             !hasScript(p.text, s) && latinKept.none { overlap(it, p) >= 0.3f }
         }
@@ -455,6 +581,9 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         /** Lề nới quanh khung dòng ML Kit khi cắt ảnh để đọc từng dòng (tỉ lệ theo chiều cao dòng). */
         const val ROW_MARGIN_X = 0.8f
         const val ROW_MARGIN_Y = 0.12f
+
+        /** Số ô chữ Hán tối đa đọc lại trên một màn hình (mỗi ô 1-3 lần nhận dạng ảnh nhỏ). */
+        const val MAX_CELLS = 12
     }
 
     /** Vùng bao quanh các dòng chữ rác, nới rộng để lấy cả tiêu đề/dòng lân cận. */

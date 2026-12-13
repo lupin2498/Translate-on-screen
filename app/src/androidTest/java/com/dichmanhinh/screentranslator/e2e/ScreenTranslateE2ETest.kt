@@ -293,6 +293,20 @@ class ScreenTranslateE2ETest {
         assertTrue("most Chinese cells must be translated: $han", translatedHan.size >= 6)
         val merged = han.filter { u -> vocab.count { u.original.contains(it) } >= 2 }
         assertTrue("table rows must not be merged: $merged", merged.isEmpty())
+        // Hạn chế cũ đã sửa: ô chữ Hán nằm cùng hàng với phiên âm bị đọc sai ("好吧" -> "好四"/"妇好吧",
+        // "謝謝" -> "制謝", "不用" -> "不用西"). Nay từng ô đáng ngờ được đọc lại riêng, cắt sát nét chữ.
+        val cells = han.map { it.original.trim() }
+        val exact = vocab.filter { it in cells }
+        val wrong = cells.filter { it !in vocab }
+        report("han cells exact=${exact.size}/${vocab.size} wrong=$wrong ocr=${DebugInfo.lastOcr}")
+        for (w in listOf("好吧", "謝謝", "不用")) {
+            assertTrue("'$w' must be read exactly as its own cell: $cells", w in cells)
+        }
+        assertTrue("Chinese cells must be read exactly (at most one miss): exact=$exact cells=$cells", exact.size >= vocab.size - 1)
+        assertTrue("misread Chinese cells: $wrong", wrong.size <= 1)
+        val goodBa = units.firstOrNull { it.original.trim() == "好吧" }
+        assertFalse("好吧 was translated as 'tốt bốn' (misread 好四): $goodBa",
+            goodBa?.translated?.lowercase()?.contains("bốn") == true)
         val thanks = units.firstOrNull { it.original.contains("謝謝") }
         assertTrue("謝謝 must be translated as 'cảm ơn': $thanks",
             thanks?.translated?.lowercase()?.contains("cảm ơn") == true)

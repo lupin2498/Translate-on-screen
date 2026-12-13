@@ -184,31 +184,45 @@ object LineImage {
     }
 
     /**
-     * Khung bao phần chữ chính của ảnh xám đã chuẩn hoá: dải ngang nhiều mực nhất (gộp thêm dải kề gần
-     * nhất khi dải còn thấp hơn [minHeight] – chữ có nét rời như "二"), rồi phạm vi cột có mực trong dải
-     * đó. Mẩu chữ của dòng trên/dưới lọt vào vùng cắt (phiên âm pinyin phía trên chữ Hán, gạch chân)
-     * nằm ở dải khác nên bị loại. Trả về [left, top, right, bottom] (right/bottom không tính), null
-     * nếu ảnh không có mực.
+     * Khung bao phần chữ chính của ảnh xám đã chuẩn hoá: một dải ngang liền mực rồi phạm vi cột có mực
+     * trong dải đó. Mẩu chữ của dòng trên/dưới lọt vào vùng cắt (phiên âm pinyin phía trên chữ Hán, gạch
+     * chân, đường kẻ bảng) nằm ở dải khác nên bị loại.
+     *
+     * Hàng "trống" là hàng có rất ít mực so với các hàng đậm của ảnh (≤ [VALLEY] lần mức mực của nhóm
+     * hàng đậm nhất): nét thấp của phiên âm ("y", "g") hay chạm tới đỉnh chữ Hán nên giữa hai dòng
+     * không có hàng nào trắng hẳn, chỉ có một "thung lũng" vài điểm mực.
+     *
+     * Chọn dải chứa hàng [centerY] (hoặc gần nó nhất); [centerY] < 0 thì chọn dải nhiều mực nhất. Dải
+     * còn thấp hơn [minHeight] (chữ có nét rời như "二") thì gộp thêm dải kề gần nhất.
+     * Trả về [left, top, right, bottom] (right/bottom không tính), null nếu ảnh không có mực.
      */
-    fun inkBox(gray: ByteArray, w: Int, h: Int, minHeight: Int): IntArray? {
+    fun inkBox(gray: ByteArray, w: Int, h: Int, minHeight: Int, centerY: Int = -1): IntArray? {
         val rows = IntArray(h)
         for (y in 0 until h) {
             var n = 0
             for (x in 0 until w) if ((gray[y * w + x].toInt() and 0xFF) < 128) n++
             rows[y] = n
         }
+        val nonZero = rows.filter { it > 0 }.sorted()
+        if (nonZero.isEmpty()) return null
+        val level = nonZero[(0.9f * (nonZero.size - 1)).toInt()]
+        val empty = (VALLEY * level).toInt()
         // Các dải hàng liên tiếp có mực: [top, bottom) và tổng mực
         val bands = ArrayList<IntArray>()
         var y = 0
         while (y < h) {
-            if (rows[y] == 0) { y++; continue }
+            if (rows[y] <= empty) { y++; continue }
             val top = y
             var ink = 0
-            while (y < h && rows[y] > 0) { ink += rows[y]; y++ }
+            while (y < h && rows[y] > empty) { ink += rows[y]; y++ }
             bands.add(intArrayOf(top, y, ink))
         }
         if (bands.isEmpty()) return null
-        var lo = bands.indices.maxByOrNull { bands[it][2] } ?: return null
+        var lo = if (centerY < 0) bands.indices.maxByOrNull { bands[it][2] }!!
+        else bands.indices.minByOrNull { i ->
+            val b = bands[i]
+            if (centerY < b[0]) b[0] - centerY else if (centerY >= b[1]) centerY - b[1] + 1 else 0
+        }!!
         var hi = lo
         while (bands[hi][1] - bands[lo][0] < minHeight && (lo > 0 || hi < bands.size - 1)) {
             val gapUp = if (lo > 0) bands[lo][0] - bands[lo - 1][1] else Int.MAX_VALUE
@@ -228,6 +242,9 @@ object LineImage {
         if (right < left) return null
         return intArrayOf(left, top, right + 1, bottom)
     }
+
+    /** Hàng có lượng mực ≤ tỉ lệ này so với nhóm hàng đậm nhất thì coi là khe giữa hai dòng chữ. */
+    private const val VALLEY = 0.12f
 
     /** Ảnh xám theo độ sáng, tự đảo để nền (màu chiếm viền ảnh) là trắng. */
     fun lumaGray(px: IntArray, w: Int, h: Int): ByteArray {

@@ -7,11 +7,17 @@
 - Nhận dạng chữ (OCR):
   - ML Kit trên máy cho chữ La-tinh, Trung, Nhật, Hàn, Devanagari (tự động chọn);
   - Tesseract cho chữ Kirin (Nga, Ukraina...), Hy Lạp, Ả Rập, Do Thái, Thái, Lào, Khmer, Myanmar,
-    Gruzia, Armenia và các chữ Ấn Độ khác – dữ liệu ngôn ngữ tải ở lần dùng đầu (vài MB);
-  - tự phát hiện chữ Kirin bị đọc nhầm thành chữ La-tinh và đọc lại bằng Tesseract.
+    Gruzia, Armenia và các chữ Ấn Độ khác. Dữ liệu tiếng Nga đóng sẵn trong bộ cài (dịch chữ Kirin
+    ngay lần đầu, không cần mạng); ngôn ngữ khác tải ở lần dùng đầu (vài MB);
+  - tự phát hiện chữ Kirin bị đọc nhầm thành chữ La-tinh và đọc lại **từng dòng** bằng Tesseract:
+    vị trí dòng lấy của ML Kit (tìm dòng tốt), ảnh mỗi dòng được chuẩn hoá theo màu chữ (chữ trắng
+    viền đen trên nền màu, biểu tượng đè lên chữ) rồi mới đọc;
+  - ô chữ Hán ngắn nằm cùng hàng với phiên âm/nghĩa (bảng từ vựng, phụ đề song ngữ) được đọc lại
+    riêng trên ảnh cắt sát nét chữ khi lần đọc đầu đáng ngờ ("好吧" không còn thành "好四").
 - Dịch bằng Google Translate, hỗ trợ hơn 130 ngôn ngữ. Ngôn ngữ của **từng đoạn chữ** được nhận
   diện riêng (ML Kit Language ID) nên màn hình trộn nhiều thứ tiếng vẫn dịch đúng; đoạn đã ở ngôn
-  ngữ đích, phiên âm pinyin/furigana và chữ rác được bỏ qua.
+  ngữ đích, phiên âm pinyin/furigana và chữ rác được bỏ qua. Tên mục/tên ứng dụng trên giao diện
+  ("Shorts", "Reels", "Messenger"...) được giữ nguyên, không dịch theo nghĩa đen.
 - Ghép dòng thành đoạn văn để dịch trọn câu; nhận biết bảng/danh sách để dịch từng ô.
 - Làm sạch chữ OCR trước khi dịch: bỏ ký tự rác do đọc nhầm hình ảnh trong video, bỏ khoảng trắng
   thừa giữa chữ Hán/kana; chữ IN HOA toàn bộ được dịch ở dạng chữ thường rồi in hoa lại bản dịch.
@@ -45,7 +51,11 @@ không gửi đi đâu.
 
 ## Bộ cài
 
-File APK: [`apk/DichManHinh.apk`](apk/DichManHinh.apk) (GitHub Actions tự build sau mỗi lần push).
+GitHub Actions tự build sau mỗi lần push:
+
+- [`apk/DichManHinh-arm64.apk`](apk/DichManHinh-arm64.apk) – cho điện thoại 64-bit (hầu hết máy từ
+  2017 trở lại đây), nhẹ hơn;
+- [`apk/DichManHinh.apk`](apk/DichManHinh.apk) – bản đầy đủ, chạy cả máy 32-bit (không có AI trên máy).
 
 Yêu cầu Android 8.0 trở lên.
 
@@ -54,8 +64,13 @@ Yêu cầu Android 8.0 trở lên.
 Workflow `E2E emulator` chạy trên emulator Android 14, 15, 16 với các kịch bản: dịch toàn màn hình,
 dịch một ứng dụng, ép chia sẻ toàn màn hình, kiểu chữ tùy chỉnh, chọn vùng, ứng dụng chia sẻ bị ẩn,
 màn hình cài đặt, đoạn văn tự xuống dòng, video học tiếng Trung (bảng từ vựng) và video tiếng Nga
-(dựng lại từ ảnh chụp thực tế). Unit test (`./gradlew testDebugUnitTest`) kiểm tra ghép đoạn,
-nhận diện chữ rác, định tuyến ngôn ngữ, chia lô yêu cầu dịch, dựng prompt và đọc kết quả của AI.
+(dựng lại từ ảnh chụp thực tế), thanh điều hướng có nhãn "Shorts". Unit test
+(`./gradlew testDebugUnitTest`) kiểm tra ghép đoạn, nhận diện chữ rác, định tuyến ngôn ngữ, chuẩn hoá
+ảnh dòng chữ, tách/đọc lại ô chữ Hán, nhãn giao diện, chia lô yêu cầu dịch, dựng prompt và đọc kết
+quả của AI.
+
+Workflow `OCR lab` (chạy tay) ghi lại kết quả thô của ML Kit và của cả đường OCR trên ảnh mẫu để
+phân tích khi cần chỉnh thuật toán.
 
 Workflow `AI smoke (real models)` dựng `libscreenai.so` cho máy tính và chạy `LocalAiSmokeTest` với
 mô hình thật (HY-MT 1.5, Gemma 4 E2B + đọc ảnh) – cùng đường đi Kotlin → JNI → llama.cpp như trên
@@ -68,3 +83,8 @@ mô hình thật (HY-MT 1.5, Gemma 4 E2B + đọc ảnh) – cùng đường đi
 # -> app/build/outputs/apk/release/app-release.apk
 # Cần Android NDK + CMake (llama.cpp tải tự động; dùng bản có sẵn: -PllamaSrc=/duong/dan/llama.cpp)
 ```
+
+## Giấy phép dữ liệu đóng kèm
+
+`app/src/main/assets/tessdata/rus.traineddata` lấy từ
+[tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (Apache-2.0).
