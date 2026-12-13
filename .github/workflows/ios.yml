@@ -27,33 +27,37 @@ jobs:
       - name: Môi trường
         run: |
           sw_vers
-          uname -m
-          sysctl -n hw.ncpu hw.memsize
-          ls /Applications | grep -i xcode || true
           xcodebuild -version
           xcrun --sdk iphonesimulator --show-sdk-version
-          xcrun simctl list runtimes
-          xcrun simctl list devices available
-          for t in xcodegen xcbeautify jq python3 sips; do command -v "$t" || echo "$t: không có"; done
 
-      - name: Thăm dò trên macOS
+      - name: Thử cài XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          time brew install xcodegen
+          xcodegen --version
+
+      - name: Thăm dò chữ Hán có phiên âm (macOS + Simulator iOS 18 + iOS 26)
         run: |
           mkdir -p probe
-          xcrun swiftc -O ios/ci/ocr_probe.swift -o "$RUNNER_TEMP/probe-mac"
-          for f in video_table_zh video_text_ru; do
-            "$RUNNER_TEMP/probe-mac" "$PWD/ios/Fixtures/$f.jpg" | tee "probe/mac-$f.txt"
-          done
-
-      - name: Thăm dò trên iOS Simulator
-        run: |
-          UDID=$(python3 ios/ci/pick_simulator.py)
+          IMG="$PWD/ios/Fixtures/video_table_zh.jpg"
+          xcrun swiftc -O ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-mac"
           xcrun -sdk iphonesimulator swiftc -O -target "$(uname -m)-apple-ios16.0-simulator" \
-            ios/ci/ocr_probe.swift -o "$RUNNER_TEMP/probe-sim"
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b
-          for f in video_table_zh video_text_ru; do
-            xcrun simctl spawn "$UDID" "$RUNNER_TEMP/probe-sim" "$PWD/ios/Fixtures/$f.jpg" | tee "probe/sim-$f.txt"
-          done
+            ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-sim"
+          "$RUNNER_TEMP/probe-mac" "$IMG" > probe/p2-mac.txt 2>&1 &
+          run_sim() {
+            local udid="$1" out="$2"
+            xcrun simctl boot "$udid" || true
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl spawn "$udid" "$RUNNER_TEMP/probe-sim" "$IMG" > "$out" 2>&1
+          }
+          U18=$(python3 ios/ci/pick_simulator.py)
+          U26=$(python3 ios/ci/pick_simulator.py --ios 26 || true)
+          run_sim "$U18" probe/p2-sim18.txt &
+          if [ -n "$U26" ]; then run_sim "$U26" probe/p2-sim26.txt & fi
+          wait || true
+          for f in probe/p2-*.txt; do echo "##### $f"; grep -E "^(os=|== |phiên âm|median|ô phiên)" "$f" || true; done
 
       - name: Lưu kết quả vào ci-reports
         if: always()

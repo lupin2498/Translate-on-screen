@@ -3,6 +3,8 @@
 
 Lấy runtime iOS mới nhất mà Xcode đang chọn chạy được (không mới hơn SDK iphonesimulator),
 ưu tiên máy iPhone "thường" (ví dụ "iPhone 16"). In UDID ra stdout, mô tả ra stderr.
+
+Tuỳ chọn: `--ios 26` chỉ lấy runtime có phiên bản bắt đầu bằng 26 (bỏ giới hạn theo SDK).
 """
 import json
 import re
@@ -19,6 +21,9 @@ def run(*cmd):
 
 
 def main():
+    want = None
+    if "--ios" in sys.argv[1:-1]:
+        want = version(sys.argv[sys.argv.index("--ios") + 1])
     sdk = version(run("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"))[:2]
     data = json.loads(run("xcrun", "simctl", "list", "devices", "available", "-j") or "{}")
     best = None
@@ -27,7 +32,10 @@ def main():
         if not m:
             continue
         rv = version(m.group(1))
-        if sdk and rv[:2] > sdk:
+        if want is not None:
+            if rv[:len(want)] != want:
+                continue
+        elif sdk and rv[:2] > sdk:
             continue
         for d in devices:
             name = d.get("name", "")
