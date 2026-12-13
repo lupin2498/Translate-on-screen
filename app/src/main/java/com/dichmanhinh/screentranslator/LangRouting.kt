@@ -15,6 +15,9 @@ object LangRouting {
         data class Translate(val sl: String) : Action()
         object SkipTarget : Action()
         object SkipRomanized : Action()
+
+        /** Nhãn giao diện là tên riêng/tên tính năng ("Shorts"): giữ nguyên, xem [UiLabels]. */
+        object SkipLabel : Action()
     }
 
     /**

@@ -19,7 +19,8 @@ data class TessLine(val line: TextLine, val confidence: Float, val block: Int)
 /**
  * OCR bằng Tesseract cho các bộ chữ mà ML Kit không hỗ trợ: Kirin (Nga, Ukraina...), Hy Lạp,
  * Ả Rập, Do Thái, Thái, Lào, Khmer, Myanmar, Gruzia, Armenia, các chữ Ấn Độ ngoài Devanagari...
- * Dữ liệu ngôn ngữ (tessdata_fast, 1–10 MB mỗi ngôn ngữ) được tải ở lần dùng đầu tiên.
+ * Dữ liệu ngôn ngữ (tessdata_fast, 1–10 MB mỗi ngôn ngữ): tiếng Nga đóng kèm sẵn trong bộ cài, các
+ * ngôn ngữ khác được tải ở lần dùng đầu tiên.
  */
 class TesseractEngine(context: Context) {
     companion object {
@@ -55,6 +56,7 @@ class TesseractEngine(context: Context) {
     /** Tải dữ liệu ngôn ngữ nếu chưa có. [onDownload] được gọi trước khi bắt đầu tải. */
     suspend fun ensureData(lang: String, onDownload: (String) -> Unit): Boolean = withContext(Dispatchers.IO) {
         if (hasData(lang)) return@withContext true
+        if (copyBundled(lang)) return@withContext true
         onDownload(lang)
         val target = dataFile(lang)
         target.parentFile?.mkdirs()
@@ -74,6 +76,26 @@ class TesseractEngine(context: Context) {
         } catch (e: Exception) {
             Log.e(TAG, "tessdata download failed: $lang", e)
             tmp.delete()
+            false
+        }
+    }
+
+    /**
+     * Dữ liệu đóng kèm trong bộ cài (assets/tessdata – hiện có tiếng Nga, dùng cho mọi chữ Kirin ở
+     * chế độ tự nhận diện): chép ra bộ nhớ trong ở lần dùng đầu, không cần mạng.
+     */
+    private fun copyBundled(lang: String): Boolean {
+        val target = dataFile(lang)
+        val tmp = File(target.parentFile, "$lang.traineddata.part")
+        return try {
+            appContext.assets.open("tessdata/$lang.traineddata").use { input ->
+                target.parentFile?.mkdirs()
+                tmp.outputStream().use { input.copyTo(it) }
+            }
+            if (tmp.length() < 100_000) throw java.io.IOException("file too small")
+            tmp.renameTo(target)
+        } catch (e: java.io.IOException) {
+            tmp.delete() // không đóng kèm ngôn ngữ này (FileNotFoundException) hoặc chép lỗi
             false
         }
     }

@@ -115,9 +115,37 @@ object LineImage {
             var dOther = dist(b, r, g, bl)
             if (third != null) dOther = min(dOther, dist(third, r, g, bl))
             val v = dt / max(dt + dOther, 0.001f)
-            out[i] = (255f * (v * 1.6f - 0.3f).coerceIn(0f, 1f)).toInt().toByte()
+            out[i] = (255f * ((v - inkBelow) / (paperAbove - inkBelow)).coerceIn(0f, 1f)).toInt().toByte()
         }
+        clearEdgeBars(out, w, h)
         return out
+    }
+
+    /**
+     * Đường cong tương phản: điểm ảnh có tỉ lệ khoảng cách màu ≤ [inkBelow] là mực (đen), ≥ [paperAbove]
+     * là giấy (trắng). Ngưỡng lệch về phía màu chữ để bóng đổ/viền mờ của biểu tượng không thành nét.
+     */
+    @JvmField var inkBelow = 0.2f
+    @JvmField var paperAbove = 0.5f
+
+    /**
+     * Xoá vạch đặc chạy suốt mép ảnh (mép khung chữ, đường viền nền lọt vào vùng cắt): Tesseract đọc
+     * chúng thành "|", "I" hoặc làm hỏng chữ bên cạnh. Nét chữ không bao giờ cao/dài trọn vùng cắt vì
+     * vùng cắt đã nới thêm lề.
+     */
+    fun clearEdgeBars(gray: ByteArray, w: Int, h: Int) {
+        fun colInk(x: Int): Int { var n = 0; for (y in 0 until h) if ((gray[y * w + x].toInt() and 0xFF) < 128) n++; return n }
+        fun rowInk(y: Int): Int { var n = 0; for (x in 0 until w) if ((gray[y * w + x].toInt() and 0xFF) < 128) n++; return n }
+        val maxCols = max(1, w / 8)
+        val maxRows = max(1, h / 4)
+        var x = 0
+        while (x < maxCols && colInk(x) >= 0.95f * h) { for (y in 0 until h) gray[y * w + x] = -1; x++ }
+        x = w - 1
+        while (x >= w - maxCols && colInk(x) >= 0.95f * h) { for (y in 0 until h) gray[y * w + x] = -1; x-- }
+        var y = 0
+        while (y < maxRows && rowInk(y) >= 0.95f * w) { for (i in 0 until w) gray[y * w + i] = -1; y++ }
+        y = h - 1
+        while (y >= h - maxRows && rowInk(y) >= 0.95f * w) { for (i in 0 until w) gray[y * w + i] = -1; y-- }
     }
 
     /** Ảnh xám theo độ sáng, tự đảo để nền (màu chiếm viền ảnh) là trắng. */
@@ -141,6 +169,29 @@ object LineImage {
         for (i in lum.indices) {
             val v = (lum[i] - lo) * 255 / range
             out[i] = (if (invert) 255 - v else v).toByte()
+        }
+        return out
+    }
+
+    /** Phóng/thu ảnh xám bằng nội suy song tuyến tính. */
+    fun scale(gray: ByteArray, w: Int, h: Int, nw: Int, nh: Int): ByteArray {
+        val out = ByteArray(nw * nh)
+        val fx = w.toFloat() / nw
+        val fy = h.toFloat() / nh
+        for (y in 0 until nh) {
+            val sy = ((y + 0.5f) * fy - 0.5f).coerceIn(0f, (h - 1).toFloat())
+            val y0 = sy.toInt()
+            val y1 = min(h - 1, y0 + 1)
+            val wy = sy - y0
+            for (x in 0 until nw) {
+                val sx = ((x + 0.5f) * fx - 0.5f).coerceIn(0f, (w - 1).toFloat())
+                val x0 = sx.toInt()
+                val x1 = min(w - 1, x0 + 1)
+                val wx = sx - x0
+                val a = (gray[y0 * w + x0].toInt() and 0xFF) * (1 - wx) + (gray[y0 * w + x1].toInt() and 0xFF) * wx
+                val b = (gray[y1 * w + x0].toInt() and 0xFF) * (1 - wx) + (gray[y1 * w + x1].toInt() and 0xFF) * wx
+                out[y * nw + x] = (a * (1 - wy) + b * wy).toInt().toByte()
+            }
         }
         return out
     }

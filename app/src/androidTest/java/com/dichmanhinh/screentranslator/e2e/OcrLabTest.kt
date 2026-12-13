@@ -28,7 +28,7 @@ import java.io.File
 /**
  * "Phòng thí nghiệm" OCR: chạy ML Kit thật trên ảnh mẫu và ghi kết quả thô (dòng, từ, ký tự, khung,
  * độ tin cậy) ra file JSON để phân tích ngoài máy. Không khẳng định gì – chỉ thu dữ liệu.
- * Kết quả: <externalFiles>/lab/*.json (workflow ocr-lab.yml kéo về và đưa lên nhánh ci-reports).
+ * Kết quả: các file JSON trong thư mục lab của bộ nhớ ngoài của ứng dụng (workflow ocr-lab.yml kéo về và đưa lên nhánh ci-reports).
  */
 @RunWith(AndroidJUnit4::class)
 class OcrLabTest {

@@ -574,7 +574,18 @@ class ScreenTranslateService : Service() {
                 val caps = blocks.map { TextPrep.isAllCaps(it.text) }
                 val query = blocks.mapIndexed { i, b -> if (caps[i]) TextPrep.toSentenceCase(b.text) else b.text }
                 val langs = query.map { detector.detect(it) }
-                val actions = langs.map { LangRouting.decide(it, src, tgt) }
+                val routed = langs.map { LangRouting.decide(it, src, tgt) }
+                // Nhãn giao diện là tên riêng ("Shorts", "Reels" trong ứng dụng đã Việt hoá): giữ nguyên
+                val labels = UiLabels.keep(blocks.indices.map { i ->
+                    val r = blocks[i].rect
+                    UiLabels.Item(
+                        blocks[i].text, r.left, r.top, r.right, r.bottom, blocks[i].lines,
+                        routed[i] == LangRouting.Action.SkipTarget
+                    )
+                })
+                val actions = routed.mapIndexed { i, a ->
+                    if (i in labels && a is LangRouting.Action.Translate) LangRouting.Action.SkipLabel else a
+                }
                 val todo = blocks.indices.filter { actions[it] is LangRouting.Action.Translate }
                 val results = arrayOfNulls<String>(blocks.size)
                 var error: Exception? = null
@@ -741,6 +752,7 @@ class ScreenTranslateService : Service() {
         is LangRouting.Action.Translate -> "translate:${a.sl}"
         LangRouting.Action.SkipTarget -> "skip-target"
         LangRouting.Action.SkipRomanized -> "skip-romanized"
+        LangRouting.Action.SkipLabel -> "skip-label"
     }
 
     private fun targetName(code: String): String =
