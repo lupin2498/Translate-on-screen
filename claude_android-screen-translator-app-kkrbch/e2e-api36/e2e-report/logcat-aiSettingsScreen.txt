@@ -1,12 +1,12 @@
-12-13 06:13:49.529 10323 10323 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 06:13:49.531 10323 10323 I AndroidRuntime: Using default boot image
-12-13 06:13:49.531 10323 10323 I AndroidRuntime: Leaving lock profiling enabled
-12-13 06:13:49.604 10323 10323 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 06:13:50.029 10334 10347 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
-12-13 06:13:53.651 10334 10347 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-01-ai-open.png
-12-13 06:13:54.375 10334 10347 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-02-ai-engine.png
-12-13 06:13:54.521 10334 10347 I ST-E2E  : PASS aiSettingsScreen
-12-13 06:13:54.521 10334 10347 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
-12-13 06:13:54.965 10334 10347 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-03-final.png
-12-13 06:13:55.034 10334 10347 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
-12-13 06:13:55.671 10323 10323 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:03:09.055 10241 10241 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:03:09.057 10241 10241 I AndroidRuntime: Using default boot image
+12-13 11:03:09.057 10241 10241 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:03:09.127 10241 10241 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:03:09.556 10252 10264 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+12-13 11:03:13.079 10252 10264 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-01-ai-open.png
+12-13 11:03:14.037 10252 10264 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-02-ai-engine.png
+12-13 11:03:14.101 10252 10264 I ST-E2E  : PASS aiSettingsScreen
+12-13 11:03:14.101 10252 10264 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+12-13 11:03:14.522 10252 10264 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-03-final.png
+12-13 11:03:14.611 10252 10264 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
+12-13 11:03:15.099 10241 10241 I AndroidRuntime: VM exiting with result code 0.
