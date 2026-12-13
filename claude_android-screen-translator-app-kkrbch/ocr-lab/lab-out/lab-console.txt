@@ -1,0 +1,141 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.OcrLabTest:
+INSTRUMENTATION_STATUS: test=dumpMlKit
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=dumpMlKit
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pipeline
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pipeline
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=hanCells
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=hanCells
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,152.441
+
+OK (3 tests)
+
+
+INSTRUMENTATION_CODE: -1
+/sdcard/Android/data/com.dichmanhinh.screentranslator/files/lab/: 9 files pulled, 0 skipped. 6.8 MB/s (331369 bytes in 0.046s)
+lab-out:
+total 28
+drwxr-xr-x  3 runner runner 4096 Dec 13 05:55 .
+drwxr-xr-x 11 runner runner 4096 Dec 13 05:36 ..
+-rw-r--r--  1 runner runner 1908 Dec 13 05:55 instrument.txt
+drwxr-xr-x  2 runner runner 4096 Dec 13 05:55 lab
+-rw-r--r--  1 runner runner 9712 Dec 13 05:55 logcat.txt
+
+lab-out/lab:
+total 344
+drwxr-xr-x 2 runner runner   4096 Dec 13 05:55 .
+drwxr-xr-x 3 runner runner   4096 Dec 13 05:55 ..
+-rw-r--r-- 1 runner runner 141263 Dec 13 05:55 han_cells.json
+-rw-r--r-- 1 runner runner  26063 Dec 13 05:55 mlkit_video_table_zh_chinese_raw.json
+-rw-r--r-- 1 runner runner  24262 Dec 13 05:55 mlkit_video_table_zh_chinese_screen.json
+-rw-r--r-- 1 runner runner  28462 Dec 13 05:55 mlkit_video_table_zh_latin_raw.json
+-rw-r--r-- 1 runner runner  27924 Dec 13 05:55 mlkit_video_table_zh_latin_screen.json
+-rw-r--r-- 1 runner runner  39137 Dec 13 05:55 mlkit_video_text_ru_latin_raw.json
+-rw-r--r-- 1 runner runner  40947 Dec 13 05:55 mlkit_video_text_ru_latin_screen.json
+-rw-r--r-- 1 runner runner   1860 Dec 13 05:55 pipeline_video_table_zh.json
+-rw-r--r-- 1 runner runner   1451 Dec 13 05:55 pipeline_video_text_ru.json
+--- ST-LAB ---
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_text_ru_latin_raw.json (39137 bytes)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_text_ru_latin_screen.json (40947 bytes)
+mlkit video_text_ru latin raw=19917ms screen=7556ms
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_latin_raw.json (28462 bytes)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_latin_screen.json (27924 bytes)
+mlkit video_table_zh latin raw=5093ms screen=3927ms
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_chinese_raw.json (26063 bytes)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_chinese_screen.json (24262 bytes)
+mlkit video_table_zh chinese raw=5260ms screen=5141ms
+pipeline video_text_r block [959,1555][1017,1596] x1: Lưu
+pipeline video_text_r block [105,935][996,1729] x18: Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь; Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последни министром культуры СССР. С ПОСТАВЬТЕ ЛАЙК, ® если ВЫ считаете, что настоящую любовь стоит отстаивать, д: когда кажется, что уже слишком поздно.
+pipeline video_text_ru.jpg ms=28655 report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=18, droppedGarbage=3)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_text_ru.json (1451 bytes)
+pipeline video_table_ block [299,410][785,468] x1: Từ cơ bản hay dùng
+pipeline video_table_ block [164,565][355,645] x1: 好的
+pipeline video_table_ block [700,565][852,630] x1: Vâng!
+pipeline video_table_ block [447,570][638,636] x1: hảo tơ
+pipeline video_table_ block [721,680][985,744] x1: Được thôi!
+pipeline video_table_ block [7,689][421,761] x1: 2。妇好吧
+pipeline video_table_ block [421,689][649,761] x1: do ba
+pipeline video_table_ block [698,815][977,873] x1: Không ph
+pipeline video_table_ block [24,821][365,883] x1: 3。不是
+pipeline video_table_ block [468,831][613,890] x1: pů sư
+pipeline video_table_ block [468,907][652,921] x1: Pây bút: Sách Trung Dài
+pipeline video_table_ block [153,937][339,1013] x1: 不對
+pipeline video_table_ block [727,938][920,1003] x1: Không đ
+pipeline video_table_ block [436,941][644,1007] x1: pú tuây
+pipeline video_table_ block [0,1062][323,1134] x1: 5。沒有
+pipeline video_table_ block [441,1062][676,1134] x1: mấy dẩu
+pipeline video_table_ block [720,1062][951,1134] x1: Không có
+pipeline video_table_ block [182,1183][362,1255] x1: 可以
+pipeline video_table_ block [362,1183][928,1372] x2: khrai Cóthé xia xia Cám ơn !
+pipeline video_table_ block [18,1314][316,1381] x1: 7°制 謝
+pipeline video_table_ block [138,1424][346,1493] x1: 不要
+pipeline video_table_ block [346,1424][632,1493] x1: pndao
+pipeline video_table_ block [718,1432][975,1496] x1: Không cần
+pipeline video_table_ block [25,1558][347,1621] x1: 9。不想
+pipeline video_table_ block [433,1558][662,1621] x1: pu xèng
+pipeline video_table_ block [717,1558][1027,1621] x1: Không muếa
+pipeline video_table_ block [-12,1672][343,1741] x1: 10。真的
+pipeline video_table_ block [450,1677][650,1741] x1: Trân tơ
+pipeline video_table_ block [718,1680][903,1744] x1: Thật đấ
+pipeline video_table_ block [2,1797][423,1872] x1: 11。不用
+pipeline video_table_ block [403,1802][658,1986] x2: #pú dung pu xíng
+pipeline video_table_ block [699,1806][970,1875] x1: Không cần
+pipeline video_table_ block [328,1896][394,1932] x1: xíng
+pipeline video_table_ block [5,1913][335,1994] x1: 12。不行
+pipeline video_table_ block [715,1925][1025,1993] x1: Không đGýE
+pipeline video_table_zh.jpg ms=23586 report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_table_zh.json (1860 bytes)
+han row 1 done (51 variants so far)
+han row 2 done (102 variants so far)
+han row 3 done (153 variants so far)
+han row 4 done (204 variants so far)
+han row 5 done (255 variants so far)
+han row 6 done (306 variants so far)
+han row 7 done (357 variants so far)
+han row 8 done (408 variants so far)
+han row 9 done (459 variants so far)
+han row 10 done (510 variants so far)
+han row 11 done (561 variants so far)
+han row 12 done (612 variants so far)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/han_cells.json (141263 bytes)
