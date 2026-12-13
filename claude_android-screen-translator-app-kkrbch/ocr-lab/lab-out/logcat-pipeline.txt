@@ -1,0 +1,83 @@
+12-13 11:12:03.886  2399  2399 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:12:03.890  2399  2399 I AndroidRuntime: Using default boot image
+12-13 11:12:03.891  2399  2399 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:12:04.059  2399  2399 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:12:06.075  2417  2558 I TestRunner: run started: 1 tests
+12-13 11:12:06.077  2417  2558 I TestRunner: started: pipeline(com.dichmanhinh.screentranslator.e2e.OcrLabTest)
+12-13 11:12:51.537  2417  2558 D ScreenTranslator: row[0] OK conf=91 ml='OHA NO3BOHMIA CONEPHMUE' tess='ОНА ПОЗВОНИЛА СОПЕРНИЦЕ'
+12-13 11:12:51.537  2417  2558 D ScreenTranslator: row[1] OK conf=94 ml='NPAMO NEPEA CBAAbBOM-M' tess='ПРЯМО ПЕРЕД СВАДЬБОЙ — И'
+12-13 11:12:51.537  2417  2558 D ScreenTranslator: row[2] OK conf=96 ml='KV3Hb M3MEHMINACL HA 57 NET' tess='ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ'
+12-13 11:12:51.537  2417  2558 D ScreenTranslator: row[3] OK conf=96 ml='HMKOnaü y6eHKo roTOBMncA KeHMTbCA Ha' tess='Николай Губенко готовился жениться на'
+12-13 11:12:51.538  2417  2558 D ScreenTranslator: row[4] OK conf=93 ml='akTpMce MapuaHHe BepTMHCKOŭ. 3agBneHne' tess='актрисе Марианне Вертинской. Заявление'
+12-13 11:12:51.538  2417  2558 D ScreenTranslator: row[5] OK conf=96 ml='noganM, CBMĄeTeneM AonxeH 6bin CTaTb caM' tess='подали, свидетелем должен был стать сам'
+12-13 11:12:51.538  2417  2558 D ScreenTranslator: row[6] OK conf=96 ml='BnaguMUp BblCoĻKMÄ. Ho 3a HecKoNbKo AHeň' tess='Владимир Высоцкий. Но за несколько дней'
+12-13 11:12:51.538  2417  2558 D ScreenTranslator: row[7] OK conf=96 ml='Ao CBaAb6bI pazAancA 3BOHOK. KaHHa' tess='до свадьбы раздался звонок. Жанна'
+12-13 11:12:51.538  2417  2558 D ScreenTranslator: row[8] OK conf=94 ml='BonoTOBa, ApyKMBMaA c y6eHKo euyë co' tess='Болотова, дружившая с Губенко ещё со'
+12-13 11:12:51.538  2417  2558 D ScreenTranslator: row[9] OK conf=93 ml='CTYAeH4eCKMX neT, no3BOHMNa conepHMLe 20' tess='студенческих лет, позвонила сопернице и'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[10] OK conf=96 ml='npou3Hecna oAHy opa3y: Kak OH MOKeT' tess='произнесла одну фразу: как он может'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[11] OK conf=96 ml='KeHMTbCA, ecnM y Hac iio6OBb? CBaAb6a' tess='жениться, если у нас любовь? Свадьба'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[12] OK conf=96 ml='copBanacb. Tak Ha4ancA poMaH, KOTOPblů' tess='сорвалась. Так начался роман, который'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[13] OK conf=96 ml='npognMICA NATbAecAT CeMb leT. A BeAb nyT' tess='продлился пятьдесят семь лет. А ведь путь'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[14] OK conf=96 ml='y6eHKO Ha4MHancA B ogecCKMX KaTaKOM6ax,' tess='Губенко начинался в одесских катакомбах,'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[15] OK conf=94 ml='rAe OH noTepAn MaTb. AeTAOMOBey,' tess='где он потерял мать. Детдомовец,'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[16] OK conf=95 ml='MeYTaBwMÄ o6 aKTËpCTBe, cTan nocnegHMM' tess='мечтавший об актёрстве, стал последним'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[17] OK conf=96 ml='MMHMCTpOM KynbTypbi CCCP.' tess='министром культуры СССР.'
+12-13 11:12:51.539  2417  2558 D ScreenTranslator: row[18] -- conf=32 ml='Lưu' tess='ЖИТ'
+12-13 11:12:51.540  2417  2558 D ScreenTranslator: row[19] OK conf=94 ml='noCTABbTE NAVK, ♡ ecnM Bbl cyuTaeTe, 4TO' tess='ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что'
+12-13 11:12:51.540  2417  2558 D ScreenTranslator: row[20] OK conf=95 ml='HacTOAuyio nio6OBb CTOMT OTCTaMBaTb, AaK' tess='настоящую любовь стоит отстаивать, даже'
+12-13 11:12:51.540  2417  2558 D ScreenTranslator: row[21] OK conf=96 ml='KorAa KakeTCA, 4TO yKe cnMKOM NO3AHO.' tess='когда кажется, что уже слишком поздно.'
+12-13 11:12:51.540  2417  2558 I ScreenTranslator: tesseract[rus] rows=22 read=21 unread=0 page=false
+12-13 11:12:51.546  2417  2558 I ST-LAB  : pipeline video_text_r block [105,682][975,876] x3: ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ
+12-13 11:12:51.546  2417  2558 I ST-LAB  : pipeline video_text_r block [106,935][975,1593] x15: Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.
+12-13 11:12:51.546  2417  2558 I ST-LAB  : pipeline video_text_r block [959,1555][1017,1596] x1: Lưu
+12-13 11:12:51.547  2417  2558 I ST-LAB  : pipeline video_text_r block [105,1598][978,1729] x3: ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.
+12-13 11:12:51.547  2417  2558 I ST-LAB  : pipeline video_text_ru.jpg ms=45394 report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+12-13 11:12:51.551  2417  2558 I ST-LAB  : saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_text_ru.json (1678 bytes)
+12-13 11:13:18.064  2417  2558 D ScreenTranslator: han cell '妇好吧' conf=7 reads=[好吧, 好吧] -> '好吧' crop=190,700,376,767 x1
+12-13 11:13:23.104  2417  2558 D ScreenTranslator: han cell '制謝' conf=18 reads=[亚, , 謝謝] -> '制謝' crop=190,1310,375,1380 x1
+12-13 11:13:26.026  2417  2558 D ScreenTranslator: han cell '不要' conf=30 reads=[不, 不要] -> '不要' crop=189,1433,375,1502 x1
+12-13 11:13:27.355  2417  2558 D ScreenTranslator: han cell '不用' conf=31 reads=[不用] -> '不用' crop=218,1802,399,1870 x1
+12-13 11:13:28.643  2417  2558 D ScreenTranslator: han cell '真的' conf=32 reads=[真的] -> '真的' crop=218,1678,402,1747 x1
+12-13 11:13:30.243  2417  2558 D ScreenTranslator: han cell '不對' conf=42 reads=[不對] -> '不對' crop=189,943,375,1012 x1
+12-13 11:13:31.542  2417  2558 D ScreenTranslator: han cell '好的' conf=55 reads=[好的] -> '好的' crop=189,576,374,645 x1
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [299,410][785,468] x1: Từ cơ bản hay dùng
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [700,565][852,630] x1: Vâng!
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [447,570][638,636] x1: hảo tơ
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [199,584][364,637] x1: 好的
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [721,680][985,744] x1: Được thôi!
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [430,690][631,751] x1: hảo ba
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [200,708][366,759] x1: 好吧
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [698,815][977,873] x1: Không ph
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [199,821][365,883] x1: 不是
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [468,831][613,890] x1: pů sư
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [468,907][652,921] x1: Pây bút: Sách Trung Dài
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [727,938][920,1003] x1: Không đ
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [436,941][644,1007] x1: pú tuây
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [199,951][365,1004] x1: 不對
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [197,1062][406,1134] x1: 沒有
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [441,1062][676,1134] x1: mấy dẩu
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [720,1062][951,1134] x1: Không có
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [437,1184][863,1251] x1: khửa i Có thể
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [182,1192][415,1255] x1: 可以
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [451,1307][928,1372] x1: xia xia Cám ơn !
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [200,1318][365,1372] x1: 制謝
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [546,1430][643,1492] x1: dao
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [718,1432][975,1496] x1: Không cần
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [199,1441][365,1494] x1: 不要
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [202,1558][407,1621] x1: 不想
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [433,1558][662,1621] x1: pu xèng
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [717,1558][1027,1621] x1: Không muếa
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [450,1677][650,1741] x1: Trân tơ
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [718,1680][903,1744] x1: Thật đấ
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [228,1686][392,1739] x1: 真的
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [403,1802][658,1872] x1: #pú dung
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [699,1806][970,1875] x1: Không cần
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [228,1810][389,1862] x1: 不用
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [225,1918][418,1982] x1: 不行
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [446,1920][642,1986] x1: pu xíng
+12-13 11:13:31.562  2417  2558 I ST-LAB  : pipeline video_table_ block [715,1925][1025,1993] x1: Không đGýE
+12-13 11:13:31.563  2417  2558 I ST-LAB  : pipeline video_table_zh.jpg ms=40000 report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
+12-13 11:13:31.563  2417  2558 I ST-LAB  : saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_table_zh.json (1883 bytes)
+12-13 11:13:31.570  2417  2558 I TestRunner: finished: pipeline(com.dichmanhinh.screentranslator.e2e.OcrLabTest)
+12-13 11:13:31.573  2417  2558 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-13 11:13:31.580  2399  2399 I AndroidRuntime: VM exiting with result code 0.

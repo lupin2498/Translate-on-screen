@@ -2,140 +2,117 @@ Performing Streamed Install
 Success
 Performing Streamed Install
 Success
+::group::am instrument pipeline
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=
 com.dichmanhinh.screentranslator.e2e.OcrLabTest:
-INSTRUMENTATION_STATUS: test=dumpMlKit
+INSTRUMENTATION_STATUS: test=pipeline
 INSTRUMENTATION_STATUS_CODE: 1
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=dumpMlKit
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=pipeline
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
-INSTRUMENTATION_STATUS: current=2
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: numtests=1
 INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=pipeline
-INSTRUMENTATION_STATUS_CODE: 0
-INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stream=
-INSTRUMENTATION_STATUS: test=hanCells
-INSTRUMENTATION_STATUS_CODE: 1
-INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.OcrLabTest
-INSTRUMENTATION_STATUS: current=3
-INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
-INSTRUMENTATION_STATUS: numtests=3
-INSTRUMENTATION_STATUS: stream=.
-INSTRUMENTATION_STATUS: test=hanCells
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 1,152.441
+Time: 85.498
 
-OK (3 tests)
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
-/sdcard/Android/data/com.dichmanhinh.screentranslator/files/lab/: 9 files pulled, 0 skipped. 6.8 MB/s (331369 bytes in 0.046s)
-lab-out:
-total 28
-drwxr-xr-x  3 runner runner 4096 Dec 13 05:55 .
-drwxr-xr-x 11 runner runner 4096 Dec 13 05:36 ..
--rw-r--r--  1 runner runner 1908 Dec 13 05:55 instrument.txt
-drwxr-xr-x  2 runner runner 4096 Dec 13 05:55 lab
--rw-r--r--  1 runner runner 9712 Dec 13 05:55 logcat.txt
-
-lab-out/lab:
-total 344
-drwxr-xr-x 2 runner runner   4096 Dec 13 05:55 .
-drwxr-xr-x 3 runner runner   4096 Dec 13 05:55 ..
--rw-r--r-- 1 runner runner 141263 Dec 13 05:55 han_cells.json
--rw-r--r-- 1 runner runner  26063 Dec 13 05:55 mlkit_video_table_zh_chinese_raw.json
--rw-r--r-- 1 runner runner  24262 Dec 13 05:55 mlkit_video_table_zh_chinese_screen.json
--rw-r--r-- 1 runner runner  28462 Dec 13 05:55 mlkit_video_table_zh_latin_raw.json
--rw-r--r-- 1 runner runner  27924 Dec 13 05:55 mlkit_video_table_zh_latin_screen.json
--rw-r--r-- 1 runner runner  39137 Dec 13 05:55 mlkit_video_text_ru_latin_raw.json
--rw-r--r-- 1 runner runner  40947 Dec 13 05:55 mlkit_video_text_ru_latin_screen.json
--rw-r--r-- 1 runner runner   1860 Dec 13 05:55 pipeline_video_table_zh.json
--rw-r--r-- 1 runner runner   1451 Dec 13 05:55 pipeline_video_text_ru.json
---- ST-LAB ---
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_text_ru_latin_raw.json (39137 bytes)
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_text_ru_latin_screen.json (40947 bytes)
-mlkit video_text_ru latin raw=19917ms screen=7556ms
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_latin_raw.json (28462 bytes)
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_latin_screen.json (27924 bytes)
-mlkit video_table_zh latin raw=5093ms screen=3927ms
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_chinese_raw.json (26063 bytes)
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/mlkit_video_table_zh_chinese_screen.json (24262 bytes)
-mlkit video_table_zh chinese raw=5260ms screen=5141ms
+::endgroup::
+--- [pipeline] ST-LAB ---
+row[0] OK conf=91 ml='OHA NO3BOHMIA CONEPHMUE' tess='ОНА ПОЗВОНИЛА СОПЕРНИЦЕ'
+row[1] OK conf=94 ml='NPAMO NEPEA CBAAbBOM-M' tess='ПРЯМО ПЕРЕД СВАДЬБОЙ — И'
+row[2] OK conf=96 ml='KV3Hb M3MEHMINACL HA 57 NET' tess='ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ'
+row[3] OK conf=96 ml='HMKOnaü y6eHKo roTOBMncA KeHMTbCA Ha' tess='Николай Губенко готовился жениться на'
+row[4] OK conf=93 ml='akTpMce MapuaHHe BepTMHCKOŭ. 3agBneHne' tess='актрисе Марианне Вертинской. Заявление'
+row[5] OK conf=96 ml='noganM, CBMĄeTeneM AonxeH 6bin CTaTb caM' tess='подали, свидетелем должен был стать сам'
+row[6] OK conf=96 ml='BnaguMUp BblCoĻKMÄ. Ho 3a HecKoNbKo AHeň' tess='Владимир Высоцкий. Но за несколько дней'
+row[7] OK conf=96 ml='Ao CBaAb6bI pazAancA 3BOHOK. KaHHa' tess='до свадьбы раздался звонок. Жанна'
+row[8] OK conf=94 ml='BonoTOBa, ApyKMBMaA c y6eHKo euyë co' tess='Болотова, дружившая с Губенко ещё со'
+row[9] OK conf=93 ml='CTYAeH4eCKMX neT, no3BOHMNa conepHMLe 20' tess='студенческих лет, позвонила сопернице и'
+row[10] OK conf=96 ml='npou3Hecna oAHy opa3y: Kak OH MOKeT' tess='произнесла одну фразу: как он может'
+row[11] OK conf=96 ml='KeHMTbCA, ecnM y Hac iio6OBb? CBaAb6a' tess='жениться, если у нас любовь? Свадьба'
+row[12] OK conf=96 ml='copBanacb. Tak Ha4ancA poMaH, KOTOPblů' tess='сорвалась. Так начался роман, который'
+row[13] OK conf=96 ml='npognMICA NATbAecAT CeMb leT. A BeAb nyT' tess='продлился пятьдесят семь лет. А ведь путь'
+row[14] OK conf=96 ml='y6eHKO Ha4MHancA B ogecCKMX KaTaKOM6ax,' tess='Губенко начинался в одесских катакомбах,'
+row[15] OK conf=94 ml='rAe OH noTepAn MaTb. AeTAOMOBey,' tess='где он потерял мать. Детдомовец,'
+row[16] OK conf=95 ml='MeYTaBwMÄ o6 aKTËpCTBe, cTan nocnegHMM' tess='мечтавший об актёрстве, стал последним'
+row[17] OK conf=96 ml='MMHMCTpOM KynbTypbi CCCP.' tess='министром культуры СССР.'
+row[18] -- conf=32 ml='Lưu' tess='ЖИТ'
+row[19] OK conf=94 ml='noCTABbTE NAVK, ♡ ecnM Bbl cyuTaeTe, 4TO' tess='ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что'
+row[20] OK conf=95 ml='HacTOAuyio nio6OBb CTOMT OTCTaMBaTb, AaK' tess='настоящую любовь стоит отстаивать, даже'
+row[21] OK conf=96 ml='KorAa KakeTCA, 4TO yKe cnMKOM NO3AHO.' tess='когда кажется, что уже слишком поздно.'
+tesseract[rus] rows=22 read=21 unread=0 page=false
+pipeline video_text_r block [105,682][975,876] x3: ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ
+pipeline video_text_r block [106,935][975,1593] x15: Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.
 pipeline video_text_r block [959,1555][1017,1596] x1: Lưu
-pipeline video_text_r block [105,935][996,1729] x18: Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь; Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последни министром культуры СССР. С ПОСТАВЬТЕ ЛАЙК, ® если ВЫ считаете, что настоящую любовь стоит отстаивать, д: когда кажется, что уже слишком поздно.
-pipeline video_text_ru.jpg ms=28655 report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=18, droppedGarbage=3)
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_text_ru.json (1451 bytes)
+pipeline video_text_r block [105,1598][978,1729] x3: ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.
+pipeline video_text_ru.jpg ms=45394 report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_text_ru.json (1678 bytes)
+han cell '妇好吧' conf=7 reads=[好吧, 好吧] -> '好吧' crop=190,700,376,767 x1
+han cell '制謝' conf=18 reads=[亚, , 謝謝] -> '制謝' crop=190,1310,375,1380 x1
+han cell '不要' conf=30 reads=[不, 不要] -> '不要' crop=189,1433,375,1502 x1
+han cell '不用' conf=31 reads=[不用] -> '不用' crop=218,1802,399,1870 x1
+han cell '真的' conf=32 reads=[真的] -> '真的' crop=218,1678,402,1747 x1
+han cell '不對' conf=42 reads=[不對] -> '不對' crop=189,943,375,1012 x1
+han cell '好的' conf=55 reads=[好的] -> '好的' crop=189,576,374,645 x1
 pipeline video_table_ block [299,410][785,468] x1: Từ cơ bản hay dùng
-pipeline video_table_ block [164,565][355,645] x1: 好的
 pipeline video_table_ block [700,565][852,630] x1: Vâng!
 pipeline video_table_ block [447,570][638,636] x1: hảo tơ
+pipeline video_table_ block [199,584][364,637] x1: 好的
 pipeline video_table_ block [721,680][985,744] x1: Được thôi!
-pipeline video_table_ block [7,689][421,761] x1: 2。妇好吧
-pipeline video_table_ block [421,689][649,761] x1: do ba
+pipeline video_table_ block [430,690][631,751] x1: hảo ba
+pipeline video_table_ block [200,708][366,759] x1: 好吧
 pipeline video_table_ block [698,815][977,873] x1: Không ph
-pipeline video_table_ block [24,821][365,883] x1: 3。不是
+pipeline video_table_ block [199,821][365,883] x1: 不是
 pipeline video_table_ block [468,831][613,890] x1: pů sư
 pipeline video_table_ block [468,907][652,921] x1: Pây bút: Sách Trung Dài
-pipeline video_table_ block [153,937][339,1013] x1: 不對
 pipeline video_table_ block [727,938][920,1003] x1: Không đ
 pipeline video_table_ block [436,941][644,1007] x1: pú tuây
-pipeline video_table_ block [0,1062][323,1134] x1: 5。沒有
+pipeline video_table_ block [199,951][365,1004] x1: 不對
+pipeline video_table_ block [197,1062][406,1134] x1: 沒有
 pipeline video_table_ block [441,1062][676,1134] x1: mấy dẩu
 pipeline video_table_ block [720,1062][951,1134] x1: Không có
-pipeline video_table_ block [182,1183][362,1255] x1: 可以
-pipeline video_table_ block [362,1183][928,1372] x2: khrai Cóthé xia xia Cám ơn !
-pipeline video_table_ block [18,1314][316,1381] x1: 7°制 謝
-pipeline video_table_ block [138,1424][346,1493] x1: 不要
-pipeline video_table_ block [346,1424][632,1493] x1: pndao
+pipeline video_table_ block [437,1184][863,1251] x1: khửa i Có thể
+pipeline video_table_ block [182,1192][415,1255] x1: 可以
+pipeline video_table_ block [451,1307][928,1372] x1: xia xia Cám ơn !
+pipeline video_table_ block [200,1318][365,1372] x1: 制謝
+pipeline video_table_ block [546,1430][643,1492] x1: dao
 pipeline video_table_ block [718,1432][975,1496] x1: Không cần
-pipeline video_table_ block [25,1558][347,1621] x1: 9。不想
+pipeline video_table_ block [199,1441][365,1494] x1: 不要
+pipeline video_table_ block [202,1558][407,1621] x1: 不想
 pipeline video_table_ block [433,1558][662,1621] x1: pu xèng
 pipeline video_table_ block [717,1558][1027,1621] x1: Không muếa
-pipeline video_table_ block [-12,1672][343,1741] x1: 10。真的
 pipeline video_table_ block [450,1677][650,1741] x1: Trân tơ
 pipeline video_table_ block [718,1680][903,1744] x1: Thật đấ
-pipeline video_table_ block [2,1797][423,1872] x1: 11。不用
-pipeline video_table_ block [403,1802][658,1986] x2: #pú dung pu xíng
+pipeline video_table_ block [228,1686][392,1739] x1: 真的
+pipeline video_table_ block [403,1802][658,1872] x1: #pú dung
 pipeline video_table_ block [699,1806][970,1875] x1: Không cần
-pipeline video_table_ block [328,1896][394,1932] x1: xíng
-pipeline video_table_ block [5,1913][335,1994] x1: 12。不行
+pipeline video_table_ block [228,1810][389,1862] x1: 不用
+pipeline video_table_ block [225,1918][418,1982] x1: 不行
+pipeline video_table_ block [446,1920][642,1986] x1: pu xíng
 pipeline video_table_ block [715,1925][1025,1993] x1: Không đGýE
-pipeline video_table_zh.jpg ms=23586 report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_table_zh.json (1860 bytes)
-han row 1 done (51 variants so far)
-han row 2 done (102 variants so far)
-han row 3 done (153 variants so far)
-han row 4 done (204 variants so far)
-han row 5 done (255 variants so far)
-han row 6 done (306 variants so far)
-han row 7 done (357 variants so far)
-han row 8 done (408 variants so far)
-han row 9 done (459 variants so far)
-han row 10 done (510 variants so far)
-han row 11 done (561 variants so far)
-han row 12 done (612 variants so far)
-saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/han_cells.json (141263 bytes)
+pipeline video_table_zh.jpg ms=40000 report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
+saved /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/lab/pipeline_video_table_zh.json (1883 bytes)
+lab-out:
+total 28
+drwxr-xr-x  3 runner runner  4096 Dec 13 11:13 .
+drwxr-xr-x 11 runner runner  4096 Dec 13 11:11 ..
+-rw-r--r--  1 runner runner   724 Dec 13 11:13 instrument-pipeline.txt
+drwxr-xr-x  2 runner runner  4096 Dec 13 11:13 lab
+-rw-r--r--  1 runner runner 12100 Dec 13 11:13 logcat-pipeline.txt
+
+lab-out/lab:
+total 16
+drwxr-xr-x 2 runner runner 4096 Dec 13 11:13 .
+drwxr-xr-x 3 runner runner 4096 Dec 13 11:13 ..
+-rw-r--r-- 1 runner runner 1883 Dec 13 11:13 pipeline_video_table_zh.json
+-rw-r--r-- 1 runner runner 1678 Dec 13 11:13 pipeline_video_text_ru.json
