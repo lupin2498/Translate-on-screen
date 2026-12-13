@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.UiLabelsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-13T11:10:00" hostname="runnervm5g69j" time="0.004">
+<testsuite name="com.dichmanhinh.screentranslator.UiLabelsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-13T11:27:08" hostname="runnervm5g69j" time="0.007">
   <properties/>
-  <testcase name="knownNameAloneIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
-  <testcase name="rowWithForeignPhraseIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
+  <testcase name="knownNameAloneIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.002"/>
+  <testcase name="rowWithForeignPhraseIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.004"/>
   <testcase name="onlySingleCapitalizedWordsOnTheSameRow" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
-  <testcase name="unknownCapitalizedNameInLocalizedRowIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
+  <testcase name="unknownCapitalizedNameInLocalizedRowIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
   <testcase name="oneTargetSiblingIsNotEnough" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
-  <testcase name="brandLabelInLocalizedNavBarIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
+  <testcase name="brandLabelInLocalizedNavBarIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
   <testcase name="knownFeatureNamesAreKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
-  <testcase name="foreignRowIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
+  <testcase name="foreignRowIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
