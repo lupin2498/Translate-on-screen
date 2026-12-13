@@ -1,44 +1,45 @@
-12-13 06:09:23.523  7207  7207 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 06:09:23.526  7207  7207 I AndroidRuntime: Using default boot image
-12-13 06:09:23.526  7207  7207 I AndroidRuntime: Leaving lock profiling enabled
-12-13 06:09:23.610  7207  7207 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 06:09:24.120  7219  7238 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
-12-13 06:09:25.831  7219  7238 I ST-E2E  : ==== START mode=entire-screen sdk=34
-12-13 06:09:26.549  7219  7238 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-13 06:09:28.931  7219  7238 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-13 06:09:31.680  7219  7238 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-13 06:09:33.781  7219  7238 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-13 06:09:33.885  7219  7238 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
-12-13 06:09:34.418  7219  7461 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 06:09:34.481  7219  7461 I ScreenTranslator: captured content visible=true
-12-13 06:09:34.838  7219  7238 I ST-E2E  : service running=true lastError=null
-12-13 06:09:38.108  7219  7238 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
-12-13 06:09:38.393  7219  7238 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
-12-13 06:09:38.766  7219  7219 I ScreenTranslator: capture singleApp=false newFrame=true frames=30 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 06:10:18.049  7219  7219 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-12-13 06:10:18.104  7219  7219 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
-12-13 06:10:18.105  7219  7219 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-13 06:10:18.105  7219  7219 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 06:10:18.105  7219  7219 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
-12-13 06:10:18.105  7219  7219 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-13 06:10:18.106  7219  7219 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
-12-13 06:10:18.113  7219  7219 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 06:10:19.552  7219  7238 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
-12-13 06:10:19.552  7219  7238 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=5 lastError=null
-12-13 06:10:19.553  7219  7238 I ST-E2E  :   block[0] 'Hello world' -> 'Xin chào thế giới'
-12-13 06:10:19.553  7219  7238 I ST-E2E  :   block[1] 'Good morning' -> 'Chào buổi sáng'
-12-13 06:10:19.553  7219  7238 I ST-E2E  :   block[2] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 06:10:19.553  7219  7238 I ST-E2E  :   block[3] 'Please open the door' -> 'Xin hãy mở cửa'
-12-13 06:10:19.553  7219  7238 I ST-E2E  :   block[4] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-13 06:10:19.554  7219  7238 I ST-E2E  : sample phrases recognized: 5/5
-12-13 06:10:19.555  7219  7238 I ST-E2E  : vietnamese-looking translations: 5/5
-12-13 06:10:19.578  7219  7238 I ST-E2E  : overlay window: OK via id; desc='Xin chào thế giới
-12-13 06:10:19.578  7219  7238 I ST-E2E  : Chào buổi sáng
-12-13 06:10:19.578  7219  7238 I ST-E2E  : Hôm nay thời tiết đẹp
-12-13 06:10:19.578  7219  7238 I ST-E2E  : Xin hãy mở cửa
-12-13 06:10:19.578  7219  7238 I ST-E2E  : Cảm ơn bạn rất nhiều'
-12-13 06:10:19.578  7219  7238 I ST-E2E  : PASS mode=entire-screen sdk=34 blocks=5 matched=5
-12-13 06:10:19.578  7219  7238 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
-12-13 06:10:19.871  7219  7238 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
-12-13 06:10:20.102  7219  7238 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-13 06:10:21.709  7207  7207 I AndroidRuntime: VM exiting with result code 0.
+12-13 10:56:15.708  7359  7359 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 10:56:15.710  7359  7359 I AndroidRuntime: Using default boot image
+12-13 10:56:15.710  7359  7359 I AndroidRuntime: Leaving lock profiling enabled
+12-13 10:56:15.797  7359  7359 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 10:56:16.244  7374  7392 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-13 10:56:17.891  7374  7392 I ST-E2E  : ==== START mode=entire-screen sdk=34
+12-13 10:56:18.489  7374  7392 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-13 10:56:20.351  7374  7392 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-13 10:56:22.585  7374  7392 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-13 10:56:24.460  7374  7392 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-13 10:56:24.476  7374  7392 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
+12-13 10:56:24.795  7374  7538 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 10:56:24.795  7374  7538 I ScreenTranslator: captured content visible=true
+12-13 10:56:25.052  7374  7392 I ST-E2E  : service running=true lastError=null
+12-13 10:56:27.529  7374  7392 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
+12-13 10:56:27.749  7374  7392 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
+12-13 10:56:28.049  7374  7374 I ScreenTranslator: capture singleApp=false newFrame=true frames=27 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 10:57:09.316  7374  7374 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
+12-13 10:57:09.369  7374  7374 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
+12-13 10:57:09.369  7374  7374 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 10:57:09.369  7374  7374 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 10:57:09.369  7374  7374 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 10:57:09.369  7374  7374 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 10:57:09.370  7374  7374 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-13 10:57:09.378  7374  7374 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 10:57:10.825  7374  7392 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
+12-13 10:57:10.825  7374  7392 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=5 lastError=null
+12-13 10:57:10.825  7374  7392 I ST-E2E  :   block[0] 'Hello world' -> 'Xin chào thế giới'
+12-13 10:57:10.825  7374  7392 I ST-E2E  :   block[1] 'Good morning' -> 'Chào buổi sáng'
+12-13 10:57:10.825  7374  7392 I ST-E2E  :   block[2] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 10:57:10.826  7374  7392 I ST-E2E  :   block[3] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 10:57:10.826  7374  7392 I ST-E2E  :   block[4] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 10:57:10.827  7374  7392 I ST-E2E  : sample phrases recognized: 5/5
+12-13 10:57:10.827  7374  7392 I ST-E2E  : vietnamese-looking translations: 5/5
+12-13 10:57:10.848  7374  7392 I ST-E2E  : overlay window: OK via id; desc='Xin chào thế giới
+12-13 10:57:10.848  7374  7392 I ST-E2E  : Chào buổi sáng
+12-13 10:57:10.848  7374  7392 I ST-E2E  : Hôm nay thời tiết đẹp
+12-13 10:57:10.848  7374  7392 I ST-E2E  : Xin hãy mở cửa
+12-13 10:57:10.848  7374  7392 I ST-E2E  : Cảm ơn bạn rất nhiều'
+12-13 10:57:10.848  7374  7392 I ST-E2E  : PASS mode=entire-screen sdk=34 blocks=5 matched=5
+12-13 10:57:10.849  7374  7392 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
+12-13 10:57:11.081  7374  7392 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
+12-13 10:57:11.101  7374  7392 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-13 10:57:11.121  7374  7538 I ScreenTranslator: projection stopped
+12-13 10:57:11.842  7359  7359 I AndroidRuntime: VM exiting with result code 0.

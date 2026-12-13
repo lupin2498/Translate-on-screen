@@ -1,51 +1,50 @@
-12-13 06:16:22.658 10359 10359 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 06:16:22.661 10359 10359 I AndroidRuntime: Using default boot image
-12-13 06:16:22.661 10359 10359 I AndroidRuntime: Leaving lock profiling enabled
-12-13 06:16:22.761 10359 10359 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 06:16:23.240 10371 10390 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
-12-13 06:16:24.859 10371 10390 I ST-E2E  : ==== START mode=entire-screen sdk=34
-12-13 06:16:25.458 10371 10390 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-13 06:16:27.676 10371 10390 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-13 06:16:29.687 10371 10390 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-13 06:16:31.690 10371 10390 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-13 06:16:31.750 10371 10390 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
-12-13 06:16:32.239 10371 10522 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 06:16:32.240 10371 10522 I ScreenTranslator: captured content visible=true
-12-13 06:16:32.413 10371 10390 I ST-E2E  : service running=true lastError=null
-12-13 06:16:35.439 10371 10390 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
-12-13 06:16:35.715 10371 10390 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
-12-13 06:16:36.057 10371 10371 I ScreenTranslator: capture singleApp=false newFrame=true frames=27 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 06:17:18.491 10371 10371 I ScreenTranslator: ocr blocks=6 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-12-13 06:17:19.558 10371 10371 I ScreenTranslator: unit [en/translate:en] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
-12-13 06:17:19.558 10371 10371 I ScreenTranslator: unit [vi/skip-target] 'Trang chủ' -> 'null'
-12-13 06:17:19.558 10371 10371 I ScreenTranslator: unit [vi/skip-target] 'Kênh đăng' -> 'null'
-12-13 06:17:19.558 10371 10371 I ScreenTranslator: unit [en/skip-label] 'Shorts' -> 'null'
-12-13 06:17:19.559 10371 10371 I ScreenTranslator: unit [vi/skip-target] 'Bạn' -> 'null'
-12-13 06:17:19.559 10371 10371 I ScreenTranslator: unit [vi/skip-target] 'ký' -> 'null'
-12-13 06:17:19.559 10371 10371 I ScreenTranslator: result blocks=1 first='Video này hướng dẫn cách nấu cơm tại nhà'
-12-13 06:17:19.568 10371 10371 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 06:17:20.854 10371 10390 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
-12-13 06:17:20.854 10371 10390 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=6 lastError=null
-12-13 06:17:20.855 10371 10390 I ST-E2E  :   block[0] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
-12-13 06:17:20.855 10371 10390 I ST-E2E  :   block[1] 'Trang chủ' -> ''
-12-13 06:17:20.855 10371 10390 I ST-E2E  :   block[2] 'Kênh đăng' -> ''
-12-13 06:17:20.855 10371 10390 I ST-E2E  :   block[3] 'Shorts' -> ''
-12-13 06:17:20.855 10371 10390 I ST-E2E  :   block[4] 'Bạn' -> ''
-12-13 06:17:20.855 10371 10390 I ST-E2E  :   block[5] 'ký' -> ''
-12-13 06:17:20.856 10371 10390 I ST-E2E  : sample phrases recognized: 1/1
-12-13 06:17:20.857 10371 10390 I ST-E2E  : vietnamese-looking translations: 1/6
-12-13 06:17:21.070 10371 10390 I ST-E2E  : overlay window: OK via id; desc='Video này hướng dẫn cách nấu cơm tại nhà'
-12-13 06:17:21.070 10371 10390 I ST-E2E  : PASS mode=entire-screen sdk=34 blocks=6 matched=1
-12-13 06:17:21.070 10371 10390 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-12-13 06:17:21.070 10371 10390 I ST-E2E  :   unit[0] [en/translate:en] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
-12-13 06:17:21.070 10371 10390 I ST-E2E  :   unit[1] [vi/skip-target] 'Trang chủ' -> 'null'
-12-13 06:17:21.070 10371 10390 I ST-E2E  :   unit[2] [vi/skip-target] 'Kênh đăng' -> 'null'
-12-13 06:17:21.070 10371 10390 I ST-E2E  :   unit[3] [en/skip-label] 'Shorts' -> 'null'
-12-13 06:17:21.070 10371 10390 I ST-E2E  :   unit[4] [vi/skip-target] 'Bạn' -> 'null'
-12-13 06:17:21.070 10371 10390 I ST-E2E  :   unit[5] [vi/skip-target] 'ký' -> 'null'
-12-13 06:17:21.071 10371 10390 I ST-E2E  : PASS uiLabelsKept
-12-13 06:17:21.071 10371 10390 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=6 lastError=null
-12-13 06:17:21.340 10371 10390 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
-12-13 06:17:21.372 10371 10390 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-13 06:17:21.452 10371 10522 I ScreenTranslator: projection stopped
-12-13 06:17:22.865 10359 10359 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:02:29.345 10425 10425 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:02:29.348 10425 10425 I AndroidRuntime: Using default boot image
+12-13 11:02:29.348 10425 10425 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:02:29.411 10425 10425 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:02:29.779 10437 10457 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-13 11:02:31.448 10437 10457 I ST-E2E  : ==== START mode=entire-screen sdk=34
+12-13 11:02:32.097 10437 10457 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-13 11:02:33.682 10437 10457 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-13 11:02:35.276 10437 10457 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-13 11:02:37.184 10437 10457 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-13 11:02:37.562 10437 10457 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
+12-13 11:02:37.907 10437 10457 I ST-E2E  : service running=true lastError=null
+12-13 11:02:37.998 10437 10602 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:02:37.998 10437 10602 I ScreenTranslator: captured content visible=true
+12-13 11:02:40.759 10437 10457 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
+12-13 11:02:40.998 10437 10457 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
+12-13 11:02:41.287 10437 10437 I ScreenTranslator: capture singleApp=false newFrame=true frames=19 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:03:22.367 10437 10437 I ScreenTranslator: ocr blocks=6 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: unit [en/translate:en] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: unit [vi/skip-target] 'Trang chủ' -> 'null'
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: unit [vi/skip-target] 'Kênh đăng' -> 'null'
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: unit [en/skip-label] 'Shorts' -> 'null'
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: unit [vi/skip-target] 'Bạn' -> 'null'
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: unit [vi/skip-target] 'ký' -> 'null'
+12-13 11:03:22.420 10437 10437 I ScreenTranslator: result blocks=1 first='Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:03:22.429 10437 10437 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:03:23.824 10437 10457 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
+12-13 11:03:23.824 10437 10457 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=6 lastError=null
+12-13 11:03:23.825 10437 10457 I ST-E2E  :   block[0] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:03:23.825 10437 10457 I ST-E2E  :   block[1] 'Trang chủ' -> ''
+12-13 11:03:23.825 10437 10457 I ST-E2E  :   block[2] 'Kênh đăng' -> ''
+12-13 11:03:23.825 10437 10457 I ST-E2E  :   block[3] 'Shorts' -> ''
+12-13 11:03:23.825 10437 10457 I ST-E2E  :   block[4] 'Bạn' -> ''
+12-13 11:03:23.825 10437 10457 I ST-E2E  :   block[5] 'ký' -> ''
+12-13 11:03:23.829 10437 10457 I ST-E2E  : sample phrases recognized: 1/1
+12-13 11:03:23.829 10437 10457 I ST-E2E  : vietnamese-looking translations: 1/6
+12-13 11:03:23.848 10437 10457 I ST-E2E  : overlay window: OK via id; desc='Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:03:23.848 10437 10457 I ST-E2E  : PASS mode=entire-screen sdk=34 blocks=6 matched=1
+12-13 11:03:23.848 10437 10457 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
+12-13 11:03:23.848 10437 10457 I ST-E2E  :   unit[0] [en/translate:en] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:03:23.848 10437 10457 I ST-E2E  :   unit[1] [vi/skip-target] 'Trang chủ' -> 'null'
+12-13 11:03:23.848 10437 10457 I ST-E2E  :   unit[2] [vi/skip-target] 'Kênh đăng' -> 'null'
+12-13 11:03:23.848 10437 10457 I ST-E2E  :   unit[3] [en/skip-label] 'Shorts' -> 'null'
+12-13 11:03:23.848 10437 10457 I ST-E2E  :   unit[4] [vi/skip-target] 'Bạn' -> 'null'
+12-13 11:03:23.848 10437 10457 I ST-E2E  :   unit[5] [vi/skip-target] 'ký' -> 'null'
+12-13 11:03:23.849 10437 10457 I ST-E2E  : PASS uiLabelsKept
+12-13 11:03:23.849 10437 10457 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=6 lastError=null
+12-13 11:03:24.072 10437 10457 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
+12-13 11:03:24.093 10437 10457 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-13 11:03:25.453 10425 10425 I AndroidRuntime: VM exiting with result code 0.

@@ -10,32 +10,14 @@ INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTransla
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
 INSTRUMENTATION_STATUS: numtests=1
-INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: title must be read as one unit with all 3 lines: UnitInfo(original=ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И, lang=ru, action=translate:ru, translated=CÔ ẤY GỌI CHO ĐỐI THỦ CỦA MÌNH NGAY TRƯỚC ĐÁM CƯỚI - VÀ)
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.videoRussianCyrillic(ScreenTranslateE2ETest.kt:327)
-
-INSTRUMENTATION_STATUS: stream=
-Error in videoRussianCyrillic(com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest):
-java.lang.AssertionError: title must be read as one unit with all 3 lines: UnitInfo(original=ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И, lang=ru, action=translate:ru, translated=CÔ ẤY GỌI CHO ĐỐI THỦ CỦA MÌNH NGAY TRƯỚC ĐÁM CƯỚI - VÀ)
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.videoRussianCyrillic(ScreenTranslateE2ETest.kt:327)
-
+INSTRUMENTATION_STATUS: stream=.
 INSTRUMENTATION_STATUS: test=videoRussianCyrillic
-INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 94.406
-There was 1 failure:
-1) videoRussianCyrillic(com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest)
-java.lang.AssertionError: title must be read as one unit with all 3 lines: UnitInfo(original=ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И, lang=ru, action=translate:ru, translated=CÔ ẤY GỌI CHO ĐỐI THỦ CỦA MÌNH NGAY TRƯỚC ĐÁM CƯỚI - VÀ)
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.assertTrue(Assert.java:42)
-	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.videoRussianCyrillic(ScreenTranslateE2ETest.kt:327)
+Time: 79.152
 
-FAILURES!!!
-Tests run: 1,  Failures: 1
+OK (1 test)
 
 
 INSTRUMENTATION_CODE: -1
