@@ -4,8 +4,13 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** Một từ do bộ nhận dạng trả về; [left]/[right] theo toạ độ của ảnh dòng đã đưa vào. */
-data class OcrWord(val text: String, val conf: Float, val left: Int, val right: Int)
+/**
+ * Một từ do bộ nhận dạng trả về; vị trí theo toạ độ của ảnh dòng đã đưa vào. [top]/[bottom] là mép
+ * trên/dưới của nét chữ (0, 0 nếu bộ nhận dạng không cho biết).
+ */
+data class OcrWord(
+    val text: String, val conf: Float, val left: Int, val right: Int, val top: Int = 0, val bottom: Int = 0
+)
 
 /**
  * Đọc MỘT dòng chữ bằng bộ nhận dạng theo dòng (Tesseract): thử các cách chuẩn hoá ảnh
@@ -15,8 +20,14 @@ data class OcrWord(val text: String, val conf: Float, val left: Int, val right: 
  * Mã thuần Kotlin: bộ nhận dạng thật được truyền vào qua tham số nên kiểm thử được trên JVM.
  */
 object LineOcr {
-    /** [left]/[right]: phạm vi ngang của phần chữ giữ lại, theo toạ độ vùng cắt ban đầu. */
-    class Result(val text: String, val conf: Float, val left: Int, val right: Int, val variant: String)
+    /**
+     * [left]/[right], [top]/[bottom]: khung bao phần chữ giữ lại, theo toạ độ vùng cắt ban đầu
+     * ([top] = 0, [bottom] = chiều cao vùng cắt nếu bộ nhận dạng không cho biết mép trên/dưới).
+     */
+    class Result(
+        val text: String, val conf: Float, val left: Int, val right: Int, val top: Int, val bottom: Int,
+        val variant: String
+    )
 
     /** Lề trắng quanh ảnh dòng (Tesseract cần khoảng trống quanh chữ). */
     const val PAD = 16
@@ -58,7 +69,15 @@ object LineOcr {
             val conf = words.sumOf { wd -> (wd.conf * wd.text.count { it.isLetterOrDigit() }).toDouble() }.toFloat() / letters
             val left = ((words.first().left - PAD) / scale).roundToInt().coerceIn(0, w)
             val right = ((words.last().right - PAD) / scale).roundToInt().coerceIn(left, w)
-            val r = Result(words.joinToString(" ") { it.text }, conf, left, right, name)
+            // Mép trên/dưới của nét chữ: chỉ tính các từ có chữ cái (gạch nối, dấu chấm thấp hơn dòng)
+            val boxed = words.filter { wd -> wd.bottom > wd.top && wd.text.any { it.isLetterOrDigit() } }
+            var top = 0
+            var bottom = h
+            if (boxed.isNotEmpty()) {
+                top = ((boxed.minOf { it.top } - PAD) / scale).roundToInt().coerceIn(0, h - 1)
+                bottom = ((boxed.maxOf { it.bottom } - PAD) / scale).roundToInt().coerceIn(top + 1, h)
+            }
+            val r = Result(words.joinToString(" ") { it.text }, conf, left, right, top, bottom, name)
             if (best == null || r.conf > best.conf) best = r
             if (r.conf >= GOOD) break
         }
@@ -73,6 +92,9 @@ object LineOcr {
     /** Từ một chữ cái có nghĩa trong các ngôn ngữ chữ Kirin, Hy Lạp (không coi là rác khi đứng cuối dòng). */
     private const val ONE_LETTER_WORDS = "авиксуояжбієїйзАВИКСУОЯІЄЇηοΗΟ"
 
+    /** Ký hiệu không bao giờ thuộc về một từ khi đứng ở mép từ. */
+    private const val EDGE_NOISE = "_|\\~^`"
+
     private fun letters(t: String) = t.count { it.isLetterOrDigit() }
 
     /** Một "từ" chỉ gồm ký hiệu lạ (|, \, ®, ©...): Tesseract đọc biểu tượng/mép khung thành vậy. */
@@ -80,7 +102,9 @@ object LineOcr {
 
     /** Bỏ các từ rác: ký hiệu lạ ở bất kỳ đâu; mẩu chữ lạc lõng ở hai đầu dòng. */
     fun clean(words: List<OcrWord>): List<OcrWord> {
-        var ws = words.filter { it.text.isNotBlank() && !isSymbolJunk(it.text) }
+        // Ký hiệu lạ dính ở mép từ ("_до", "путь|"): mép khung, nét của dòng bên cạnh lọt vào vùng cắt
+        var ws = words.map { w -> w.text.trim { it in EDGE_NOISE }.let { if (it == w.text) w else w.copy(text = it) } }
+            .filter { it.text.isNotBlank() && !isSymbolJunk(it.text) }
         // "Từ" không có chữ cái nào mà độ tin cậy thấp: biểu tượng cảm xúc bị đọc thành "(2", "0)"...
         ws = ws.filter { w -> w.text.any { it.isLetter() } || w.conf >= 60f || w.text.all { it in PUNCT } }
         if (ws.size < 2) return ws.filter { letters(it.text) > 0 }

@@ -34,6 +34,9 @@ object ParagraphBuilder {
     // Khung OCR của dòng không có nét thấp (g, p, q, y) thấp hơn ~25-30% dòng có nét thấp,
     // nên so sánh với dòng cao hơn và cho phép chênh lệch tới 50%.
     private const val HEIGHT_RATIO = 1.5f
+    // Dòng IN HOA toàn bộ: phần thân chữ cao bằng nhau, khung chỉ cao thêm do dấu và nét thấp
+    // ("ПЕРЕД СВАДЬБОЙ" có Й, Д; "THẾ GIỚI" có dấu chồng) nên cho lệch nhiều hơn.
+    private const val CAPS_HEIGHT_RATIO = 1.8f
     private const val MAX_GAP = 0.8f
     private const val MIN_GAP = -0.5f
     private const val SHORT_LINE = 0.8f
@@ -71,7 +74,8 @@ object ParagraphBuilder {
                 val prev = p.last
                 val hMin = min(line.height, prev.height).toFloat()
                 val hMax = max(line.height, prev.height).toFloat()
-                if (hMax / hMin > HEIGHT_RATIO) continue
+                val maxRatio = if (isCapsLine(line.text) && isCapsLine(prev.text)) CAPS_HEIGHT_RATIO else HEIGHT_RATIO
+                if (hMax / hMin > maxRatio) continue
                 val gap = line.top - prev.bottom
                 if (gap < MIN_GAP * hMin || gap > MAX_GAP * hMax) continue
                 val overlap = min(line.right, p.right) - max(line.left, p.left)
@@ -116,6 +120,10 @@ object ParagraphBuilder {
         val words = t.split(Regex("\\s+")).count { w -> w.any { it.isLetterOrDigit() } }
         return words <= 3 && t.length <= 20
     }
+
+    /** Dòng chữ IN HOA toàn bộ (có ít nhất 3 chữ hoa, không có chữ thường). */
+    private fun isCapsLine(text: String): Boolean =
+        text.count { it.isUpperCase() } >= 3 && text.none { it.isLowerCase() }
 
     /** Dòng sau rõ ràng là phần tiếp của câu ở dòng trước (chữ La-tinh, chưa hết câu, chữ thường). */
     private fun isContinuation(prev: TextLine, next: TextLine): Boolean {

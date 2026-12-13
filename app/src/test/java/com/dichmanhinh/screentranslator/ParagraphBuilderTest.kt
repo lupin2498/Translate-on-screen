@@ -270,6 +270,27 @@ class ParagraphBuilderTest {
         assertEquals(2, ParagraphBuilder.build(lines).size)
     }
 
+    /** Tiêu đề IN HOA: dòng có Й/Д (khung cao hơn hẳn) vẫn ghép với dòng không có dấu. */
+    @Test
+    fun allCapsTitleLinesOfUnevenHeightAreMerged() {
+        val lines = listOf(
+            TextLine("ОНА ПОЗВОНИЛА СОПЕРНИЦЕ", 126, 28, 957, 74),
+            TextLine("ПРЯМО ПЕРЕД СВАДЬБОЙ — И", 132, 94, 959, 159),
+            TextLine("ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ", 105, 183, 975, 222),
+        )
+        val p = ParagraphBuilder.build(lines)
+        assertEquals(1, p.size)
+        assertEquals(
+            "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ", p[0].text
+        )
+        // Chữ thường: cỡ chữ lệch 1,67 lần vẫn là hai đoạn (tiêu đề + nội dung)
+        val mixed = listOf(
+            TextLine("Breaking news from the capital", 100, 100, 800, 165),
+            TextLine("the weather is beautiful today", 100, 180, 800, 219),
+        )
+        assertEquals(2, ParagraphBuilder.build(mixed).size)
+    }
+
     @Test
     fun bulletsStartNewParagraph() {
         val lines = listOf(

@@ -16,6 +16,11 @@ import java.net.URL
 /** Một dòng chữ do Tesseract đọc, kèm độ tin cậy 0..100 và số thứ tự khối văn bản chứa nó. */
 data class TessLine(val line: TextLine, val confidence: Float, val block: Int)
 
+/** Một dòng đọc theo vùng cắt cho trước: chữ, độ tin cậy 0..100 và khung bao phần chữ (toạ độ ảnh). */
+data class TessRow(
+    val text: String, val confidence: Float, val left: Int, val top: Int, val right: Int, val bottom: Int
+)
+
 /**
  * OCR bằng Tesseract cho các bộ chữ mà ML Kit không hỗ trợ: Kirin (Nga, Ukraina...), Hy Lạp,
  * Ả Rập, Do Thái, Thái, Lào, Khmer, Myanmar, Gruzia, Armenia, các chữ Ấn Độ ngoài Devanagari...
@@ -41,10 +46,6 @@ class TesseractEngine(context: Context) {
         fun tessLangFor(googleCode: String): String? = TESS[googleCode]
 
         fun googleCodeFor(tessLang: String): String? = TESS.entries.firstOrNull { it.value == tessLang }?.key
-
-        /** Lề nới thêm quanh khung dòng khi cắt ảnh để đọc từng dòng (tỉ lệ theo chiều cao dòng). */
-        const val ROW_MARGIN_X = 0.15f
-        const val ROW_MARGIN_Y = 0.12f
     }
 
     private val appContext = context.applicationContext
@@ -150,22 +151,22 @@ class TesseractEngine(context: Context) {
     }
 
     /**
-     * Đọc lại từng dòng theo khung cho trước ([rows], toạ độ trên [bitmap] – thường là khung dòng
-     * của ML Kit, vốn tìm đúng vị trí dòng dù đọc sai chữ). Mỗi dòng được cắt riêng, chuẩn hoá theo
-     * màu chữ ([LineOcr]) rồi nhận dạng ở chế độ một dòng: tránh được lỗi dàn trang của Tesseract,
-     * chữ có viền/nền màu và biểu tượng giao diện đè lên cuối dòng.
-     * Kết quả cùng thứ tự với [rows]; null = không đọc được. [TessLine.block] là chỉ số dòng.
+     * Đọc từng dòng theo vùng cắt cho trước ([crops], toạ độ trên [bitmap] – thường là khung dòng của
+     * ML Kit đã nới rộng: ML Kit tìm đúng vị trí dòng dù đọc sai chữ). Mỗi vùng được chuẩn hoá theo màu
+     * chữ ([LineOcr]) rồi nhận dạng ở chế độ một dòng: tránh được lỗi dàn trang của Tesseract, chữ có
+     * viền/nền màu và biểu tượng giao diện đè lên cuối dòng.
+     * Kết quả cùng thứ tự với [crops]; null = không đọc được.
      */
     suspend fun recognizeRows(
-        bitmap: Bitmap, lang: String, rows: List<Rect>, onDownload: (String) -> Unit
-    ): List<TessLine?> {
-        if (rows.isEmpty() || !ensureData(lang, onDownload)) return List(rows.size) { null }
+        bitmap: Bitmap, lang: String, crops: List<Rect>, onDownload: (String) -> Unit
+    ): List<TessRow?> {
+        if (crops.isEmpty() || !ensureData(lang, onDownload)) return List(crops.size) { null }
         return mutex.withLock {
             withContext(Dispatchers.Default) {
-                val tess = obtain(lang) ?: return@withContext List(rows.size) { null }
-                rows.mapIndexed { i, r ->
+                val tess = obtain(lang) ?: return@withContext List(crops.size) { null }
+                crops.map { r ->
                     try {
-                        readRow(tess, bitmap, r, i)
+                        readRow(tess, bitmap, r)
                     } catch (e: Exception) {
                         Log.e(TAG, "tesseract row failed", e)
                         null
@@ -175,22 +176,16 @@ class TesseractEngine(context: Context) {
         }
     }
 
-    private fun readRow(tess: TessBaseAPI, bitmap: Bitmap, row: Rect, index: Int): TessLine? {
-        val h = row.height()
-        // Nới vùng cắt một chút: khung dòng của ML Kit đôi khi cắt sát nét chữ
-        val dx = (ROW_MARGIN_X * h).toInt()
-        val dy = maxOf(2, (ROW_MARGIN_Y * h).toInt())
-        val left = maxOf(0, row.left - dx)
-        val top = maxOf(0, row.top - dy)
-        val right = minOf(bitmap.width, row.right + dx)
-        val bottom = minOf(bitmap.height, row.bottom + dy)
-        val w = right - left
-        val ch = bottom - top
-        if (w < 8 || ch < 8) return null
-        val px = IntArray(w * ch)
-        bitmap.getPixels(px, 0, w, left, top, w, ch)
-        val res = LineOcr.read(px, w, ch) { argb, aw, ah -> readLineImage(tess, argb, aw, ah) } ?: return null
-        return TessLine(TextLine(res.text, left + res.left, row.top, left + res.right, row.bottom), res.conf, index)
+    private fun readRow(tess: TessBaseAPI, bitmap: Bitmap, crop: Rect): TessRow? {
+        val left = maxOf(0, crop.left)
+        val top = maxOf(0, crop.top)
+        val w = minOf(bitmap.width, crop.right) - left
+        val h = minOf(bitmap.height, crop.bottom) - top
+        if (w < 8 || h < 8) return null
+        val px = IntArray(w * h)
+        bitmap.getPixels(px, 0, w, left, top, w, h)
+        val res = LineOcr.read(px, w, h) { argb, aw, ah -> readLineImage(tess, argb, aw, ah) } ?: return null
+        return TessRow(res.text, res.conf, left + res.left, top + res.top, left + res.right, top + res.bottom)
     }
 
     /** Nhận dạng ảnh của một dòng (đã chuẩn hoá), trả về các từ kèm độ tin cậy và vị trí ngang. */
@@ -209,8 +204,10 @@ class TesseractEngine(context: Context) {
                     if (text.isNullOrEmpty()) continue
                     val conf = iter.confidence(TessBaseAPI.PageIteratorLevel.RIL_WORD)
                     val b = iter.getBoundingBox(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                    // [left, top, right, bottom]; phòng trường hợp trả về [x, y, w, h]
                     val wordRight = if (b[2] > b[0]) b[2] else b[0] + b[2]
-                    out.add(OcrWord(text, conf, b[0], wordRight))
+                    val wordBottom = if (b[3] > b[1]) b[3] else b[1] + b[3]
+                    out.add(OcrWord(text, conf, b[0], wordRight, b[1], wordBottom))
                 } while (iter.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
             } finally {
                 iter.delete()

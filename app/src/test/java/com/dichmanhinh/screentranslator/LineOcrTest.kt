@@ -66,6 +66,25 @@ class LineOcrTest {
         assertEquals("đốm xám rời phải bị xoá", 255, gray(g, w, 41, 9))
     }
 
+    /** Khung chữ chính: bỏ mẩu phiên âm lọt vào mép trên và gạch chân phía dưới. */
+    @Test
+    fun inkBoxKeepsTheMainBandOnly() {
+        val w = 100; val h = 60
+        val g = ByteArray(w * h) { -1 }
+        fun fill(l: Int, t: Int, r: Int, b: Int) { for (y in t until b) for (x in l until r) g[y * w + x] = 0 }
+        fill(30, 0, 60, 4)      // mẩu pinyin ở mép trên
+        fill(20, 12, 80, 50)    // chữ Hán
+        fill(5, 56, 95, 58)     // gạch chân
+        assertEquals(listOf(20, 12, 80, 50), LineImage.inkBox(g, w, h, 30)!!.toList())
+        // Chữ nét rời ("二"): dải mực chính còn thấp thì gộp dải kề gần nhất
+        val g2 = ByteArray(w * h) { -1 }
+        fun fill2(l: Int, t: Int, r: Int, b: Int) { for (y in t until b) for (x in l until r) g2[y * w + x] = 0 }
+        fill2(30, 15, 70, 20)
+        fill2(20, 40, 80, 46)
+        assertEquals(listOf(20, 15, 80, 46), LineImage.inkBox(g2, w, h, 25)!!.toList())
+        assertNull(LineImage.inkBox(ByteArray(w * h) { -1 }, w, h, 10))
+    }
+
     /** Chữ sáng trên nền tối được đảo thành chữ đen trên nền trắng. */
     @Test
     fun lightTextOnDarkBackgroundIsInverted() {

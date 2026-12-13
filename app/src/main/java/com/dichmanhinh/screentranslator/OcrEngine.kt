@@ -138,23 +138,30 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
             var pageNeeded = true
             if (useTessLang in ROW_LANGS) {
                 val cand = lines.withIndex().filter { isRowCandidate(it.value, region) }.take(MAX_ROWS)
+                val all = lines
                 val read = tess.recognizeRows(
-                    bitmap, useTessLang, cand.map { Rect(it.value.left, it.value.top, it.value.right, it.value.bottom) },
-                    onDownload
+                    bitmap, useTessLang, cand.map { rowCrop(it.value, all, bitmap.width, bitmap.height) }, onDownload
                 )
                 val out = lines.toMutableList()
                 var unread = 0
                 for ((k, c) in cand.withIndex()) {
+                    val m = c.value
                     val t = read[k]
-                    val ok = t != null && acceptRow(c.value, t, useTessLang)
+                    val ok = t != null && acceptRow(m, t, useTessLang)
                     if (ok) {
-                        out[c.index] = t!!.line
+                        // Chữ và khung chữ của Tesseract (sát nét chữ hơn khung ML Kit – khung ML Kit có
+                        // dòng cao bất thường làm hỏng việc ghép đoạn); khung lạ thì giữ vị trí dọc ML Kit
+                        val tight = (t!!.bottom - t.top).toFloat() / m.height in 0.4f..1.2f
+                        out[c.index] = TextLine(
+                            t.text, t.left, if (tight) t.top else m.top,
+                            max(t.right, t.left + 1), if (tight) t.bottom else m.bottom
+                        )
                         rowsRead++
-                    } else if (OcrQuality.isMisreadLine(c.value.text)) unread++
+                    } else if (OcrQuality.isMisreadLine(m.text)) unread++
                     android.util.Log.d(
                         "ScreenTranslator",
                         "row[$k] ${if (ok) "OK" else "--"} conf=${t?.confidence?.toInt()} " +
-                            "ml='${c.value.text.take(40)}' tess='${t?.line?.text?.take(60)}'"
+                            "ml='${m.text.take(40)}' tess='${t?.text?.take(60)}'"
                     )
                 }
                 lines = out
@@ -391,13 +398,33 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
     }
 
     /**
+     * Vùng cắt để đọc lại dòng [l]. Khung dòng của ML Kit hay cắt sát, có khi mất cả chữ cái đầu dòng
+     * ("Николай" -> "4иколай") nên nới ngang ~0,8 chiều cao dòng – nhưng không lấn sang dòng chữ khác
+     * nằm cùng hàng (ô bên cạnh của bảng, nhãn nút). Chiều dọc chỉ nới ít để không dính dòng trên/dưới.
+     */
+    private fun rowCrop(l: TextLine, all: List<TextLine>, w: Int, h: Int): Rect {
+        val mx = (ROW_MARGIN_X * l.height).toInt()
+        val my = max(2, (ROW_MARGIN_Y * l.height).toInt())
+        var left = l.left - mx
+        var right = l.right + mx
+        for (o in all) {
+            if (o === l) continue
+            val vOverlap = min(l.bottom, o.bottom) - max(l.top, o.top)
+            if (vOverlap < 0.5f * min(l.height, o.height)) continue
+            if (o.right <= l.left) left = max(left, (o.right + l.left) / 2)
+            else if (o.left >= l.right) right = min(right, (o.left + l.right) / 2)
+        }
+        return Rect(max(0, left), max(0, l.top - my), min(w, right), min(h, l.bottom + my))
+    }
+
+    /**
      * Có nhận cách đọc [t] của Tesseract thay cho dòng ML Kit [m] không.
      * Dòng ML Kit là chữ rác (chữ Kirin đọc thành La-tinh): chỉ cần Tesseract đủ tin cậy và đúng bộ chữ.
      * Dòng ML Kit trông như chữ La-tinh bình thường: chỉ thay khi Tesseract rất chắc và cách đọc của
      * nó "giống ngôn ngữ thật" hơn hẳn (tránh đổi "TOP" thành "ТОР").
      */
-    private suspend fun acceptRow(m: TextLine, t: TessLine, tessLang: String): Boolean {
-        val text = t.line.text
+    private suspend fun acceptRow(m: TextLine, t: TessRow, tessLang: String): Boolean {
+        val text = t.text
         val letters = text.count { it.isLetter() }
         if (letters < 2 || !scriptMatches(text, tessLang)) return false
         if (OcrQuality.isMisreadLine(m.text)) return t.confidence >= ROW_MIN_CONF
@@ -424,6 +451,10 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
 
         /** Quá nhiều dòng thì đọc từng dòng chậm hơn đọc cả trang. */
         const val MAX_ROWS = 80
+
+        /** Lề nới quanh khung dòng ML Kit khi cắt ảnh để đọc từng dòng (tỉ lệ theo chiều cao dòng). */
+        const val ROW_MARGIN_X = 0.8f
+        const val ROW_MARGIN_Y = 0.12f
     }
 
     /** Vùng bao quanh các dòng chữ rác, nới rộng để lấy cả tiêu đề/dòng lân cận. */

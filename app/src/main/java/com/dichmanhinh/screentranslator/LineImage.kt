@@ -183,6 +183,52 @@ object LineImage {
         for (i in 0 until n) if (!keep[i]) gray[i] = -1
     }
 
+    /**
+     * Khung bao phần chữ chính của ảnh xám đã chuẩn hoá: dải ngang nhiều mực nhất (gộp thêm dải kề gần
+     * nhất khi dải còn thấp hơn [minHeight] – chữ có nét rời như "二"), rồi phạm vi cột có mực trong dải
+     * đó. Mẩu chữ của dòng trên/dưới lọt vào vùng cắt (phiên âm pinyin phía trên chữ Hán, gạch chân)
+     * nằm ở dải khác nên bị loại. Trả về [left, top, right, bottom] (right/bottom không tính), null
+     * nếu ảnh không có mực.
+     */
+    fun inkBox(gray: ByteArray, w: Int, h: Int, minHeight: Int): IntArray? {
+        val rows = IntArray(h)
+        for (y in 0 until h) {
+            var n = 0
+            for (x in 0 until w) if ((gray[y * w + x].toInt() and 0xFF) < 128) n++
+            rows[y] = n
+        }
+        // Các dải hàng liên tiếp có mực: [top, bottom) và tổng mực
+        val bands = ArrayList<IntArray>()
+        var y = 0
+        while (y < h) {
+            if (rows[y] == 0) { y++; continue }
+            val top = y
+            var ink = 0
+            while (y < h && rows[y] > 0) { ink += rows[y]; y++ }
+            bands.add(intArrayOf(top, y, ink))
+        }
+        if (bands.isEmpty()) return null
+        var lo = bands.indices.maxByOrNull { bands[it][2] } ?: return null
+        var hi = lo
+        while (bands[hi][1] - bands[lo][0] < minHeight && (lo > 0 || hi < bands.size - 1)) {
+            val gapUp = if (lo > 0) bands[lo][0] - bands[lo - 1][1] else Int.MAX_VALUE
+            val gapDown = if (hi < bands.size - 1) bands[hi + 1][0] - bands[hi][1] else Int.MAX_VALUE
+            if (gapUp <= gapDown) lo-- else hi++
+        }
+        val top = bands[lo][0]
+        val bottom = bands[hi][1]
+        var left = w
+        var right = -1
+        for (yy in top until bottom) for (x in 0 until w) {
+            if ((gray[yy * w + x].toInt() and 0xFF) < 128) {
+                if (x < left) left = x
+                if (x > right) right = x
+            }
+        }
+        if (right < left) return null
+        return intArrayOf(left, top, right + 1, bottom)
+    }
+
     /** Ảnh xám theo độ sáng, tự đảo để nền (màu chiếm viền ảnh) là trắng. */
     fun lumaGray(px: IntArray, w: Int, h: Int): ByteArray {
         val out = ByteArray(w * h)
