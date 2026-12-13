@@ -13,6 +13,8 @@ enum LangRouting {
         case translate(sl: String)
         case skipTarget
         case skipRomanized
+        /// Nhãn giao diện là tên riêng/tên tính năng ("Shorts"): giữ nguyên, xem `UiLabels`.
+        case skipLabel
 
         /// Tên ngắn để ghi log/kiểm thử.
         var name: String {
@@ -20,6 +22,7 @@ enum LangRouting {
             case .translate(let sl): return "translate:\(sl)"
             case .skipTarget: return "skip-target"
             case .skipRomanized: return "skip-romanized"
+            case .skipLabel: return "skip-label"
             }
         }
     }
