@@ -1,73 +1,72 @@
-12-13 11:01:11.060  9121  9121 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 11:01:11.062  9121  9121 I AndroidRuntime: Using default boot image
-12-13 11:01:11.062  9121  9121 I AndroidRuntime: Leaving lock profiling enabled
-12-13 11:01:11.133  9121  9121 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 11:01:11.547  9132  9146 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
-12-13 11:01:13.217  9132  9146 I ST-E2E  : ==== START mode=entire-screen sdk=36
-12-13 11:01:13.301  9132  9146 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-13 11:01:15.363  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-13 11:01:17.119  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-13 11:01:19.028  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-13 11:01:19.034  9132  9146 I ST-E2E  : consent dialog: spinner=true title='Share your screen with Dịch Màn Hình?' positive='Next'
-12-13 11:01:20.852  9132  9146 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
-12-13 11:01:21.106  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
-12-13 11:01:21.118  9132  9146 I ST-E2E  : click consent button 'Share screen'
-12-13 11:01:21.381  9132  9283 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 11:01:21.381  9132  9283 I ScreenTranslator: captured content visible=true
-12-13 11:01:21.577  9132  9146 I ST-E2E  : service running=true lastError=null
-12-13 11:01:25.955  9132  9146 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
-12-13 11:01:26.637  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
-12-13 11:01:27.152  9132  9132 I ScreenTranslator: capture singleApp=false newFrame=true frames=31 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:02:13.945  9132  9132 D ScreenTranslator: row[0] OK conf=91 ml='OHA NO3BOHWNA CoNEPHMUE' tess='ОНА ПОЗВОНИЛА СОПЕРНИЦЕ'
-12-13 11:02:13.945  9132  9132 D ScreenTranslator: row[1] OK conf=94 ml='NPAMO NEPEA CBAAbBOM=M' tess='ПРЯМО ПЕРЕД СВАДЬБОЙ — И'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[2] OK conf=96 ml='KV3Hb M3MEHMINACb HA 57 NET' tess='ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[3] OK conf=96 ml='HuKonañ ry6eHKO rOTOBnncA KeHMTbCA Ha' tess='Николай Губенко готовился жениться на'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[4] OK conf=93 ml='aKTpuce MapuaHHe BepTMHCKOủ. 3a9BNeHMe' tess='актрисе Марианне Вертинской. Заявление'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[5] OK conf=95 ml='noganM, CBMAeTeneM AonkeH 6bin cTaTb caM' tess='подали, свидетелем должен был стать сам'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[6] OK conf=96 ml='BnaquMMp BblCOuKMÄ. Ho 3a HecKONbKO AHem' tess='Владимир Высоцкий. Но за несколько дней'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[7] OK conf=96 ml='Ao CBaAb6bl paAanca 3BOHOK. KaHHa' tess='до свадьбы раздался звонок. Жанна'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[8] OK conf=94 ml='BonoTOBa, ApyxVBWaa c y6eHKo euë co' tess='Болотова, дружившая с Губенко ещё со'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[9] OK conf=93 ml='CTYAeH4eCKMX neT, no3BOHMNa conepHMye 72' tess='студенческих лет, позвонила сопернице и'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[10] OK conf=96 ml='npon3Hecna oAHY opasy: kak OH MOKeT' tess='произнесла одну фразу: как он может'
-12-13 11:02:13.946  9132  9132 D ScreenTranslator: row[11] OK conf=96 ml='KeHMTbCA, ecnM y Hac nio6OBb? CBaAb6a' tess='жениться, если у нас любовь? Свадьба'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[12] OK conf=96 ml='copBanacb. Tak HayancA pOMaH, KOTopblM' tess='сорвалась. Так начался роман, который'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[13] OK conf=95 ml='npognMNCA NATbAecAT CeMb NeT. A BeAb nyT' tess='продлился пятьдесят семь лет. А ведь путь'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[14] OK conf=96 ml='y6eHKO HayMHanca B onecCKX KaTakOM6ax,' tess='Губенко начинался в одесских катакомбах,'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[15] OK conf=94 ml='rAe OH noTepAn MaTb. AeTAOMOBey,' tess='где он потерял мать. Детдомовец,'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[16] OK conf=95 ml='MeYraBwnÄ o6 aKTËpcTBe, cran nocneAHMM' tess='мечтавший об актёрстве, стал последним'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[17] OK conf=96 ml='MMHMCTpOM KynbTypbi CCCP.' tess='министром культуры СССР.'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[18] -- conf=47 ml='Lưu' tess='п'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[19] OK conf=94 ml='noCTABbTE NAŽK, ecnu Bbl cyMTaeTe, yTo' tess='ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[20] OK conf=95 ml='HacTOAuyio nio6OBb CTOMT OTCTaMBaTb, AaK' tess='настоящую любовь стоит отстаивать, даже'
-12-13 11:02:13.947  9132  9132 D ScreenTranslator: row[21] OK conf=96 ml='KorAa KaxeTCA, 4TO yKe cnMWKOM NO3AHO.' tess='когда кажется, что уже слишком поздно.'
-12-13 11:02:13.948  9132  9132 I ScreenTranslator: tesseract[rus] rows=22 read=21 unread=0 page=false
-12-13 11:02:13.958  9132  9132 I ScreenTranslator: ocr blocks=4 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0)
-12-13 11:02:16.832  9132  9132 I ScreenTranslator: unit [ru/translate:ru] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕН' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI '
-12-13 11:02:16.832  9132  9132 I ScreenTranslator: unit [ru/translate:ru] 'Николай Губенко готовился жениться на актрисе Марианне Верти' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Maria'
-12-13 11:02:16.832  9132  9132 I ScreenTranslator: unit [vi/skip-target] 'Lưu' -> 'null'
-12-13 11:02:16.832  9132  9132 I ScreenTranslator: unit [ru/translate:ru] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên,'
-12-13 11:02:16.833  9132  9132 I ScreenTranslator: result blocks=3 first='CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 5'
-12-13 11:02:16.838  9132  9132 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:02:18.322  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
-12-13 11:02:18.323  9132  9146 I ST-E2E  : RESULT mode=entire-screen sdk=36 done=true results=1 calls=1 blocks=4 lastError=null
-12-13 11:02:18.323  9132  9146 I ST-E2E  :   block[0] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM'
-12-13 11:02:18.323  9132  9146 I ST-E2E  :   block[1] 'Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô.'
-12-13 11:02:18.323  9132  9146 I ST-E2E  :   block[2] 'Lưu' -> ''
-12-13 11:02:18.323  9132  9146 I ST-E2E  :   block[3] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ như đã quá muộn.'
-12-13 11:02:18.326  9132  9146 I ST-E2E  : sample phrases recognized: 3/3
-12-13 11:02:18.326  9132  9146 I ST-E2E  : vietnamese-looking translations: 3/4
-12-13 11:02:18.339  9132  9146 I ST-E2E  : overlay window: OK via id; desc='CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM
-12-13 11:02:18.339  9132  9146 I ST-E2E  : Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysot'
-12-13 11:02:18.339  9132  9146 I ST-E2E  : PASS mode=entire-screen sdk=36 blocks=4 matched=3
-12-13 11:02:18.339  9132  9146 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0)
-12-13 11:02:18.339  9132  9146 I ST-E2E  :   unit[0] [ru/translate:ru] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM'
-12-13 11:02:18.339  9132  9146 I ST-E2E  :   unit[1] [ru/translate:ru] 'Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô.'
-12-13 11:02:18.341  9132  9146 I ST-E2E  :   unit[2] [vi/skip-target] 'Lưu' -> 'null'
-12-13 11:02:18.341  9132  9146 I ST-E2E  :   unit[3] [ru/translate:ru] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ như đã quá muộn.'
-12-13 11:02:18.345  9132  9146 I ST-E2E  : russian words read=108 stray=[] missing=[]
-12-13 11:02:18.345  9132  9146 I ST-E2E  : PASS videoRussianCyrillic
-12-13 11:02:18.346  9132  9146 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=4 lastError=null
-12-13 11:02:18.655  9132  9146 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
-12-13 11:02:18.914  9132  9146 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-13 11:02:18.918  9132  9283 I ScreenTranslator: projection stopped
-12-13 11:02:19.831  9121  9121 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:47:24.938  7973  7973 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:47:24.943  7973  7973 I AndroidRuntime: Using default boot image
+12-13 11:47:24.943  7973  7973 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:47:25.087  7973  7973 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:47:25.647  7984  7998 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+12-13 11:47:27.326  7984  7998 I ST-E2E  : ==== START mode=entire-screen sdk=36
+12-13 11:47:27.420  7984  7998 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-13 11:47:29.771  7984  7998 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-13 11:47:33.645  7984  7998 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-13 11:47:33.665  7984  7998 I ST-E2E  : consent dialog: spinner=true title='Share your screen with Dịch Màn Hình?' positive='Next'
+12-13 11:47:35.317  7984  7998 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+12-13 11:47:35.646  7984  7998 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+12-13 11:47:35.662  7984  7998 I ST-E2E  : click consent button 'Share screen'
+12-13 11:47:36.053  7984  8137 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:47:36.057  7984  8137 I ScreenTranslator: captured content visible=true
+12-13 11:47:36.248  7984  7998 I ST-E2E  : service running=true lastError=null
+12-13 11:47:39.628  7984  7998 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+12-13 11:47:40.391  7984  7998 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+12-13 11:47:41.045  7984  7984 I ScreenTranslator: capture singleApp=false newFrame=true frames=28 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[0] OK conf=91 ml='OHA NO3BOHWNA CoNEPHMUE' tess='ОНА ПОЗВОНИЛА СОПЕРНИЦЕ'
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[1] OK conf=94 ml='NPAMO NEPEA CBAAbBOM=M' tess='ПРЯМО ПЕРЕД СВАДЬБОЙ — И'
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[2] OK conf=96 ml='KV3Hb M3MEHMINACb HA 57 NET' tess='ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ'
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[3] OK conf=96 ml='HuKonañ ry6eHKO rOTOBnncA KeHMTbCA Ha' tess='Николай Губенко готовился жениться на'
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[4] OK conf=93 ml='aKTpuce MapuaHHe BepTMHCKOủ. 3a9BNeHMe' tess='актрисе Марианне Вертинской. Заявление'
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[5] OK conf=95 ml='noganM, CBMAeTeneM AonkeH 6bin cTaTb caM' tess='подали, свидетелем должен был стать сам'
+12-13 11:48:19.556  7984  7984 D ScreenTranslator: row[6] OK conf=96 ml='BnaquMMp BblCOuKMÄ. Ho 3a HecKONbKO AHem' tess='Владимир Высоцкий. Но за несколько дней'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[7] OK conf=96 ml='Ao CBaAb6bl paAanca 3BOHOK. KaHHa' tess='до свадьбы раздался звонок. Жанна'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[8] OK conf=94 ml='BonoTOBa, ApyxVBWaa c y6eHKo euë co' tess='Болотова, дружившая с Губенко ещё со'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[9] OK conf=93 ml='CTYAeH4eCKMX neT, no3BOHMNa conepHMye 72' tess='студенческих лет, позвонила сопернице и'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[10] OK conf=96 ml='npon3Hecna oAHY opasy: kak OH MOKeT' tess='произнесла одну фразу: как он может'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[11] OK conf=96 ml='KeHMTbCA, ecnM y Hac nio6OBb? CBaAb6a' tess='жениться, если у нас любовь? Свадьба'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[12] OK conf=96 ml='copBanacb. Tak HayancA pOMaH, KOTopblM' tess='сорвалась. Так начался роман, который'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[13] OK conf=95 ml='npognMNCA NATbAecAT CeMb NeT. A BeAb nyT' tess='продлился пятьдесят семь лет. А ведь путь'
+12-13 11:48:19.557  7984  7984 D ScreenTranslator: row[14] OK conf=96 ml='y6eHKO HayMHanca B onecCKX KaTakOM6ax,' tess='Губенко начинался в одесских катакомбах,'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[15] OK conf=94 ml='rAe OH noTepAn MaTb. AeTAOMOBey,' tess='где он потерял мать. Детдомовец,'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[16] OK conf=95 ml='MeYraBwnÄ o6 aKTËpcTBe, cran nocneAHMM' tess='мечтавший об актёрстве, стал последним'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[17] OK conf=96 ml='MMHMCTpOM KynbTypbi CCCP.' tess='министром культуры СССР.'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[18] -- conf=47 ml='Lưu' tess='п'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[19] OK conf=94 ml='noCTABbTE NAŽK, ecnu Bbl cyMTaeTe, yTo' tess='ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[20] OK conf=95 ml='HacTOAuyio nio6OBb CTOMT OTCTaMBaTb, AaK' tess='настоящую любовь стоит отстаивать, даже'
+12-13 11:48:19.558  7984  7984 D ScreenTranslator: row[21] OK conf=96 ml='KorAa KaxeTCA, 4TO yKe cnMWKOM NO3AHO.' tess='когда кажется, что уже слишком поздно.'
+12-13 11:48:19.559  7984  7984 I ScreenTranslator: tesseract[rus] rows=22 read=21 unread=0 page=false
+12-13 11:48:19.568  7984  7984 I ScreenTranslator: ocr blocks=4 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+12-13 11:48:19.685  7984  7984 I ScreenTranslator: unit [ru/translate:ru] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕН' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI '
+12-13 11:48:19.685  7984  7984 I ScreenTranslator: unit [ru/translate:ru] 'Николай Губенко готовился жениться на актрисе Марианне Верти' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Maria'
+12-13 11:48:19.685  7984  7984 I ScreenTranslator: unit [vi/skip-target] 'Lưu' -> 'null'
+12-13 11:48:19.685  7984  7984 I ScreenTranslator: unit [ru/translate:ru] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên,'
+12-13 11:48:19.686  7984  7984 I ScreenTranslator: result blocks=3 first='CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 5'
+12-13 11:48:19.693  7984  7984 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:48:21.091  7984  7998 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+12-13 11:48:21.092  7984  7998 I ST-E2E  : RESULT mode=entire-screen sdk=36 done=true results=1 calls=1 blocks=4 lastError=null
+12-13 11:48:21.092  7984  7998 I ST-E2E  :   block[0] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM'
+12-13 11:48:21.092  7984  7998 I ST-E2E  :   block[1] 'Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô.'
+12-13 11:48:21.093  7984  7998 I ST-E2E  :   block[2] 'Lưu' -> ''
+12-13 11:48:21.093  7984  7998 I ST-E2E  :   block[3] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ như đã quá muộn.'
+12-13 11:48:21.096  7984  7998 I ST-E2E  : sample phrases recognized: 3/3
+12-13 11:48:21.096  7984  7998 I ST-E2E  : vietnamese-looking translations: 3/4
+12-13 11:48:21.617  7984  7998 I ST-E2E  : overlay window: OK via id; desc='CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM
+12-13 11:48:21.617  7984  7998 I ST-E2E  : Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysot'
+12-13 11:48:21.617  7984  7998 I ST-E2E  : PASS mode=entire-screen sdk=36 blocks=4 matched=3
+12-13 11:48:21.617  7984  7998 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+12-13 11:48:21.617  7984  7998 I ST-E2E  :   unit[0] [ru/translate:ru] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM'
+12-13 11:48:21.617  7984  7998 I ST-E2E  :   unit[1] [ru/translate:ru] 'Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô.'
+12-13 11:48:21.617  7984  7998 I ST-E2E  :   unit[2] [vi/skip-target] 'Lưu' -> 'null'
+12-13 11:48:21.617  7984  7998 I ST-E2E  :   unit[3] [ru/translate:ru] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ như đã quá muộn.'
+12-13 11:48:21.620  7984  7998 I ST-E2E  : russian words read=108 stray=[] missing=[]
+12-13 11:48:21.620  7984  7998 I ST-E2E  : PASS videoRussianCyrillic
+12-13 11:48:21.620  7984  7998 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=4 lastError=null
+12-13 11:48:21.954  7984  7998 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+12-13 11:48:21.979  7984  7998 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-13 11:48:21.996  7984  8137 I ScreenTranslator: projection stopped
+12-13 11:48:22.868  7973  7973 I AndroidRuntime: VM exiting with result code 0.

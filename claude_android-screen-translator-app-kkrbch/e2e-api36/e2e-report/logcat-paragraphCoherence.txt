@@ -1,43 +1,43 @@
-12-13 10:59:06.291  8107  8107 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 10:59:06.293  8107  8107 I AndroidRuntime: Using default boot image
-12-13 10:59:06.293  8107  8107 I AndroidRuntime: Leaving lock profiling enabled
-12-13 10:59:06.364  8107  8107 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 10:59:06.807  8118  8131 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
-12-13 10:59:08.439  8118  8131 I ST-E2E  : ==== START mode=entire-screen sdk=36
-12-13 10:59:08.521  8118  8131 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-13 10:59:10.115  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-13 10:59:11.698  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-13 10:59:13.660  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-13 10:59:13.670  8118  8131 I ST-E2E  : consent dialog: spinner=true title='Share your screen with Dịch Màn Hình?' positive='Next'
-12-13 10:59:15.272  8118  8131 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
-12-13 10:59:15.511  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
-12-13 10:59:15.521  8118  8131 I ST-E2E  : click consent button 'Share screen'
-12-13 10:59:15.779  8118  8273 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 10:59:15.779  8118  8273 I ScreenTranslator: captured content visible=true
-12-13 10:59:16.107  8118  8131 I ST-E2E  : service running=true lastError=null
-12-13 10:59:19.381  8118  8131 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
-12-13 10:59:19.643  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
-12-13 10:59:19.970  8118  8118 I ScreenTranslator: capture singleApp=false newFrame=true frames=29 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:00:05.548  8118  8118 I ScreenTranslator: ocr blocks=3 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-12-13 11:00:05.639  8118  8118 I ScreenTranslator: unit [en/translate:en] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
-12-13 11:00:05.639  8118  8118 I ScreenTranslator: unit [fr/translate:fr] 'En mélangeant une drill sombre, des productions puissantes e' -> 'Bằng cách kết hợp những bài hát đen tối, những tác phẩm mạnh'
-12-13 11:00:05.639  8118  8118 I ScreenTranslator: unit [fr/translate:fr] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit ' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát tr'
-12-13 11:00:05.640  8118  8118 I ScreenTranslator: result blocks=3 first='zosterday "Nom đầy đủ: Gazo'
-12-13 11:00:05.645  8118  8118 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:00:07.028  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
-12-13 11:00:07.028  8118  8131 I ST-E2E  : RESULT mode=entire-screen sdk=36 done=true results=1 calls=1 blocks=3 lastError=null
-12-13 11:00:07.028  8118  8131 I ST-E2E  :   block[0] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
-12-13 11:00:07.028  8118  8131 I ST-E2E  :   block[1] 'En mélangeant une drill sombre, des productions puissantes et une manière de rapper immédiatement reconnaissable, Gazo s'est imposé comme I'une des figures majeures de la scène urbaine francophone. Ses morceaux accumulent régulièrement des millions d'écoutes sur les plateformes de streaming, tandis que son univers visuel et son identité musicale continuent d'attirer un public toujours plus large.' -> 'Bằng cách kết hợp những bài hát đen tối, những tác phẩm mạnh mẽ và phong cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị nói tiếng Pháp. Các bài hát của anh thường xuyên tích lũy hàng triệu lượt phát trên các nền tảng phát trực tuyến, trong khi vũ trụ hình ảnh và bản sắc âm nhạc của anh tiếp tục thu hút lượng khán giả ngày càng mở rộng.'
-12-13 11:00:07.028  8118  8131 I ST-E2E  :   block[2] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit son évolution avec de nouveaux projets et plusieurs collaborations remarquées. Ses sorties figurent régulièrement parmi les plus écoutées, alors que sa popularité sur les réseaux sociaux ne cesse de grandir. Grâce à sa Constance et à son influence dans la drill moderne, il reste considéré comme l'un des artistes les plus importants de sa génération.' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát triển với các dự án mới và một số hợp tác đáng chú ý. Các bản phát hành của anh ấy thường xuyên nằm trong số những bản được nghe nhiều nhất, đồng thời mức độ phổ biến của anh ấy trên mạng xã hội vẫn tiếp tục tăng lên. Nhờ sự kiên định và tầm ảnh hưởng của mình trong lĩnh vực diễn tập hiện đại, anh ấy vẫn được coi là một trong những nghệ sĩ quan trọng nhất trong thế hệ của mình.'
-12-13 11:00:07.029  8118  8131 I ST-E2E  : sample phrases recognized: 1/1
-12-13 11:00:07.029  8118  8131 I ST-E2E  : vietnamese-looking translations: 3/3
-12-13 11:00:07.370  8118  8131 I ST-E2E  : overlay window: OK via id; desc='zosterday "Nom đầy đủ: Gazo
-12-13 11:00:07.370  8118  8131 I ST-E2E  : Bằng cách kết hợp những bài hát đen tối, những tác phẩm mạnh mẽ và phong cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cản'
-12-13 11:00:07.370  8118  8131 I ST-E2E  : PASS mode=entire-screen sdk=36 blocks=3 matched=1
-12-13 11:00:07.370  8118  8131 I ST-E2E  : paragraph units=3
-12-13 11:00:07.370  8118  8131 I ST-E2E  : PASS paragraphCoherence
-12-13 11:00:07.370  8118  8131 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=3 lastError=null
-12-13 11:00:07.606  8118  8131 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
-12-13 11:00:07.619  8118  8131 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-13 11:00:07.632  8118  8273 I ScreenTranslator: projection stopped
-12-13 11:00:08.836  8107  8107 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:45:12.602  6887  6887 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:45:12.606  6887  6887 I AndroidRuntime: Using default boot image
+12-13 11:45:12.606  6887  6887 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:45:12.751  6887  6887 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:45:13.290  6898  6912 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+12-13 11:45:14.932  6898  6912 I ST-E2E  : ==== START mode=entire-screen sdk=36
+12-13 11:45:15.053  6898  6912 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-13 11:45:16.780  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-13 11:45:18.673  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-13 11:45:21.098  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-13 11:45:21.116  6898  6912 I ST-E2E  : consent dialog: spinner=true title='Share your screen with Dịch Màn Hình?' positive='Next'
+12-13 11:45:22.921  6898  6912 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+12-13 11:45:23.254  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+12-13 11:45:23.272  6898  6912 I ST-E2E  : click consent button 'Share screen'
+12-13 11:45:23.619  6898  7053 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:45:23.623  6898  7053 I ScreenTranslator: captured content visible=true
+12-13 11:45:23.848  6898  6912 I ST-E2E  : service running=true lastError=null
+12-13 11:45:27.187  6898  6912 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+12-13 11:45:27.524  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+12-13 11:45:27.927  6898  6898 I ScreenTranslator: capture singleApp=false newFrame=true frames=24 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:46:06.603  6898  6898 I ScreenTranslator: ocr blocks=3 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:46:06.667  6898  6898 I ScreenTranslator: unit [en/translate:en] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
+12-13 11:46:06.667  6898  6898 I ScreenTranslator: unit [fr/translate:fr] 'En mélangeant une drill sombre, des productions puissantes e' -> 'Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ '
+12-13 11:46:06.667  6898  6898 I ScreenTranslator: unit [fr/translate:fr] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit ' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát tr'
+12-13 11:46:06.667  6898  6898 I ScreenTranslator: result blocks=3 first='zosterday "Nom đầy đủ: Gazo'
+12-13 11:46:06.675  6898  6898 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:46:08.228  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+12-13 11:46:08.229  6898  6912 I ST-E2E  : RESULT mode=entire-screen sdk=36 done=true results=1 calls=1 blocks=3 lastError=null
+12-13 11:46:08.229  6898  6912 I ST-E2E  :   block[0] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
+12-13 11:46:08.229  6898  6912 I ST-E2E  :   block[1] 'En mélangeant une drill sombre, des productions puissantes et une manière de rapper immédiatement reconnaissable, Gazo s'est imposé comme I'une des figures majeures de la scène urbaine francophone. Ses morceaux accumulent régulièrement des millions d'écoutes sur les plateformes de streaming, tandis que son univers visuel et son identité musicale continuent d'attirer un public toujours plus large.' -> 'Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ và cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị nói tiếng Pháp. Các bài hát của anh thường xuyên tích lũy hàng triệu lượt phát trên các nền tảng phát trực tuyến, trong khi vũ trụ hình ảnh và bản sắc âm nhạc của anh tiếp tục thu hút lượng khán giả ngày càng mở rộng.'
+12-13 11:46:08.229  6898  6912 I ST-E2E  :   block[2] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit son évolution avec de nouveaux projets et plusieurs collaborations remarquées. Ses sorties figurent régulièrement parmi les plus écoutées, alors que sa popularité sur les réseaux sociaux ne cesse de grandir. Grâce à sa Constance et à son influence dans la drill moderne, il reste considéré comme l'un des artistes les plus importants de sa génération.' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát triển với các dự án mới và một số hợp tác đáng chú ý. Các bản phát hành của anh ấy thường xuyên nằm trong số những bản được nghe nhiều nhất, đồng thời mức độ phổ biến của anh ấy trên mạng xã hội vẫn tiếp tục tăng lên. Nhờ sự kiên định và tầm ảnh hưởng của mình trong lĩnh vực diễn tập hiện đại, anh ấy vẫn được coi là một trong những nghệ sĩ quan trọng nhất trong thế hệ của mình.'
+12-13 11:46:08.232  6898  6912 I ST-E2E  : sample phrases recognized: 1/1
+12-13 11:46:08.232  6898  6912 I ST-E2E  : vietnamese-looking translations: 3/3
+12-13 11:46:08.263  6898  6912 I ST-E2E  : overlay window: OK via id; desc='zosterday "Nom đầy đủ: Gazo
+12-13 11:46:08.263  6898  6912 I ST-E2E  : Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ và cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị n'
+12-13 11:46:08.263  6898  6912 I ST-E2E  : PASS mode=entire-screen sdk=36 blocks=3 matched=1
+12-13 11:46:08.263  6898  6912 I ST-E2E  : paragraph units=3
+12-13 11:46:08.263  6898  6912 I ST-E2E  : PASS paragraphCoherence
+12-13 11:46:08.263  6898  6912 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=3 lastError=null
+12-13 11:46:08.571  6898  6912 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+12-13 11:46:08.593  6898  6912 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-13 11:46:08.608  6898  7053 I ScreenTranslator: projection stopped
+12-13 11:46:09.557  6887  6887 I AndroidRuntime: VM exiting with result code 0.
