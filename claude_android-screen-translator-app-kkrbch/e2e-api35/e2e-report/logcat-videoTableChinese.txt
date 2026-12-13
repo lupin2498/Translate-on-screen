@@ -1,162 +1,162 @@
-12-13 06:08:28.296  7016  7016 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 06:08:28.301  7016  7016 I AndroidRuntime: Using default boot image
-12-13 06:08:28.301  7016  7016 I AndroidRuntime: Leaving lock profiling enabled
-12-13 06:08:28.425  7016  7016 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 06:08:28.975  7026  7040 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
-12-13 06:08:30.650  7026  7040 I ST-E2E  : ==== START mode=entire-screen sdk=35
-12-13 06:08:30.764  7026  7040 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-13 06:08:32.930  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-13 06:08:34.793  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-13 06:08:36.702  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-13 06:08:36.716  7026  7040 I ST-E2E  : consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
-12-13 06:08:38.375  7026  7040 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
-12-13 06:08:38.692  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
-12-13 06:08:38.706  7026  7040 I ST-E2E  : click consent button 'Start'
-12-13 06:08:38.963  7026  7185 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 06:08:38.971  7026  7185 I ScreenTranslator: captured content visible=true
-12-13 06:08:39.037  7026  7040 I ST-E2E  : service running=true lastError=null
-12-13 06:08:42.294  7026  7040 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
-12-13 06:08:42.864  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
-12-13 06:08:43.314  7026  7026 I ScreenTranslator: capture singleApp=false newFrame=true frames=24 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 06:09:18.437  7026  7026 I ScreenTranslator: ocr blocks=38 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Từ cơ bàn hay dùng' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Vâng!' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '1。好的' -> '1. Được rồi'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'hao to' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Được thôi !' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '2。好四' -> '2. Bốn điều tốt'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'hảo ba' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không ph' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '不是' -> 'Không'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'pú sư' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Pây bút: Sách Trung Dài' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '4。不對' -> '4. Sai'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'pú tuây' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không đi' -> 'null'
-12-13 06:09:20.630  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '5。沒有' -> '5. Không'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'mấy dẩu' -> 'null'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không có' -> 'null'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Có thể' -> 'null'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '可以' -> 'được rồi'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Cám ơn!' -> 'null'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '謝謝' -> 'cảm ơn bạn'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [zh-Latn/skip-romanized] 'xia xia' -> 'null'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '8。不要' -> '8. Đừng'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [und/translate:auto] 'pú dao' -> 'pú dao'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không cần' -> 'null'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '9。不想' -> '9. Không muốn'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [und/translate:auto] 'pu xėng' -> 'pu xėng'
-12-13 06:09:20.631  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không mua' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '10。真的' -> '10. Thật đấy'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'N Trân tơ' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Thật đấy' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '不用西' -> 'Không cần phải lo lắng'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [und/translate:auto] 'dung' -> 'dung'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không cần' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'xíng' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [zh/translate:zh-CN] '12。不行' -> '12. không'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'pu xíng' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: unit [vi/skip-target] 'Không đữựca' -> 'null'
-12-13 06:09:20.633  7026  7026 I ScreenTranslator: result blocks=12 first='1. Được rồi'
-12-13 06:09:20.641  7026  7026 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 06:09:22.248  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
-12-13 06:09:22.248  7026  7040 I ST-E2E  : RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=38 lastError=null
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[0] 'Từ cơ bàn hay dùng' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[1] 'Vâng!' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[2] '1。好的' -> '1. Được rồi'
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[3] 'hao to' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[4] 'Được thôi !' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[5] '2。好四' -> '2. Bốn điều tốt'
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[6] 'hảo ba' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[7] 'Không ph' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[8] '不是' -> 'Không'
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[9] 'pú sư' -> ''
-12-13 06:09:22.249  7026  7040 I ST-E2E  :   block[10] 'Pây bút: Sách Trung Dài' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[11] '4。不對' -> '4. Sai'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[12] 'pú tuây' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[13] 'Không đi' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[14] '5。沒有' -> '5. Không'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[15] 'mấy dẩu' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[16] 'Không có' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[17] 'Có thể' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[18] '可以' -> 'được rồi'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[19] 'Cám ơn!' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[20] '謝謝' -> 'cảm ơn bạn'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[21] 'xia xia' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[22] '8。不要' -> '8. Đừng'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[23] 'pú dao' -> 'pú dao'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[24] 'Không cần' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[25] '9。不想' -> '9. Không muốn'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[26] 'pu xėng' -> 'pu xėng'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[27] 'Không mua' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[28] '10。真的' -> '10. Thật đấy'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[29] 'N Trân tơ' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[30] 'Thật đấy' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[31] '不用西' -> 'Không cần phải lo lắng'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[32] 'dung' -> 'dung'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[33] 'Không cần' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[34] 'xíng' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[35] '12。不行' -> '12. không'
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[36] 'pu xíng' -> ''
-12-13 06:09:22.250  7026  7040 I ST-E2E  :   block[37] 'Không đữựca' -> ''
-12-13 06:09:22.254  7026  7040 I ST-E2E  : sample phrases recognized: 11/12
-12-13 06:09:22.255  7026  7040 I ST-E2E  : vietnamese-looking translations: 12/38
-12-13 06:09:22.275  7026  7040 I ST-E2E  : overlay window: OK via id; desc='1. Được rồi
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 2. Bốn điều tốt
-12-13 06:09:22.275  7026  7040 I ST-E2E  : Không
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 4. Sai
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 5. Không
-12-13 06:09:22.275  7026  7040 I ST-E2E  : được rồi
-12-13 06:09:22.275  7026  7040 I ST-E2E  : cảm ơn bạn
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 8. Đừng
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 9. Không muốn
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 10. Thật đấy
-12-13 06:09:22.275  7026  7040 I ST-E2E  : Không cần phải lo lắng
-12-13 06:09:22.275  7026  7040 I ST-E2E  : 12. không'
-12-13 06:09:22.275  7026  7040 I ST-E2E  : PASS mode=entire-screen sdk=35 blocks=38 matched=11
-12-13 06:09:22.276  7026  7040 I ST-E2E  : ocr: Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[0] [vi/skip-target] 'Từ cơ bàn hay dùng' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[1] [vi/skip-target] 'Vâng!' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[2] [zh/translate:zh-CN] '1。好的' -> '1. Được rồi'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[3] [vi/skip-target] 'hao to' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[4] [vi/skip-target] 'Được thôi !' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[5] [zh/translate:zh-CN] '2。好四' -> '2. Bốn điều tốt'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[6] [vi/skip-target] 'hảo ba' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[7] [vi/skip-target] 'Không ph' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[8] [zh/translate:zh-CN] '不是' -> 'Không'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[9] [vi/skip-target] 'pú sư' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[10] [vi/skip-target] 'Pây bút: Sách Trung Dài' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[11] [zh/translate:zh-CN] '4。不對' -> '4. Sai'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[12] [vi/skip-target] 'pú tuây' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[13] [vi/skip-target] 'Không đi' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[14] [zh/translate:zh-CN] '5。沒有' -> '5. Không'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[15] [vi/skip-target] 'mấy dẩu' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[16] [vi/skip-target] 'Không có' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[17] [vi/skip-target] 'Có thể' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[18] [zh/translate:zh-CN] '可以' -> 'được rồi'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[19] [vi/skip-target] 'Cám ơn!' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[20] [zh/translate:zh-CN] '謝謝' -> 'cảm ơn bạn'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[21] [zh-Latn/skip-romanized] 'xia xia' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[22] [zh/translate:zh-CN] '8。不要' -> '8. Đừng'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[23] [und/translate:auto] 'pú dao' -> 'pú dao'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[24] [vi/skip-target] 'Không cần' -> 'null'
-12-13 06:09:22.276  7026  7040 I ST-E2E  :   unit[25] [zh/translate:zh-CN] '9。不想' -> '9. Không muốn'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[26] [und/translate:auto] 'pu xėng' -> 'pu xėng'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[27] [vi/skip-target] 'Không mua' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[28] [zh/translate:zh-CN] '10。真的' -> '10. Thật đấy'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[29] [vi/skip-target] 'N Trân tơ' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[30] [vi/skip-target] 'Thật đấy' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[31] [zh/translate:zh-CN] '不用西' -> 'Không cần phải lo lắng'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[32] [und/translate:auto] 'dung' -> 'dung'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[33] [vi/skip-target] 'Không cần' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[34] [vi/skip-target] 'xíng' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[35] [zh/translate:zh-CN] '12。不行' -> '12. không'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[36] [vi/skip-target] 'pu xíng' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  :   unit[37] [vi/skip-target] 'Không đữựca' -> 'null'
-12-13 06:09:22.277  7026  7040 I ST-E2E  : han units=12 translated=12
-12-13 06:09:22.278  7026  7040 I ST-E2E  : PASS videoTableChinese
-12-13 06:09:22.278  7026  7040 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=38 lastError=null
-12-13 06:09:22.763  7026  7040 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
-12-13 06:09:22.796  7026  7040 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-13 06:09:22.808  7026  7185 I ScreenTranslator: projection stopped
-12-13 06:09:23.551  7016  7016 I AndroidRuntime: VM exiting with result code 0.
+12-13 10:59:51.733  7145  7145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 10:59:51.737  7145  7145 I AndroidRuntime: Using default boot image
+12-13 10:59:51.737  7145  7145 I AndroidRuntime: Leaving lock profiling enabled
+12-13 10:59:51.885  7145  7145 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 10:59:52.376  7155  7169 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+12-13 10:59:54.144  7155  7169 I ST-E2E  : ==== START mode=entire-screen sdk=35
+12-13 10:59:54.250  7155  7169 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-13 10:59:56.396  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-13 10:59:58.405  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-13 11:00:00.377  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-13 11:00:00.390  7155  7169 I ST-E2E  : consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+12-13 11:00:02.402  7155  7169 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+12-13 11:00:02.698  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+12-13 11:00:02.709  7155  7169 I ST-E2E  : click consent button 'Start'
+12-13 11:00:03.009  7155  7317 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:00:03.009  7155  7317 I ScreenTranslator: captured content visible=true
+12-13 11:00:03.306  7155  7169 I ST-E2E  : service running=true lastError=null
+12-13 11:00:06.392  7155  7169 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+12-13 11:00:07.003  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+12-13 11:00:07.430  7155  7155 I ScreenTranslator: capture singleApp=false newFrame=true frames=26 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:00:50.065  7155  7155 I ScreenTranslator: ocr blocks=38 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Từ cơ bàn hay dùng' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Vâng!' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '1。好的' -> '1. Được rồi'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'hao to' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Được thôi !' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '2。好四' -> '2. Bốn điều tốt'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'hảo ba' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không ph' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '不是' -> 'Không'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'pú sư' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Pây bút: Sách Trung Dài' -> 'null'
+12-13 11:00:50.160  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '4。不對' -> '4. Sai'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'pú tuây' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không đi' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '5。沒有' -> '5. Không'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'mấy dẩu' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không có' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Có thể' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '可以' -> 'được rồi'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Cám ơn!' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '謝謝' -> 'cảm ơn bạn'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh-Latn/skip-romanized] 'xia xia' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '8。不要' -> '8. Đừng'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [und/translate:auto] 'pú dao' -> 'pú dao'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không cần' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '9。不想' -> '9. Không muốn'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [und/translate:auto] 'pu xėng' -> 'pu xėng'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không mua' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '10。真的' -> '10. Thật đấy'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'N Trân tơ' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Thật đấy' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '不用西' -> 'Không cần phải lo lắng'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [und/translate:auto] 'dung' -> 'dung'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không cần' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'xíng' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [zh/translate:zh-CN] '12。不行' -> '12. không'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'pu xíng' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: unit [vi/skip-target] 'Không đữựca' -> 'null'
+12-13 11:00:50.161  7155  7155 I ScreenTranslator: result blocks=12 first='1. Được rồi'
+12-13 11:00:50.167  7155  7155 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:00:51.886  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+12-13 11:00:51.886  7155  7169 I ST-E2E  : RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=38 lastError=null
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[0] 'Từ cơ bàn hay dùng' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[1] 'Vâng!' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[2] '1。好的' -> '1. Được rồi'
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[3] 'hao to' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[4] 'Được thôi !' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[5] '2。好四' -> '2. Bốn điều tốt'
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[6] 'hảo ba' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[7] 'Không ph' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[8] '不是' -> 'Không'
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[9] 'pú sư' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[10] 'Pây bút: Sách Trung Dài' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[11] '4。不對' -> '4. Sai'
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[12] 'pú tuây' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[13] 'Không đi' -> ''
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[14] '5。沒有' -> '5. Không'
+12-13 11:00:51.886  7155  7169 I ST-E2E  :   block[15] 'mấy dẩu' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[16] 'Không có' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[17] 'Có thể' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[18] '可以' -> 'được rồi'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[19] 'Cám ơn!' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[20] '謝謝' -> 'cảm ơn bạn'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[21] 'xia xia' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[22] '8。不要' -> '8. Đừng'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[23] 'pú dao' -> 'pú dao'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[24] 'Không cần' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[25] '9。不想' -> '9. Không muốn'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[26] 'pu xėng' -> 'pu xėng'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[27] 'Không mua' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[28] '10。真的' -> '10. Thật đấy'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[29] 'N Trân tơ' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[30] 'Thật đấy' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[31] '不用西' -> 'Không cần phải lo lắng'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[32] 'dung' -> 'dung'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[33] 'Không cần' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[34] 'xíng' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[35] '12。不行' -> '12. không'
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[36] 'pu xíng' -> ''
+12-13 11:00:51.887  7155  7169 I ST-E2E  :   block[37] 'Không đữựca' -> ''
+12-13 11:00:51.888  7155  7169 I ST-E2E  : sample phrases recognized: 11/12
+12-13 11:00:51.889  7155  7169 I ST-E2E  : vietnamese-looking translations: 12/38
+12-13 11:00:52.108  7155  7169 I ST-E2E  : overlay window: OK via id; desc='1. Được rồi
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 2. Bốn điều tốt
+12-13 11:00:52.108  7155  7169 I ST-E2E  : Không
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 4. Sai
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 5. Không
+12-13 11:00:52.108  7155  7169 I ST-E2E  : được rồi
+12-13 11:00:52.108  7155  7169 I ST-E2E  : cảm ơn bạn
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 8. Đừng
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 9. Không muốn
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 10. Thật đấy
+12-13 11:00:52.108  7155  7169 I ST-E2E  : Không cần phải lo lắng
+12-13 11:00:52.108  7155  7169 I ST-E2E  : 12. không'
+12-13 11:00:52.108  7155  7169 I ST-E2E  : PASS mode=entire-screen sdk=35 blocks=38 matched=11
+12-13 11:00:52.108  7155  7169 I ST-E2E  : ocr: Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0)
+12-13 11:00:52.108  7155  7169 I ST-E2E  :   unit[0] [vi/skip-target] 'Từ cơ bàn hay dùng' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[1] [vi/skip-target] 'Vâng!' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[2] [zh/translate:zh-CN] '1。好的' -> '1. Được rồi'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[3] [vi/skip-target] 'hao to' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[4] [vi/skip-target] 'Được thôi !' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[5] [zh/translate:zh-CN] '2。好四' -> '2. Bốn điều tốt'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[6] [vi/skip-target] 'hảo ba' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[7] [vi/skip-target] 'Không ph' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[8] [zh/translate:zh-CN] '不是' -> 'Không'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[9] [vi/skip-target] 'pú sư' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[10] [vi/skip-target] 'Pây bút: Sách Trung Dài' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[11] [zh/translate:zh-CN] '4。不對' -> '4. Sai'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[12] [vi/skip-target] 'pú tuây' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[13] [vi/skip-target] 'Không đi' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[14] [zh/translate:zh-CN] '5。沒有' -> '5. Không'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[15] [vi/skip-target] 'mấy dẩu' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[16] [vi/skip-target] 'Không có' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[17] [vi/skip-target] 'Có thể' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[18] [zh/translate:zh-CN] '可以' -> 'được rồi'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[19] [vi/skip-target] 'Cám ơn!' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[20] [zh/translate:zh-CN] '謝謝' -> 'cảm ơn bạn'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[21] [zh-Latn/skip-romanized] 'xia xia' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[22] [zh/translate:zh-CN] '8。不要' -> '8. Đừng'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[23] [und/translate:auto] 'pú dao' -> 'pú dao'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[24] [vi/skip-target] 'Không cần' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[25] [zh/translate:zh-CN] '9。不想' -> '9. Không muốn'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[26] [und/translate:auto] 'pu xėng' -> 'pu xėng'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[27] [vi/skip-target] 'Không mua' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[28] [zh/translate:zh-CN] '10。真的' -> '10. Thật đấy'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[29] [vi/skip-target] 'N Trân tơ' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[30] [vi/skip-target] 'Thật đấy' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[31] [zh/translate:zh-CN] '不用西' -> 'Không cần phải lo lắng'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[32] [und/translate:auto] 'dung' -> 'dung'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[33] [vi/skip-target] 'Không cần' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[34] [vi/skip-target] 'xíng' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[35] [zh/translate:zh-CN] '12。不行' -> '12. không'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[36] [vi/skip-target] 'pu xíng' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  :   unit[37] [vi/skip-target] 'Không đữựca' -> 'null'
+12-13 11:00:52.109  7155  7169 I ST-E2E  : han units=12 translated=12
+12-13 11:00:52.110  7155  7169 I ST-E2E  : PASS videoTableChinese
+12-13 11:00:52.110  7155  7169 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=38 lastError=null
+12-13 11:00:52.578  7155  7169 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+12-13 11:00:52.599  7155  7169 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-13 11:00:52.610  7155  7317 I ScreenTranslator: projection stopped
+12-13 11:00:53.439  7145  7145 I AndroidRuntime: VM exiting with result code 0.
