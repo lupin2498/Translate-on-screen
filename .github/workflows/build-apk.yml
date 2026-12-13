@@ -5,6 +5,11 @@ on:
     branches: ["**"]
     paths-ignore:
       - "apk/**"
+      - "ipa/**"
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+      - ".test-fix-bug/**"
+      - "**.md"
   workflow_dispatch:
 
 permissions:
