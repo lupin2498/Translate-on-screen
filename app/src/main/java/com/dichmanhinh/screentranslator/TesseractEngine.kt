@@ -41,6 +41,10 @@ class TesseractEngine(context: Context) {
         fun tessLangFor(googleCode: String): String? = TESS[googleCode]
 
         fun googleCodeFor(tessLang: String): String? = TESS.entries.firstOrNull { it.value == tessLang }?.key
+
+        /** Lề nới thêm quanh khung dòng khi cắt ảnh để đọc từng dòng (tỉ lệ theo chiều cao dòng). */
+        const val ROW_MARGIN_X = 0.15f
+        const val ROW_MARGIN_Y = 0.12f
     }
 
     private val appContext = context.applicationContext
@@ -143,6 +147,79 @@ class TesseractEngine(context: Context) {
                 out
             }
         }
+    }
+
+    /**
+     * Đọc lại từng dòng theo khung cho trước ([rows], toạ độ trên [bitmap] – thường là khung dòng
+     * của ML Kit, vốn tìm đúng vị trí dòng dù đọc sai chữ). Mỗi dòng được cắt riêng, chuẩn hoá theo
+     * màu chữ ([LineOcr]) rồi nhận dạng ở chế độ một dòng: tránh được lỗi dàn trang của Tesseract,
+     * chữ có viền/nền màu và biểu tượng giao diện đè lên cuối dòng.
+     * Kết quả cùng thứ tự với [rows]; null = không đọc được. [TessLine.block] là chỉ số dòng.
+     */
+    suspend fun recognizeRows(
+        bitmap: Bitmap, lang: String, rows: List<Rect>, onDownload: (String) -> Unit
+    ): List<TessLine?> {
+        if (rows.isEmpty() || !ensureData(lang, onDownload)) return List(rows.size) { null }
+        return mutex.withLock {
+            withContext(Dispatchers.Default) {
+                val tess = obtain(lang) ?: return@withContext List(rows.size) { null }
+                rows.mapIndexed { i, r ->
+                    try {
+                        readRow(tess, bitmap, r, i)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "tesseract row failed", e)
+                        null
+                    }
+                }
+            }
+        }
+    }
+
+    private fun readRow(tess: TessBaseAPI, bitmap: Bitmap, row: Rect, index: Int): TessLine? {
+        val h = row.height()
+        // Nới vùng cắt một chút: khung dòng của ML Kit đôi khi cắt sát nét chữ
+        val dx = (ROW_MARGIN_X * h).toInt()
+        val dy = maxOf(2, (ROW_MARGIN_Y * h).toInt())
+        val left = maxOf(0, row.left - dx)
+        val top = maxOf(0, row.top - dy)
+        val right = minOf(bitmap.width, row.right + dx)
+        val bottom = minOf(bitmap.height, row.bottom + dy)
+        val w = right - left
+        val ch = bottom - top
+        if (w < 8 || ch < 8) return null
+        val px = IntArray(w * ch)
+        bitmap.getPixels(px, 0, w, left, top, w, ch)
+        val res = LineOcr.read(px, w, ch) { argb, aw, ah -> readLineImage(tess, argb, aw, ah) } ?: return null
+        return TessLine(TextLine(res.text, left + res.left, row.top, left + res.right, row.bottom), res.conf, index)
+    }
+
+    /** Nhận dạng ảnh của một dòng (đã chuẩn hoá), trả về các từ kèm độ tin cậy và vị trí ngang. */
+    private fun readLineImage(tess: TessBaseAPI, argb: IntArray, w: Int, h: Int): List<OcrWord> {
+        val out = ArrayList<OcrWord>()
+        val bmp = Bitmap.createBitmap(argb, w, h, Bitmap.Config.ARGB_8888)
+        try {
+            tess.setPageSegMode(TessBaseAPI.PageSegMode.PSM_SINGLE_LINE)
+            tess.setImage(bmp)
+            tess.getUTF8Text() // chạy nhận dạng
+            val iter = tess.getResultIterator() ?: return out
+            try {
+                iter.begin()
+                do {
+                    val text = iter.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_WORD)?.trim()
+                    if (text.isNullOrEmpty()) continue
+                    val conf = iter.confidence(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                    val b = iter.getBoundingBox(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                    val wordRight = if (b[2] > b[0]) b[2] else b[0] + b[2]
+                    out.add(OcrWord(text, conf, b[0], wordRight))
+                } while (iter.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
+            } finally {
+                iter.delete()
+            }
+        } finally {
+            runCatching { tess.clear() }
+            bmp.recycle()
+        }
+        return out
     }
 
     private fun obtain(lang: String): TessBaseAPI? {

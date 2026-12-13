@@ -84,20 +84,29 @@ object LineOcr {
         // "Từ" không có chữ cái nào mà độ tin cậy thấp: biểu tượng cảm xúc bị đọc thành "(2", "0)"...
         ws = ws.filter { w -> w.text.any { it.isLetter() } || w.conf >= 60f || w.text.all { it in PUNCT } }
         if (ws.size < 2) return ws.filter { letters(it.text) > 0 }
-        val gaps = ws.zipWithNext { a, b -> b.left - a.right }.sorted()
-        val medGap = max(1, gaps[gaps.size / 2])
-        while (ws.size > 1 && isEdgeJunk(ws.last(), ws.last().left - ws[ws.size - 2].right, medGap)) ws = ws.dropLast(1)
-        while (ws.size > 1 && isEdgeJunk(ws.first(), ws[1].left - ws.first().right, medGap)) ws = ws.drop(1)
+        while (ws.size > 1) {
+            val gaps = ws.zipWithNext { a, b -> b.left - a.right }
+            if (!isEdgeJunk(ws.last(), gaps.last(), typicalGap(gaps.dropLast(1)))) break
+            ws = ws.dropLast(1)
+        }
+        while (ws.size > 1) {
+            val gaps = ws.zipWithNext { a, b -> b.left - a.right }
+            if (!isEdgeJunk(ws.first(), gaps.first(), typicalGap(gaps.drop(1)))) break
+            ws = ws.drop(1)
+        }
         // Dấu câu lạc ở đầu dòng (sau khi gọt) không có nghĩa
         while (ws.size > 1 && letters(ws.first().text) == 0 && ws.first().text.none { it in "«\"“„(—–-" }) ws = ws.drop(1)
         return ws
     }
 
-    private fun isEdgeJunk(w: OcrWord, gap: Int, medGap: Int): Boolean {
+    /** Khoảng cách giữa các từ của phần còn lại của dòng (trung vị); null nếu không có gì để so. */
+    private fun typicalGap(gaps: List<Int>): Int? = if (gaps.isEmpty()) null else max(1, gaps.sorted()[gaps.size / 2])
+
+    private fun isEdgeJunk(w: OcrWord, gap: Int, typical: Int?): Boolean {
         val n = letters(w.text)
-        if (n == 0) return w.conf < 60f || gap > 3 * medGap
+        val far = typical != null && gap > 2.5f * typical
+        if (n == 0) return w.conf < 60f || far
         if (n > 2) return false
-        val far = gap > 2.5f * medGap
         if (n == 1 && w.text.length == 1 && w.text[0] in ONE_LETTER_WORDS) return w.conf < 30f || (far && w.conf < 90f)
         // Một-hai ký tự lạc: độ tin cậy thấp, hoặc đứng tách xa phần chữ
         return w.conf < 60f || (far && w.conf < 90f) || (n == 1 && w.text[0].isUpperCase() && w.conf < 90f)
