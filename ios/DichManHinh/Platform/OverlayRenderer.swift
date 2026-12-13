@@ -67,7 +67,11 @@ enum OverlayRenderer {
     static func draw(_ laid: [LaidBlock], blocks: [TranslatedBlock], style: OverlayStyle, pixels: PixelBuffer?, metrics: OverlayMetrics) {
         guard let context = UIGraphicsGetCurrentContext() else { return }
         for (i, item) in laid.enumerated() where i < blocks.count {
-            let sampled = pixels?.dominantColor(in: blocks[i].rect)
+            // Màu nền của vùng chữ gốc; chữ đậm có viền thì nét chữ chiếm phần lớn khung, nên
+            // `regionStyle` xét cả dải hẹp bên ngoài khung
+            let source = blocks[i].rect
+            let lineHeight = source.height / CGFloat(max(1, blocks[i].lines))
+            let sampled = pixels?.regionStyle(of: source, lineHeight: lineHeight)?.background
             let alpha = style.backgroundAlpha
             let background = style.background(sampled: sampled)
             // Bán kính bo góc không được vượt quá nửa cạnh ngắn của khung

@@ -82,6 +82,50 @@ final class OverlayLayoutTests: XCTestCase {
         let b = lay(CGRect(x: 0, y: 0, width: 1000, height: 600), "To")
         XCTAssertEqual(metrics.maxAuto, b.fontSize, accuracy: 0.001)
     }
+
+    func testStackedBlocksMeetInsteadOfOverlapping() {
+        // Thân bài và đoạn kêu gọi của ảnh mẫu tiếng Nga: khung dòng của bộ nhận dạng chồng nhau 12 px
+        let above = CGRect(x: 103, y: 273, width: 921, height: 669)
+        let below = CGRect(x: 100, y: 930, width: 882, height: 153)
+        let size = CGSize(width: 1080, height: 1092)
+        let laid = OverlayLayout.layout(
+            rects: [above, below], texts: ["Đoạn trên", "Đoạn dưới"], lineCounts: [15, 3], bounds: size,
+            style: OverlayStyle(), metrics: OverlayMetrics(imageSize: size), measure: measure)
+        XCTAssertEqual(936, laid[0].rect.maxY, accuracy: 0.01)
+        XCTAssertEqual(936, laid[1].rect.minY, accuracy: 0.01)
+        // Hai mép còn lại vẫn nới ra như thường
+        XCTAssertEqual(273 - 669.0 / 15 * 0.12, laid[0].rect.minY, accuracy: 0.01)
+        XCTAssertEqual(1083 + 153.0 / 3 * 0.12, laid[1].rect.maxY, accuracy: 0.01)
+        // Thứ tự khối trong danh sách không ảnh hưởng
+        let swapped = OverlayLayout.layout(
+            rects: [below, above], texts: ["Đoạn dưới", "Đoạn trên"], lineCounts: [3, 15], bounds: size,
+            style: OverlayStyle(), metrics: OverlayMetrics(imageSize: size), measure: measure)
+        XCTAssertEqual(laid[0].rect, swapped[1].rect)
+        XCTAssertEqual(laid[1].rect, swapped[0].rect)
+    }
+
+    func testSeparateLeavesUnrelatedBlocksAlone() {
+        // Hai khối cạnh nhau (không chung cột)
+        let side = [CGRect(x: 0, y: 0, width: 100, height: 60), CGRect(x: 120, y: 50, width: 100, height: 60)]
+        var frames = side
+        OverlayLayout.separate(&frames, sources: side)
+        XCTAssertEqual(side, frames)
+        // Khối nằm lọt trong khối khác
+        let nested = [CGRect(x: 0, y: 0, width: 300, height: 300), CGRect(x: 50, y: 100, width: 100, height: 50)]
+        frames = nested
+        OverlayLayout.separate(&frames, sources: nested)
+        XCTAssertEqual(nested, frames)
+        // Chồng nhau quá nửa: không phải hai đoạn xếp trên dưới
+        let heavy = [CGRect(x: 0, y: 0, width: 100, height: 100), CGRect(x: 0, y: 40, width: 100, height: 100)]
+        frames = heavy
+        OverlayLayout.separate(&frames, sources: heavy)
+        XCTAssertEqual(heavy, frames)
+        // Cách xa nhau
+        let apart = [CGRect(x: 0, y: 0, width: 100, height: 40), CGRect(x: 0, y: 80, width: 100, height: 40)]
+        frames = apart
+        OverlayLayout.separate(&frames, sources: apart)
+        XCTAssertEqual(apart, frames)
+    }
 }
 
 final class OverlayStyleTests: XCTestCase {

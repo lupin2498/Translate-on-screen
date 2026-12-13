@@ -49,7 +49,9 @@ enum ParagraphBuilder {
         }
     }
 
-    static func build(_ input: [TextLine]) -> [Paragraph] {
+    /// - Parameter canJoin: điều kiện bổ sung để ghép hai dòng liền nhau (ví dụ cùng màu nền, màu
+    ///   chữ); nil = chỉ dùng các quy tắc hình học và dấu câu.
+    static func build(_ input: [TextLine], canJoin: ((TextLine, TextLine) -> Bool)? = nil) -> [Paragraph] {
         let all = input.filter { !$0.text.isBlank && $0.height > 0 && $0.width > 0 }
         // Phiên âm nhỏ phía trên chữ Hán (pinyin/furigana): không dịch
         let kept = all.indices.filter { !isRuby($0, all) }.map { all[$0] }
@@ -73,6 +75,7 @@ enum ParagraphBuilder {
                     || overlap >= 0.6 * min(line.width, p.right - p.left)
                 if !aligned { continue }
                 if isHardBreak(prev, line, lines) { continue }
+                if let canJoin = canJoin, !canJoin(prev, line) { continue }
                 if cell[prevIndex] || (cell[li] && !isContinuation(prev, line)) { continue }
                 if gap < bestGap {
                     best = pi

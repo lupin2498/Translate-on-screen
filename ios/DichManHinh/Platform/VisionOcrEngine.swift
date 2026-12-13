@@ -125,38 +125,39 @@ final class VisionOcrEngine: OcrRecognizing {
             group = Self.detectGroup(base)
         }
 
+        // Điểm ảnh của ảnh: để xoá phiên âm trước lượt CJK và xét màu nền, nét chữ khi ghép dòng
+        var pixels = CGImagePixels.buffer(from: image)
+
         // Lượt chuyên CJK, có xoá phiên âm
         var cjk: [OcrLine]?
         var ruby: [CGRect] = []
         if let g = group {
             let languages = g.languages.filter { supported.isEmpty || supported.contains($0) }
             if !languages.isEmpty {
-                let result = try cjkPasses(image, languages: languages, candidates: base)
+                let result = try cjkPasses(image, pixels: &pixels, languages: languages, candidates: base)
                 cjk = result.lines
                 ruby = result.ruby
                 trace?("lượt \(g.rawValue): \(cjk?.count ?? 0) dòng, \(ruby.count) vùng phiên âm")
             }
         }
 
-        let lines = OcrMerger.merge(base: base, cjk: cjk, ruby: ruby)
-        let paragraphs = ParagraphBuilder.build(lines)
-        let blocks = paragraphs
-            .filter { ParagraphBuilder.isTranslatable($0.text) }
-            .map { OcrBlock(text: $0.text, rect: $0.rect, lines: $0.lines) }
+        let assembly = OcrAssembler.assemble(base: base, cjk: cjk, ruby: ruby, pixels: pixels)
         if let trace = trace {
             for l in base { trace("  chính: \(Self.describe(l))") }
             for l in cjk ?? [] { trace("  cjk: \(Self.describe(l))") }
             for r in ruby { trace("  phiên âm: \(Self.describe(r))") }
-            for l in lines { trace("  dòng: \"\(l.text)\" \(Self.describe(l.rect))") }
+            for l in assembly.lines { trace("  dòng: \"\(l.text)\" \(Self.describe(l.rect))") }
         }
         let sawSomething = !base.isEmpty || !(cjk ?? []).isEmpty
-        return OcrResult(blocks: blocks, unreadable: blocks.isEmpty && sawSomething)
+        return OcrResult(blocks: assembly.blocks, unreadable: assembly.blocks.isEmpty && sawSomething)
     }
 
     /// Chạy lượt chuyên CJK; trước mỗi lượt, xoá các dải phiên âm tìm được quanh những dòng có chữ
     /// Hán của lượt trước (lượt đầu dùng dòng của lượt chính). Dừng khi không còn phiên âm mới.
-    private func cjkPasses(_ image: CGImage, languages: [String], candidates: [OcrLine]) throws -> (lines: [OcrLine], ruby: [CGRect]) {
-        var pixels = CGImagePixels.buffer(from: image)
+    /// - Parameter pixels: điểm ảnh của ảnh; khi trả về, các vùng phiên âm đã được tô màu nền.
+    private func cjkPasses(
+        _ image: CGImage, pixels: inout PixelBuffer?, languages: [String], candidates: [OcrLine]
+    ) throws -> (lines: [OcrLine], ruby: [CGRect]) {
         var current = image
         var ruby: [CGRect] = []
         var lines: [OcrLine] = []

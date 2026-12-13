@@ -138,17 +138,30 @@ enum OcrMerger {
     ///   - cjk: lượt chuyên chữ Hán/Nhật/Hàn (nil nếu không chạy).
     ///   - ruby: các vùng phiên âm đã xoá trước khi chạy lượt CJK; chữ của lượt `base` nằm trong
     ///     các vùng này là phiên âm nên bỏ.
-    static func merge(base: [OcrLine], cjk: [OcrLine]?, ruby: [CGRect] = []) -> [TextLine] {
+    ///   - probe: tra màu nền/màu chữ trên ảnh (nil = chỉ xét hình học).
+    static func merge(base: [OcrLine], cjk: [OcrLine]?, ruby: [CGRect] = [], probe: StyleProbe? = nil) -> [TextLine] {
         var pieces: [TextLine] = []
         var cjkPieces: [TextLine] = []
         if let cjk = cjk {
             for line in cjk { cjkPieces.append(contentsOf: cjkSegments(of: line)) }
         }
+        // Khung từng từ của bộ nhận dạng chỉ là ước lượng (lệch tới nửa chữ): thu về sát nét chữ
+        // thật trên ảnh, để khung đoạn chữ Hán không lấn sang số thứ tự hay ô bên cạnh.
+        var covered = cjkPieces.map { $0.rect }
+        if let probe = probe {
+            for i in cjkPieces.indices {
+                let glyphs = cjkPieces[i].text.filter { !$0.isWhitespace }.count
+                if let tight = probe.inkBounds(cjkPieces[i].rect, glyphs: glyphs) {
+                    cjkPieces[i] = TextLine(cjkPieces[i].text, tight)
+                    covered.append(tight)
+                }
+            }
+        }
         pieces.append(contentsOf: cjkPieces)
         for line in base {
-            pieces.append(contentsOf: remainder(of: line, covered: cjkPieces.map { $0.rect }, ruby: ruby))
+            pieces.append(contentsOf: remainder(of: line, covered: covered, ruby: ruby))
         }
-        return joinRows(pieces)
+        return joinRows(pieces, probe: probe)
     }
 
     /// Các từ của dòng; dòng không có thông tin từng từ thì ước lượng.
@@ -184,9 +197,48 @@ enum OcrMerger {
         return out
     }
 
+    private static let markerEnd: Set<Character> = Set(".。、)）°．:：")
+    private static let markerOpen: Set<Character> = Set("(（")
+    private static let bulletMarks: Set<Character> = Set("•·●○◎◦■□◆◇▪▫▶►★☆※*°-–—")
+
+    /// Số thứ tự / dấu đầu mục đứng trước nội dung: "1。", "12.", "(3)", "④", "a)", "•", "◎°" (số
+    /// thứ tự bị đọc nhầm). Số thuộc về câu thì không tính: "2024", "3.5", "10:30".
+    static func isListMarker(_ token: String) -> Bool {
+        let chars = Array(token)
+        if chars.isEmpty || chars.contains(where: { isCjkLetter($0) || $0.isWhitespace }) { return false }
+        let letters = chars.filter { $0.isAlpha }.count
+        let digits = chars.filter { $0.isDigit }.count
+        if letters == 0 && digits == 0 {
+            // Số trong vòng tròn, trong ngoặc (①, ⑴): một ký tự là đủ
+            if chars.count == 1, isEnclosedNumber(chars[0]) { return true }
+            // Chỉ gồm ký hiệu: phải có dấu đầu mục và không phải ngoặc/nháy mở câu
+            return chars.contains { bulletMarks.contains($0) } && !chars.contains { leadingQuotes.contains($0) }
+        }
+        var body = chars[...]
+        if let f = body.first, markerOpen.contains(f) { body = body.dropFirst() }
+        var closers = 0
+        while let l = body.last, markerEnd.contains(l) {
+            body = body.dropLast()
+            closers += 1
+        }
+        if closers == 0 || body.isEmpty { return false }
+        if body.allSatisfy({ $0.isDigit }) { return body.count <= 3 }
+        guard body.count == 1, let only = body.first else { return false }
+        return only.isAlpha && only.isASCII
+    }
+
+    private static func isEnclosedNumber(_ c: Character) -> Bool {
+        let v = c.code
+        return (0x2460...0x249B).contains(v) || (0x24EA...0x24FF).contains(v) || (0x2776...0x2793).contains(v)
+            || (0x3220...0x3229).contains(v) || (0x3280...0x3289).contains(v)
+    }
+
+    private static let leadingQuotes: Set<Character> = Set("\"'“‘«「『《〈【〔[{")
+
     /// Phần chữ CJK của một dòng thuộc lượt chuyên CJK. Chữ La-tinh kẹp giữa chữ CJK được giữ
     /// ("我用iPhone拍照"); chữ La-tinh ở đầu/cuối chỉ giữ khi chữ CJK chiếm ưu thế ("下载App"), còn
-    /// lại là ô khác của bảng ("真的 Tran to") nên để lượt tự nhận diện lo.
+    /// lại là ô khác của bảng ("真的 Tran to") nên để lượt tự nhận diện lo. Số thứ tự đứng đầu
+    /// ("1。好的") không thuộc về nội dung: để nguyên trên ảnh, không đưa đi dịch.
     static func cjkSegments(of line: OcrLine) -> [TextLine] {
         var out: [TextLine] = []
         for cell in cells(tokensOf(line), lineHeight: line.rect.height) {
@@ -204,6 +256,7 @@ enum OcrMerger {
                 while lo > 0, !cell[lo - 1].text.contains(where: { $0.isAlpha }) { lo -= 1 }
                 while hi + 1 < cell.count, !cell[hi + 1].text.contains(where: { $0.isAlpha }) { hi += 1 }
             }
+            while lo < firstCjk, isListMarker(cell[lo].text) { lo += 1 }
             let part = Array(cell[lo...hi])
             out.append(TextLine(ParagraphBuilder.joinWords(part.map { $0.text }), union(part.map { $0.rect })))
         }
@@ -264,10 +317,12 @@ enum OcrMerger {
         return r
     }
 
-    /// Nối các mảnh nằm cùng hàng và sát nhau (bộ nhận dạng có lúc cắt một dòng thành hai:
-    /// "ПОСТАВЬТЕ ЛАЙК," + "если ВЫ считаете, что"). Không nối chữ CJK với chữ khác, không nối qua
-    /// khoảng trống lớn (ô khác của bảng).
-    static func joinRows(_ pieces: [TextLine]) -> [TextLine] {
+    /// Nối các mảnh nằm cùng hàng và sát nhau (bộ nhận dạng có lúc cắt một dòng thành hai). Không
+    /// nối chữ CJK với chữ khác, không nối qua khoảng trống lớn (ô khác của bảng), không nối hai
+    /// mảnh nằm trên hai nền khác màu. Khoảng trống có hình chen giữa câu (emoji: "ПОСТАВЬТЕ ЛАЙК,
+    /// ❤ если ВЫ считаете, что") thì vẫn nối khi mảnh sau viết tiếp câu của mảnh trước.
+    /// - Parameter probe: tra màu nền, nét chữ trên ảnh (nil = chỉ xét hình học).
+    static func joinRows(_ pieces: [TextLine], probe: StyleProbe? = nil) -> [TextLine] {
         let items = pieces.filter { !$0.text.isBlank && $0.width > 0 && $0.height > 0 }
         let sorted = items.enumerated().sorted { a, b in
             let ya = a.element.rect.midY
@@ -306,7 +361,15 @@ enum OcrMerger {
                 let nextCjk = hasCjkLetter(next.text)
                 let limit: CGFloat = curCjk && nextCjk ? 1.0 : 0.5
                 let similar = min(cur.height, next.height) >= 0.6 * h
-                if curCjk == nextCjk, similar, gap <= limit * h, gap >= -0.5 * h {
+                // Hai mảnh trên hai nền khác màu là hai ô khác nhau
+                let sameBackground = !(probe?.backgroundsDiffer(cur.rect, next.rect) ?? false)
+                let compatible = curCjk == nextCjk && similar && sameBackground
+                var join = compatible && gap <= limit * h && gap >= -0.5 * h
+                if !join, compatible, !curCjk, gap > 0, gap <= 2 * h, let probe = probe,
+                   LineStyleRules.continues(cur.text, next.text), probe.hasInk(between: cur.rect, and: next.rect) {
+                    join = true
+                }
+                if join {
                     cur = TextLine(ParagraphBuilder.joinWords([cur.text, next.text]), cur.rect.union(next.rect))
                 } else {
                     out.append(cur)
