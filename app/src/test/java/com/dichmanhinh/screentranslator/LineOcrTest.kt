@@ -51,6 +51,21 @@ class LineOcrTest {
         assertTrue("nền vàng phải thành giấy", gray(g, w, 158, 3) > 215)
     }
 
+    /** Mảng xám nhạt đứng riêng (bóng đổ của biểu tượng) bị xoá; răng cưa dính vào nét chữ được giữ. */
+    @Test
+    fun faintSpecksAwayFromInkAreRemoved() {
+        val w = 60; val h = 20
+        val g = ByteArray(w * h) { -1 } // toàn giấy trắng
+        fun set(x: Int, y: Int, v: Int) { g[y * w + x] = v.toByte() }
+        for (y in 5 until 15) for (x in 10 until 20) set(x, y, 0)       // nét chữ: mực đậm
+        for (y in 5 until 15) set(20, y, 150)                            // răng cưa sát nét chữ
+        for (y in 8 until 11) for (x in 40 until 43) set(x, y, 150)     // đốm xám đứng riêng
+        LineImage.dropFaintSpecks(g, w, h)
+        assertEquals(0, gray(g, w, 15, 10))
+        assertEquals("răng cưa quanh nét chữ phải còn", 150, gray(g, w, 20, 10))
+        assertEquals("đốm xám rời phải bị xoá", 255, gray(g, w, 41, 9))
+    }
+
     /** Chữ sáng trên nền tối được đảo thành chữ đen trên nền trắng. */
     @Test
     fun lightTextOnDarkBackgroundIsInverted() {

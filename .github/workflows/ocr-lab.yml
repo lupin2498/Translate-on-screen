@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       test_class:
-        description: "Lớp/phương thức kiểm thử (mặc định: toàn bộ OcrLabTest)"
+        description: "Lớp kiểm thử"
         required: false
         default: "com.dichmanhinh.screentranslator.e2e.OcrLabTest"
+      tests:
+        description: "Các phương thức cần chạy, cách nhau bằng dấu cách"
+        required: false
+        default: "dumpMlKit pipeline hanCells"
 
 permissions:
   contents: write
@@ -21,13 +25,14 @@ jobs:
   lab:
     name: OCR lab
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       API: 35
       AVD_TARGET: google_apis
       AVD_ARCH: x86_64
       AVD_PROFILE: pixel_6
       TEST_CLASS: ${{ github.event.inputs.test_class || 'com.dichmanhinh.screentranslator.e2e.OcrLabTest' }}
+      LAB_TESTS: ${{ github.event.inputs.tests || 'dumpMlKit pipeline hanCells' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -66,17 +71,26 @@ jobs:
           adb uninstall $TPKG >/dev/null 2>&1 || true
           adb install -r -t -g app/build/outputs/apk/debug/app-debug.apk || exit 1
           adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || exit 1
-          adb logcat -c || true
           adb shell rm -rf /sdcard/Android/data/$PKG/files/lab || true
-          adb shell am instrument -w -r -e class "$TEST_CLASS" $TPKG/androidx.test.runner.AndroidJUnitRunner | tee "$OUT/instrument.txt"
-          adb logcat -d -v threadtime > "$OUT/logcat-full.txt" 2>&1 || true
-          grep -E " (ST-LAB|ST-E2E|ScreenTranslator|AndroidRuntime|TestRunner) *:" "$OUT/logcat-full.txt" > "$OUT/logcat.txt" || true
-          rm -f "$OUT/logcat-full.txt"
-          adb pull /sdcard/Android/data/$PKG/files/lab "$OUT/lab" || true
+          overall=0
+          # Từng phép thử chạy riêng và kéo kết quả về ngay: hết giờ giữa chừng vẫn còn phần đã xong
+          for t in $LAB_TESTS; do
+            adb logcat -c || true
+            echo "::group::am instrument $t"
+            timeout 1500 adb shell am instrument -w -r -e class "$TEST_CLASS#$t" $TPKG/androidx.test.runner.AndroidJUnitRunner | tee "$OUT/instrument-$t.txt"
+            echo "::endgroup::"
+            adb logcat -d -v threadtime > "$OUT/logcat-full.txt" 2>&1 || true
+            grep -E " (ST-LAB|ST-E2E|ScreenTranslator|AndroidRuntime|TestRunner) *:" "$OUT/logcat-full.txt" > "$OUT/logcat-$t.txt" || true
+            rm -f "$OUT/logcat-full.txt"
+            adb pull /sdcard/Android/data/$PKG/files/lab "$OUT" >/dev/null 2>&1 || true
+            echo "--- [$t] ST-LAB ---"
+            grep -E " (ST-LAB|ScreenTranslator) *:" "$OUT/logcat-$t.txt" | sed -E 's/^.* (ST-LAB|ScreenTranslator) *: //' | tail -n 250
+            if ! grep -q "^OK (" "$OUT/instrument-$t.txt" || grep -qE "FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed" "$OUT/instrument-$t.txt"; then
+              overall=1
+            fi
+          done
           ls -la "$OUT" "$OUT/lab" || true
-          echo "--- ST-LAB ---"
-          grep -E " ST-LAB" "$OUT/logcat.txt" | sed -E 's/^.* ST-LAB *: //' | tail -n 200
-          grep -q "^OK (" "$OUT/instrument.txt" && ! grep -qE "FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed" "$OUT/instrument.txt"
+          exit $overall
           EOF2
           chmod +x .ci/run-lab.sh
 

@@ -63,6 +63,10 @@ public class SampleTextActivity extends Activity {
             setContentView(buildImage(getIntent().getStringExtra("asset")));
             return;
         }
+        if ("navbar".equals(getIntent().getStringExtra("mode"))) {
+            setContentView(buildNavBar());
+            return;
+        }
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -127,6 +131,45 @@ public class SampleTextActivity extends Activity {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         swatch = new View(this);
         swatch.setBackgroundColor(Color.BLACK);
+        root.addView(swatch, new LinearLayout.LayoutParams(dp(6), dp(6)));
+        return root;
+    }
+
+    /** Keep in sync with ScreenTranslateE2ETest.uiLabelsKept. */
+    public static final String NAV_SENTENCE = "This video explains how to cook rice at home";
+    public static final String[] NAV_LABELS = {"Trang ch\u1ee7", "Shorts", "K\u00eanh \u0111\u0103ng k\u00fd", "B\u1ea1n"};
+
+    /**
+     * Ứng dụng video đã Việt hoá (ảnh người dùng gửi): nội dung tiếng Anh, thanh điều hướng dưới đáy
+     * "Trang chủ | Shorts | Kênh đăng ký | Bạn". "Shorts" là tên mục, không được dịch thành "quần short".
+     */
+    private View buildNavBar() {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF0F0F0F);
+        root.setPadding(dp(72), dp(96), dp(12), dp(40));
+        TextView tv = new TextView(this);
+        tv.setText(NAV_SENTENCE);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        root.addView(tv, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(new View(this), new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        for (String label : NAV_LABELS) {
+            TextView b = new TextView(this);
+            b.setText(label);
+            b.setTextColor(Color.WHITE);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            b.setGravity(Gravity.CENTER);
+            bar.addView(b, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        root.addView(bar, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        swatch = new View(this);
+        swatch.setBackgroundColor(0xFF0F0F0F);
         root.addView(swatch, new LinearLayout.LayoutParams(dp(6), dp(6)));
         return root;
     }

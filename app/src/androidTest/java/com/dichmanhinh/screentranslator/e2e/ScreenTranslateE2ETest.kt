@@ -73,6 +73,7 @@ class ScreenTranslateE2ETest {
         private const val MAIN = "$PKG/.MainActivity"
         private const val SYSUI = "com.android.systemui"
         private const val SHOT_DIR = "/data/local/tmp/st-e2e"
+        private const val RESULT_TIMEOUT_MS = 150_000L
 
         /** Must match SampleTextActivity.LINES. */
         private val SAMPLE_LINES = listOf(
@@ -82,6 +83,18 @@ class ScreenTranslateE2ETest {
             "Please open the door",
             "Thank you very much",
         )
+
+        /** Toàn bộ chữ tiếng Nga trong ảnh video_text_ru.jpg (tiêu đề + nội dung). */
+        private const val RU_TEXT =
+            "ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ " +
+                "Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, " +
+                "свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы " +
+                "раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила " +
+                "сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба " +
+                "сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко " +
+                "начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, " +
+                "стал последним министром культуры СССР. ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую " +
+                "любовь стоит отстаивать, даже когда кажется, что уже слишком поздно."
 
         private val VI_DIACRITICS = Regex(
             "[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]",
@@ -307,7 +320,53 @@ class ScreenTranslateE2ETest {
         val all = DebugInfo.lastTranslations.joinToString(" ").lowercase()
         assertTrue("translation should mention Gubenko/Vysotsky: $all",
             all.contains("gubenko") || all.contains("vysotsky") || all.contains("vysotskiy"))
+
+        // Các hạn chế cũ đã sửa: tiêu đề chữ trắng viền đen trên nền đỏ đọc đủ 3 dòng thành một đoạn;
+        // không còn ký tự rác do biểu tượng đè lên chữ ("Свадьб 5", "путь:") hay mẩu dòng bị cắt vụn.
+        val title = ru.firstOrNull { it.original.contains("ПОЗВОНИЛА") }
+        assertTrue(
+            "title must be read as one unit with all 3 lines: $title",
+            title != null && title.original.contains("ПЕРЕД СВАДЬБОЙ") && title.original.contains("57 ЛЕТ")
+        )
+        val ruText = ru.joinToString(" ") { it.original }
+        for (phrase in listOf("любовь? Свадьба сорвалась", "А ведь путь Губенко", "министром культуры СССР", "слишком поздно")) {
+            assertTrue("'$phrase' not read correctly: $ruText", ruText.contains(phrase))
+        }
+        val splitter = Regex("[^\\p{L}\\p{N}]+")
+        val truth = RU_TEXT.lowercase().split(splitter).filter { it.isNotEmpty() }.toSet()
+        val read = ruText.lowercase().split(splitter).filter { it.isNotEmpty() }
+        val stray = read.filter { it !in truth }
+        val missing = truth.filter { it.length >= 3 && it !in read }
+        report("russian words read=${read.size} stray=$stray missing=$missing")
+        assertTrue("junk words (icons over the text, clipped lines): $stray", stray.size <= 1)
+        assertTrue("words not read: $missing", missing.size <= 2)
         report("PASS videoRussianCyrillic")
+    }
+
+    /**
+     * Thanh điều hướng của ứng dụng đã Việt hoá ("Trang chủ | Shorts | Kênh đăng ký | Bạn"): "Shorts"
+     * là tên riêng của mục nên phải giữ nguyên. Lỗi cũ: bị dịch theo nghĩa đen thành "quần short".
+     */
+    @Test
+    fun uiLabelsKept() {
+        Prefs.save(ctx, "auto", "vi")
+        startSession(Mode.ENTIRE_SCREEN, sampleArgs = "--es mode navbar", kind = "navbar")
+        tapAndVerify(Mode.ENTIRE_SCREEN, expected = listOf("how to cook rice"), minMatched = 1)
+        reportUnits()
+        val units = DebugInfo.lastUnits
+        val shorts = units.filter { it.original.trim().equals("Shorts", ignoreCase = true) }
+        assertTrue("'Shorts' label was not read as its own unit: $units", shorts.isNotEmpty())
+        assertTrue(
+            "'Shorts' must be kept as is, not translated: $shorts",
+            shorts.all { it.action == "skip-label" && it.translated == null }
+        )
+        val all = DebugInfo.lastTranslations.joinToString(" ").lowercase()
+        assertFalse("'Shorts' was translated literally: $all", all.contains("quần"))
+        assertTrue(
+            "the English sentence must still be translated: $units",
+            units.any { it.original.contains("cook rice") && it.action.startsWith("translate") && !it.translated.isNullOrBlank() }
+        )
+        report("PASS uiLabelsKept")
     }
 
     // ------------------------------------------------------------------ AI trên máy
@@ -553,7 +612,8 @@ class ScreenTranslateE2ETest {
         }
 
         // G. Wait for result (or a reported failure).
-        val done = waitUntil(90_000) {
+        // Emulator trên CI chậm hơn điện thoại thật nhiều lần (Tesseract, 5 bộ nhận dạng ML Kit)
+        val done = waitUntil(RESULT_TIMEOUT_MS) {
             DebugInfo.resultCount > resultsBefore ||
                 (DebugInfo.translateCalls > callsBefore && DebugInfo.lastError != null)
         }
@@ -570,7 +630,7 @@ class ScreenTranslateE2ETest {
         }
 
         assertTrue(
-            "No translation result within 90s (mode=${m.label}). lastError=${DebugInfo.lastError} " +
+            "No translation result within ${RESULT_TIMEOUT_MS / 1000}s (mode=${m.label}). lastError=${DebugInfo.lastError} " +
                 "calls=${DebugInfo.translateCalls - callsBefore}",
             DebugInfo.resultCount > resultsBefore
         )
@@ -716,6 +776,7 @@ class ScreenTranslateE2ETest {
         val sel = when (sampleKind) {
             "paragraph" -> By.pkg(TEST_PKG).textContains("Gazo")
             "image" -> By.pkg(TEST_PKG).desc("sample-image")
+            "navbar" -> By.pkg(TEST_PKG).text("Shorts")
             else -> By.pkg(TEST_PKG).text(SAMPLE_LINES[1])
         }
         return device.wait(Until.hasObject(sel), timeoutMs) == true

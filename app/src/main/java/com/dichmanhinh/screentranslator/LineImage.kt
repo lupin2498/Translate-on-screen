@@ -118,6 +118,7 @@ object LineImage {
             out[i] = (255f * ((v - inkBelow) / (paperAbove - inkBelow)).coerceIn(0f, 1f)).toInt().toByte()
         }
         clearEdgeBars(out, w, h)
+        dropFaintSpecks(out, w, h)
         return out
     }
 
@@ -146,6 +147,40 @@ object LineImage {
         while (y < maxRows && rowInk(y) >= 0.95f * w) { for (i in 0 until w) gray[y * w + i] = -1; y++ }
         y = h - 1
         while (y >= h - maxRows && rowInk(y) >= 0.95f * w) { for (i in 0 until w) gray[y * w + i] = -1; y-- }
+    }
+
+    /** Mực đậm (lõi nét chữ) của ảnh xám đã chuẩn hoá. */
+    private const val SOLID_INK = 64
+
+    /**
+     * Xoá các mảng xám nhạt không dính vào lõi mực đậm nào: bóng đổ, viền mờ của biểu tượng hay con số
+     * khác màu đè lên dòng chữ (số bình luận "5" màu trắng có bóng đen ngay sau chữ "путь" bị đọc
+     * thành "путь:"). Nét chữ thật luôn có lõi đậm nên phần răng cưa quanh nó được giữ nguyên.
+     */
+    fun dropFaintSpecks(gray: ByteArray, w: Int, h: Int) {
+        val n = w * h
+        val keep = BooleanArray(n)
+        val stack = IntArray(n)
+        var sp = 0
+        for (i in 0 until n) {
+            if ((gray[i].toInt() and 0xFF) <= SOLID_INK) { keep[i] = true; stack[sp++] = i }
+        }
+        while (sp > 0) {
+            val i = stack[--sp]
+            val x = i % w
+            val y = i / w
+            for (dy in -1..1) {
+                val ny = y + dy
+                if (ny < 0 || ny >= h) continue
+                for (dx in -1..1) {
+                    val nx = x + dx
+                    if (nx < 0 || nx >= w) continue
+                    val j = ny * w + nx
+                    if (!keep[j] && (gray[j].toInt() and 0xFF) < 255) { keep[j] = true; stack[sp++] = j }
+                }
+            }
+        }
+        for (i in 0 until n) if (!keep[i]) gray[i] = -1
     }
 
     /** Ảnh xám theo độ sáng, tự đảo để nền (màu chiếm viền ảnh) là trắng. */

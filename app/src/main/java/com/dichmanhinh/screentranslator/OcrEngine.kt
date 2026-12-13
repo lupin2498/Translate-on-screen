@@ -130,17 +130,54 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         val suspicious = misread.sumOf { OcrQuality.misreadTokenCount(it.text) } >= 3
         val useTessLang = tessLang ?: if (auto && suspicious) "rus" else null
         var tessAccepted: List<TessLine> = emptyList()
+        var rowsRead = 0
         if (useTessLang != null) {
             val region = if (tessLang != null) null else regionAround(misread, bitmap.width, bitmap.height)
-            val tLines = tess.recognize(bitmap, useTessLang, region, onDownload)
-                .filter { it.confidence >= 50f && scriptMatches(it.line.text, useTessLang) }
-            val (kept, accepted) = arbitrate(lines, tLines)
-            android.util.Log.i(
-                "ScreenTranslator",
-                "tesseract[$useTessLang] lines=${tLines.size} accepted=${accepted.size} ml=${lines.size}->${kept.size}"
-            )
-            lines = kept
-            tessAccepted = accepted
+            // 1) Đọc lại TỪNG DÒNG theo khung dòng của ML Kit: ML Kit tìm đúng vị trí dòng dù đọc sai
+            //    chữ, còn Tesseract đọc đúng chữ nhưng dàn trang kém (cắt vụn dòng, dính biểu tượng).
+            var pageNeeded = true
+            if (useTessLang in ROW_LANGS) {
+                val cand = lines.withIndex().filter { isRowCandidate(it.value, region) }.take(MAX_ROWS)
+                val read = tess.recognizeRows(
+                    bitmap, useTessLang, cand.map { Rect(it.value.left, it.value.top, it.value.right, it.value.bottom) },
+                    onDownload
+                )
+                val out = lines.toMutableList()
+                var unread = 0
+                for ((k, c) in cand.withIndex()) {
+                    val t = read[k]
+                    val ok = t != null && acceptRow(c.value, t, useTessLang)
+                    if (ok) {
+                        out[c.index] = t!!.line
+                        rowsRead++
+                    } else if (OcrQuality.isMisreadLine(c.value.text)) unread++
+                    android.util.Log.d(
+                        "ScreenTranslator",
+                        "row[$k] ${if (ok) "OK" else "--"} conf=${t?.confidence?.toInt()} " +
+                            "ml='${c.value.text.take(40)}' tess='${t?.line?.text?.take(60)}'"
+                    )
+                }
+                lines = out
+                // Phần lớn dòng rác đã đọc lại được thì không cần đọc cả trang nữa (chậm, hay vụn dòng)
+                pageNeeded = rowsRead == 0 || unread * 4 > rowsRead + unread
+                android.util.Log.i(
+                    "ScreenTranslator",
+                    "tesseract[$useTessLang] rows=${cand.size} read=$rowsRead unread=$unread page=$pageNeeded"
+                )
+            }
+            // 2) Đọc cả vùng (Tesseract tự dàn trang): bộ chữ không đọc theo dòng được, hoặc còn nhiều
+            //    dòng chưa đọc lại được ở bước 1.
+            if (pageNeeded) {
+                val tLines = tess.recognize(bitmap, useTessLang, region, onDownload)
+                    .filter { it.confidence >= 50f && scriptMatches(it.line.text, useTessLang) }
+                val (kept, accepted) = arbitrate(lines, tLines)
+                android.util.Log.i(
+                    "ScreenTranslator",
+                    "tesseract[$useTessLang] lines=${tLines.size} accepted=${accepted.size} ml=${lines.size}->${kept.size}"
+                )
+                lines = kept
+                tessAccepted = accepted
+            }
         }
         // Không bao giờ dịch chữ rác còn sót lại (một từ lạ đơn lẻ như tên hàm thì giữ)
         fun isGarbage(l: TextLine) = OcrQuality.isMisreadLine(l.text) &&
@@ -152,7 +189,7 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
             primary = (primary ?: Script.LATIN).name,
             misreadLines = misread.size,
             tesseractLang = useTessLang,
-            tesseractLines = tessAccepted.size,
+            tesseractLines = rowsRead + tessAccepted.size,
             droppedGarbage = garbage,
         )
         return (ParagraphBuilder.build(lines) + tessParagraphs(tessAccepted))
@@ -346,11 +383,48 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
         return result to accepted
     }
 
+    /** Dòng ML Kit đáng đọc lại bằng Tesseract: có chữ cái, không phải chữ Hán/kana/hangul/Devanagari. */
+    private fun isRowCandidate(l: TextLine, region: Rect?): Boolean {
+        if (l.height < 8 || l.width < 8 || l.text.count { it.isLetter() } < 2) return false
+        if (l.text.any { ParagraphBuilder.isCjk(it) || it.code in 0x0900..0x097F }) return false
+        return region == null || region.contains((l.left + l.right) / 2, (l.top + l.bottom) / 2)
+    }
+
+    /**
+     * Có nhận cách đọc [t] của Tesseract thay cho dòng ML Kit [m] không.
+     * Dòng ML Kit là chữ rác (chữ Kirin đọc thành La-tinh): chỉ cần Tesseract đủ tin cậy và đúng bộ chữ.
+     * Dòng ML Kit trông như chữ La-tinh bình thường: chỉ thay khi Tesseract rất chắc và cách đọc của
+     * nó "giống ngôn ngữ thật" hơn hẳn (tránh đổi "TOP" thành "ТОР").
+     */
+    private suspend fun acceptRow(m: TextLine, t: TessLine, tessLang: String): Boolean {
+        val text = t.line.text
+        val letters = text.count { it.isLetter() }
+        if (letters < 2 || !scriptMatches(text, tessLang)) return false
+        if (OcrQuality.isMisreadLine(m.text)) return t.confidence >= ROW_MIN_CONF
+        if (letters < 4 || t.confidence < 75f) return false
+        val tScore = detector.score(text)
+        return tScore >= 0.8f && tScore > detector.score(m.text) + 0.3f
+    }
+
     private fun scriptMatches(text: String, tessLang: String): Boolean =
         if (tessLang in CYRILLIC) OcrQuality.cyrillicRatio(text) >= 0.6f
         else OcrQuality.nonLatinRatio(text) >= 0.6f
 
     private val CYRILLIC = setOf("rus", "ukr", "bel", "bul", "srp", "mkd", "kaz", "kir", "mon", "tgk", "tat")
+
+    /**
+     * Ngôn ngữ đọc lại theo từng dòng của ML Kit: chữ cái viết từ trái sang phải, hình dáng gần chữ
+     * La-tinh nên bộ La-tinh của ML Kit vẫn tìm đúng vị trí dòng (Kirin, Hy Lạp).
+     */
+    private val ROW_LANGS = CYRILLIC + "ell"
+
+    private companion object {
+        /** Độ tin cậy tối thiểu (0..100) của một dòng Tesseract đọc theo khung ML Kit. */
+        const val ROW_MIN_CONF = 55f
+
+        /** Quá nhiều dòng thì đọc từng dòng chậm hơn đọc cả trang. */
+        const val MAX_ROWS = 80
+    }
 
     /** Vùng bao quanh các dòng chữ rác, nới rộng để lấy cả tiêu đề/dòng lân cận. */
     private fun regionAround(lines: List<TextLine>, w: Int, h: Int): Rect? {

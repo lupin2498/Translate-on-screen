@@ -128,7 +128,7 @@ jobs:
           } >> "$SUMMARY"
 
           overall=0
-          for t in entireScreen singleApp entireScreenForced styledOverlay regionSelect singleAppHidden settingsScreen paragraphCoherence videoTableChinese videoRussianCyrillic nativeAiLibrary aiSettingsScreen aiOnDevice; do
+          for t in entireScreen singleApp entireScreenForced styledOverlay regionSelect singleAppHidden settingsScreen paragraphCoherence videoTableChinese videoRussianCyrillic uiLabelsKept nativeAiLibrary aiSettingsScreen aiOnDevice; do
             adb shell am force-stop $PKG || true
             adb shell am force-stop $TPKG || true
             adb shell input keyevent KEYCODE_HOME || true
