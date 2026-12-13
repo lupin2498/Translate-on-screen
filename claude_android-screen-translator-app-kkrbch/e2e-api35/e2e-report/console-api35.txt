@@ -55,7 +55,6 @@ NEARBY_WIFI_DEVICES: ignore
 READ_MEDIA_VISUAL_USER_SELECTED: ignore
 SYSTEM_ALERT_WINDOW: allow
 PROJECT_MEDIA: default
-ACCESS_RESTRICTED_SETTINGS: default
 ::endgroup::
 ::group::am instrument entireScreen (API 35)
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
@@ -75,7 +74,7 @@ INSTRUMENTATION_STATUS: test=entireScreen
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 54.497
+Time: 59.196
 
 OK (1 test)
 
@@ -116,29 +115,29 @@ STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
 screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
 hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
 --- [entireScreen] app log (ScreenTranslator) ---
-12-13 11:17:12.060  3076  3370 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 11:17:12.071  3076  3370 I ScreenTranslator: captured content visible=true
-12-13 11:17:17.201  3076  3076 I ScreenTranslator: capture singleApp=false newFrame=true frames=32 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:17:50.341  3076  3076 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-13 11:17:50.394  3076  3076 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
-12-13 11:17:50.394  3076  3076 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-13 11:17:50.394  3076  3076 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 11:17:50.394  3076  3076 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
-12-13 11:17:50.394  3076  3076 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-13 11:17:50.394  3076  3076 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
-12-13 11:17:50.401  3076  3076 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:17:52.319  3076  3370 I ScreenTranslator: projection stopped
+12-13 11:43:07.921  3087  3519 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:43:07.921  3087  3519 I ScreenTranslator: captured content visible=true
+12-13 11:43:11.746  3087  3087 I ScreenTranslator: capture singleApp=false newFrame=true frames=27 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:43:48.358  3087  3087 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:43:48.418  3087  3087 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
+12-13 11:43:48.418  3087  3087 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 11:43:48.418  3087  3087 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 11:43:48.418  3087  3087 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 11:43:48.418  3087  3087 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 11:43:48.418  3087  3087 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-13 11:43:48.436  3087  3087 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:43:50.379  3087  3519 I ScreenTranslator: projection stopped
 --- [entireScreen] crashes / FGS / projection errors ---
-12-13 11:16:57.585  3031  3031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 11:16:57.592  3031  3031 I AndroidRuntime: Using default boot image
-12-13 11:16:57.592  3031  3031 I AndroidRuntime: Leaving lock profiling enabled
-12-13 11:16:57.882  3031  3031 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 11:17:52.315   553   578 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 64974 countStarts= 1
-12-13 11:17:52.315   553   578 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
-12-13 11:17:52.319  3076  3317 V MediaProjection: Dispatch stop to 1 callbacks.
-12-13 11:17:52.395  3076  3076 D MediaProjection: Content Recording: stopping projection
-12-13 11:17:52.395   553  1445 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=3076)
-12-13 11:17:53.891  3031  3031 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:42:49.758  3048  3048 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:42:49.774  3048  3048 I AndroidRuntime: Using default boot image
+12-13 11:42:49.776  3048  3048 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:42:50.325  3048  3048 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:43:50.350   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 70815 countStarts= 1
+12-13 11:43:50.350   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:43:50.377  3087  3521 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:43:50.460  3087  3087 D MediaProjection: Content Recording: stopping projection
+12-13 11:43:50.460   551  1839 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=3087)
+12-13 11:43:52.123  3048  3048 I AndroidRuntime: VM exiting with result code 0.
 --- [entireScreen] failure stack (if any) ---
 ::group::am instrument singleApp (API 35)
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
@@ -158,7 +157,7 @@ INSTRUMENTATION_STATUS: test=singleApp
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 42.599
+Time: 43.718
 
 OK (1 test)
 
@@ -202,30 +201,30 @@ STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
 screenshot /data/local/tmp/st-e2e/single-app-08-final.png
 hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/single-app-final.xml
 --- [singleApp] app log (ScreenTranslator) ---
-12-13 11:18:10.838  3914  4098 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 11:18:10.838  3914  4098 I ScreenTranslator: captured content visible=true
-12-13 11:18:15.089  3914  3914 I ScreenTranslator: no new frame after hiding overlay -> single-app capture
-12-13 11:18:15.089  3914  3914 I ScreenTranslator: capture singleApp=true newFrame=false frames=1 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:18:36.677  3914  3914 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-13 11:18:36.727  3914  3914 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
-12-13 11:18:36.728  3914  3914 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-13 11:18:36.728  3914  3914 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 11:18:36.728  3914  3914 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
-12-13 11:18:36.728  3914  3914 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-13 11:18:36.728  3914  3914 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
-12-13 11:18:36.734  3914  3914 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:18:38.576  3914  4098 I ScreenTranslator: projection stopped
+12-13 11:44:09.175  4043  4215 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:44:09.177  4043  4215 I ScreenTranslator: captured content visible=true
+12-13 11:44:13.518  4043  4043 I ScreenTranslator: no new frame after hiding overlay -> single-app capture
+12-13 11:44:13.518  4043  4043 I ScreenTranslator: capture singleApp=true newFrame=false frames=1 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:44:35.918  4043  4043 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:44:35.976  4043  4043 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
+12-13 11:44:35.976  4043  4043 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 11:44:35.977  4043  4043 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 11:44:35.977  4043  4043 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 11:44:35.977  4043  4043 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 11:44:35.977  4043  4043 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-13 11:44:35.984  4043  4043 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:44:37.823  4043  4215 I ScreenTranslator: projection stopped
 --- [singleApp] crashes / FGS / projection errors ---
-12-13 11:17:56.077  3903  3903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 11:17:56.083  3903  3903 I AndroidRuntime: Using default boot image
-12-13 11:17:56.083  3903  3903 I AndroidRuntime: Leaving lock profiling enabled
-12-13 11:17:56.208  3903  3903 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 11:18:38.569   553   578 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 120287 countStarts= 1
-12-13 11:18:38.569   553   578 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
-12-13 11:18:38.573  3914  3925 V MediaProjection: Dispatch stop to 1 callbacks.
-12-13 11:18:38.663  3914  3914 D MediaProjection: Content Recording: stopping projection
-12-13 11:18:38.663   553  1822 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=3914)
-12-13 11:18:39.676  3903  3903 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:43:54.277  4033  4033 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:43:54.280  4033  4033 I AndroidRuntime: Using default boot image
+12-13 11:43:54.280  4033  4033 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:43:54.402  4033  4033 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:44:37.815   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 128248 countStarts= 1
+12-13 11:44:37.815   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:44:37.822  4043  4151 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:44:37.849  4043  4043 D MediaProjection: Content Recording: stopping projection
+12-13 11:44:37.851   551  1838 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=4043)
+12-13 11:44:38.744  4033  4033 I AndroidRuntime: VM exiting with result code 0.
 --- [singleApp] failure stack (if any) ---
 ::group::am instrument entireScreenForced (API 35)
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
@@ -245,7 +244,7 @@ INSTRUMENTATION_STATUS: test=entireScreenForced
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 39.428
+Time: 40.35
 
 OK (1 test)
 
@@ -286,29 +285,29 @@ STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
 screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
 hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
 --- [entireScreenForced] app log (ScreenTranslator) ---
-12-13 11:18:52.375  4431  4588 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 11:18:52.375  4431  4588 I ScreenTranslator: captured content visible=true
-12-13 11:18:56.465  4431  4431 I ScreenTranslator: capture singleApp=false newFrame=true frames=20 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:19:18.935  4431  4431 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-13 11:19:19.005  4431  4431 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
-12-13 11:19:19.005  4431  4431 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-13 11:19:19.005  4431  4431 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 11:19:19.005  4431  4431 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
-12-13 11:19:19.005  4431  4431 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-13 11:19:19.005  4431  4431 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
-12-13 11:19:19.012  4431  4431 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:19:20.917  4431  4588 I ScreenTranslator: projection stopped
+12-13 11:44:51.698  4549  4709 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:44:51.698  4549  4709 I ScreenTranslator: captured content visible=true
+12-13 11:44:55.972  4549  4549 I ScreenTranslator: capture singleApp=false newFrame=true frames=23 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:45:19.030  4549  4549 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:45:19.082  4549  4549 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
+12-13 11:45:19.082  4549  4549 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 11:45:19.082  4549  4549 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 11:45:19.082  4549  4549 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 11:45:19.082  4549  4549 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 11:45:19.083  4549  4549 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-13 11:45:19.090  4549  4549 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:45:20.887  4549  4709 I ScreenTranslator: projection stopped
 --- [entireScreenForced] crashes / FGS / projection errors ---
-12-13 11:18:41.846  4421  4421 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 11:18:41.851  4421  4421 I AndroidRuntime: Using default boot image
-12-13 11:18:41.851  4421  4421 I AndroidRuntime: Leaving lock profiling enabled
-12-13 11:18:41.988  4421  4421 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 11:19:20.909   553   578 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 165521 countStarts= 1
-12-13 11:19:20.909   553   578 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
-12-13 11:19:20.913  4431  4441 V MediaProjection: Dispatch stop to 1 callbacks.
-12-13 11:19:20.938  4431  4431 D MediaProjection: Content Recording: stopping projection
-12-13 11:19:20.939   553  1787 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=4431)
-12-13 11:19:22.298  4421  4421 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:44:40.940  4539  4539 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:44:40.944  4539  4539 I AndroidRuntime: Using default boot image
+12-13 11:44:40.944  4539  4539 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:44:41.060  4539  4539 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:45:20.877   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 174982 countStarts= 1
+12-13 11:45:20.877   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:45:20.882  4549  4676 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:45:20.918  4549  4549 D MediaProjection: Content Recording: stopping projection
+12-13 11:45:20.927   551  1808 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=4549)
+12-13 11:45:22.183  4539  4539 I AndroidRuntime: VM exiting with result code 0.
 --- [entireScreenForced] failure stack (if any) ---
 ::group::am instrument styledOverlay (API 35)
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
@@ -328,7 +327,7 @@ INSTRUMENTATION_STATUS: test=styledOverlay
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 42.313
+Time: 41.901
 
 OK (1 test)
 
@@ -369,29 +368,28 @@ STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
 screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
 hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
 --- [styledOverlay] app log (ScreenTranslator) ---
-12-13 11:19:36.491  4929  5088 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 11:19:36.493  4929  5088 I ScreenTranslator: captured content visible=true
-12-13 11:19:40.987  4929  4929 I ScreenTranslator: capture singleApp=false newFrame=true frames=26 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:20:04.631  4929  4929 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-13 11:20:04.701  4929  4929 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
-12-13 11:20:04.701  4929  4929 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-13 11:20:04.701  4929  4929 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 11:20:04.701  4929  4929 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
-12-13 11:20:04.701  4929  4929 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-13 11:20:04.702  4929  4929 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
-12-13 11:20:04.707  4929  4929 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:20:06.614  4929  5088 I ScreenTranslator: projection stopped
+12-13 11:45:36.572  5081  5237 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:45:36.573  5081  5237 I ScreenTranslator: captured content visible=true
+12-13 11:45:40.799  5081  5081 I ScreenTranslator: capture singleApp=false newFrame=true frames=26 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:46:04.020  5081  5081 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:46:04.069  5081  5081 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
+12-13 11:46:04.069  5081  5081 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 11:46:04.069  5081  5081 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 11:46:04.069  5081  5081 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 11:46:04.069  5081  5081 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 11:46:04.069  5081  5081 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-13 11:46:04.075  5081  5081 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:46:05.985  5081  5237 I ScreenTranslator: projection stopped
 --- [styledOverlay] crashes / FGS / projection errors ---
-12-13 11:19:24.372  4919  4919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 11:19:24.377  4919  4919 I AndroidRuntime: Using default boot image
-12-13 11:19:24.377  4919  4919 I AndroidRuntime: Leaving lock profiling enabled
-12-13 11:19:24.515  4919  4919 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 11:20:06.607   553   578 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 209925 countStarts= 1
-12-13 11:20:06.607   553   578 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
-12-13 11:20:06.613  4929  4938 V MediaProjection: Dispatch stop to 1 callbacks.
-12-13 11:20:06.649  4929  4929 D MediaProjection: Content Recording: stopping projection
-12-13 11:20:06.653   553   834 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=4929)
-12-13 11:20:07.518  4919  4919 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:45:24.433  5071  5071 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:45:24.437  5071  5071 I AndroidRuntime: Using default boot image
+12-13 11:45:24.437  5071  5071 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:45:24.539  5071  5071 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:46:05.972  5081  5081 D MediaProjection: Content Recording: stopping projection
+12-13 11:46:05.978   551  1848 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 219915 countStarts= 1
+12-13 11:46:05.978   551  1848 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:46:05.985  5081  5254 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:46:07.063  5071  5071 I AndroidRuntime: VM exiting with result code 0.
 --- [styledOverlay] failure stack (if any) ---
 ::group::am instrument regionSelect (API 35)
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
@@ -411,7 +409,7 @@ INSTRUMENTATION_STATUS: test=regionSelect
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 38.554
+Time: 37.846
 
 OK (1 test)
 
@@ -449,27 +447,27 @@ STATE[tearDown] running=true calls=1 results=1 blocks=2 lastError=null
 screenshot /data/local/tmp/st-e2e/entire-screen-08-final.png
 hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
 --- [regionSelect] app log (ScreenTranslator) ---
-12-13 11:20:21.937  5431  5583 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-13 11:20:21.937  5431  5583 I ScreenTranslator: captured content visible=true
-12-13 11:20:25.632  5431  5431 I ScreenTranslator: overlay shown RegionSelectView
-12-13 11:20:31.979  5431  5431 I ScreenTranslator: capture singleApp=false newFrame=true frames=79 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-13 11:20:46.480  5431  5431 I ScreenTranslator: ocr blocks=2 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-13 11:20:46.530  5431  5431 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-13 11:20:46.531  5431  5431 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
-12-13 11:20:46.531  5431  5431 I ScreenTranslator: result blocks=2 first='Chào buổi sáng'
-12-13 11:20:46.542  5431  5431 I ScreenTranslator: overlay shown TranslationOverlayView
-12-13 11:20:48.415  5431  5583 I ScreenTranslator: projection stopped
+12-13 11:46:20.721  5577  5733 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:46:20.722  5577  5733 I ScreenTranslator: captured content visible=true
+12-13 11:46:24.993  5577  5577 I ScreenTranslator: overlay shown RegionSelectView
+12-13 11:46:30.999  5577  5577 I ScreenTranslator: capture singleApp=false newFrame=true frames=78 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:46:44.807  5577  5577 I ScreenTranslator: ocr blocks=2 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:46:44.849  5577  5577 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 11:46:44.849  5577  5577 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 11:46:44.849  5577  5577 I ScreenTranslator: result blocks=2 first='Chào buổi sáng'
+12-13 11:46:44.858  5577  5577 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:46:46.651  5577  5733 I ScreenTranslator: projection stopped
 --- [regionSelect] crashes / FGS / projection errors ---
-12-13 11:20:09.918  5421  5421 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-13 11:20:09.922  5421  5421 I AndroidRuntime: Using default boot image
-12-13 11:20:09.922  5421  5421 I AndroidRuntime: Leaving lock profiling enabled
-12-13 11:20:10.061  5421  5421 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-13 11:20:48.410   553   578 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 255209 countStarts= 1
-12-13 11:20:48.410   553   578 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
-12-13 11:20:48.412  5431  5449 V MediaProjection: Dispatch stop to 1 callbacks.
-12-13 11:20:48.461  5431  5431 D MediaProjection: Content Recording: stopping projection
-12-13 11:20:48.463   553  1267 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=5431)
-12-13 11:20:49.433  5421  5421 I AndroidRuntime: VM exiting with result code 0.
+12-13 11:46:09.011  5567  5567 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:46:09.015  5567  5567 I AndroidRuntime: Using default boot image
+12-13 11:46:09.015  5567  5567 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:46:09.159  5567  5567 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:46:46.643   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 264028 countStarts= 1
+12-13 11:46:46.643   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:46:46.649  5577  5851 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:46:46.694  5577  5577 D MediaProjection: Content Recording: stopping projection
+12-13 11:46:46.694   551  1848 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=5577)
+12-13 11:46:47.582  5567  5567 I AndroidRuntime: VM exiting with result code 0.
 --- [regionSelect] failure stack (if any) ---
 ::group::am instrument singleAppHidden (API 35)
 INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
@@ -480,3 +478,792 @@ INSTRUMENTATION_STATUS: stream=
 com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
 INSTRUMENTATION_STATUS: test=singleAppHidden
 INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=singleAppHidden
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 46.999
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=singleAppHidden => PASS ================
+--- [singleAppHidden] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+==== START mode=single-app sdk=35
+translate pre-check: Chào buổi sáng
+screenshot /data/local/tmp/st-e2e/single-app-01-sample.png
+screenshot /data/local/tmp/st-e2e/single-app-02-main.png
+screenshot /data/local/tmp/st-e2e/single-app-03-consent.png
+consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+spinner already on '(A single app|Share one app|Single app|One app)'
+screenshot /data/local/tmp/st-e2e/single-app-04-consent-selected.png
+click consent button 'Start'
+screenshot /data/local/tmp/st-e2e/single-app-05-app-selector.png
+app selector tasks (1): [ST E2E Sample]  [selector title='Share or record an app']
+select task 'ST E2E Sample'
+service running=true lastError=null
+screenshot /data/local/tmp/st-e2e/single-app-06-home.png
+hidden detected=true lastError=content hidden calls=0
+bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+screenshot /data/local/tmp/st-e2e/single-app-07-before-tap.png
+screenshot /data/local/tmp/st-e2e/single-app-08-result.png
+RESULT mode=single-app sdk=35 done=true results=1 calls=1 blocks=5 lastError=null
+  block[0] 'Hello world' -> 'Xin chào thế giới'
+  block[1] 'Good morning' -> 'Chào buổi sáng'
+  block[2] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+  block[3] 'Please open the door' -> 'Xin hãy mở cửa'
+  block[4] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+sample phrases recognized: 5/5
+vietnamese-looking translations: 5/5
+overlay window: OK via id; desc='Xin chào thế giới
+Chào buổi sáng
+Hôm nay thời tiết đẹp
+Xin hãy mở cửa
+Cảm ơn bạn rất nhiều'
+PASS mode=single-app sdk=35 blocks=5 matched=5
+STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
+screenshot /data/local/tmp/st-e2e/single-app-09-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/single-app-final.xml
+--- [singleAppHidden] app log (ScreenTranslator) ---
+12-13 11:47:04.412  6065  6238 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:47:04.412  6065  6238 I ScreenTranslator: captured content visible=true
+12-13 11:47:07.549  6065  6238 I ScreenTranslator: captured content visible=false
+12-13 11:47:11.197  6065  6238 I ScreenTranslator: captured content visible=true
+12-13 11:47:14.371  6065  6065 I ScreenTranslator: no new frame after hiding overlay -> single-app capture
+12-13 11:47:14.371  6065  6065 I ScreenTranslator: capture singleApp=true newFrame=false frames=4 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:47:34.680  6065  6065 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:47:34.740  6065  6065 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
+12-13 11:47:34.740  6065  6065 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-13 11:47:34.740  6065  6065 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-13 11:47:34.740  6065  6065 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
+12-13 11:47:34.740  6065  6065 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-13 11:47:34.740  6065  6065 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-13 11:47:34.751  6065  6065 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:47:36.673  6065  6238 I ScreenTranslator: projection stopped
+--- [singleAppHidden] crashes / FGS / projection errors ---
+12-13 11:46:49.859  6055  6055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:46:49.862  6055  6055 I AndroidRuntime: Using default boot image
+12-13 11:46:49.862  6055  6055 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:46:49.986  6055  6055 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:47:36.664   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 303343 countStarts= 1
+12-13 11:47:36.664   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:47:36.673  6065  6189 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:47:36.700  6065  6065 D MediaProjection: Content Recording: stopping projection
+12-13 11:47:36.710   551  2442 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=6065)
+12-13 11:47:37.786  6055  6055 I AndroidRuntime: VM exiting with result code 0.
+--- [singleAppHidden] failure stack (if any) ---
+::group::am instrument settingsScreen (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=settingsScreen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=settingsScreen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 17.083
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=settingsScreen => PASS ================
+--- [settingsScreen] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+screenshot /data/local/tmp/st-e2e/setup-01-settings-open.png
+color chips 'Màu #F44336' found=2
+saved style: OverlayStyle(transparentBg=true, bgColor=-1, bgOpacity=100, textColor=-769226, autoSize=false, textSizeSp=40, font=serif, bold=true, outline=true, border=true)
+screenshot /data/local/tmp/st-e2e/setup-02-settings-changed.png
+screenshot /data/local/tmp/st-e2e/setup-03-settings-reset.png
+PASS settingsScreen
+STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+screenshot /data/local/tmp/st-e2e/setup-04-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
+--- [settingsScreen] app log (ScreenTranslator) ---
+--- [settingsScreen] crashes / FGS / projection errors ---
+12-13 11:47:39.909  6629  6629 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:47:39.913  6629  6629 I AndroidRuntime: Using default boot image
+12-13 11:47:39.913  6629  6629 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:47:40.042  6629  6629 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:47:57.666  6629  6629 I AndroidRuntime: VM exiting with result code 0.
+--- [settingsScreen] failure stack (if any) ---
+::group::am instrument paragraphCoherence (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=paragraphCoherence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=paragraphCoherence
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 67.819
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=paragraphCoherence => PASS ================
+--- [paragraphCoherence] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+==== START mode=entire-screen sdk=35
+translate pre-check: Chào buổi sáng
+screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+click consent button 'Start'
+service running=true lastError=null
+bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=3 lastError=null
+  block[0] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
+  block[1] 'En mélangeant une drill sombre, des productions puissantes et une manière de rapper immédiatement reconnaissable, Gazo s'est imposé comme I'une des figures majeures de la scène urbaine francophone. Ses morceaux accumulent régulièrement des millions d'écoutes sur les plateformes de streaming, tandis que son univers visuel et son identité musicale continuent d'attirer un public toujours plus large.' -> 'Bằng cách kết hợp những bài hát đen tối, những tác phẩm mạnh mẽ và phong cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị nói tiếng Pháp. Các bài hát của anh thường xuyên tích lũy hàng triệu lượt phát trên các nền tảng phát trực tuyến, trong khi vũ trụ hình ảnh và bản sắc âm nhạc của anh tiếp tục thu hút lượng khán giả ngày càng mở rộng.'
+  block[2] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit son évolution avec de nouveaux projets et plusieurs collaborations remarquées. Ses sorties figurent régulièrement parmi les plus écoutées, alors que sa popularité sur les réseaux sociaux ne cesse de grandir. Grâce à sa Constance et à son influence dans la drill moderne, il reste considéré comme l'un des artistes les plus importants de sa génération.' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát triển với các dự án mới và một số hợp tác đáng chú ý. Các bản phát hành của anh ấy thường xuyên nằm trong số những bản được nghe nhiều nhất, đồng thời mức độ phổ biến của anh ấy trên mạng xã hội vẫn tiếp tục tăng lên. Nhờ sự kiên định và tầm ảnh hưởng của mình trong lĩnh vực diễn tập hiện đại, anh ấy vẫn được coi là một trong những nghệ sĩ quan trọng nhất trong thế hệ của mình.'
+sample phrases recognized: 1/1
+vietnamese-looking translations: 3/3
+overlay window: OK via id; desc='zosterday "Nom đầy đủ: Gazo
+Bằng cách kết hợp những bài hát đen tối, những tác phẩm mạnh mẽ và phong cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cản'
+PASS mode=entire-screen sdk=35 blocks=3 matched=1
+paragraph units=3
+PASS paragraphCoherence
+STATE[tearDown] running=true calls=1 results=1 blocks=3 lastError=null
+screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+--- [paragraphCoherence] app log (ScreenTranslator) ---
+12-13 11:48:11.130  6815  6968 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:48:11.134  6815  6968 I ScreenTranslator: captured content visible=true
+12-13 11:48:15.369  6815  6815 I ScreenTranslator: capture singleApp=false newFrame=true frames=28 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:49:04.851  6815  6815 I ScreenTranslator: ocr blocks=3 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:49:04.925  6815  6815 I ScreenTranslator: unit [en/translate:en] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
+12-13 11:49:04.926  6815  6815 I ScreenTranslator: unit [fr/translate:fr] 'En mélangeant une drill sombre, des productions puissantes e' -> 'Bằng cách kết hợp những bài hát đen tối, những tác phẩm mạnh'
+12-13 11:49:04.926  6815  6815 I ScreenTranslator: unit [fr/translate:fr] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit ' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát tr'
+12-13 11:49:04.927  6815  6815 I ScreenTranslator: result blocks=3 first='zosterday "Nom đầy đủ: Gazo'
+12-13 11:49:04.934  6815  6815 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:49:06.768  6815  6968 I ScreenTranslator: projection stopped
+--- [paragraphCoherence] crashes / FGS / projection errors ---
+12-13 11:47:59.225  6805  6805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:47:59.230  6805  6805 I AndroidRuntime: Using default boot image
+12-13 11:47:59.230  6805  6805 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:47:59.359  6805  6805 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:49:06.761   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 374465 countStarts= 1
+12-13 11:49:06.761   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:49:06.764  6815  6826 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:49:06.817  6815  6815 D MediaProjection: Content Recording: stopping projection
+12-13 11:49:06.818   551   945 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=6815)
+12-13 11:49:07.945  6805  6805 I AndroidRuntime: VM exiting with result code 0.
+--- [paragraphCoherence] failure stack (if any) ---
+::group::am instrument videoTableChinese (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=videoTableChinese
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoTableChinese
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 83.488
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=videoTableChinese => PASS ================
+--- [videoTableChinese] test report lines (ST-E2E) ---
+  block[18] 'khửa i' -> ''
+  block[19] '可以' -> 'được rồi'
+  block[20] 'Cám ơn!' -> ''
+  block[21] 'xia xia' -> ''
+  block[22] '謝謝' -> 'cảm ơn bạn'
+  block[23] '不要' -> 'Đừng'
+  block[24] 'pú dao' -> 'pú dao'
+  block[25] 'Không cần' -> ''
+  block[26] '不想' -> 'không muốn'
+  block[27] 'pu xėng' -> 'pu xėng'
+  block[28] 'Không mua' -> ''
+  block[29] 'N Trân tơ' -> ''
+  block[30] 'Thật đấy' -> ''
+  block[31] '真的' -> 'thực sự'
+  block[32] 'H pú dung' -> ''
+  block[33] 'Không cần' -> ''
+  block[34] '不用' -> 'không cần'
+  block[35] '不行' -> 'Không'
+  block[36] 'pu xíng' -> ''
+  block[37] 'Không đữựca' -> ''
+sample phrases recognized: 12/12
+vietnamese-looking translations: 12/38
+overlay window: OK via id; desc='được rồi
+được
+Không
+sai
+Không
+được rồi
+cảm ơn bạn
+Đừng
+không muốn
+thực sự
+không cần
+Không'
+PASS mode=entire-screen sdk=35 blocks=38 matched=12
+ocr: Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
+  unit[0] [vi/skip-target] 'Từ cơ bàn hay dùng' -> 'null'
+  unit[1] [vi/skip-target] 'Vâng!' -> 'null'
+  unit[2] [vi/skip-target] 'hảo tơ' -> 'null'
+  unit[3] [zh/translate:zh-CN] '好的' -> 'được rồi'
+  unit[4] [vi/skip-target] 'Được thôi !' -> 'null'
+  unit[5] [vi/skip-target] 'hảo ba' -> 'null'
+  unit[6] [zh/translate:zh-CN] '好吧' -> 'được'
+  unit[7] [vi/skip-target] 'Không ph' -> 'null'
+  unit[8] [zh/translate:zh-CN] '不是' -> 'Không'
+  unit[9] [vi/skip-target] 'pú sư' -> 'null'
+  unit[10] [vi/skip-target] 'Pây bút: Sách Trung Dài' -> 'null'
+  unit[11] [vi/skip-target] 'pú tuây' -> 'null'
+  unit[12] [vi/skip-target] 'Không đi' -> 'null'
+  unit[13] [zh/translate:zh-CN] '不對' -> 'sai'
+  unit[14] [vi/skip-target] 'mấy dẩu' -> 'null'
+  unit[15] [vi/skip-target] 'Không có' -> 'null'
+  unit[16] [zh/translate:zh-CN] '沒有' -> 'Không'
+  unit[17] [vi/skip-target] 'Có thể' -> 'null'
+  unit[18] [vi/skip-target] 'khửa i' -> 'null'
+  unit[19] [zh/translate:zh-CN] '可以' -> 'được rồi'
+  unit[20] [vi/skip-target] 'Cám ơn!' -> 'null'
+  unit[21] [zh-Latn/skip-romanized] 'xia xia' -> 'null'
+  unit[22] [zh/translate:zh-CN] '謝謝' -> 'cảm ơn bạn'
+  unit[23] [zh/translate:zh-CN] '不要' -> 'Đừng'
+  unit[24] [und/translate:auto] 'pú dao' -> 'pú dao'
+  unit[25] [vi/skip-target] 'Không cần' -> 'null'
+  unit[26] [zh/translate:zh-CN] '不想' -> 'không muốn'
+  unit[27] [und/translate:auto] 'pu xėng' -> 'pu xėng'
+  unit[28] [vi/skip-target] 'Không mua' -> 'null'
+  unit[29] [vi/skip-target] 'N Trân tơ' -> 'null'
+  unit[30] [vi/skip-target] 'Thật đấy' -> 'null'
+  unit[31] [zh/translate:zh-CN] '真的' -> 'thực sự'
+  unit[32] [vi/skip-target] 'H pú dung' -> 'null'
+  unit[33] [vi/skip-target] 'Không cần' -> 'null'
+  unit[34] [zh/translate:zh-CN] '不用' -> 'không cần'
+  unit[35] [zh/translate:zh-CN] '不行' -> 'Không'
+  unit[36] [vi/skip-target] 'pu xíng' -> 'null'
+  unit[37] [vi/skip-target] 'Không đữựca' -> 'null'
+han units=12 translated=12
+han cells exact=12/12 wrong=[] ocr=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
+PASS videoTableChinese
+STATE[tearDown] running=true calls=1 results=1 blocks=38 lastError=null
+screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+--- [videoTableChinese] app log (ScreenTranslator) ---
+12-13 11:49:21.324  7331  7483 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:49:21.324  7331  7483 I ScreenTranslator: captured content visible=true
+12-13 11:49:26.101  7331  7331 I ScreenTranslator: capture singleApp=false newFrame=true frames=23 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:50:16.206  7331  7331 D ScreenTranslator: han cell '幻' first=幻:3 reads=[-, -, -] -> '' crop=872,45,906,81 x2
+12-13 11:50:17.613  7331  7331 D ScreenTranslator: han cell '好四' first=好四:50/6 reads=[好吧:90/72] -> '好吧' crop=190,724,376,791 x1
+12-13 11:50:19.077  7331  7331 D ScreenTranslator: han cell '沒有' first=沒有:53/21 reads=[沒有:69/70] -> '沒有' crop=191,1090,374,1159 x1
+12-13 11:50:20.896  7331  7331 D ScreenTranslator: han cell '不對' first=不對:32/80 reads=[不對:87/71] -> '不對' crop=189,967,375,1036 x1
+12-13 11:50:22.200  7331  7331 D ScreenTranslator: han cell '真的' first=真的:35/85 reads=[真的:44/83] -> '真的' crop=218,1702,402,1771 x1
+12-13 11:50:28.299  7331  7331 D ScreenTranslator: han cell '謝謝' first=謝謝:86/56 reads=[亚:17(thiếu), -, 謝謝:83/82] -> '謝謝' crop=190,1334,375,1404 x1
+12-13 11:50:29.763  7331  7331 D ScreenTranslator: han cell '不用' first=不用:79/71 reads=[不用:89/80] -> '不用' crop=184,1825,439,1904 x1
+12-13 11:50:29.798  7331  7331 I ScreenTranslator: ocr blocks=38 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=CHINESE, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=7)
+12-13 11:50:30.940  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Từ cơ bàn hay dùng' -> 'null'
+12-13 11:50:30.940  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Vâng!' -> 'null'
+12-13 11:50:30.940  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'hảo tơ' -> 'null'
+12-13 11:50:30.940  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '好的' -> 'được rồi'
+12-13 11:50:30.940  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Được thôi !' -> 'null'
+12-13 11:50:30.940  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'hảo ba' -> 'null'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '好吧' -> 'được'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không ph' -> 'null'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '不是' -> 'Không'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'pú sư' -> 'null'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Pây bút: Sách Trung Dài' -> 'null'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'pú tuây' -> 'null'
+12-13 11:50:30.941  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không đi' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '不對' -> 'sai'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'mấy dẩu' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không có' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '沒有' -> 'Không'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Có thể' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'khửa i' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '可以' -> 'được rồi'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Cám ơn!' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [zh-Latn/skip-romanized] 'xia xia' -> 'null'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '謝謝' -> 'cảm ơn bạn'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '不要' -> 'Đừng'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [und/translate:auto] 'pú dao' -> 'pú dao'
+12-13 11:50:30.942  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không cần' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '不想' -> 'không muốn'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [und/translate:auto] 'pu xėng' -> 'pu xėng'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không mua' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'N Trân tơ' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Thật đấy' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '真的' -> 'thực sự'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'H pú dung' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không cần' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '不用' -> 'không cần'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [zh/translate:zh-CN] '不行' -> 'Không'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'pu xíng' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: unit [vi/skip-target] 'Không đữựca' -> 'null'
+12-13 11:50:30.943  7331  7331 I ScreenTranslator: result blocks=12 first='được rồi'
+12-13 11:50:30.951  7331  7331 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:50:33.407  7331  7483 I ScreenTranslator: projection stopped
+--- [videoTableChinese] crashes / FGS / projection errors ---
+12-13 11:49:09.977  7321  7321 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:49:09.981  7321  7321 I AndroidRuntime: Using default boot image
+12-13 11:49:09.981  7321  7321 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:49:10.099  7321  7321 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:50:33.396   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 444831 countStarts= 1
+12-13 11:50:33.396   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:50:33.406  7331  7340 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:50:33.433  7331  7331 D MediaProjection: Content Recording: stopping projection
+12-13 11:50:33.433   551   648 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=7331)
+12-13 11:50:34.311  7321  7321 I AndroidRuntime: VM exiting with result code 0.
+--- [videoTableChinese] failure stack (if any) ---
+::group::am instrument videoRussianCyrillic (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=videoRussianCyrillic
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoRussianCyrillic
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 69.175
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=videoRussianCyrillic => PASS ================
+--- [videoRussianCyrillic] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+==== START mode=entire-screen sdk=35
+translate pre-check: Chào buổi sáng
+screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+click consent button 'Start'
+service running=true lastError=null
+bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=4 lastError=null
+  block[0] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM'
+  block[1] 'Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô.'
+  block[2] 'Lưu' -> ''
+  block[3] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ như đã quá muộn.'
+sample phrases recognized: 3/3
+vietnamese-looking translations: 3/4
+overlay window: OK via id; desc='CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM
+Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysot'
+PASS mode=entire-screen sdk=35 blocks=4 matched=3
+ocr: Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+  unit[0] [ru/translate:ru] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 57 NĂM'
+  unit[1] [ru/translate:ru] 'Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать сам Владимир Высоцкий. Но за несколько дней до свадьбы раздался звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовец, мечтавший об актёрстве, стал последним министром культуры СССР.' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Marianna Vertinskaya. Đơn đã được nộp, chính Vladimir Vysotsky được cho là sẽ trở thành nhân chứng. Nhưng vài ngày trước đám cưới, điện thoại reo. Zhanna Bolotova, người đã làm bạn với Gubenko từ những năm sinh viên, đã gọi điện cho tình địch của cô ấy và thốt ra một câu: làm sao anh ấy có thể kết hôn nếu chúng tôi yêu nhau? Đám cưới đã bị hủy bỏ. Thế là bắt đầu một mối tình lãng mạn kéo dài năm mươi bảy năm. Nhưng cuộc hành trình của Gubenko bắt đầu ở hầm mộ Odessa, nơi anh mất mẹ. Một cư dân trại trẻ mồ côi mơ ước được diễn xuất đã trở thành Bộ trưởng Bộ Văn hóa cuối cùng của Liên Xô.'
+  unit[2] [vi/skip-target] 'Lưu' -> 'null'
+  unit[3] [ru/translate:ru] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên, ngay cả khi có vẻ như đã quá muộn.'
+russian words read=108 stray=[] missing=[]
+PASS videoRussianCyrillic
+STATE[tearDown] running=true calls=1 results=1 blocks=4 lastError=null
+screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+--- [videoRussianCyrillic] app log (ScreenTranslator) ---
+12-13 11:50:48.361  7888  8041 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:50:48.366  7888  8041 I ScreenTranslator: captured content visible=true
+12-13 11:50:52.945  7888  7888 I ScreenTranslator: capture singleApp=false newFrame=true frames=24 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:51:43.352  7888  7888 D ScreenTranslator: row[0] OK conf=91 ml='OHA NO3BOHWNA CoNEPHMUE' tess='ОНА ПОЗВОНИЛА СОПЕРНИЦЕ'
+12-13 11:51:43.353  7888  7888 D ScreenTranslator: row[1] OK conf=94 ml='NPAMO NEPEA CBAAbBOM=M' tess='ПРЯМО ПЕРЕД СВАДЬБОЙ — И'
+12-13 11:51:43.353  7888  7888 D ScreenTranslator: row[2] OK conf=96 ml='KV3Hb M3MEHMINACb HA 57 NET' tess='ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ'
+12-13 11:51:43.353  7888  7888 D ScreenTranslator: row[3] OK conf=96 ml='HuKonañ ry6eHKO rOTOBnncA KeHMTbCA Ha' tess='Николай Губенко готовился жениться на'
+12-13 11:51:43.353  7888  7888 D ScreenTranslator: row[4] OK conf=93 ml='aKTpuce MapuaHHe BepTMHCKOủ. 3a9BNeHMe' tess='актрисе Марианне Вертинской. Заявление'
+12-13 11:51:43.353  7888  7888 D ScreenTranslator: row[5] OK conf=95 ml='noganM, CBMAeTeneM AonkeH 6bin cTaTb caM' tess='подали, свидетелем должен был стать сам'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[6] OK conf=96 ml='BnaquMMp BblCOuKMÄ. Ho 3a HecKONbKO AHem' tess='Владимир Высоцкий. Но за несколько дней'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[7] OK conf=96 ml='Ao CBaAb6bl paAanca 3BOHOK. KaHHa' tess='до свадьбы раздался звонок. Жанна'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[8] OK conf=94 ml='BonoTOBa, ApyxVBWaa c y6eHKo euë co' tess='Болотова, дружившая с Губенко ещё со'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[9] OK conf=93 ml='CTYAeH4eCKMX neT, no3BOHMNa conepHMye 72' tess='студенческих лет, позвонила сопернице и'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[10] OK conf=96 ml='npon3Hecna oAHY opasy: kak OH MOKeT' tess='произнесла одну фразу: как он может'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[11] OK conf=96 ml='KeHMTbCA, ecnM y Hac nio6OBb? CBaAb6a' tess='жениться, если у нас любовь? Свадьба'
+12-13 11:51:43.354  7888  7888 D ScreenTranslator: row[12] OK conf=96 ml='copBanacb. Tak HayancA pOMaH, KOTopblM' tess='сорвалась. Так начался роман, который'
+12-13 11:51:43.355  7888  7888 D ScreenTranslator: row[13] OK conf=95 ml='npognMNCA NATbAecAT CeMb NeT. A BeAb nyT' tess='продлился пятьдесят семь лет. А ведь путь'
+12-13 11:51:43.355  7888  7888 D ScreenTranslator: row[14] OK conf=96 ml='y6eHKO HayMHanca B onecCKX KaTakOM6ax,' tess='Губенко начинался в одесских катакомбах,'
+12-13 11:51:43.355  7888  7888 D ScreenTranslator: row[15] OK conf=94 ml='rAe OH noTepAn MaTb. AeTAOMOBey,' tess='где он потерял мать. Детдомовец,'
+12-13 11:51:43.355  7888  7888 D ScreenTranslator: row[16] OK conf=95 ml='MeYraBwnÄ o6 aKTËpcTBe, cran nocneAHMM' tess='мечтавший об актёрстве, стал последним'
+12-13 11:51:43.355  7888  7888 D ScreenTranslator: row[17] OK conf=96 ml='MMHMCTpOM KynbTypbi CCCP.' tess='министром культуры СССР.'
+12-13 11:51:43.355  7888  7888 D ScreenTranslator: row[18] -- conf=47 ml='Lưu' tess='п'
+12-13 11:51:43.356  7888  7888 D ScreenTranslator: row[19] OK conf=94 ml='noCTABbTE NAŽK, ecnu Bbl cyMTaeTe, yTo' tess='ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что'
+12-13 11:51:43.356  7888  7888 D ScreenTranslator: row[20] OK conf=95 ml='HacTOAuyio nio6OBb CTOMT OTCTaMBaTb, AaK' tess='настоящую любовь стоит отстаивать, даже'
+12-13 11:51:43.356  7888  7888 D ScreenTranslator: row[21] OK conf=96 ml='KorAa KaxeTCA, 4TO yKe cnMWKOM NO3AHO.' tess='когда кажется, что уже слишком поздно.'
+12-13 11:51:43.356  7888  7888 I ScreenTranslator: tesseract[rus] rows=22 read=21 unread=0 page=false
+12-13 11:51:43.367  7888  7888 I ScreenTranslator: ocr blocks=4 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=21, tesseractLang=rus, tesseractLines=21, droppedGarbage=0, hanCells=0)
+12-13 11:51:43.529  7888  7888 I ScreenTranslator: unit [ru/translate:ru] 'ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕН' -> 'CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI '
+12-13 11:51:43.529  7888  7888 I ScreenTranslator: unit [ru/translate:ru] 'Николай Губенко готовился жениться на актрисе Марианне Верти' -> 'Nikolai Gubenko đang chuẩn bị kết hôn với nữ diễn viên Maria'
+12-13 11:51:43.529  7888  7888 I ScreenTranslator: unit [vi/skip-target] 'Lưu' -> 'null'
+12-13 11:51:43.530  7888  7888 I ScreenTranslator: unit [ru/translate:ru] 'ПОСТАВЬТЕ ЛАЙК, если ВЫ считаете, что настоящую любовь стоит' -> 'THÍCH nếu bạn nghĩ rằng tình yêu đích thực đáng để đứng lên,'
+12-13 11:51:43.531  7888  7888 I ScreenTranslator: result blocks=3 first='CÔ GỌI ĐIỆN CHO TÌNH ĐỊCH NGAY TRƯỚC ĐÁM CƯỚI - VÀ CUỘC ĐỜI CÔ ĐÃ THAY ĐỔI SAU 5'
+12-13 11:51:43.544  7888  7888 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:51:45.546  7888  8041 I ScreenTranslator: projection stopped
+--- [videoRussianCyrillic] crashes / FGS / projection errors ---
+12-13 11:50:36.418  7878  7878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:50:36.421  7878  7878 I AndroidRuntime: Using default boot image
+12-13 11:50:36.421  7878  7878 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:50:36.561  7878  7878 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:51:45.543   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 531817 countStarts= 1
+12-13 11:51:45.543   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:51:45.545  7888  7897 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:51:45.569  7888  7888 D MediaProjection: Content Recording: stopping projection
+12-13 11:51:45.570   551  1853 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=7888)
+12-13 11:51:46.298  7878  7878 I AndroidRuntime: VM exiting with result code 0.
+--- [videoRussianCyrillic] failure stack (if any) ---
+::group::am instrument uiLabelsKept (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=uiLabelsKept
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=uiLabelsKept
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 39.969
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=uiLabelsKept => PASS ================
+--- [uiLabelsKept] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+==== START mode=entire-screen sdk=35
+translate pre-check: Chào buổi sáng
+screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+click consent button 'Start'
+service running=true lastError=null
+bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=6 lastError=null
+  block[0] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
+  block[1] 'Trang chủ' -> ''
+  block[2] 'Kênh đăng' -> ''
+  block[3] 'Shorts' -> ''
+  block[4] 'Bạn' -> ''
+  block[5] 'ký' -> ''
+sample phrases recognized: 1/1
+vietnamese-looking translations: 1/6
+overlay window: OK via id; desc='Video này hướng dẫn cách nấu cơm tại nhà'
+PASS mode=entire-screen sdk=35 blocks=6 matched=1
+ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+  unit[0] [en/translate:en] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
+  unit[1] [vi/skip-target] 'Trang chủ' -> 'null'
+  unit[2] [vi/skip-target] 'Kênh đăng' -> 'null'
+  unit[3] [en/skip-label] 'Shorts' -> 'null'
+  unit[4] [vi/skip-target] 'Bạn' -> 'null'
+  unit[5] [vi/skip-target] 'ký' -> 'null'
+PASS uiLabelsKept
+STATE[tearDown] running=true calls=1 results=1 blocks=6 lastError=null
+screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+--- [uiLabelsKept] app log (ScreenTranslator) ---
+12-13 11:51:59.931  8399  8551 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:51:59.931  8399  8551 I ScreenTranslator: captured content visible=true
+12-13 11:52:04.199  8399  8399 I ScreenTranslator: capture singleApp=false newFrame=true frames=25 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:52:26.413  8399  8399 I ScreenTranslator: ocr blocks=6 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:52:26.558  8399  8399 I ScreenTranslator: unit [en/translate:en] 'This video explains how to cook rice at home' -> 'Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:52:26.560  8399  8399 I ScreenTranslator: unit [vi/skip-target] 'Trang chủ' -> 'null'
+12-13 11:52:26.560  8399  8399 I ScreenTranslator: unit [vi/skip-target] 'Kênh đăng' -> 'null'
+12-13 11:52:26.576  8399  8399 I ScreenTranslator: unit [en/skip-label] 'Shorts' -> 'null'
+12-13 11:52:26.576  8399  8399 I ScreenTranslator: unit [vi/skip-target] 'Bạn' -> 'null'
+12-13 11:52:26.576  8399  8399 I ScreenTranslator: unit [vi/skip-target] 'ký' -> 'null'
+12-13 11:52:26.577  8399  8399 I ScreenTranslator: result blocks=1 first='Video này hướng dẫn cách nấu cơm tại nhà'
+12-13 11:52:26.598  8399  8399 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:52:28.482  8399  8551 I ScreenTranslator: projection stopped
+--- [uiLabelsKept] crashes / FGS / projection errors ---
+12-13 11:51:48.556  8389  8389 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:51:48.560  8389  8389 I AndroidRuntime: Using default boot image
+12-13 11:51:48.560  8389  8389 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:51:48.693  8389  8389 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:52:28.474   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 603329 countStarts= 1
+12-13 11:52:28.474   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:52:28.480  8399  8563 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:52:28.502  8399  8399 D MediaProjection: Content Recording: stopping projection
+12-13 11:52:28.502   551  1825 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=8399)
+12-13 11:52:29.442  8389  8389 I AndroidRuntime: VM exiting with result code 0.
+--- [uiLabelsKept] failure stack (if any) ---
+::group::am instrument nativeAiLibrary (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=nativeAiLibrary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nativeAiLibrary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 3.217
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=nativeAiLibrary => PASS ================
+--- [nativeAiLibrary] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+llama system info: CPU : SSE3 = 1 | SSSE3 = 1 | REPACK = 1 | 
+native libs: [libc++_shared.so, libggml-base.so, libggml-cpu.so, libggml.so, libjpeg.so, liblanguage_id_l2c_jni.so, libleptonica.so, libllama-common.so, libllama.so, libmlkit_google_ocr_pipeline.so, libmtmd.so, libpngx.so, libscreenai.so, libtesseract.so]
+load error (expected): Không nạp được mô hình: /nonexistent.gguf
+PASS nativeAiLibrary
+STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+screenshot /data/local/tmp/st-e2e/setup-01-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
+--- [nativeAiLibrary] app log (ScreenTranslator) ---
+12-13 11:52:33.978  8891  8905 E llama   : gguf_init_from_file: failed to open GGUF file '/nonexistent.gguf' (No such file or directory)
+12-13 11:52:33.978  8891  8905 E llama   : llama_model_load: error loading model: llama_model_loader: failed to load model from /nonexistent.gguf
+12-13 11:52:33.979  8891  8905 E llama   : llama_model_load_from_file_impl: failed to load model
+12-13 11:52:33.979  8891  8905 E ScreenAI: Không nạp được mô hình: /nonexistent.gguf
+--- [nativeAiLibrary] crashes / FGS / projection errors ---
+12-13 11:52:31.500  8881  8881 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:52:31.505  8881  8881 I AndroidRuntime: Using default boot image
+12-13 11:52:31.505  8881  8881 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:52:31.629  8881  8881 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:52:35.408  8881  8881 I AndroidRuntime: VM exiting with result code 0.
+--- [nativeAiLibrary] failure stack (if any) ---
+::group::am instrument aiSettingsScreen (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=aiSettingsScreen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aiSettingsScreen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.66
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=aiSettingsScreen => PASS ================
+--- [aiSettingsScreen] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+screenshot /data/local/tmp/st-e2e/setup-01-ai-open.png
+screenshot /data/local/tmp/st-e2e/setup-02-ai-engine.png
+PASS aiSettingsScreen
+STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+screenshot /data/local/tmp/st-e2e/setup-03-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
+--- [aiSettingsScreen] app log (ScreenTranslator) ---
+--- [aiSettingsScreen] crashes / FGS / projection errors ---
+12-13 11:52:36.902  9000  9000 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:52:36.906  9000  9000 I AndroidRuntime: Using default boot image
+12-13 11:52:36.906  9000  9000 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:52:37.027  9000  9000 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:52:44.272  9000  9000 I AndroidRuntime: VM exiting with result code 0.
+--- [aiSettingsScreen] failure stack (if any) ---
+::group::am instrument aiOnDevice (API 35)
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=aiOnDevice
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aiOnDevice
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 52.259
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+::endgroup::
+================ E2E RESULT API=35 mode=aiOnDevice => PASS ================
+--- [aiOnDevice] test report lines (ST-E2E) ---
+device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+model download ok=true  size=91893088
+model: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an threads=2 load=263ms
+direct AI: [Good morning, Thank you very much] stats=prompt 516 tok (dùng lại 0) 2942ms, sinh 23 tok 666ms (34.5 tok/s)
+==== START mode=entire-screen sdk=35
+translate pre-check: Chào buổi sáng
+screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+click consent button 'Start'
+service running=true lastError=null
+screenshot /data/local/tmp/st-e2e/entire-screen-05-ai-result.png
+ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+  unit[0] [en/translate:en] 'Hello world' -> 'Hello world'
+  unit[1] [en/translate:en] 'Good morning' -> 'Good morning'
+  unit[2] [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
+  unit[3] [en/translate:en] 'Please open the door' -> 'Good morning'
+  unit[4] [en/translate:en] 'Thank you very much' -> 'Thank you very much'
+RESULT ai done=true engine=ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 2901ms image=false prompt 554 tok (dùng lại 491) 1232ms, sinh 59 tok 1663ms (35.5 tok/s) lastError=null
+PASS aiOnDevice
+STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
+screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
+hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+--- [aiOnDevice] app log (ScreenTranslator) ---
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : 
+12-13 11:52:51.894  9167  9228 I ScreenAI: model loaded: ctx=4096 threads=2 vision=0
+12-13 11:52:51.895  9167  9228 I ScreenAI: loaded custom:SmolLM2-135M-Instruct-Q4_0.gguf in 233ms: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an
+12-13 11:53:04.535  9167  9349 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:53:04.535  9167  9349 I ScreenTranslator: captured content visible=true
+12-13 11:53:08.203  9167  9167 I ScreenTranslator: capture singleApp=false newFrame=true frames=25 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:53:33.565  9167  9167 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:53:36.492  9167  9167 I ScreenTranslator: AI ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 2901ms image=false prompt 554 tok (dùng lại 491) 1232ms, sinh 59 tok 1663ms (35.5 tok/s)
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Hello world'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Good morning'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Good morning'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Thank you very much'
+12-13 11:53:36.494  9167  9167 I ScreenTranslator: result blocks=1 first='Good morning'
+12-13 11:53:36.500  9167  9167 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:53:38.269  9167  9349 I ScreenTranslator: projection stopped
+--- [aiOnDevice] crashes / FGS / projection errors ---
+12-13 11:52:46.316  9157  9157 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:52:46.320  9157  9157 I AndroidRuntime: Using default boot image
+12-13 11:52:46.320  9157  9157 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:52:46.438  9157  9157 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:53:38.265   551   602 D MediaProjectionManagerService: Content Recording: handling stopping this projection token createTime= 667993 countStarts= 1
+12-13 11:53:38.265   551   602 D MediaProjectionManagerService: Content Recording: Stopped active MediaProjection and dispatching stop to callbacks
+12-13 11:53:38.268  9167  9288 V MediaProjection: Dispatch stop to 1 callbacks.
+12-13 11:53:38.318  9167  9167 D MediaProjection: Content Recording: stopping projection
+12-13 11:53:38.318   551  1281 W MediaProjectionManagerService: Attempted to stop inactive MediaProjection (uid=10211, pid=9167)
+12-13 11:53:39.653  9157  9157 I AndroidRuntime: VM exiting with result code 0.
+--- [aiOnDevice] failure stack (if any) ---

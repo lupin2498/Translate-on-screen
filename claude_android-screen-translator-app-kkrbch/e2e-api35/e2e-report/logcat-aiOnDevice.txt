@@ -1,0 +1,115 @@
+12-13 11:52:46.316  9157  9157 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 11:52:46.320  9157  9157 I AndroidRuntime: Using default boot image
+12-13 11:52:46.320  9157  9157 I AndroidRuntime: Leaving lock profiling enabled
+12-13 11:52:46.438  9157  9157 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-13 11:52:47.087  9167  9180 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+12-13 11:52:51.630  9167  9180 I ST-E2E  : model download ok=true  size=91893088
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.755  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : .
+12-13 11:52:51.756  9167  9228 W llama   : 
+12-13 11:52:51.894  9167  9228 I ScreenAI: model loaded: ctx=4096 threads=2 vision=0
+12-13 11:52:51.895  9167  9228 I ScreenAI: loaded custom:SmolLM2-135M-Instruct-Q4_0.gguf in 233ms: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an
+12-13 11:52:51.896  9167  9180 I ST-E2E  : model: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an threads=2 load=263ms
+12-13 11:52:55.516  9167  9180 I ST-E2E  : direct AI: [Good morning, Thank you very much] stats=prompt 516 tok (dùng lại 0) 2942ms, sinh 23 tok 666ms (34.5 tok/s)
+12-13 11:52:55.516  9167  9180 I ST-E2E  : ==== START mode=entire-screen sdk=35
+12-13 11:52:55.565  9167  9180 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-13 11:52:57.493  9167  9180 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-13 11:52:59.896  9167  9180 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-13 11:53:02.011  9167  9180 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-13 11:53:02.020  9167  9180 I ST-E2E  : consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+12-13 11:53:03.910  9167  9180 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+12-13 11:53:04.239  9167  9180 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+12-13 11:53:04.246  9167  9180 I ST-E2E  : click consent button 'Start'
+12-13 11:53:04.535  9167  9349 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-13 11:53:04.535  9167  9349 I ScreenTranslator: captured content visible=true
+12-13 11:53:04.814  9167  9180 I ST-E2E  : service running=true lastError=null
+12-13 11:53:08.203  9167  9167 I ScreenTranslator: capture singleApp=false newFrame=true frames=25 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-13 11:53:33.565  9167  9167 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:53:36.492  9167  9167 I ScreenTranslator: AI ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 2901ms image=false prompt 554 tok (dùng lại 491) 1232ms, sinh 59 tok 1663ms (35.5 tok/s)
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Hello world'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Good morning'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Good morning'
+12-13 11:53:36.493  9167  9167 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Thank you very much'
+12-13 11:53:36.494  9167  9167 I ScreenTranslator: result blocks=1 first='Good morning'
+12-13 11:53:36.500  9167  9167 I ScreenTranslator: overlay shown TranslationOverlayView
+12-13 11:53:37.902  9167  9180 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-ai-result.png
+12-13 11:53:37.902  9167  9180 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-13 11:53:37.903  9167  9180 I ST-E2E  :   unit[0] [en/translate:en] 'Hello world' -> 'Hello world'
+12-13 11:53:37.903  9167  9180 I ST-E2E  :   unit[1] [en/translate:en] 'Good morning' -> 'Good morning'
+12-13 11:53:37.903  9167  9180 I ST-E2E  :   unit[2] [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
+12-13 11:53:37.903  9167  9180 I ST-E2E  :   unit[3] [en/translate:en] 'Please open the door' -> 'Good morning'
+12-13 11:53:37.903  9167  9180 I ST-E2E  :   unit[4] [en/translate:en] 'Thank you very much' -> 'Thank you very much'
+12-13 11:53:37.903  9167  9180 I ST-E2E  : RESULT ai done=true engine=ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 2901ms image=false prompt 554 tok (dùng lại 491) 1232ms, sinh 59 tok 1663ms (35.5 tok/s) lastError=null
+12-13 11:53:37.903  9167  9180 I ST-E2E  : PASS aiOnDevice
+12-13 11:53:37.906  9167  9180 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
+12-13 11:53:38.231  9167  9180 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
+12-13 11:53:38.261  9167  9180 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-13 11:53:38.269  9167  9349 I ScreenTranslator: projection stopped
+12-13 11:53:39.653  9157  9157 I AndroidRuntime: VM exiting with result code 0.
