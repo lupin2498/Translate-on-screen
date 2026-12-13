@@ -21,45 +21,54 @@ jobs:
     name: Thăm dò OCR Vision
     runs-on: macos-15
     timeout-minutes: 30
+    env:
+      IMG: ${{ github.workspace }}/ios/Fixtures/video_table_zh.jpg
     steps:
       - uses: actions/checkout@v5
 
-      - name: Môi trường
-        run: |
-          sw_vers
-          xcodebuild -version
-          xcrun --sdk iphonesimulator --show-sdk-version
-
-      - name: Thử cài XcodeGen
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_INSTALL_CLEANUP: "1"
-        run: |
-          time brew install xcodegen
-          xcodegen --version
-
-      - name: Thăm dò chữ Hán có phiên âm (macOS + Simulator iOS 18 + iOS 26)
+      - name: macOS + Simulator iOS 18 (Xcode mặc định)
+        timeout-minutes: 12
         run: |
           mkdir -p probe
-          IMG="$PWD/ios/Fixtures/video_table_zh.jpg"
+          xcodebuild -version
           xcrun swiftc -O ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-mac"
           xcrun -sdk iphonesimulator swiftc -O -target "$(uname -m)-apple-ios16.0-simulator" \
             ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-sim"
           "$RUNNER_TEMP/probe-mac" "$IMG" > probe/p2-mac.txt 2>&1 &
-          run_sim() {
-            local udid="$1" out="$2"
-            xcrun simctl boot "$udid" || true
-            xcrun simctl bootstatus "$udid" -b
-            xcrun simctl spawn "$udid" "$RUNNER_TEMP/probe-sim" "$IMG" > "$out" 2>&1
-          }
           U18=$(python3 ios/ci/pick_simulator.py)
-          U26=$(python3 ios/ci/pick_simulator.py --ios 26 || true)
-          run_sim "$U18" probe/p2-sim18.txt &
-          if [ -n "$U26" ]; then run_sim "$U26" probe/p2-sim26.txt & fi
+          xcrun simctl boot "$U18" || true
+          xcrun simctl bootstatus "$U18" -b
+          xcrun simctl spawn "$U18" "$RUNNER_TEMP/probe-sim" "$IMG" > probe/p2-sim18.txt 2>&1 || true
           wait || true
+          xcrun simctl shutdown "$U18" || true
           for f in probe/p2-*.txt; do echo "##### $f"; grep -E "^(os=|== |phiên âm|median|ô phiên)" "$f" || true; done
 
-      - name: Lưu kết quả vào ci-reports
+      - name: Lưu kết quả (đợt 1)
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/publish-report.sh ios-probe probe
+
+      - name: Simulator iOS 26 (Xcode 26)
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          X=$(ls -d /Applications/Xcode_26.3.app /Applications/Xcode_26.2.app /Applications/Xcode_26.1.app 2>/dev/null | head -1)
+          export DEVELOPER_DIR="$X/Contents/Developer"
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          xcrun -sdk iphonesimulator swiftc -O -target "$(uname -m)-apple-ios16.0-simulator" \
+            ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-sim26"
+          U26=$(python3 ios/ci/pick_simulator.py)
+          echo "boot $(date +%T)"
+          xcrun simctl boot "$U26" || true
+          xcrun simctl bootstatus "$U26" -b
+          echo "booted $(date +%T)"
+          xcrun simctl spawn "$U26" "$RUNNER_TEMP/probe-sim26" "$IMG" > probe/p2-sim26.txt 2>&1 || true
+          echo "done $(date +%T)"
+          grep -E "^(os=|== |phiên âm|median|ô phiên)" probe/p2-sim26.txt || true
+
+      - name: Lưu kết quả (đợt 2)
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

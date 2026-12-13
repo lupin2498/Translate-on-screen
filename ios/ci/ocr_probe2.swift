@@ -234,7 +234,6 @@ func rowCrops(_ name: String, marginTop: CGFloat, marginBottom: CGFloat, x0: CGF
 }
 rowCrops("C1 hàng, cả bề ngang, lề 6", marginTop: 6, marginBottom: 6, x0: 0, x1: W, scale: 1, pad: 0)
 rowCrops("C2 hàng, cả bề ngang, lề 6, đệm 30", marginTop: 6, marginBottom: 6, x0: 0, x1: W, scale: 1, pad: 30)
-rowCrops("C3 hàng, cả bề ngang, x2, đệm 40", marginTop: 6, marginBottom: 6, x0: 0, x1: W, scale: 2, pad: 40)
 rowCrops("C4 hàng, x 0-420, lề 6, đệm 30", marginTop: 6, marginBottom: 6, x0: 0, x1: 420, scale: 1, pad: 30)
 rowCrops("C5 hàng, x 160-420, lề 6, đệm 30", marginTop: 6, marginBottom: 6, x0: 160, x1: 420, scale: 1, pad: 30)
 rowCrops("C6 hàng, x 160-420, x2, đệm 40", marginTop: 6, marginBottom: 6, x0: 160, x1: 420, scale: 2, pad: 40)
@@ -261,13 +260,11 @@ func boxCrops(_ name: String, topCut: CGFloat, scale: CGFloat, pad: Int) {
 }
 boxCrops("D1 từng khung CJK, đệm 30", topCut: 0, scale: 1, pad: 30)
 boxCrops("D2 từng khung CJK, bỏ 30% trên, đệm 30", topCut: 0.3, scale: 1, pad: 30)
-boxCrops("D3 từng khung CJK, x2, đệm 40", topCut: 0, scale: 2, pad: 40)
 
 // E. Phóng/thu cả ảnh
 report("E1 zh cả ảnh x0.5", [recognize(redraw(image, scale: 0.5), zh)])
 report("E2 zh cả ảnh x0.75", [recognize(redraw(image, scale: 0.75), zh)])
 report("E3 zh cả ảnh x1.5", [recognize(redraw(image, scale: 1.5), zh)])
-report("E4 zh cả ảnh x2", [recognize(redraw(image, scale: 2), zh)])
 
 // G. Cắt cột chữ Hán (dải dọc hẹp), và các ô ngang 1/3 ảnh
 if let col = crop(image, CGRect(x: 150, y: 120, width: 280, height: H - 120)) {
