@@ -3,9 +3,9 @@ Archive:  apk/DichManHinh-arm64.apk
 ---------  ---------- -----   ----
        56  1981-01-01 01:01   META-INF/com/android/build/gradle/app-metadata.properties
       120  1981-01-01 01:01   META-INF/version-control-info.textproto
-     2247  1981-01-01 01:01   assets/dexopt/baseline.prof
-      237  1981-01-01 01:01   assets/dexopt/baseline.profm
-  8348200  1981-01-01 01:01   classes.dex
+     2514  1981-01-01 01:01   assets/dexopt/baseline.prof
+      238  1981-01-01 01:01   assets/dexopt/baseline.profm
+  8384972  1981-01-01 01:01   classes.dex
   2959108  1981-01-01 01:01   classes2.dex
   1423696  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
    756280  1981-01-01 01:01   lib/arm64-v8a/libggml-base.so
@@ -1054,4 +1054,4 @@ Archive:  apk/DichManHinh-arm64.apk
       884  1981-01-01 01:01   res/zz.png
   1183852  1981-01-01 01:01   resources.arsc
 ---------                     -------
- 61784700                     1052 files
+ 61821740                     1052 files

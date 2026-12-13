@@ -34,16 +34,16 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseStartupProfile UP-TO-DATE
 > Task :app:mergeExtDexRelease UP-TO-DATE
 > Task :app:mergeDexRelease UP-TO-DATE
-> Task :app:mergeReleaseNativeLibs
 > Task :app:mergeReleaseArtProfile UP-TO-DATE
-> Task :app:stripReleaseDebugSymbols
 > Task :app:mergeReleaseGlobalSynthetics UP-TO-DATE
 > Task :app:compileReleaseArtProfile UP-TO-DATE
 > Task :app:mergeReleaseShaders UP-TO-DATE
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs
 > Task :app:mergeReleaseAssets UP-TO-DATE
 > Task :app:compressReleaseAssets UP-TO-DATE
+> Task :app:stripReleaseDebugSymbols
 > Task :app:extractReleaseVersionControlInfo UP-TO-DATE
 > Task :app:processReleaseJavaRes UP-TO-DATE
 > Task :app:mergeReleaseJavaResource UP-TO-DATE
@@ -58,7 +58,7 @@ Daemon will be stopped at the end of the build
 > Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
 > Task :app:mergeReleaseNativeDebugMetadata
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797159061035.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797160227371.json
 
-BUILD SUCCESSFUL in 15s
+BUILD SUCCESSFUL in 8s
 52 actionable tasks: 9 executed, 43 up-to-date
