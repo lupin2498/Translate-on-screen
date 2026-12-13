@@ -65,19 +65,24 @@ enum OverlayRenderer {
 
     /// Vẽ các khối vào ngữ cảnh đồ hoạ hiện tại (toạ độ gốc trên-trái).
     static func draw(_ laid: [LaidBlock], blocks: [TranslatedBlock], style: OverlayStyle, pixels: PixelBuffer?, metrics: OverlayMetrics) {
+        guard let context = UIGraphicsGetCurrentContext() else { return }
         for (i, item) in laid.enumerated() where i < blocks.count {
             let sampled = pixels?.dominantColor(in: blocks[i].rect)
             let alpha = style.backgroundAlpha
             let background = style.background(sampled: sampled)
-            let path = UIBezierPath(roundedRect: item.rect, cornerRadius: metrics.radius)
+            // Bán kính bo góc không được vượt quá nửa cạnh ngắn của khung
+            let radius = max(0, min(metrics.radius, item.rect.width / 2, item.rect.height / 2))
+            let path = CGPath(roundedRect: item.rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
             if alpha > 0 {
-                background.uiColor.withAlphaComponent(CGFloat(alpha)).setFill()
-                path.fill()
+                context.setFillColor(background.uiColor.withAlphaComponent(CGFloat(alpha)).cgColor)
+                context.addPath(path)
+                context.fillPath()
             }
             if style.border {
-                UIColor(red: 26 / 255, green: 115 / 255, blue: 232 / 255, alpha: 0.63).setStroke()
-                path.lineWidth = metrics.borderWidth
-                path.stroke()
+                context.setStrokeColor(UIColor(red: 26 / 255, green: 115 / 255, blue: 232 / 255, alpha: 0.63).cgColor)
+                context.setLineWidth(metrics.borderWidth)
+                context.addPath(path)
+                context.strokePath()
             }
             // Nền thực tế nhìn thấy dưới chữ: nền của khối trộn với nền ảnh
             let under = sampled ?? .white

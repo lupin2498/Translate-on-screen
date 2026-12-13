@@ -1,4 +1,4 @@
-# Bản iOS: (tạm thời) thăm dò OCR của Vision trên ảnh mẫu để thiết kế bước nhận dạng nhiều lượt.
+# Bản iOS: kiểm thử trên Simulator, dựng bộ cài IPA chưa ký và lưu vào ipa/DichManHinh.ipa.
 name: iOS
 
 on:
@@ -16,60 +16,195 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  probe:
-    name: Thăm dò OCR Vision
+  build:
+    name: Kiểm thử và dựng IPA
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
-      IMG: ${{ github.workspace }}/ios/Fixtures/video_table_zh.jpg
+      REPORT: ${{ github.workspace }}/ios-report
+      BUNDLE_ID: com.dichmanhinh.screentranslator
     steps:
       - uses: actions/checkout@v5
 
-      - name: macOS + Simulator iOS 18 (Xcode mặc định)
-        timeout-minutes: 12
+      - name: Môi trường dựng
         run: |
-          mkdir -p probe
-          xcodebuild -version
-          xcrun swiftc -O ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-mac"
-          xcrun -sdk iphonesimulator swiftc -O -target "$(uname -m)-apple-ios16.0-simulator" \
-            ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-sim"
-          "$RUNNER_TEMP/probe-mac" "$IMG" > probe/p2-mac.txt 2>&1 &
-          U18=$(python3 ios/ci/pick_simulator.py)
-          xcrun simctl boot "$U18" || true
-          xcrun simctl bootstatus "$U18" -b
-          xcrun simctl spawn "$U18" "$RUNNER_TEMP/probe-sim" "$IMG" > probe/p2-sim18.txt 2>&1 || true
-          wait || true
-          xcrun simctl shutdown "$U18" || true
-          for f in probe/p2-*.txt; do echo "##### $f"; grep -E "^(os=|== |phiên âm|median|ô phiên)" "$f" || true; done
+          mkdir -p "$REPORT"
+          echo "DERIVED=$RUNNER_TEMP/derived" >> "$GITHUB_ENV"
+          {
+            sw_vers
+            xcodebuild -version
+            echo "SDK iphoneos $(xcrun --sdk iphoneos --show-sdk-version), iphonesimulator $(xcrun --sdk iphonesimulator --show-sdk-version)"
+            xcrun swiftc --version 2>&1
+          } | tee "$REPORT/environment.txt"
 
-      - name: Lưu kết quả (đợt 1)
+      # Bước nhanh: liệt kê mọi lỗi biên dịch của ứng dụng và bộ kiểm thử trước khi dựng bằng Xcode
+      - name: Kiểm tra kiểu toàn bộ mã nguồn
+        run: |
+          set +e
+          TARGET="$(uname -m)-apple-ios16.0-simulator"
+          PLATFORM="$(xcrun --sdk iphonesimulator --show-sdk-platform-path)"
+          OUT="$RUNNER_TEMP/typecheck"
+          mkdir -p "$OUT"
+          find ios/DichManHinh -name '*.swift' | sort > "$OUT/app.txt"
+          find ios/DichManHinhTests -name '*.swift' | sort > "$OUT/tests.txt"
+          xcrun -sdk iphonesimulator swiftc -emit-module -emit-module-path "$OUT/DichManHinh.swiftmodule" \
+            -parse-as-library -enable-testing -swift-version 5 -target "$TARGET" -module-name DichManHinh \
+            @"$OUT/app.txt" > "$REPORT/typecheck-app.log" 2>&1
+          APP=$?
+          grep -E -A4 " error: " "$REPORT/typecheck-app.log" | head -400
+          echo "Ứng dụng: mã thoát $APP, $(grep -c ' error: ' "$REPORT/typecheck-app.log") lỗi, $(grep -c ' warning: ' "$REPORT/typecheck-app.log") cảnh báo"
+          TESTS=0
+          if [ "$APP" = 0 ]; then
+            xcrun -sdk iphonesimulator swiftc -typecheck -parse-as-library -swift-version 5 -target "$TARGET" \
+              -module-name DichManHinhTests -I "$OUT" -F "$PLATFORM/Developer/Library/Frameworks" \
+              -I "$PLATFORM/Developer/usr/lib" @"$OUT/tests.txt" > "$REPORT/typecheck-tests.log" 2>&1
+            TESTS=$?
+            grep -E -A4 " error: " "$REPORT/typecheck-tests.log" | head -400
+            echo "Bộ kiểm thử: mã thoát $TESTS, $(grep -c ' error: ' "$REPORT/typecheck-tests.log") lỗi"
+          fi
+          [ "$APP" = 0 ] && [ "$TESTS" = 0 ]
+
+      - name: Cài XcodeGen và sinh project
+        id: gen
+        run: |
+          command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen
+          xcodegen --version
+          cd ios
+          xcodegen generate
+          xcodebuild -list -project DichManHinh.xcodeproj
+
+      - name: Chọn và khởi động iPhone Simulator
+        id: sim
+        run: |
+          UDID=$(python3 ios/ci/pick_simulator.py)
+          echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b | tail -3
+
+      - name: Dựng bản kiểm thử (Simulator)
+        id: buildtests
+        run: |
+          set +e
+          cd ios
+          xcodebuild build-for-testing -project DichManHinh.xcodeproj -scheme DichManHinh \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" -derivedDataPath "$DERIVED" \
+            > "$REPORT/build-for-testing.log" 2>&1
+          STATUS=$?
+          grep -E "error:|warning: (var|unre|unus)|BUILD (SUCCEEDED|FAILED)|TEST BUILD" "$REPORT/build-for-testing.log" | sort -u | head -150
+          if [ "$STATUS" != 0 ]; then tail -60 "$REPORT/build-for-testing.log"; fi
+          exit $STATUS
+
+      - name: Chạy kiểm thử trên Simulator
+        id: test
+        run: |
+          set +e
+          cd ios
+          TEST_RUNNER_DMH_REPORT_DIR="$REPORT/sim" xcodebuild test-without-building \
+            -project DichManHinh.xcodeproj -scheme DichManHinh \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" -derivedDataPath "$DERIVED" \
+            -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/Test.xcresult" \
+            > "$REPORT/test.log" 2>&1
+          STATUS=$?
+          cd ..
+          # Báo cáo do kiểm thử ghi trong thư mục Documents của ứng dụng trên Simulator
+          DATA=$(xcrun simctl get_app_container "$SIM_UDID" "$BUNDLE_ID" data 2>/dev/null)
+          if [ -n "$DATA" ] && [ -d "$DATA/Documents/dmh-report" ]; then
+            mkdir -p "$REPORT/sim"
+            cp -R "$DATA/Documents/dmh-report/." "$REPORT/sim/"
+          fi
+          ls -la "$REPORT/sim" 2>/dev/null || echo "(không có báo cáo từ Simulator)"
+          grep -E "Executed [0-9]+ tests|TEST (SUCCEEDED|FAILED|EXECUTE)|Testing failed|error:" "$REPORT/test.log" | sort -u | head -80
+          python3 ios/ci/test_summary.py "$REPORT/test.log" --require-tests | tee "$REPORT/test-summary.txt"
+          SUMMARY=${PIPESTATUS[0]}
+          for f in "$REPORT"/sim/*words.txt; do [ -f "$f" ] && cat "$f"; done
+          if [ "$STATUS" != 0 ]; then tail -40 "$REPORT/test.log"; fi
+          [ "$STATUS" = 0 ] && [ "$SUMMARY" = 0 ]
+
+      - name: Dựng bản Release cho thiết bị thật (không ký)
+        id: release
+        if: ${{ !cancelled() && steps.gen.outcome == 'success' }}
+        run: |
+          set +e
+          cd ios
+          xcodebuild build -project DichManHinh.xcodeproj -scheme DichManHinh -configuration Release \
+            -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath "$DERIVED-release" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            > "$REPORT/release-build.log" 2>&1
+          STATUS=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" "$REPORT/release-build.log" | sort -u | head -100
+          if [ "$STATUS" != 0 ]; then tail -60 "$REPORT/release-build.log"; fi
+          exit $STATUS
+
+      - name: Đóng gói IPA
+        id: ipa
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
+        run: |
+          APP="$DERIVED-release/Build/Products/Release-iphoneos/DichManHinh.app"
+          test -d "$APP"
+          STAGE="$RUNNER_TEMP/ipa"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/Payload" ipa
+          cp -R "$APP" "$STAGE/Payload/DichManHinh.app"
+          # Thời gian cố định để cùng một mã nguồn cho ra cùng một file
+          find "$STAGE/Payload" -exec touch -h -t 202501010000 {} +
+          rm -f ipa/DichManHinh.ipa
+          (cd "$STAGE" && find Payload | LC_ALL=C sort | zip -q -X -y "$GITHUB_WORKSPACE/ipa/DichManHinh.ipa" -@)
+          ls -la ipa
+
+      - name: Kiểm tra tĩnh IPA
+        id: verify
+        if: ${{ !cancelled() && steps.ipa.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 ios/ci/verify_ipa.py ipa/DichManHinh.ipa | tee "$REPORT/ipa-check.txt"
+          {
+            echo "--- công cụ của Xcode"
+            CHECK="$RUNNER_TEMP/ipa-check"
+            rm -rf "$CHECK" && mkdir -p "$CHECK"
+            unzip -q ipa/DichManHinh.ipa -d "$CHECK"
+            BIN="$CHECK/Payload/DichManHinh.app/DichManHinh"
+            echo "lipo: $(lipo -archs "$BIN")"
+            xcrun vtool -show-build "$BIN" | grep -E "platform|minos|sdk"
+            codesign -dv "$CHECK/Payload/DichManHinh.app" 2>&1 | head -5 || true
+            shasum -a 256 ipa/DichManHinh.ipa
+          } 2>&1 | tee -a "$REPORT/ipa-check.txt"
+          test "$(lipo -archs "$RUNNER_TEMP/ipa-check/Payload/DichManHinh.app/DichManHinh")" = "arm64"
+
+      - name: Lưu báo cáo vào nhánh ci-reports
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/scripts/publish-report.sh ios-probe probe
+        run: bash .github/scripts/publish-report.sh ios "$REPORT"
 
-      - name: Simulator iOS 26 (Xcode 26)
-        timeout-minutes: 12
-        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.ipa.outcome == 'success' }}
+        with:
+          name: DichManHinh-ipa
+          path: |
+            ipa/DichManHinh.ipa
+            ios-report
+
+      # Chỉ lưu IPA khi mọi bước trước (kể cả kiểm thử) đều đạt
+      - name: Lưu IPA vào nhánh
+        if: ${{ success() && github.ref_type == 'branch' }}
         run: |
-          X=$(ls -d /Applications/Xcode_26.3.app /Applications/Xcode_26.2.app /Applications/Xcode_26.1.app 2>/dev/null | head -1)
-          export DEVELOPER_DIR="$X/Contents/Developer"
-          xcodebuild -version
-          xcrun --sdk iphonesimulator --show-sdk-version
-          xcrun -sdk iphonesimulator swiftc -O -target "$(uname -m)-apple-ios16.0-simulator" \
-            ios/ci/ocr_probe2.swift -o "$RUNNER_TEMP/probe-sim26"
-          U26=$(python3 ios/ci/pick_simulator.py)
-          echo "boot $(date +%T)"
-          xcrun simctl boot "$U26" || true
-          xcrun simctl bootstatus "$U26" -b
-          echo "booted $(date +%T)"
-          xcrun simctl spawn "$U26" "$RUNNER_TEMP/probe-sim26" "$IMG" > probe/p2-sim26.txt 2>&1 || true
-          echo "done $(date +%T)"
-          grep -E "^(os=|== |phiên âm|median|ô phiên)" probe/p2-sim26.txt || true
-
-      - name: Lưu kết quả (đợt 2)
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash .github/scripts/publish-report.sh ios-probe probe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ipa/DichManHinh.ipa
+          git commit -m "Cập nhật bộ cài IPA [skip ci]" || exit 0
+          # Workflow Android cũng đẩy bộ cài APK lên cùng nhánh: kéo về rồi đẩy lại nếu bị từ chối
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              git log --oneline -1
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "Không đẩy được IPA lên nhánh"
+          exit 1

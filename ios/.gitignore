@@ -1,0 +1,11 @@
+# Dự án Xcode do XcodeGen sinh ra
+*.xcodeproj/
+*.xcworkspace/
+# Sản phẩm dựng
+build/
+DerivedData/
+*.xcresult/
+.build/
+.swiftpm/
+xcuserdata/
+.DS_Store

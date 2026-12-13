@@ -28,9 +28,26 @@ enum PhotoLibrary {
         options.isSynchronous = false
         options.version = .current
         return await withCheckedContinuation { (cont: CheckedContinuation<UIImage?, Never>) in
+            let once = Once()
             PHImageManager.default().requestImageDataAndOrientation(for: asset, options: options) { data, _, _, _ in
+                // Chỉ trả lời một lần, kể cả khi hệ thống gọi lại nhiều lần
+                guard once.claim() else { return }
                 cont.resume(returning: data.flatMap { UIImage(data: $0) })
             }
+        }
+    }
+
+    /// Cờ "đã dùng" an toàn giữa các luồng.
+    private final class Once: @unchecked Sendable {
+        private let lock = NSLock()
+        private var used = false
+
+        func claim() -> Bool {
+            lock.lock()
+            defer { lock.unlock() }
+            if used { return false }
+            used = true
+            return true
         }
     }
 

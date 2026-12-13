@@ -37,6 +37,15 @@ enum L10n {
         "Lỗi: \(message ?? "không dịch được")"
     }
 
+    // Màn hình chính
+    static let homeLanguageHint =
+        "Để \"Tự nhận diện\" khi màn hình có nhiều thứ tiếng: đoạn nào đã ở ngôn ngữ đích sẽ được giữ nguyên."
+    static let homeImageHeader = "Ảnh cần dịch"
+    static let homeImageHint =
+        "Chụp màn hình trước, rồi mở ứng dụng và bấm nút đầu tiên. Chữ được đọc ngay trên máy; chỉ phần chữ được gửi tới Google Dịch."
+    static let homeLastResult = "Xem lại bản dịch gần nhất"
+    static let searchLanguage = "Tìm ngôn ngữ"
+
     // Quyền Ảnh / nguồn ảnh
     static let photosDenied =
         "Ứng dụng chưa được phép xem Thư viện ảnh. Hãy mở Cài đặt > Dịch Màn Hình > Ảnh và chọn \"Toàn bộ quyền truy cập\", hoặc dùng nút \"Chọn ảnh\"."
@@ -65,6 +74,9 @@ enum L10n {
     static let copyAll = "Sao chép tất cả bản dịch"
     static let original = "Bản gốc"
     static let translation = "Bản dịch"
+    static let moreActions = "Thao tác khác"
+    static let resultHint = "Chạm vào một khối để xem bản gốc"
+    static let blockDetailTitle = "Chi tiết"
 
     // Cài đặt hiển thị
     static let settingsTitle = "Cài đặt hiển thị bản dịch"
@@ -86,4 +98,35 @@ enum L10n {
     static func setBgOpacity(_ percent: Int) -> String { "Độ đậm của nền: \(percent)%" }
     static func setTextSize(_ size: Int) -> String { "Cỡ chữ: \(size) pt" }
     static func colorDesc(_ hex: String) -> String { "Màu \(hex)" }
+    static let previewOriginal1 = "Hello! How are you today?"
+    static let previewTranslated1 = "Xin chào! Hôm nay bạn thế nào?"
+    static let previewOriginal2 = "The translation is drawn right over the original text."
+    static let previewTranslated2 = "Bản dịch được vẽ đè lên đúng vị trí của chữ gốc."
+
+    // Hướng dẫn
+    static let guideTitle = "Hướng dẫn"
+    static let guideQuickTitle = "Dịch nhanh một màn hình"
+    static let guideQuickSteps = [
+        "Mở màn hình cần dịch rồi chụp màn hình (bấm cùng lúc nút nguồn và nút tăng âm lượng; máy có nút Home: nút nguồn và nút Home).",
+        "Mở Dịch Màn Hình, bấm \"Dịch ảnh chụp màn hình mới nhất\". Lần đầu, hãy cho phép ứng dụng xem Thư viện ảnh (nên chọn cho phép toàn bộ ảnh để luôn thấy ảnh mới nhất).",
+        "Bản dịch được vẽ đè lên đúng vị trí chữ gốc. Chụm hai ngón tay để phóng to, chạm vào một khối để xem bản gốc và sao chép, bấm \"Gốc\" để so với ảnh ban đầu.",
+    ]
+    static let guideNoPermissionTitle = "Không muốn cấp quyền xem ảnh?"
+    static let guideNoPermissionSteps = [
+        "Sau khi chụp, chạm vào ảnh thu nhỏ ở góc màn hình, bấm nút chia sẻ rồi chọn \"Sao chép\"; mở ứng dụng và bấm \"Dán ảnh\".",
+        "Hoặc bấm \"Chọn ảnh\" để tự chọn một ảnh bất kỳ: cách này không cần cấp quyền.",
+    ]
+    static let guideTipsTitle = "Mẹo"
+    static let guideTips = [
+        "Nếu chữ bị đọc sai (tiếng Nga, tiếng Nhật, tiếng Hàn...), hãy chọn đúng ngôn ngữ nguồn thay vì \"Tự nhận diện\".",
+        "Đoạn đã ở ngôn ngữ đích được giữ nguyên, chỉ những đoạn tiếng nước ngoài mới được dịch.",
+        "Vào \"Cài đặt hiển thị bản dịch\" để đổi nền, màu, cỡ và font của chữ dịch.",
+        "Bấm nút ba chấm ở màn hình kết quả để sao chép toàn bộ bản dịch, chia sẻ hoặc lưu ảnh đã dịch.",
+    ]
+    static let guidePrivacyTitle = "Quyền riêng tư"
+    static let guidePrivacy =
+        "Ảnh không rời khỏi máy: chữ được nhận dạng ngay trên thiết bị. Chỉ phần chữ cần dịch được gửi tới Google Dịch qua mạng."
+    static let guideWhyTitle = "Vì sao không có nút nổi như bản Android?"
+    static let guideWhy =
+        "iOS không cho phép ứng dụng vẽ đè lên ứng dụng khác hay tự chụp màn hình của ứng dụng khác, nên bản iOS dịch theo ảnh chụp màn hình."
 }

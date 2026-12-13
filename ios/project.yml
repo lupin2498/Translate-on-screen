@@ -1,0 +1,66 @@
+# Dự án Xcode được sinh bằng XcodeGen: `cd ios && xcodegen generate` (không lưu .xcodeproj vào git).
+name: DichManHinh
+options:
+  bundleIdPrefix: com.dichmanhinh
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: vi
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  DichManHinh:
+    type: application
+    platform: iOS
+    sources:
+      - path: DichManHinh
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dichmanhinh.screentranslator
+        PRODUCT_NAME: DichManHinh
+        INFOPLIST_FILE: Config/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: "NO"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+  DichManHinhTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DichManHinhTests
+      - path: Fixtures
+        buildPhase: resources
+    dependencies:
+      - target: DichManHinh
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dichmanhinh.screentranslator.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/DichManHinh.app/DichManHinh"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  DichManHinh:
+    build:
+      targets:
+        DichManHinh: all
+        DichManHinhTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - DichManHinhTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

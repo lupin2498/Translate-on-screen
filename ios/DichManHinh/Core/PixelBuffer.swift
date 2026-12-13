@@ -1,17 +1,41 @@
 import Foundation
 
-/// Điểm ảnh RGBA 8 bit của một ảnh (hàng đầu tiên là hàng trên cùng), dùng để lấy màu nền vùng chữ.
+/// Điểm ảnh RGBA 8 bit của một ảnh (hàng đầu tiên là hàng trên cùng), dùng để lấy màu nền vùng chữ
+/// và phân tích bố cục dòng chữ.
 struct PixelBuffer {
     let width: Int
     let height: Int
     let bytesPerRow: Int
-    let data: [UInt8]
+    private(set) var data: [UInt8]
 
     init(width: Int, height: Int, bytesPerRow: Int, data: [UInt8]) {
         self.width = width
         self.height = height
         self.bytesPerRow = bytesPerRow
         self.data = data
+    }
+
+    /// Tô kín `rect` (toạ độ pixel, cắt theo mép ảnh) bằng một màu.
+    mutating func fill(_ rect: CGRect, with color: RGB) {
+        let x0 = max(0, Int(rect.minX.rounded(.down)))
+        let y0 = max(0, Int(rect.minY.rounded(.down)))
+        let x1 = min(width, Int(rect.maxX.rounded(.up)))
+        let y1 = min(height, Int(rect.maxY.rounded(.up)))
+        if x1 <= x0 || y1 <= y0 { return }
+        let r = UInt8(clamping: color.r)
+        let g = UInt8(clamping: color.g)
+        let b = UInt8(clamping: color.b)
+        for y in y0..<y1 {
+            var o = y * bytesPerRow + x0 * 4
+            for _ in x0..<x1 {
+                if o + 2 < data.count {
+                    data[o] = r
+                    data[o + 1] = g
+                    data[o + 2] = b
+                }
+                o += 4
+            }
+        }
     }
 
     /// Màu chiếm nhiều nhất trong `rect` (toạ độ pixel): coi là màu nền của vùng chữ.

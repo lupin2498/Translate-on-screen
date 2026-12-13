@@ -32,23 +32,7 @@ enum ImageUtils {
     }
 
     /// Điểm ảnh RGBA của ảnh (hàng đầu là hàng trên cùng).
-    static func pixels(of image: CGImage) -> PixelBuffer? {
-        let width = image.width
-        let height = image.height
-        guard width > 0, height > 0 else { return nil }
-        let bytesPerRow = width * 4
-        var data = [UInt8](repeating: 0, count: bytesPerRow * height)
-        let drawn: Bool = data.withUnsafeMutableBytes { raw -> Bool in
-            guard let base = raw.baseAddress,
-                  let ctx = CGContext(
-                      data: base, width: width, height: height, bitsPerComponent: 8, bytesPerRow: bytesPerRow,
-                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
-            else { return false }
-            ctx.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
-            return true
-        }
-        return drawn ? PixelBuffer(width: width, height: height, bytesPerRow: bytesPerRow, data: data) : nil
-    }
+    static func pixels(of image: CGImage) -> PixelBuffer? { CGImagePixels.buffer(from: image) }
 
     /// Ảnh JPEG thu nhỏ (cạnh dài tối đa `maxSide`), dùng khi xuất ảnh kiểm thử.
     static func jpeg(_ image: UIImage, maxSide: CGFloat, quality: CGFloat) -> Data? {
