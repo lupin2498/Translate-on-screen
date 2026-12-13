@@ -1,0 +1,180 @@
+package com.dichmanhinh.screentranslator
+
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sqrt
+
+/**
+ * Chuẩn hoá ảnh của MỘT dòng chữ trước khi nhận dạng: phân cụm màu để tìm màu nền và màu chữ, rồi
+ * đổi thành ảnh xám "chữ đen trên nền trắng".
+ *
+ * Tesseract đọc rất kém chữ có viền hoặc chữ sáng trên nền màu (tiêu đề video: chữ trắng viền đen
+ * trên nền đỏ) vì nó tự nhị phân hoá theo độ sáng: viền và nền lẫn vào nét chữ. Ở đây mỗi điểm ảnh
+ * được tính theo khoảng cách màu tới màu chữ, nên viền, biểu tượng giao diện đè lên dòng (màu khác
+ * màu chữ) và nền đều thành trắng.
+ *
+ * Mã thuần Kotlin (không phụ thuộc Android) để kiểm thử được trên JVM.
+ */
+object LineImage {
+    /** Ba cụm màu của ảnh: [centers] (r, g, b), số điểm ảnh, cụm nền và các cụm còn lại (lớn trước). */
+    class Colors(val centers: Array<FloatArray>, val counts: IntArray, val bg: Int, val others: List<Int>)
+
+    private const val K = 3
+
+    /** Phân cụm màu (k-means, k = 3). Trả null nếu ảnh quá nhỏ hoặc chỉ có một màu. */
+    fun analyze(px: IntArray, w: Int, h: Int): Colors? {
+        if (w < 4 || h < 4 || px.size < w * h) return null
+        val n = w * h
+        val step = max(1, n / 20_000)
+        // Khởi tạo: điểm tối nhất, sáng nhất và sặc sỡ nhất
+        var dark = 0; var bright = 0; var vivid = 0
+        var dMin = Int.MAX_VALUE; var bMax = -1; var sMax = -1
+        var i = 0
+        while (i < n) {
+            val c = px[i]
+            val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
+            val sum = r + g + b
+            val sat = max(r, max(g, b)) - min(r, min(g, b))
+            if (sum < dMin) { dMin = sum; dark = i }
+            if (sum > bMax) { bMax = sum; bright = i }
+            if (sat > sMax) { sMax = sat; vivid = i }
+            i += step
+        }
+        val centers = Array(K) { FloatArray(3) }
+        for ((k, idx) in intArrayOf(dark, bright, vivid).withIndex()) {
+            val c = px[idx]
+            centers[k][0] = ((c shr 16) and 0xFF).toFloat()
+            centers[k][1] = ((c shr 8) and 0xFF).toFloat()
+            centers[k][2] = (c and 0xFF).toFloat()
+        }
+        val sums = Array(K) { FloatArray(3) }
+        val cnt = IntArray(K)
+        repeat(8) {
+            for (k in 0 until K) { sums[k].fill(0f); cnt[k] = 0 }
+            i = 0
+            while (i < n) {
+                val c = px[i]
+                val r = ((c shr 16) and 0xFF).toFloat(); val g = ((c shr 8) and 0xFF).toFloat(); val b = (c and 0xFF).toFloat()
+                val k = nearest(centers, r, g, b)
+                sums[k][0] += r; sums[k][1] += g; sums[k][2] += b; cnt[k]++
+                i += step
+            }
+            for (k in 0 until K) if (cnt[k] > 0) {
+                centers[k][0] = sums[k][0] / cnt[k]; centers[k][1] = sums[k][1] / cnt[k]; centers[k][2] = sums[k][2] / cnt[k]
+            }
+        }
+        // Đếm trên toàn ảnh + trên viền ảnh (nền là cụm chiếm viền nhiều nhất)
+        val counts = IntArray(K)
+        val border = IntArray(K)
+        for (y in 0 until h) {
+            val edgeRow = y == 0 || y == h - 1
+            for (x in 0 until w) {
+                val c = px[y * w + x]
+                val k = nearest(
+                    centers, ((c shr 16) and 0xFF).toFloat(), ((c shr 8) and 0xFF).toFloat(), (c and 0xFF).toFloat()
+                )
+                counts[k]++
+                if (edgeRow || x == 0 || x == w - 1) border[k]++
+            }
+        }
+        var bg = 0
+        for (k in 1 until K) {
+            if (border[k] > border[bg] || (border[k] == border[bg] && counts[k] > counts[bg])) bg = k
+        }
+        val others = (0 until K).filter { it != bg && counts[it] > 0 && dist(centers[it], centers[bg]) > 24f }
+            .sortedByDescending { counts[it] }
+        if (others.isEmpty()) return null
+        return Colors(centers, counts, bg, others)
+    }
+
+    /** Số cách chọn màu chữ có thể thử ([textGray] với variant 0 until variants). */
+    fun variants(colors: Colors): Int = colors.others.size
+
+    /**
+     * Ảnh xám (0 = màu chữ, 255 = nền) với màu chữ là cụm màu thứ [variant] (0 = cụm lớn nhất không
+     * phải nền, 1 = cụm còn lại – dùng cho chữ có viền, khi phần viền nhiều điểm ảnh hơn phần ruột).
+     */
+    fun textGray(px: IntArray, w: Int, h: Int, colors: Colors, variant: Int): ByteArray? {
+        if (variant !in colors.others.indices) return null
+        val t = colors.centers[colors.others[variant]]
+        val b = colors.centers[colors.bg]
+        // Cụm thứ ba: nếu là màu trung gian giữa chữ và nền (khử răng cưa) thì bỏ qua; nếu là màu
+        // riêng (viền chữ, biểu tượng) thì coi như nền.
+        var third: FloatArray? = null
+        for (k in colors.others) {
+            if (k == colors.others[variant]) continue
+            val c = colors.centers[k]
+            val detour = (dist(c, t) + dist(c, b)) / max(dist(t, b), 1f) - 1f
+            if (detour > 0.25f) third = c
+        }
+        val out = ByteArray(w * h)
+        for (i in 0 until w * h) {
+            val c = px[i]
+            val r = ((c shr 16) and 0xFF).toFloat(); val g = ((c shr 8) and 0xFF).toFloat(); val bl = (c and 0xFF).toFloat()
+            val dt = dist(t, r, g, bl)
+            var dOther = dist(b, r, g, bl)
+            if (third != null) dOther = min(dOther, dist(third, r, g, bl))
+            val v = dt / max(dt + dOther, 0.001f)
+            out[i] = (255f * (v * 1.6f - 0.3f).coerceIn(0f, 1f)).toInt().toByte()
+        }
+        return out
+    }
+
+    /** Ảnh xám theo độ sáng, tự đảo để nền (màu chiếm viền ảnh) là trắng. */
+    fun lumaGray(px: IntArray, w: Int, h: Int): ByteArray {
+        val out = ByteArray(w * h)
+        var borderSum = 0L
+        var borderN = 0
+        var lo = 255
+        var hi = 0
+        val lum = IntArray(w * h)
+        for (y in 0 until h) for (x in 0 until w) {
+            val c = px[y * w + x]
+            val l = (((c shr 16) and 0xFF) * 299 + ((c shr 8) and 0xFF) * 587 + (c and 0xFF) * 114) / 1000
+            lum[y * w + x] = l
+            if (l < lo) lo = l
+            if (l > hi) hi = l
+            if (y == 0 || y == h - 1 || x == 0 || x == w - 1) { borderSum += l; borderN++ }
+        }
+        val range = max(1, hi - lo)
+        val invert = borderN > 0 && borderSum / borderN < (lo + hi) / 2
+        for (i in lum.indices) {
+            val v = (lum[i] - lo) * 255 / range
+            out[i] = (if (invert) 255 - v else v).toByte()
+        }
+        return out
+    }
+
+    /** Thêm lề trắng [pad] điểm ảnh quanh ảnh xám, trả về điểm ảnh ARGB (để tạo Bitmap). */
+    fun toArgbPadded(gray: ByteArray, w: Int, h: Int, pad: Int): IntArray {
+        val ow = w + 2 * pad
+        val oh = h + 2 * pad
+        val out = IntArray(ow * oh) { -1 } // 0xFFFFFFFF
+        for (y in 0 until h) {
+            val o = (y + pad) * ow + pad
+            for (x in 0 until w) {
+                val v = gray[y * w + x].toInt() and 0xFF
+                out[o + x] = (0xFF shl 24) or (v shl 16) or (v shl 8) or v
+            }
+        }
+        return out
+    }
+
+    private fun nearest(c: Array<FloatArray>, r: Float, g: Float, b: Float): Int {
+        var best = 0
+        var bd = Float.MAX_VALUE
+        for (k in c.indices) {
+            val dr = c[k][0] - r; val dg = c[k][1] - g; val db = c[k][2] - b
+            val d = dr * dr + dg * dg + db * db
+            if (d < bd) { bd = d; best = k }
+        }
+        return best
+    }
+
+    private fun dist(a: FloatArray, b: FloatArray) = dist(a, b[0], b[1], b[2])
+
+    private fun dist(a: FloatArray, r: Float, g: Float, b: Float): Float {
+        val dr = a[0] - r; val dg = a[1] - g; val db = a[2] - b
+        return sqrt(dr * dr + dg * dg + db * db)
+    }
+}

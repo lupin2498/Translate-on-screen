@@ -20,6 +20,12 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
             // Kiểm thử E2E trên emulator x86_64: ./gradlew -Pe2e=true assembleDebug assembleDebugAndroidTest
             if (project.findProperty("e2e") == "true") abiFilters += "x86_64"
+            // Chỉ dựng một kiến trúc: -PabiOnly=arm64-v8a (bộ cài gọn cho điện thoại đời mới) hoặc
+            // -PabiOnly=x86_64 (thử nhanh trên emulator)
+            (project.findProperty("abiOnly") as String?)?.let {
+                abiFilters.clear()
+                abiFilters += it
+            }
         }
         externalNativeBuild {
             cmake {

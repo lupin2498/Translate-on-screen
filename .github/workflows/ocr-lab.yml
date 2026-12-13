@@ -1,0 +1,130 @@
+# "Phòng thí nghiệm" OCR: chạy OcrLabTest (ML Kit/Tesseract thật) trên một emulator và đưa dữ liệu
+# thô (JSON) lên nhánh ci-reports để phân tích. Chỉ chạy tay (workflow_dispatch).
+name: OCR lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_class:
+        description: "Lớp/phương thức kiểm thử (mặc định: toàn bộ OcrLabTest)"
+        required: false
+        default: "com.dichmanhinh.screentranslator.e2e.OcrLabTest"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ocr-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    name: OCR lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      API: 35
+      AVD_TARGET: google_apis
+      AVD_ARCH: x86_64
+      AVD_PROFILE: pixel_6
+      TEST_CLASS: ${{ github.event.inputs.test_class || 'com.dichmanhinh.screentranslator.e2e.OcrLabTest' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Build debug app + androidTest APKs (x86_64 only)
+        run: |
+          chmod +x gradlew
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          set -o pipefail
+          ./gradlew --no-daemon -PabiOnly=x86_64 assembleDebug assembleDebugAndroidTest 2>&1 | tee build.log
+
+      - name: Write driver script
+        run: |
+          mkdir -p .ci
+          cat > .ci/run-lab.sh <<'EOF2'
+          #!/usr/bin/env bash
+          set -u
+          PKG=com.dichmanhinh.screentranslator
+          TPKG=$PKG.test
+          OUT=lab-out
+          mkdir -p "$OUT"
+          adb wait-for-device
+          adb uninstall $PKG >/dev/null 2>&1 || true
+          adb uninstall $TPKG >/dev/null 2>&1 || true
+          adb install -r -t -g app/build/outputs/apk/debug/app-debug.apk || exit 1
+          adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || exit 1
+          adb logcat -c || true
+          adb shell rm -rf /sdcard/Android/data/$PKG/files/lab || true
+          adb shell am instrument -w -r -e class "$TEST_CLASS" $TPKG/androidx.test.runner.AndroidJUnitRunner | tee "$OUT/instrument.txt"
+          adb logcat -d -v threadtime > "$OUT/logcat-full.txt" 2>&1 || true
+          grep -E " (ST-LAB|ST-E2E|ScreenTranslator|AndroidRuntime|TestRunner) *:" "$OUT/logcat-full.txt" > "$OUT/logcat.txt" || true
+          rm -f "$OUT/logcat-full.txt"
+          adb pull /sdcard/Android/data/$PKG/files/lab "$OUT/lab" || true
+          ls -la "$OUT" "$OUT/lab" || true
+          echo "--- ST-LAB ---"
+          grep -E " ST-LAB" "$OUT/logcat.txt" | sed -E 's/^.* ST-LAB *: //' | tail -n 200
+          grep -q "^OK (" "$OUT/instrument.txt" && ! grep -qE "FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed" "$OUT/instrument.txt"
+          EOF2
+          chmod +x .ci/run-lab.sh
+
+      - name: AVD cache
+        uses: actions/cache@v5
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-v1-api${{ env.API }}-${{ env.AVD_TARGET }}-${{ env.AVD_ARCH }}-${{ env.AVD_PROFILE }}
+
+      - name: Create AVD and generate snapshot (cache miss only)
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2.38.0
+        with:
+          api-level: ${{ env.API }}
+          target: ${{ env.AVD_TARGET }}
+          arch: ${{ env.AVD_ARCH }}
+          profile: ${{ env.AVD_PROFILE }}
+          ram-size: 4096M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "Generated AVD snapshot for caching."
+
+      - name: Run OCR lab
+        uses: reactivecircus/android-emulator-runner@v2.38.0
+        with:
+          api-level: ${{ env.API }}
+          target: ${{ env.AVD_TARGET }}
+          arch: ${{ env.AVD_ARCH }}
+          profile: ${{ env.AVD_PROFILE }}
+          ram-size: 4096M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-boot-timeout: 900
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash -c "set -o pipefail; bash .ci/run-lab.sh 2>&1 | tee lab-console.txt"
+
+      - name: Publish report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp lab-console.txt lab-out/ 2>/dev/null || true
+          tail -c 200000 build.log > lab-out/build-tail.log 2>/dev/null || true
+          bash .github/scripts/publish-report.sh ocr-lab lab-out
