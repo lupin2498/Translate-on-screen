@@ -13,9 +13,6 @@ import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.tasks.await
 import kotlin.math.max
 import kotlin.math.min
@@ -103,24 +100,39 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
             tessLang != null -> listOf(Script.LATIN)
             else -> Script.values().toList() // tự động hoặc ngôn ngữ chữ La-tinh: dò mọi bộ chữ
         }
-        val results: Map<Script, Text?> = coroutineScope {
-            scripts.map { s ->
-                async {
-                    s to try {
-                        recognizer(s).process(image).await()
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        null
-                    }
-                }
-            }.awaitAll()
-        }.toMap()
+        // Giao việc cho từng bộ nhận dạng lần lượt theo một thứ tự cố định (La-tinh trước) rồi mới chờ kết
+        // quả: các bộ vẫn chạy song song trong ML Kit, nhưng thứ tự không còn phụ thuộc luồng gọi hàm này.
+        val tasks = scripts.map { s ->
+            s to try {
+                recognizer(s).process(image)
+            } catch (e: Exception) {
+                null
+            }
+        }
+        val results: Map<Script, Text?> = tasks.associate { (s, task) ->
+            s to try {
+                task?.await()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                null
+            }
+        }
 
         // Dòng chữ của bộ chữ chính + dòng La-tinh; bỏ phiên âm pinyin/furigana nằm trên chữ Hán
         val primary = forced ?: bestScript(results)
         val latinRich = richLinesOf(results[Script.LATIN])
         val latinRaw = latinRich.map { it.line }
+        if (DebugInfo.shotDir != null) {
+            // Chỉ khi kiểm thử tự động: từng dòng bộ La-tinh đọc được, kèm khung và độ tin cậy thấp nhất
+            for (l in latinRich.take(60)) {
+                android.util.Log.d(
+                    "ScreenTranslator",
+                    "latin '${l.line.text.take(48)}' box=${l.line.left},${l.line.top}-${l.line.right},${l.line.bottom} " +
+                        "minConf=${l.words.minOfOrNull { it.conf }}"
+                )
+            }
+        }
         val prim = if (primary != null) {
             primaryLinesOf(results[primary], primary, bitmap, latinRaw, latinRich.flatMap { it.words })
         } else Primary(emptyList(), 0)

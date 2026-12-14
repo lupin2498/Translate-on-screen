@@ -234,6 +234,21 @@ jobs:
             for l in "$d"/logcat-*.txt; do
               [ -f "$l" ] && grep -E " (ST-E2E|ScreenTranslator|ScreenAI|llama|AndroidRuntime|DEBUG) *:" "$l" > "e2e-report/$(basename "$l")" || true
             done
+            # Kịch bản lỗi: kèm ảnh màn hình, khung hình ứng dụng đã đọc, cây giao diện và danh sách cửa sổ
+            # (không tải được artifact từ mọi nơi; ảnh lớn hơn 900 KB thì bỏ)
+            for f in "$d"/instrument-*.txt; do
+              [ -f "$f" ] || continue
+              t=$(basename "$f" .txt); t=${t#instrument-}
+              grep -qE "FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed" "$f" || continue
+              mkdir -p "e2e-report/shots/$t"
+              for src in "$d/screens-$t" "$d/hierarchy-$t"; do
+                [ -d "$src" ] || continue
+                find "$src" -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.xml" \) -size -900k \
+                  -exec cp {} "e2e-report/shots/$t/" \; 2>/dev/null || true
+              done
+              grep -E "^  Window #|mHasSurface=|ty=|mFrame=|isOnScreen=|touchable region" "$d/dumpsys-window-$t.txt" 2>/dev/null \
+                | head -n 400 > "e2e-report/shots/$t/windows.txt" || true
+            done
           done
           bash .github/scripts/publish-report.sh "e2e-api${{ matrix.api-level }}" build.log e2e-report
 

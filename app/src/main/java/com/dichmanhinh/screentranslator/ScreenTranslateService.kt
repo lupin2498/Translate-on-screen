@@ -535,6 +535,7 @@ class ScreenTranslateService : Service() {
                     ModelManager.hasVision(this@ScreenTranslateService, aiSpec)
 
                 val statusBar = if (inPlace && area == null && statusBarShown()) statusBarHeight() else 0
+                DebugInfo.shotDir?.let { dir -> withContext(Dispatchers.IO) { saveShot(input, dir) } }
                 // Nhận dạng có phần xử lý ảnh nặng (chuẩn hoá dòng, đọc lại từng ô chữ): chạy ở luồng nền
                 // để nút nổi không bị đơ
                 val blocks = withContext(Dispatchers.Default) {
@@ -615,8 +616,12 @@ class ScreenTranslateService : Service() {
                 val units = blocks.indices.map { i ->
                     DebugInfo.UnitInfo(blocks[i].text, langs[i], actionName(actions[i]), results[i])
                 }
-                units.forEach {
-                    Log.i(TAG, "unit [${it.lang}/${it.action}] '${it.original.take(60)}' -> '${it.translated?.take(60)}'")
+                units.forEachIndexed { i, it ->
+                    Log.i(
+                        TAG,
+                        "unit [${it.lang}/${it.action}] '${it.original.take(60)}' -> '${it.translated?.take(60)}' " +
+                            "rect=${blocks[i].rect.toShortString()} lines=${blocks[i].lines}"
+                    )
                 }
                 DebugInfo.lastUnits = units
                 DebugInfo.lastBlocks = blocks.size
@@ -779,6 +784,16 @@ class ScreenTranslateService : Service() {
     private fun sameText(a: String, b: String): Boolean {
         fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
         return norm(a) == norm(b)
+    }
+
+    /** Lưu khung hình đã đưa vào nhận dạng chữ (xem [DebugInfo.shotDir]); lỗi ghi tệp thì bỏ qua. */
+    private fun saveShot(bmp: Bitmap, dir: java.io.File) {
+        runCatching {
+            dir.mkdirs()
+            java.io.File(dir, "ocr-input-${DebugInfo.translateCalls}.jpg").outputStream().use {
+                bmp.compress(Bitmap.CompressFormat.JPEG, 92, it)
+            }
+        }.onFailure { Log.w(TAG, "save shot failed", it) }
     }
 
     /**

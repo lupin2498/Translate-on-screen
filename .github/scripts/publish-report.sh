@@ -15,9 +15,12 @@ rm -rf "$DEST"; mkdir -p "$DEST"
 for f in "$@"; do
   [ -e "$f" ] && cp -r "$f" "$DEST/" 2>/dev/null
 done
-find "$DEST" -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.apk" -o -name "*.so" \) -delete
-# file lớn: giữ phần cuối
-find "$DEST" -type f -size +400k -exec sh -c 'tail -c 400000 "$1" > "$1.t" && mv "$1.t" "$1"' _ {} \;
+# Ảnh chỉ giữ trong thư mục "shots" (ảnh chẩn đoán của kịch bản lỗi, do workflow chọn sẵn)
+find "$DEST" -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.apk" -o -name "*.so" \) -not -path "*/shots/*" -delete
+find "$DEST" -type f -path "*/shots/*" -size +900k -delete
+# file lớn: giữ phần cuối (không cắt ảnh)
+find "$DEST" -type f -size +400k -not -name "*.png" -not -name "*.jpg" \
+  -exec sh -c 'tail -c 400000 "$1" > "$1.t" && mv "$1.t" "$1"' _ {} \;
 echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT:-1} sha=${GITHUB_SHA} $(date -u +%FT%TZ)" > "$DEST/RUN.txt"
 cd "$DIR"
 git add -A

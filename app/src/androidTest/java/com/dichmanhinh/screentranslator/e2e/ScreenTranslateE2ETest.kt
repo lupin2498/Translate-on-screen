@@ -162,6 +162,8 @@ class ScreenTranslateE2ETest {
 
         // 3. Clean state.
         stopServiceIfRunning()
+        // Giữ lại khung hình ứng dụng đã đưa vào nhận dạng chữ (CI kéo thư mục này về cùng cây giao diện)
+        DebugInfo.shotDir = File(ctx.getExternalFilesDir(null), "e2e")
         clickIfPresent(By.res("android:id/aerr_wait"), "ANR 'Wait'")
     }
 
@@ -402,6 +404,9 @@ class ScreenTranslateE2ETest {
     @Test
     fun fullscreenTopText() {
         Prefs.save(ctx, "auto", "vi")
+        // Lần đầu một ứng dụng ẩn thanh hệ thống, Android hiện hộp hướng dẫn "Viewing full screen" đè lên
+        // nội dung. Máy thật chỉ gặp một lần; ở đây đánh dấu đã xem (và bấm "Got it" nếu nó vẫn hiện).
+        shell("settings put secure immersive_mode_confirmations confirmed")
         startSession(Mode.ENTIRE_SCREEN, sampleArgs = "--es mode fullscreen", kind = "fullscreen")
         tapAndVerify(Mode.ENTIRE_SCREEN, expected = listOf(SampleTextActivity.FULLSCREEN_SENTENCE), minMatched = 1)
         reportUnits()
@@ -850,8 +855,39 @@ class ScreenTranslateE2ETest {
             "fullscreen" -> By.pkg(TEST_PKG).text(SampleTextActivity.FULLSCREEN_SENTENCE)
             else -> By.pkg(TEST_PKG).text(SAMPLE_LINES[1])
         }
-        return device.wait(Until.hasObject(sel), timeoutMs) == true
+        if (sampleKind != "fullscreen") return device.wait(Until.hasObject(sel), timeoutMs) == true
+        // Ứng dụng toàn màn hình: hộp hướng dẫn của hệ thống che nội dung, có bản Android còn che luôn cửa sổ
+        // ứng dụng khỏi cây trợ năng -> tắt hộp đó trước, rồi tìm chữ mẫu (hoặc Activity mẫu đang chạy).
+        dismissImmersivePrompt(3_000)
+        var how = ""
+        val ok = waitUntil(timeoutMs) {
+            dismissImmersivePrompt(0)
+            how = when {
+                device.hasObject(sel) -> "a11y"
+                sampleResumed() -> "dumpsys"
+                else -> ""
+            }
+            how.isNotEmpty()
+        }
+        report("fullscreen sample shown=$ok via=$how")
+        if (ok) dismissImmersivePrompt(1_500)
+        return ok
     }
+
+    private val gotIt: BySelector get() = By.text(Pattern.compile("(?i)got it"))
+
+    /** Bấm "Got it" trên hộp hướng dẫn "Viewing full screen" nếu nó hiện ra trong [timeoutMs]. */
+    private fun dismissImmersivePrompt(timeoutMs: Long) {
+        val btn = (if (timeoutMs > 0) device.wait(Until.findObject(gotIt), timeoutMs) else device.findObject(gotIt))
+            ?: return
+        report("immersive prompt shown -> dismiss")
+        runCatching { btn.click() }
+        device.wait(Until.gone(gotIt), 3_000)
+    }
+
+    /** Activity mẫu đang ở trạng thái resumed (theo ActivityManager, không cần cây trợ năng). */
+    private fun sampleResumed(): Boolean = shell("dumpsys activity activities").lineSequence()
+        .any { it.contains("esumedActivity") && it.contains("SampleTextActivity") }
 
     private fun reportUnits() {
         report("ocr: ${DebugInfo.lastOcr}")

@@ -16,6 +16,11 @@ object DebugInfo {
     @Volatile var lastUnits: List<UnitInfo> = emptyList()
     /** Bộ dịch đã dùng ở lần gần nhất ("google", "ai:<mô hình> ...") */
     @Volatile var lastEngine: String? = null
+    /**
+     * Thư mục lưu lại khung hình đã đưa vào nhận dạng chữ (chỉ kiểm thử tự động đặt; bình thường là null
+     * nên không ghi gì). Khi một kịch bản đọc sai chữ, đây là bằng chứng ảnh chụp có đúng hay không.
+     */
+    @Volatile var shotDir: java.io.File? = null
 
     /** Một đoạn chữ: ngôn ngữ nhận diện được, cách xử lý (dịch/bỏ qua) và bản dịch. */
     data class UnitInfo(val original: String, val lang: String, val action: String, val translated: String?)
