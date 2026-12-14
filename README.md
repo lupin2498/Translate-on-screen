@@ -72,10 +72,13 @@ Bản iOS (iPhone/iPad, iOS 16.0 trở lên):
 Workflow `E2E emulator` chạy trên emulator Android 14, 15, 16 với các kịch bản: dịch toàn màn hình,
 dịch một ứng dụng, ép chia sẻ toàn màn hình, kiểu chữ tùy chỉnh, chọn vùng, ứng dụng chia sẻ bị ẩn,
 màn hình cài đặt, đoạn văn tự xuống dòng, video học tiếng Trung (bảng từ vựng) và video tiếng Nga
-(dựng lại từ ảnh chụp thực tế), thanh điều hướng có nhãn "Shorts". Unit test
-(`./gradlew testDebugUnitTest`) kiểm tra ghép đoạn, nhận diện chữ rác, định tuyến ngôn ngữ, chuẩn hoá
-ảnh dòng chữ, tách/đọc lại ô chữ Hán, nhãn giao diện, chia lô yêu cầu dịch, dựng prompt và đọc kết
-quả của AI.
+(dựng lại từ ảnh chụp thực tế), thanh điều hướng có nhãn "Shorts", ứng dụng toàn màn hình có chữ sát
+mép trên, AI trên máy (nạp thư viện, màn hình AI, chạy mô hình thật và giải phóng mô hình giữa lúc
+đang sinh chữ). Unit test (`./gradlew testDebugUnitTest`) kiểm tra ghép đoạn, nhận diện chữ rác, định
+tuyến ngôn ngữ, chuẩn hoá ảnh dòng chữ, tách/đọc lại ô chữ Hán, nhãn giao diện, chia lô yêu cầu dịch,
+dựng prompt và đọc kết quả của AI, vòng đời mô hình AI (nạp, huỷ, giải phóng khi đang chạy).
+
+Kết quả đợt kiểm thử gần nhất và danh sách lỗi đã sửa: [TEST_REPORT.md](TEST_REPORT.md).
 
 Workflow `iOS` (máy macOS) kiểm tra kiểu, chạy XCTest trên Simulator (phần lõi và nhận dạng chữ
 bằng Vision trên ảnh mẫu), dựng bản Release cho thiết bị thật, đóng gói và kiểm tra tĩnh file IPA.
