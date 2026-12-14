@@ -6,6 +6,8 @@
 - Báo cáo chi tiết của CI nằm ở nhánh `ci-reports`: `git fetch -q origin ci-reports:refs/remotes/origin/ci-reports` rồi `git show origin/ci-reports:<nhánh, đổi / thành _>/e2e-api35/e2e-report/console-api35.txt`.
 - Unit test Kotlin thuần chạy tại chỗ bằng kotlinc đi kèm Gradle (`/opt/gradle-*/lib/kotlin-compiler-embeddable-*.jar`) + JUnit + `kotlinx-coroutines-core-jvm`: biên dịch các file không phụ thuộc Android (LangRouting, ParagraphBuilder, TextPrep, LineOcr, HanCells, UiLabels, BusyGate, `ai/NativeBackend`, `ai/ModelSlot`, `ai/AiTranslator`...) cùng test của chúng. File dùng `org.json` (GoogleTranslator) không biên dịch tại chỗ được, chỉ chạy trong Gradle.
 - Lần đẩy mới lên nhánh huỷ lượt E2E đang chạy: gom thay đổi rồi đẩy một lần.
+- Phiên cloud không tải được artifact của CI (máy chủ lưu trữ bị chặn). Kịch bản E2E lỗi tự kèm bằng chứng vào `ci-reports`: `e2e-api<NN>/e2e-report/shots/<kịch bản>/` (ảnh màn hình, `ocr-input-*.jpg` = khung hình ứng dụng đã đọc, cây giao diện, `windows.txt`); log có dòng `latin '...' box=...` và `unit ... rect=...`.
+- Chạy lại E2E không cần commit: `gh api -X POST repos/<chủ>/Translate-on-screen/actions/workflows/e2e-emulator.yml/dispatches -f ref=<nhánh>`.
 - Commit chỉ đổi `**.md`, `apk/**`, `ipa/**`, `.test-fix-bug/**` không kích hoạt workflow Android.
 
 ## Bẫy của dự án
@@ -14,6 +16,8 @@
 - [2026-12-14] API 34 trên giả lập không có lựa chọn "Một ứng dụng" trong hộp thoại chia sẻ: `singleApp`, `singleAppHidden` bị bỏ qua có chủ đích (assumeTrue), không phải lỗi.
 - [2026-12-14] Test tương tranh với dispatcher giả chậm: coroutine canh huỷ phải khởi động `UNDISPATCHED` trên `Dispatchers.Default`, nếu không nó bị huỷ trước khi kịp chạy và lệnh dừng không tới mã gốc. (bằng chứng: `NativeBackendTest.cancellingTheCallerStopsTheEngine` đỏ → xanh)
 - [2026-12-14] Kotlin của dự án là 1.9.24: không dùng `catch (_: ...)` hay cú pháp của 2.x; biên dịch tại chỗ với `-language-version 1.9`.
+- [2026-12-14] Chuyển `OcrEngine.recognize` sang luồng nền làm 5 bộ nhận dạng ML Kit được giao việc theo thứ tự ngẫu nhiên → bộ La-tinh đọc thiếu chữ cuối dòng ("cook" → "co") trên 2/3 bản Android. Giữ thứ tự giao việc cố định (La-tinh trước). Độ tin cậy của cùng một dòng vẫn lệch nhẹ giữa các lượt (0,826 / 0,832): kết quả ML Kit phụ thuộc tải lúc chạy, chưa loại trừ hẳn. Mọi thay đổi "chỉ đổi luồng" quanh ML Kit đều phải chạy lại E2E. (bằng chứng: lượt 49197000829 đỏ; 49202556648, 49205528763 xanh)
+- [2026-12-14] Ứng dụng mẫu toàn màn hình: Android hiện hộp "Viewing full screen" che nội dung (API 35/36 còn che cửa sổ ứng dụng khỏi cây trợ năng) → `settings put secure immersive_mode_confirmations confirmed` trước khi mở, và bấm "Got it" nếu vẫn hiện.
 
 ## Bản đồ phủ
 - Vòng đời mô hình AI (`NativeBackend`, `ModelSlot`): 34 unit test với bộ máy giả `AiEngineFakes` + `aiOnDevice` trên giả lập (mô hình thật 90 MB, có bước giải phóng giữa lúc sinh chữ); còn thiếu mô hình lớn trên máy thật.
@@ -33,3 +37,4 @@
 - (trống)
 
 ## Nhật ký
+- [2026-12-14] toàn diện · mã `03a74fc` · unit 139/139 · E2E API 34: 13/13 (+2 bỏ qua), 35: 15/15, 36: 15/15, hai lượt liền (49202556648, 49205528763) · AI smoke đạt (49196450428) · iOS 137/137 (mã không đổi) · 19 lỗi đã sửa · báo cáo: `TEST_REPORT.md`.
