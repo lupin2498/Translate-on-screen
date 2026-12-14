@@ -91,7 +91,8 @@ class TranslationOverlayView(
             blocks.map { RectF(it.rect) },
             blocks.map { it.translated },
             blocks.map { it.lines },
-            screenBottom
+            screenBottom,
+            (width + loc[0]).toFloat()
         ).also { laid = it; laidForHeight = height }
 
         canvas.save()

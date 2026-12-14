@@ -36,8 +36,11 @@ class BlockRenderer(private val res: Resources, private val cfg: OverlayStyle) {
     /**
      * @param lineCounts số dòng của chữ gốc trong mỗi khối (để ước lượng cỡ chữ khi tự động).
      * @param maxBottom giới hạn dưới (chiều cao màn hình) để khối không tràn ra ngoài.
+     * @param maxRight giới hạn phải (chiều rộng màn hình); 0 = không giới hạn.
      */
-    fun layout(rects: List<RectF>, texts: List<String>, lineCounts: List<Int>, maxBottom: Float): List<Laid> {
+    fun layout(
+        rects: List<RectF>, texts: List<String>, lineCounts: List<Int>, maxBottom: Float, maxRight: Float = 0f
+    ): List<Laid> {
         return rects.indices.map { i ->
             val r = RectF(rects[i])
             // Khung OCR ôm sát nét chữ: nới ra một chút để che hết chữ gốc (dấu, nét thấp)
@@ -47,6 +50,8 @@ class BlockRenderer(private val res: Resources, private val cfg: OverlayStyle) {
             if (r.top < 0f) r.top = 0f
             val minW = dp(40f)
             if (r.width() < minW + pad * 2) r.right = r.left + minW + pad * 2
+            // Khối hẹp nằm sát mép phải vừa được nới rộng sẽ tràn khỏi màn hình (chữ dịch bị cắt): đẩy sang trái
+            if (maxRight > 0 && r.right > maxRight) r.offset(-(r.right - maxRight).coerceAtMost(r.left), 0f)
             val w = (r.width() - pad * 2).toInt().coerceAtLeast(1)
             val text = texts[i]
             val paint = newPaint()
