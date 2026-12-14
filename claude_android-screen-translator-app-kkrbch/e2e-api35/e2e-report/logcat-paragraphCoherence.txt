@@ -1,73 +1,72 @@
-12-14 03:15:26.375  6642  6642 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-14 03:15:26.378  6642  6642 I AndroidRuntime: Using default boot image
-12-14 03:15:26.378  6642  6642 I AndroidRuntime: Leaving lock profiling enabled
-12-14 03:15:26.481  6642  6642 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-14 03:15:26.943  6652  6666 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
-12-14 03:15:28.602  6652  6666 I ST-E2E  : ==== START mode=entire-screen sdk=35
-12-14 03:15:28.735  6652  6666 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-14 03:15:30.533  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-14 03:15:32.912  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-14 03:15:34.906  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-14 03:15:34.918  6652  6666 I ST-E2E  : consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
-12-14 03:15:36.572  6652  6666 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
-12-14 03:15:36.822  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
-12-14 03:15:36.832  6652  6666 I ST-E2E  : click consent button 'Start'
-12-14 03:15:37.179  6652  6843 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-14 03:15:37.182  6652  6843 I ScreenTranslator: captured content visible=true
-12-14 03:15:37.418  6652  6666 I ST-E2E  : service running=true lastError=null
-12-14 03:15:40.047  6652  6666 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
-12-14 03:15:40.308  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
-12-14 03:15:40.657  6652  6652 I ScreenTranslator: capture singleApp=false newFrame=true frames=26 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin '3:15 0 žA 9' box=84,49-313,81 minConf=0.078125
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'zosterday "Nom complet: Gazo' box=191,267-722,304 minConf=0.83984375
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'En mélangeant une drill sombre, des' box=198,317-817,359 minConf=0.8109375
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'productions puissantes et' box=192,376-638,413 minConf=0.6269531
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'une manière de rapper immédiatement' box=191,430-862,466 minConf=0.81380206
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'reconnaissable, Gazo' box=192,484-556,518 minConf=0.875
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 's'est imposé comme I'une des figures' box=191,535-842,574 minConf=0.71484375
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'majeures de la scène' box=192,592-555,629 minConf=0.8546875
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'urbaine francophone. Ses morceaux' box=192,645-813,683 minConf=0.84472656
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'accumulent régulièrement' box=191,700-641,737 minConf=0.85066104
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'SJ 3G' box=832,43-924,81 minConf=0.13476562
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'des millions d'écoutes sur les plateformes' box=191,753-917,789 minConf=0.82161456
-12-14 03:16:14.207  6652  6706 D ScreenTranslator: latin 'de streaming, tandis' box=191,808-540,845 minConf=0.9007813
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'que son univers visuel et son identité' box=191,862-830,898 minConf=0.84505206
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'musicale continuent' box=191,915-540,946 minConf=0.8544922
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'd'attirer un public toujours plus large.' box=191,970-824,1007 minConf=0.7560764
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'Situation en 2026: Au milieu de l'année' box=191,1023-868,1058 minConf=0.7327009
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin '2026, Gazo poursuit' box=190,1075-534,1114 minConf=0.8725586
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'son évolution avec de nouveaux projets et' box=191,1132-914,1168 minConf=0.68098956
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'plusieurs' box=191,1181-343,1222 minConf=0.8923611
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'collaborations remarquées. Ses sorties' box=191,1240-861,1277 minConf=0.85546875
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'figurent régulièrement' box=190,1288-570,1331 minConf=0.8155048
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'parmi les plus écoutées, alors que sa' box=192,1348-828,1385 minConf=0.83550346
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'popularité sur les réseaux' box=208,1395-631,1439 minConf=0.8411458
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'SOciaux ne cesse de grandir. Grâce à sa' box=191,1456-870,1490 minConf=0.6891741
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'Constance et à son' box=191,1508-513,1540 minConf=0.80859375
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'influence dans la drill moderne, il reste' box=192,1562-852,1601 minConf=0.80859375
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'considéré comme l'un' box=203,1614-568,1654 minConf=0.66015625
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'des artistes les plus importants de sa' box=191,1672-838,1709 minConf=0.8300781
-12-14 03:16:14.208  6652  6706 D ScreenTranslator: latin 'génération.' box=191,1721-378,1762 minConf=0.8277699
-12-14 03:16:14.222  6652  6652 I ScreenTranslator: ocr blocks=3 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-14 03:16:14.326  6652  6652 I ScreenTranslator: unit [en/translate:en] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo' rect=[191,267][722,304] lines=1
-12-14 03:16:14.326  6652  6652 I ScreenTranslator: unit [fr/translate:fr] 'En mélangeant une drill sombre, des productions puissantes e' -> 'Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ ' rect=[191,317][917,1007] lines=13
-12-14 03:16:14.326  6652  6652 I ScreenTranslator: unit [fr/translate:fr] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit ' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát tr' rect=[190,1023][914,1762] lines=14
-12-14 03:16:14.326  6652  6652 I ScreenTranslator: result blocks=3 first='zosterday "Nom đầy đủ: Gazo'
-12-14 03:16:14.331  6652  6652 I ScreenTranslator: overlay shown TranslationOverlayView
-12-14 03:16:15.620  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
-12-14 03:16:15.620  6652  6666 I ST-E2E  : RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=3 lastError=null
-12-14 03:16:15.621  6652  6666 I ST-E2E  :   block[0] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
-12-14 03:16:15.621  6652  6666 I ST-E2E  :   block[1] 'En mélangeant une drill sombre, des productions puissantes et une manière de rapper immédiatement reconnaissable, Gazo s'est imposé comme I'une des figures majeures de la scène urbaine francophone. Ses morceaux accumulent régulièrement des millions d'écoutes sur les plateformes de streaming, tandis que son univers visuel et son identité musicale continuent d'attirer un public toujours plus large.' -> 'Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ và cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị nói tiếng Pháp. Các bài hát của anh thường xuyên tích lũy hàng triệu lượt phát trên các nền tảng phát trực tuyến, trong khi vũ trụ hình ảnh và bản sắc âm nhạc của anh tiếp tục thu hút lượng khán giả ngày càng mở rộng.'
-12-14 03:16:15.621  6652  6666 I ST-E2E  :   block[2] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit son évolution avec de nouveaux projets et plusieurs collaborations remarquées. Ses sorties figurent régulièrement parmi les plus écoutées, alors que sa popularité sur les réseaux sociaux ne cesse de grandir. Grâce à sa Constance et à son influence dans la drill moderne, il reste considéré comme l'un des artistes les plus importants de sa génération.' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát triển với các dự án mới và một số hợp tác đáng chú ý. Các bản phát hành của anh ấy thường xuyên nằm trong số những bản được nghe nhiều nhất, đồng thời mức độ phổ biến của anh ấy trên mạng xã hội vẫn tiếp tục tăng lên. Nhờ sự kiên định và tầm ảnh hưởng của mình trong lĩnh vực diễn tập hiện đại, anh ấy vẫn được coi là một trong những nghệ sĩ quan trọng nhất trong thế hệ của mình.'
-12-14 03:16:15.625  6652  6666 I ST-E2E  : sample phrases recognized: 1/1
-12-14 03:16:15.625  6652  6666 I ST-E2E  : vietnamese-looking translations: 3/3
-12-14 03:16:15.652  6652  6666 I ST-E2E  : overlay window: OK via id; desc='zosterday "Nom đầy đủ: Gazo
-12-14 03:16:15.652  6652  6666 I ST-E2E  : Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ và cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị n'
-12-14 03:16:15.652  6652  6666 I ST-E2E  : PASS mode=entire-screen sdk=35 blocks=3 matched=1
-12-14 03:16:15.652  6652  6666 I ST-E2E  : paragraph units=3
-12-14 03:16:15.652  6652  6666 I ST-E2E  : PASS paragraphCoherence
-12-14 03:16:15.653  6652  6666 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=3 lastError=null
-12-14 03:16:15.884  6652  6666 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
-12-14 03:16:15.902  6652  6666 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-14 03:16:15.945  6652  6843 I ScreenTranslator: projection stopped
-12-14 03:16:16.941  6642  6642 I AndroidRuntime: VM exiting with result code 0.
+12-14 03:41:52.657  6650  6650 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 03:41:52.661  6650  6650 I AndroidRuntime: Using default boot image
+12-14 03:41:52.661  6650  6650 I AndroidRuntime: Leaving lock profiling enabled
+12-14 03:41:52.817  6650  6650 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 03:41:53.397  6660  6674 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+12-14 03:41:55.114  6660  6674 I ST-E2E  : ==== START mode=entire-screen sdk=35
+12-14 03:41:55.246  6660  6674 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 03:41:57.032  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-14 03:41:59.027  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-14 03:42:00.935  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-14 03:42:00.956  6660  6674 I ST-E2E  : consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+12-14 03:42:02.667  6660  6674 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+12-14 03:42:02.992  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+12-14 03:42:03.013  6660  6674 I ST-E2E  : click consent button 'Start'
+12-14 03:42:03.489  6660  6813 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-14 03:42:03.509  6660  6813 I ScreenTranslator: captured content visible=true
+12-14 03:42:03.659  6660  6674 I ST-E2E  : service running=true lastError=null
+12-14 03:42:06.421  6660  6674 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+12-14 03:42:06.751  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+12-14 03:42:07.163  6660  6660 I ScreenTranslator: capture singleApp=false newFrame=true frames=24 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-14 03:42:44.047  6660  6715 D ScreenTranslator: latin 'zosterday "Nom complet: Gazo' box=191,267-722,304 minConf=0.83984375
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'En mélangeant une drill sombre, des' box=198,317-817,359 minConf=0.8109375
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'productions puissantes et' box=192,376-638,413 minConf=0.6269531
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'une manière de rapper immédiatement' box=191,430-862,466 minConf=0.81380206
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'reconnaissable, Gazo' box=192,484-556,518 minConf=0.875
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 's'est imposé comme I'une des figures' box=191,535-842,574 minConf=0.71484375
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'majeures de la scène' box=192,592-555,629 minConf=0.8546875
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'urbaine francophone. Ses morceaux' box=192,645-813,683 minConf=0.84472656
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'accumulent régulièrement' box=191,700-641,737 minConf=0.85066104
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'SJ 3G' box=832,43-924,81 minConf=0.13476562
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'des millions d'écoutes sur les plateformes' box=191,753-917,789 minConf=0.82161456
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'de streaming, tandis' box=191,808-540,845 minConf=0.9007813
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'que son univers visuel et son identité' box=191,862-830,898 minConf=0.84505206
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'musicale continuent' box=191,915-540,946 minConf=0.8544922
+12-14 03:42:44.048  6660  6715 D ScreenTranslator: latin 'd'attirer un public toujours plus large.' box=191,970-824,1007 minConf=0.7560764
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'Situation en 2026: Au milieu de l'année' box=191,1023-868,1058 minConf=0.7327009
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin '2026, Gazo poursuit' box=190,1075-534,1114 minConf=0.8725586
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'son évolution avec de nouveaux projets et' box=191,1132-914,1168 minConf=0.68098956
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'plusieurs' box=191,1181-343,1222 minConf=0.8923611
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'collaborations remarquées. Ses sorties' box=191,1240-861,1277 minConf=0.85546875
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'figurent régulièrement' box=190,1288-570,1331 minConf=0.8155048
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'parmi les plus écoutées, alors que sa' box=192,1348-828,1385 minConf=0.83550346
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'popularité sur les réseaux' box=208,1395-631,1439 minConf=0.8411458
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'SOciaux ne cesse de grandir. Grâce à sa' box=191,1456-870,1490 minConf=0.6891741
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'Constance et à son' box=191,1508-513,1540 minConf=0.80859375
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'influence dans la drill moderne, il reste' box=192,1562-852,1601 minConf=0.80859375
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'considéré comme l'un' box=203,1614-568,1654 minConf=0.66015625
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'des artistes les plus importants de sa' box=191,1672-838,1709 minConf=0.8300781
+12-14 03:42:44.049  6660  6715 D ScreenTranslator: latin 'génération.' box=191,1721-378,1762 minConf=0.8277699
+12-14 03:42:44.067  6660  6660 I ScreenTranslator: ocr blocks=3 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 03:42:44.216  6660  6660 I ScreenTranslator: unit [en/translate:en] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo' rect=[191,267][722,304] lines=1
+12-14 03:42:44.216  6660  6660 I ScreenTranslator: unit [fr/translate:fr] 'En mélangeant une drill sombre, des productions puissantes e' -> 'Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ ' rect=[191,317][917,1007] lines=13
+12-14 03:42:44.216  6660  6660 I ScreenTranslator: unit [fr/translate:fr] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit ' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát tr' rect=[190,1023][914,1762] lines=14
+12-14 03:42:44.217  6660  6660 I ScreenTranslator: result blocks=3 first='zosterday "Nom đầy đủ: Gazo'
+12-14 03:42:44.223  6660  6660 I ScreenTranslator: overlay shown TranslationOverlayView
+12-14 03:42:45.706  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-result.png
+12-14 03:42:45.707  6660  6674 I ST-E2E  : RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=3 lastError=null
+12-14 03:42:45.708  6660  6674 I ST-E2E  :   block[0] 'zosterday "Nom complet: Gazo' -> 'zosterday "Nom đầy đủ: Gazo'
+12-14 03:42:45.708  6660  6674 I ST-E2E  :   block[1] 'En mélangeant une drill sombre, des productions puissantes et une manière de rapper immédiatement reconnaissable, Gazo s'est imposé comme I'une des figures majeures de la scène urbaine francophone. Ses morceaux accumulent régulièrement des millions d'écoutes sur les plateformes de streaming, tandis que son univers visuel et son identité musicale continuent d'attirer un public toujours plus large.' -> 'Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ và cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị nói tiếng Pháp. Các bài hát của anh thường xuyên tích lũy hàng triệu lượt phát trên các nền tảng phát trực tuyến, trong khi vũ trụ hình ảnh và bản sắc âm nhạc của anh tiếp tục thu hút lượng khán giả ngày càng mở rộng.'
+12-14 03:42:45.708  6660  6674 I ST-E2E  :   block[2] 'Situation en 2026: Au milieu de l'année 2026, Gazo poursuit son évolution avec de nouveaux projets et plusieurs collaborations remarquées. Ses sorties figurent régulièrement parmi les plus écoutées, alors que sa popularité sur les réseaux sociaux ne cesse de grandir. Grâce à sa Constance et à son influence dans la drill moderne, il reste considéré comme l'un des artistes les plus importants de sa génération.' -> 'Tình hình năm 2026: Vào giữa năm 2026, Gazo tiếp tục phát triển với các dự án mới và một số hợp tác đáng chú ý. Các bản phát hành của anh ấy thường xuyên nằm trong số những bản được nghe nhiều nhất, đồng thời mức độ phổ biến của anh ấy trên mạng xã hội vẫn tiếp tục tăng lên. Nhờ sự kiên định và tầm ảnh hưởng của mình trong lĩnh vực diễn tập hiện đại, anh ấy vẫn được coi là một trong những nghệ sĩ quan trọng nhất trong thế hệ của mình.'
+12-14 03:42:45.713  6660  6674 I ST-E2E  : sample phrases recognized: 1/1
+12-14 03:42:45.714  6660  6674 I ST-E2E  : vietnamese-looking translations: 3/3
+12-14 03:42:45.733  6660  6674 I ST-E2E  : overlay window: OK via id; desc='zosterday "Nom đầy đủ: Gazo
+12-14 03:42:45.733  6660  6674 I ST-E2E  : Bằng cách kết hợp các bài hát đen tối, các sản phẩm mạnh mẽ và cách đọc rap dễ nhận biết, Gazo đã tự khẳng định mình là một trong những nhân vật chính của bối cảnh đô thị n'
+12-14 03:42:45.733  6660  6674 I ST-E2E  : PASS mode=entire-screen sdk=35 blocks=3 matched=1
+12-14 03:42:45.733  6660  6674 I ST-E2E  : paragraph units=3
+12-14 03:42:45.734  6660  6674 I ST-E2E  : PASS paragraphCoherence
+12-14 03:42:45.734  6660  6674 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=3 lastError=null
+12-14 03:42:46.048  6660  6674 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-final.png
+12-14 03:42:46.082  6660  6674 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-14 03:42:46.100  6660  6813 I ScreenTranslator: projection stopped
+12-14 03:42:46.876  6650  6650 I AndroidRuntime: VM exiting with result code 0.

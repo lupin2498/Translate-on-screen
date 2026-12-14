@@ -1,15 +1,15 @@
-12-14 03:15:10.283  6463  6463 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-14 03:15:10.286  6463  6463 I AndroidRuntime: Using default boot image
-12-14 03:15:10.286  6463  6463 I AndroidRuntime: Leaving lock profiling enabled
-12-14 03:15:10.368  6463  6463 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-14 03:15:10.831  6473  6490 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
-12-14 03:15:14.192  6473  6490 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-01-settings-open.png
-12-14 03:15:14.654  6473  6490 I ST-E2E  : color chips 'Màu #F44336' found=2
-12-14 03:15:22.000  6473  6490 I ST-E2E  : saved style: OverlayStyle(transparentBg=true, bgColor=-1, bgOpacity=100, textColor=-769226, autoSize=false, textSizeSp=40, font=serif, bold=true, outline=true, border=true)
-12-14 03:15:22.634  6473  6490 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-02-settings-changed.png
-12-14 03:15:23.184  6473  6490 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-03-settings-reset.png
-12-14 03:15:23.184  6473  6490 I ST-E2E  : PASS settingsScreen
-12-14 03:15:23.854  6473  6490 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
-12-14 03:15:24.614  6473  6490 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-04-final.png
-12-14 03:15:24.643  6473  6490 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
-12-14 03:15:25.163  6463  6463 I AndroidRuntime: VM exiting with result code 0.
+12-14 03:41:34.296  6466  6466 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 03:41:34.300  6466  6466 I AndroidRuntime: Using default boot image
+12-14 03:41:34.300  6466  6466 I AndroidRuntime: Leaving lock profiling enabled
+12-14 03:41:34.436  6466  6466 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 03:41:34.994  6476  6489 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+12-14 03:41:38.774  6476  6489 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-01-settings-open.png
+12-14 03:41:39.417  6476  6489 I ST-E2E  : color chips 'Màu #F44336' found=2
+12-14 03:41:47.923  6476  6489 I ST-E2E  : saved style: OverlayStyle(transparentBg=true, bgColor=-1, bgOpacity=100, textColor=-769226, autoSize=false, textSizeSp=40, font=serif, bold=true, outline=true, border=true)
+12-14 03:41:48.364  6476  6489 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-02-settings-changed.png
+12-14 03:41:49.170  6476  6489 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-03-settings-reset.png
+12-14 03:41:49.170  6476  6489 I ST-E2E  : PASS settingsScreen
+12-14 03:41:49.464  6476  6489 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+12-14 03:41:50.115  6476  6489 I ST-E2E  : screenshot /data/local/tmp/st-e2e/setup-04-final.png
+12-14 03:41:50.725  6476  6489 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/setup-final.xml
+12-14 03:41:51.281  6466  6466 I AndroidRuntime: VM exiting with result code 0.
