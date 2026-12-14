@@ -1,17 +1,17 @@
-12-14 02:30:55.031  7003  7003 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-14 02:30:55.035  7003  7003 I AndroidRuntime: Using default boot image
-12-14 02:30:55.035  7003  7003 I AndroidRuntime: Leaving lock profiling enabled
-12-14 02:30:55.164  7003  7003 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-14 02:30:55.841  7015  7048 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
-12-14 02:30:57.565  7015  7048 I ST-E2E  : ==== START mode=single-app sdk=34
-12-14 02:30:58.005  7015  7048 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-14 02:31:01.001  7015  7048 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-01-sample.png
-12-14 02:31:03.563  7015  7048 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-02-main.png
-12-14 02:31:05.620  7015  7048 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-03-consent.png
-12-14 02:31:05.735  7015  7048 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
-12-14 02:31:06.026  7015  7048 I ST-E2E  : SKIP single-app: legacy consent dialog without 'A single app' option on this image
-12-14 02:31:06.030  7015  7048 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
-12-14 02:31:06.799  7015  7048 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-04-final.png
-12-14 02:31:07.146  7015  7048 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/single-app-final.xml
-12-14 02:31:07.707  7015  7048 I ST-E2E  : SKIP singleAppHidden: single-app sharing not offered by this system image
-12-14 02:31:08.236  7003  7003 I AndroidRuntime: VM exiting with result code 0.
+12-14 03:16:23.978  7225  7225 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 03:16:23.981  7225  7225 I AndroidRuntime: Using default boot image
+12-14 03:16:23.981  7225  7225 I AndroidRuntime: Leaving lock profiling enabled
+12-14 03:16:24.048  7225  7225 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 03:16:24.561  7237  7256 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-14 03:16:26.207  7237  7256 I ST-E2E  : ==== START mode=single-app sdk=34
+12-14 03:16:26.817  7237  7256 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 03:16:28.455  7237  7256 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-01-sample.png
+12-14 03:16:30.494  7237  7256 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-02-main.png
+12-14 03:16:32.435  7237  7256 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-03-consent.png
+12-14 03:16:32.503  7237  7256 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
+12-14 03:16:32.626  7237  7256 I ST-E2E  : SKIP single-app: legacy consent dialog without 'A single app' option on this image
+12-14 03:16:32.627  7237  7256 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+12-14 03:16:33.486  7237  7256 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-04-final.png
+12-14 03:16:33.998  7237  7256 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/single-app-final.xml
+12-14 03:16:34.346  7237  7256 I ST-E2E  : SKIP singleAppHidden: single-app sharing not offered by this system image
+12-14 03:16:34.617  7225  7225 I AndroidRuntime: VM exiting with result code 0.

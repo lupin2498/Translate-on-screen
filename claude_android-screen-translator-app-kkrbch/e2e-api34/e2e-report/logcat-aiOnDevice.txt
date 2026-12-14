@@ -1,190 +1,197 @@
-12-14 02:39:06.308 10435 10435 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-14 02:39:06.312 10435 10435 I AndroidRuntime: Using default boot image
-12-14 02:39:06.312 10435 10435 I AndroidRuntime: Leaving lock profiling enabled
-12-14 02:39:06.398 10435 10435 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-14 02:39:06.958 10447 10466 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
-12-14 02:39:19.574 10447 10466 I ST-E2E  : model download ok=true  size=91893088
-12-14 02:39:19.700 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.701 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : .
-12-14 02:39:19.702 10447 10515 W llama   : 
-12-14 02:39:19.832 10447 10515 I ScreenAI: model loaded: ctx=4096 threads=2 vision=0
-12-14 02:39:19.833 10447 10515 I ScreenAI: loaded custom:SmolLM2-135M-Instruct-Q4_0.gguf in 228ms: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an
-12-14 02:39:19.834 10447 10466 I ST-E2E  : model: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an threads=2 load=258ms
-12-14 02:39:23.737 10447 10466 I ST-E2E  : direct AI: [Good morning, Thank you very much] stats=prompt 516 tok (dùng lại 0) 3182ms, sinh 23 tok 705ms (32.6 tok/s)
-12-14 02:39:25.265 10447 10515 E llama   : graph_compute: ggml_backend_sched_graph_compute_async failed with error 1
-12-14 02:39:25.265 10447 10515 E llama   : process_ubatch: failed to compute graph, compute status: 1
-12-14 02:39:25.265 10447 10515 W llama   : decode: removing memory module entries for seq_id = 0, pos = [152, +inf)
-12-14 02:39:25.265 10447 10515 E llama   : llama_decode: failed to decode, ret = 2
-12-14 02:39:25.265 10447 10515 E ScreenAI: cancelled
-12-14 02:39:25.267 10447 10466 I ST-E2E  : release during generation: busy=true -> com.dichmanhinh.screentranslator.ai.AiException: Mô hình đã được giải phóng
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.342 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.343 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.344 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.345 10447 10516 W llama   : .
-12-14 02:39:25.346 10447 10516 W llama   : .
-12-14 02:39:25.346 10447 10516 W llama   : 
-12-14 02:39:25.388 10447 10516 I ScreenAI: model loaded: ctx=4096 threads=2 vision=0
-12-14 02:39:25.389 10447 10516 I ScreenAI: loaded custom:SmolLM2-135M-Instruct-Q4_0.gguf in 97ms: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an
-12-14 02:39:28.923 10447 10466 I ST-E2E  : after release: [Good night] stats=prompt 503 tok (dùng lại 502) 35ms, sinh 10 tok 241ms (41.5 tok/s)
-12-14 02:39:28.923 10447 10466 I ST-E2E  : ==== START mode=entire-screen sdk=34
-12-14 02:39:29.496 10447 10466 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-14 02:39:31.502 10447 10466 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-14 02:39:33.516 10447 10466 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-14 02:39:35.460 10447 10466 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-14 02:39:35.559 10447 10466 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
-12-14 02:39:36.087 10447 10772 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-14 02:39:36.087 10447 10772 I ScreenTranslator: captured content visible=true
-12-14 02:39:36.186 10447 10466 I ST-E2E  : service running=true lastError=null
-12-14 02:39:40.430 10447 10447 I ScreenTranslator: capture singleApp=false newFrame=true frames=34 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-14 02:40:23.043 10447 10447 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-14 02:40:26.135 10447 10447 I ScreenTranslator: AI ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 3071ms image=false prompt 554 tok (dùng lại 491) 1287ms, sinh 59 tok 1775ms (33.2 tok/s)
-12-14 02:40:26.136 10447 10447 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Hello world'
-12-14 02:40:26.136 10447 10447 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Good morning'
-12-14 02:40:26.136 10447 10447 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
-12-14 02:40:26.136 10447 10447 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Good morning'
-12-14 02:40:26.136 10447 10447 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Thank you very much'
-12-14 02:40:26.136 10447 10447 I ScreenTranslator: result blocks=1 first='Good morning'
-12-14 02:40:26.145 10447 10447 I ScreenTranslator: overlay shown TranslationOverlayView
-12-14 02:40:27.714 10447 10466 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-ai-result.png
-12-14 02:40:27.714 10447 10466 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-14 02:40:27.715 10447 10466 I ST-E2E  :   unit[0] [en/translate:en] 'Hello world' -> 'Hello world'
-12-14 02:40:27.715 10447 10466 I ST-E2E  :   unit[1] [en/translate:en] 'Good morning' -> 'Good morning'
-12-14 02:40:27.715 10447 10466 I ST-E2E  :   unit[2] [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
-12-14 02:40:27.715 10447 10466 I ST-E2E  :   unit[3] [en/translate:en] 'Please open the door' -> 'Good morning'
-12-14 02:40:27.715 10447 10466 I ST-E2E  :   unit[4] [en/translate:en] 'Thank you very much' -> 'Thank you very much'
-12-14 02:40:27.715 10447 10466 I ST-E2E  : RESULT ai done=true engine=ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 3071ms image=false prompt 554 tok (dùng lại 491) 1287ms, sinh 59 tok 1775ms (33.2 tok/s) lastError=null
-12-14 02:40:27.715 10447 10466 I ST-E2E  : PASS aiOnDevice
-12-14 02:40:27.718 10447 10466 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
-12-14 02:40:28.045 10447 10466 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-final.png
-12-14 02:40:28.280 10447 10466 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-14 02:40:28.286 10447 10772 I ScreenTranslator: projection stopped
-12-14 02:40:29.767 10435 10435 I AndroidRuntime: VM exiting with result code 0.
+12-14 03:23:12.622 10645 10645 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 03:23:12.625 10645 10645 I AndroidRuntime: Using default boot image
+12-14 03:23:12.625 10645 10645 I AndroidRuntime: Leaving lock profiling enabled
+12-14 03:23:12.708 10645 10645 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 03:23:13.066 10657 10676 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-14 03:23:20.501 10657 10676 I ST-E2E  : model download ok=true  size=91893088
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.574 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.575 10657 10726 W llama   : .
+12-14 03:23:20.576 10657 10726 W llama   : .
+12-14 03:23:20.576 10657 10726 W llama   : 
+12-14 03:23:20.691 10657 10726 I ScreenAI: model loaded: ctx=4096 threads=2 vision=0
+12-14 03:23:20.692 10657 10726 I ScreenAI: loaded custom:SmolLM2-135M-Instruct-Q4_0.gguf in 170ms: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an
+12-14 03:23:20.693 10657 10676 I ST-E2E  : model: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an threads=2 load=190ms
+12-14 03:23:22.987 10657 10676 I ST-E2E  : direct AI: [Good morning, Thank you very much] stats=prompt 516 tok (dùng lại 0) 1844ms, sinh 23 tok 440ms (52.3 tok/s)
+12-14 03:23:24.517 10657 10726 E llama   : graph_compute: ggml_backend_sched_graph_compute_async failed with error 1
+12-14 03:23:24.518 10657 10726 E llama   : process_ubatch: failed to compute graph, compute status: 1
+12-14 03:23:24.518 10657 10726 W llama   : decode: removing memory module entries for seq_id = 0, pos = [206, +inf)
+12-14 03:23:24.518 10657 10726 E llama   : llama_decode: failed to decode, ret = 2
+12-14 03:23:24.518 10657 10726 E ScreenAI: cancelled
+12-14 03:23:24.524 10657 10676 I ST-E2E  : release during generation: busy=true -> com.dichmanhinh.screentranslator.ai.AiException: Mô hình đã được giải phóng
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.590 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : .
+12-14 03:23:24.591 10657 10728 W llama   : 
+12-14 03:23:24.623 10657 10728 I ScreenAI: model loaded: ctx=4096 threads=2 vision=0
+12-14 03:23:24.623 10657 10728 I ScreenAI: loaded custom:SmolLM2-135M-Instruct-Q4_0.gguf in 72ms: arch=llama;desc=llama 256M Q4_0;ctx=4096;params=134515008;vision=0;template={% for message in messages %}{% if loop.first an
+12-14 03:23:26.627 10657 10676 I ST-E2E  : after release: [Good night] stats=prompt 503 tok (dùng lại 502) 16ms, sinh 10 tok 134ms (74.6 tok/s)
+12-14 03:23:26.628 10657 10676 I ST-E2E  : ==== START mode=entire-screen sdk=34
+12-14 03:23:27.240 10657 10676 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 03:23:28.907 10657 10676 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-14 03:23:30.612 10657 10676 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-14 03:23:32.486 10657 10676 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-14 03:23:32.554 10657 10676 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
+12-14 03:23:33.192 10657 11030 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-14 03:23:33.192 10657 11030 I ScreenTranslator: captured content visible=true
+12-14 03:23:33.343 10657 10676 I ST-E2E  : service running=true lastError=null
+12-14 03:23:37.342 10657 10657 I ScreenTranslator: capture singleApp=false newFrame=true frames=33 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-14 03:24:16.913 10657 10728 D ScreenTranslator: latin '3:23 XA' box=52,48-241,82 minConf=0.3125
+12-14 03:24:16.913 10657 10728 D ScreenTranslator: latin 'Hello world' box=423,508-784,564 minConf=0.8578125
+12-14 03:24:16.913 10657 10728 D ScreenTranslator: latin 'Good morning' box=373,682-832,759 minConf=0.8769531
+12-14 03:24:16.913 10657 10728 D ScreenTranslator: latin 'The weather is beautiful' box=210,871-994,928 minConf=0.8691406
+12-14 03:24:16.913 10657 10728 D ScreenTranslator: latin 'today' box=510,952-694,1027 minConf=0.93828124
+12-14 03:24:16.914 10657 10728 D ScreenTranslator: latin 'Please open the door' box=261,1132-947,1205 minConf=0.8808594
+12-14 03:24:16.914 10657 10728 D ScreenTranslator: latin 'Thank you very much' box=255,1320-951,1391 minConf=0.82942706
+12-14 03:24:16.922 10657 10657 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 03:24:18.729 10657 10657 I ScreenTranslator: AI ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 1793ms image=false prompt 554 tok (dùng lại 491) 798ms, sinh 59 tok 989ms (59.7 tok/s)
+12-14 03:24:18.729 10657 10657 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Hello world' rect=[423,508][784,564] lines=1
+12-14 03:24:18.729 10657 10657 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Good morning' rect=[373,682][832,759] lines=1
+12-14 03:24:18.729 10657 10657 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today' rect=[210,871][994,1027] lines=2
+12-14 03:24:18.729 10657 10657 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Good morning' rect=[261,1132][947,1205] lines=1
+12-14 03:24:18.729 10657 10657 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Thank you very much' rect=[255,1320][951,1391] lines=1
+12-14 03:24:18.730 10657 10657 I ScreenTranslator: result blocks=1 first='Good morning'
+12-14 03:24:18.737 10657 10657 I ScreenTranslator: overlay shown TranslationOverlayView
+12-14 03:24:19.989 10657 10676 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-ai-result.png
+12-14 03:24:19.989 10657 10676 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 03:24:19.989 10657 10676 I ST-E2E  :   unit[0] [en/translate:en] 'Hello world' -> 'Hello world'
+12-14 03:24:19.989 10657 10676 I ST-E2E  :   unit[1] [en/translate:en] 'Good morning' -> 'Good morning'
+12-14 03:24:19.989 10657 10676 I ST-E2E  :   unit[2] [en/translate:en] 'The weather is beautiful today' -> 'The weather is beautiful today'
+12-14 03:24:19.989 10657 10676 I ST-E2E  :   unit[3] [en/translate:en] 'Please open the door' -> 'Good morning'
+12-14 03:24:19.989 10657 10676 I ST-E2E  :   unit[4] [en/translate:en] 'Thank you very much' -> 'Thank you very much'
+12-14 03:24:19.989 10657 10676 I ST-E2E  : RESULT ai done=true engine=ai:custom:SmolLM2-135M-Instruct-Q4_0.gguf calls=1 1793ms image=false prompt 554 tok (dùng lại 491) 798ms, sinh 59 tok 989ms (59.7 tok/s) lastError=null
+12-14 03:24:19.989 10657 10676 I ST-E2E  : PASS aiOnDevice
+12-14 03:24:19.993 10657 10676 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
+12-14 03:24:20.213 10657 10676 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-final.png
+12-14 03:24:20.505 10657 10676 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-14 03:24:20.591 10657 11030 I ScreenTranslator: projection stopped
+12-14 03:24:21.400 10645 10645 I AndroidRuntime: VM exiting with result code 0.
