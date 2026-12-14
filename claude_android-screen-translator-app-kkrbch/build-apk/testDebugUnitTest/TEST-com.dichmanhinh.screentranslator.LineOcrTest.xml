@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.LineOcrTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-13T11:37:11" hostname="runnervm5g69j" time="0.26">
+<testsuite name="com.dichmanhinh.screentranslator.LineOcrTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:13:35" hostname="ip-10-0-132-76" time="0.067">
   <properties/>
   <testcase name="fullHeightEdgeBarsAreCleared" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.001"/>
-  <testcase name="iconOfAnotherColorIsRemoved" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.085"/>
-  <testcase name="lightTextOnDarkBackgroundIsInverted" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.01"/>
-  <testcase name="readStopsAtFirstConfidentVariant" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.03"/>
+  <testcase name="iconOfAnotherColorIsRemoved" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.015"/>
+  <testcase name="lightTextOnDarkBackgroundIsInverted" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.004"/>
+  <testcase name="readStopsAtFirstConfidentVariant" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.011"/>
   <testcase name="singleColorImageHasNoText" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.0"/>
-  <testcase name="realOneLetterWordsAreKept" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.006"/>
+  <testcase name="realOneLetterWordsAreKept" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.002"/>
   <testcase name="midLineSymbolsAreDroppedButPunctuationKept" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.001"/>
-  <testcase name="inkBoxKeepsTheMainBandOnly" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.001"/>
-  <testcase name="trailingJunkIsTrimmed" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.0"/>
-  <testcase name="smallLinesAreUpscaled" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.024"/>
+  <testcase name="inkBoxKeepsTheMainBandOnly" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.003"/>
+  <testcase name="trailingJunkIsTrimmed" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.001"/>
+  <testcase name="smallLinesAreUpscaled" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.007"/>
   <testcase name="scaleAndPadKeepGeometry" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.0"/>
   <testcase name="faintSpecksAwayFromInkAreRemoved" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.0"/>
-  <testcase name="outlinedTextKeepsOnlyTheFill" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.016"/>
-  <testcase name="nothingReadableGivesNull" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.048"/>
-  <testcase name="readFallsBackToTheBestVariant" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.021"/>
+  <testcase name="outlinedTextKeepsOnlyTheFill" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.003"/>
+  <testcase name="nothingReadableGivesNull" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.01"/>
+  <testcase name="readFallsBackToTheBestVariant" classname="com.dichmanhinh.screentranslator.LineOcrTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

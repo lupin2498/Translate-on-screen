@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.UiLabelsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-13T11:37:11" hostname="runnervm5g69j" time="0.022">
+<testsuite name="com.dichmanhinh.screentranslator.UiLabelsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:13:40" hostname="ip-10-0-132-76" time="0.002">
   <properties/>
-  <testcase name="knownNameAloneIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.011"/>
+  <testcase name="knownNameAloneIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
   <testcase name="rowWithForeignPhraseIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
   <testcase name="onlySingleCapitalizedWordsOnTheSameRow" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
   <testcase name="unknownCapitalizedNameInLocalizedRowIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
   <testcase name="oneTargetSiblingIsNotEnough" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
   <testcase name="brandLabelInLocalizedNavBarIsKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
-  <testcase name="knownFeatureNamesAreKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.001"/>
-  <testcase name="foreignRowIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.009"/>
+  <testcase name="knownFeatureNamesAreKept" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
+  <testcase name="foreignRowIsStillTranslated" classname="com.dichmanhinh.screentranslator.UiLabelsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.dichmanhinh.screentranslator.NativeBackendTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:13:38" hostname="ip-10-0-132-76" time="2.555">
+  <properties/>
+  <testcase name="engineErrorIsReportedAndBackendStaysUsable" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.097"/>
+  <testcase name="cancelStopsTheRunningGeneration" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.075"/>
+  <testcase name="backendStaysUsableAfterACancelledGeneration" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.152"/>
+  <testcase name="cancellingTheCallerStopsTheEngine" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.209"/>
+  <testcase name="alreadyCancelledCallerNeverReachesTheEngine" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.155"/>
+  <testcase name="cancelRacingWithCloseNeverTouchesTheFreedEngine" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.162"/>
+  <testcase name="engineCrashDoesNotLeaveTheBackendBusy" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.022"/>
+  <testcase name="closeWhileGeneratingNeverTouchesTheFreedEngine" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.055"/>
+  <testcase name="cancelSentBeforeTheEngineClearsItsFlagIsRepeated" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.403"/>
+  <testcase name="closingFromSeveralThreadsFreesOnce" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.157"/>
+  <testcase name="generateAfterCloseFailsWithoutTouchingTheEngine" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.048"/>
+  <testcase name="stoppingTheOwnerWhileGeneratingNeverSignalsTheFreedEngine" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.078"/>
+  <testcase name="cancellingAQueuedGenerationLeavesTheRunningOneAlone" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.334"/>
+  <testcase name="inUseOnlyWhileGenerating" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.075"/>
+  <testcase name="generationQueuedBehindAClosedOneNeverStarts" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.117"/>
+  <testcase name="generationReturnsTheReplyAndStats" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.08"/>
+  <testcase name="closeWaitsForAGenerationThatCannotStopEarly" classname="com.dichmanhinh.screentranslator.NativeBackendTest" time="0.335"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
