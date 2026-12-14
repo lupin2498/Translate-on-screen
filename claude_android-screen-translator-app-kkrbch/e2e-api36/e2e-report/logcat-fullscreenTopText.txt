@@ -1,0 +1,12 @@
+12-14 02:36:38.190 11920 11920 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 02:36:38.193 11920 11920 I AndroidRuntime: Using default boot image
+12-14 02:36:38.193 11920 11920 I AndroidRuntime: Leaving lock profiling enabled
+12-14 02:36:38.270 11920 11920 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 02:36:38.715 11931 11944 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+12-14 02:36:40.355 11931 11944 I ST-E2E  : ==== START mode=entire-screen sdk=36
+12-14 02:36:41.016 11931 11944 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 02:36:56.936 11931 11944 I ST-E2E  : STATE[tearDown] running=false calls=0 results=0 blocks=-1 lastError=null
+12-14 02:36:57.205 11931 11944 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-final.png
+12-14 02:36:57.224 11931 11944 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-14 02:36:57.752 11931 11944 I ST-E2E  : FAIL fullscreenTopText: AssertionError: sample app not shown
+12-14 02:36:57.886 11920 11920 I AndroidRuntime: VM exiting with result code 0.
