@@ -1,45 +1,45 @@
-12-14 03:22:03.989  9830  9830 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-14 03:22:03.991  9830  9830 I AndroidRuntime: Using default boot image
-12-14 03:22:03.992  9830  9830 I AndroidRuntime: Leaving lock profiling enabled
-12-14 03:22:04.047  9830  9830 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-14 03:22:04.433  9842  9862 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
-12-14 03:22:06.083  9842  9862 I ST-E2E  : ==== START mode=entire-screen sdk=34
-12-14 03:22:06.682  9842  9862 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-14 03:22:10.383  9842  9862 I ST-E2E  : fullscreen sample shown=true via=a11y
-12-14 03:22:12.122  9842  9862 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
-12-14 03:22:13.695  9842  9862 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
-12-14 03:22:15.560  9842  9862 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
-12-14 03:22:15.602  9842  9862 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
-12-14 03:22:16.182  9842 10006 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-14 03:22:16.186  9842 10006 I ScreenTranslator: captured content visible=true
-12-14 03:22:16.444  9842  9862 I ST-E2E  : service running=true lastError=null
-12-14 03:22:19.872  9842  9862 I ST-E2E  : fullscreen sample shown=true via=a11y
-12-14 03:22:22.936  9842  9862 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
-12-14 03:22:23.151  9842  9862 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
-12-14 03:22:23.552  9842  9842 I ScreenTranslator: capture singleApp=false newFrame=true frames=26 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-14 03:22:56.680  9842  9911 D ScreenTranslator: latin 'Good morning my friend' box=191,6-551,38 minConf=0.84277344
-12-14 03:22:56.680  9842  9911 D ScreenTranslator: latin 'The old town market opens every' box=189,473-1023,534 minConf=0.77734375
-12-14 03:22:56.680  9842  9911 D ScreenTranslator: latin 'Sunday' box=190,539-374,601 minConf=0.89192706
-12-14 03:22:56.685  9842  9842 I ScreenTranslator: ocr blocks=2 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-14 03:22:56.747  9842  9842 I ScreenTranslator: unit [en/translate:en] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi' rect=[191,6][551,38] lines=1
-12-14 03:22:56.747  9842  9842 I ScreenTranslator: unit [en/translate:en] 'The old town market opens every Sunday' -> 'Chợ phố cổ họp vào chủ nhật hàng tuần' rect=[189,473][1023,601] lines=2
-12-14 03:22:56.747  9842  9842 I ScreenTranslator: result blocks=2 first='Chào buổi sáng bạn của tôi'
-12-14 03:22:56.760  9842  9842 I ScreenTranslator: overlay shown TranslationOverlayView
-12-14 03:22:58.200  9842  9862 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
-12-14 03:22:58.200  9842  9862 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=2 lastError=null
-12-14 03:22:58.201  9842  9862 I ST-E2E  :   block[0] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi'
-12-14 03:22:58.201  9842  9862 I ST-E2E  :   block[1] 'The old town market opens every Sunday' -> 'Chợ phố cổ họp vào chủ nhật hàng tuần'
-12-14 03:22:58.203  9842  9862 I ST-E2E  : sample phrases recognized: 1/1
-12-14 03:22:58.204  9842  9862 I ST-E2E  : vietnamese-looking translations: 2/2
-12-14 03:22:58.222  9842  9862 I ST-E2E  : overlay window: OK via id; desc='Chào buổi sáng bạn của tôi
-12-14 03:22:58.222  9842  9862 I ST-E2E  : Chợ phố cổ họp vào chủ nhật hàng tuần'
-12-14 03:22:58.222  9842  9862 I ST-E2E  : PASS mode=entire-screen sdk=34 blocks=2 matched=1
-12-14 03:22:58.222  9842  9862 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-14 03:22:58.222  9842  9862 I ST-E2E  :   unit[0] [en/translate:en] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi'
-12-14 03:22:58.222  9842  9862 I ST-E2E  :   unit[1] [en/translate:en] 'The old town market opens every Sunday' -> 'Chợ phố cổ họp vào chủ nhật hàng tuần'
-12-14 03:22:58.222  9842  9862 I ST-E2E  : PASS fullscreenTopText
-12-14 03:22:58.223  9842  9862 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=2 lastError=null
-12-14 03:22:58.429  9842  9862 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
-12-14 03:22:58.443  9842  9862 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
-12-14 03:22:58.507  9842 10006 I ScreenTranslator: projection stopped
-12-14 03:22:59.210  9830  9830 I AndroidRuntime: VM exiting with result code 0.
+12-14 03:48:34.349  9804  9804 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 03:48:34.352  9804  9804 I AndroidRuntime: Using default boot image
+12-14 03:48:34.352  9804  9804 I AndroidRuntime: Leaving lock profiling enabled
+12-14 03:48:34.424  9804  9804 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 03:48:34.849  9816  9834 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-14 03:48:36.523  9816  9834 I ST-E2E  : ==== START mode=entire-screen sdk=34
+12-14 03:48:37.122  9816  9834 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 03:48:40.891  9816  9834 I ST-E2E  : fullscreen sample shown=true via=a11y
+12-14 03:48:42.682  9816  9834 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-14 03:48:44.177  9816  9834 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-14 03:48:46.072  9816  9834 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-14 03:48:46.125  9816  9834 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
+12-14 03:48:46.541  9816  9977 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-14 03:48:46.541  9816  9977 I ScreenTranslator: captured content visible=true
+12-14 03:48:46.771  9816  9834 I ST-E2E  : service running=true lastError=null
+12-14 03:48:50.375  9816  9834 I ST-E2E  : fullscreen sample shown=true via=a11y
+12-14 03:48:53.462  9816  9834 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
+12-14 03:48:53.706  9816  9834 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
+12-14 03:48:54.113  9816  9816 I ScreenTranslator: capture singleApp=false newFrame=true frames=30 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-14 03:49:27.522  9816  9884 D ScreenTranslator: latin 'Good morning my friend' box=191,6-551,38 minConf=0.84277344
+12-14 03:49:27.522  9816  9884 D ScreenTranslator: latin 'The old town market opens every' box=189,473-1023,534 minConf=0.77734375
+12-14 03:49:27.522  9816  9884 D ScreenTranslator: latin 'Sunday' box=190,539-374,601 minConf=0.89192706
+12-14 03:49:27.529  9816  9816 I ScreenTranslator: ocr blocks=2 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 03:49:28.554  9816  9816 I ScreenTranslator: unit [en/translate:en] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi' rect=[191,6][551,38] lines=1
+12-14 03:49:28.554  9816  9816 I ScreenTranslator: unit [en/translate:en] 'The old town market opens every Sunday' -> 'Chợ phố cổ họp vào chủ nhật hàng tuần' rect=[189,473][1023,601] lines=2
+12-14 03:49:28.555  9816  9816 I ScreenTranslator: result blocks=2 first='Chào buổi sáng bạn của tôi'
+12-14 03:49:28.562  9816  9816 I ScreenTranslator: overlay shown TranslationOverlayView
+12-14 03:49:30.060  9816  9834 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
+12-14 03:49:30.061  9816  9834 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=2 lastError=null
+12-14 03:49:30.061  9816  9834 I ST-E2E  :   block[0] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi'
+12-14 03:49:30.061  9816  9834 I ST-E2E  :   block[1] 'The old town market opens every Sunday' -> 'Chợ phố cổ họp vào chủ nhật hàng tuần'
+12-14 03:49:30.062  9816  9834 I ST-E2E  : sample phrases recognized: 1/1
+12-14 03:49:30.063  9816  9834 I ST-E2E  : vietnamese-looking translations: 2/2
+12-14 03:49:30.080  9816  9834 I ST-E2E  : overlay window: OK via id; desc='Chào buổi sáng bạn của tôi
+12-14 03:49:30.080  9816  9834 I ST-E2E  : Chợ phố cổ họp vào chủ nhật hàng tuần'
+12-14 03:49:30.081  9816  9834 I ST-E2E  : PASS mode=entire-screen sdk=34 blocks=2 matched=1
+12-14 03:49:30.081  9816  9834 I ST-E2E  : ocr: Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 03:49:30.081  9816  9834 I ST-E2E  :   unit[0] [en/translate:en] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi'
+12-14 03:49:30.081  9816  9834 I ST-E2E  :   unit[1] [en/translate:en] 'The old town market opens every Sunday' -> 'Chợ phố cổ họp vào chủ nhật hàng tuần'
+12-14 03:49:30.082  9816  9834 I ST-E2E  : PASS fullscreenTopText
+12-14 03:49:30.082  9816  9834 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=2 lastError=null
+12-14 03:49:30.334  9816  9834 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
+12-14 03:49:30.349  9816  9834 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-14 03:49:30.356  9816  9977 I ScreenTranslator: projection stopped
+12-14 03:49:31.106  9804  9804 I AndroidRuntime: VM exiting with result code 0.
