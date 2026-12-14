@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.GoogleTranslatorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:13:35" hostname="ip-10-0-132-76" time="0.098">
+<testsuite name="com.dichmanhinh.screentranslator.GoogleTranslatorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:19:03" hostname="runnervm5g69j" time="0.122">
   <properties/>
-  <testcase name="longTextIsSplitAtSentences" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.022"/>
-  <testcase name="batchesStayUnderGetLimit" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.004"/>
+  <testcase name="longTextIsSplitAtSentences" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.01"/>
+  <testcase name="batchesStayUnderGetLimit" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.007"/>
   <testcase name="onlyTemporaryServerErrorsAreRetried" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.001"/>
-  <testcase name="shortTextIsSingleRequest" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.001"/>
-  <testcase name="hugeSentenceIsHardSplit" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.069"/>
+  <testcase name="shortTextIsSingleRequest" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.0"/>
+  <testcase name="hugeSentenceIsHardSplit" classname="com.dichmanhinh.screentranslator.GoogleTranslatorTest" time="0.103"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

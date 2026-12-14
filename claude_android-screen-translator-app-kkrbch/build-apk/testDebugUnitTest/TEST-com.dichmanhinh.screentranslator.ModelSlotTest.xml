@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.ModelSlotTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:13:35" hostname="ip-10-0-132-76" time="2.786">
+<testsuite name="com.dichmanhinh.screentranslator.ModelSlotTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:19:04" hostname="runnervm5g69j" time="2.802">
   <properties/>
-  <testcase name="failedLoadLeavesTheSlotEmptyAndUsable" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.101"/>
-  <testcase name="twoCallersShareOneLoad" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.069"/>
-  <testcase name="releaseWhileWaitingForTheOldModelSkipsTheLoad" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.405"/>
-  <testcase name="trimWhenIdleFreesTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.042"/>
-  <testcase name="holdsIsTrueWhileLoading" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.034"/>
-  <testcase name="callerCancelledBeforeLoadingKeepsTheCurrentModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.07"/>
-  <testcase name="cancelStopsTheCurrentGeneration" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.106"/>
-  <testcase name="releaseWhileLoadingDropsTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.066"/>
-  <testcase name="randomObtainGenerateCancelReleaseKeepsTheInvariants" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.971"/>
-  <testcase name="callerCancelledWhileLoadingDoesNotLeakTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.051"/>
-  <testcase name="sameModelIsLoadedOnce" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.084"/>
-  <testcase name="stoppingTheOwnerWhileLoadingDropsTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.037"/>
+  <testcase name="failedLoadLeavesTheSlotEmptyAndUsable" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.161"/>
+  <testcase name="twoCallersShareOneLoad" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.075"/>
+  <testcase name="releaseWhileWaitingForTheOldModelSkipsTheLoad" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.402"/>
+  <testcase name="trimWhenIdleFreesTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.039"/>
+  <testcase name="holdsIsTrueWhileLoading" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.037"/>
+  <testcase name="callerCancelledBeforeLoadingKeepsTheCurrentModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.071"/>
+  <testcase name="cancelStopsTheCurrentGeneration" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.092"/>
+  <testcase name="releaseWhileLoadingDropsTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.067"/>
+  <testcase name="randomObtainGenerateCancelReleaseKeepsTheInvariants" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.953"/>
+  <testcase name="callerCancelledWhileLoadingDoesNotLeakTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.057"/>
+  <testcase name="sameModelIsLoadedOnce" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.05"/>
+  <testcase name="stoppingTheOwnerWhileLoadingDropsTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.036"/>
   <testcase name="trimWhileLoadingKeepsTheLoad" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.035"/>
-  <testcase name="switchingModelWhileGeneratingWaitsInsteadOfFreeingUnderIt" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.098"/>
-  <testcase name="releaseFreesAndNextObtainLoadsAgain" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.14"/>
-  <testcase name="releaseDuringGenerationFreesAfterItStops" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.105"/>
-  <testcase name="trimWhileGeneratingKeepsTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.366"/>
+  <testcase name="switchingModelWhileGeneratingWaitsInsteadOfFreeingUnderIt" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.096"/>
+  <testcase name="releaseFreesAndNextObtainLoadsAgain" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.153"/>
+  <testcase name="releaseDuringGenerationFreesAfterItStops" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.094"/>
+  <testcase name="trimWhileGeneratingKeepsTheModel" classname="com.dichmanhinh.screentranslator.ModelSlotTest" time="0.382"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
