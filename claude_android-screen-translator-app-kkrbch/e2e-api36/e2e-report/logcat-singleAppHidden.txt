@@ -1,56 +1,62 @@
-12-14 02:31:03.515  9096  9096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-14 02:31:03.517  9096  9096 I AndroidRuntime: Using default boot image
-12-14 02:31:03.517  9096  9096 I AndroidRuntime: Leaving lock profiling enabled
-12-14 02:31:03.593  9096  9096 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-14 02:31:04.058  9107  9122 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
-12-14 02:31:05.698  9107  9122 I ST-E2E  : ==== START mode=single-app sdk=36
-12-14 02:31:06.309  9107  9122 I ST-E2E  : translate pre-check: Chào buổi sáng
-12-14 02:31:08.141  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-01-sample.png
-12-14 02:31:10.677  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-02-main.png
-12-14 02:31:12.549  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-03-consent.png
-12-14 02:31:12.556  9107  9122 I ST-E2E  : consent dialog: spinner=true title='Share your screen with Dịch Màn Hình?' positive='Next'
-12-14 02:31:12.559  9107  9122 I ST-E2E  : spinner already on '(A single app|Share one app|Single app|One app)'
-12-14 02:31:13.213  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-04-consent-selected.png
-12-14 02:31:13.219  9107  9122 I ST-E2E  : click consent button 'Next'
-12-14 02:31:16.474  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-05-app-selector.png
-12-14 02:31:16.485  9107  9122 I ST-E2E  : app selector tasks (1): [ST E2E Sample]  [selector title='Choose app to share']
-12-14 02:31:16.491  9107  9122 I ST-E2E  : select task 'ST E2E Sample'
-12-14 02:31:16.964  9107  9269 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
-12-14 02:31:16.964  9107  9269 I ScreenTranslator: captured content visible=true
-12-14 02:31:17.046  9107  9122 I ST-E2E  : service running=true lastError=null
-12-14 02:31:19.910  9107  9269 I ScreenTranslator: captured content visible=false
-12-14 02:31:22.996  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-06-home.png
-12-14 02:31:23.362  9107  9122 I ST-E2E  : hidden detected=true lastError=content hidden calls=0
-12-14 02:31:23.419  9107  9269 I ScreenTranslator: captured content visible=true
-12-14 02:31:26.902  9107  9122 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
-12-14 02:31:27.265  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-07-before-tap.png
-12-14 02:31:27.948  9107  9107 I ScreenTranslator: no new frame after hiding overlay -> single-app capture
-12-14 02:31:27.948  9107  9107 I ScreenTranslator: capture singleApp=true newFrame=false frames=11 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
-12-14 02:31:45.466  9107  9107 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
-12-14 02:31:45.542  9107  9107 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới'
-12-14 02:31:45.542  9107  9107 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
-12-14 02:31:45.542  9107  9107 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Thời tiết hôm nay thật đẹp'
-12-14 02:31:45.542  9107  9107 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa'
-12-14 02:31:45.542  9107  9107 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-14 02:31:45.542  9107  9107 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
-12-14 02:31:45.548  9107  9107 I ScreenTranslator: overlay shown TranslationOverlayView
-12-14 02:31:46.885  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-08-result.png
-12-14 02:31:46.885  9107  9122 I ST-E2E  : RESULT mode=single-app sdk=36 done=true results=1 calls=1 blocks=5 lastError=null
-12-14 02:31:46.885  9107  9122 I ST-E2E  :   block[0] 'Hello world' -> 'Xin chào thế giới'
-12-14 02:31:46.885  9107  9122 I ST-E2E  :   block[1] 'Good morning' -> 'Chào buổi sáng'
-12-14 02:31:46.885  9107  9122 I ST-E2E  :   block[2] 'The weather is beautiful today' -> 'Thời tiết hôm nay thật đẹp'
-12-14 02:31:46.885  9107  9122 I ST-E2E  :   block[3] 'Please open the door' -> 'Xin hãy mở cửa'
-12-14 02:31:46.886  9107  9122 I ST-E2E  :   block[4] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
-12-14 02:31:46.886  9107  9122 I ST-E2E  : sample phrases recognized: 5/5
-12-14 02:31:46.886  9107  9122 I ST-E2E  : vietnamese-looking translations: 5/5
-12-14 02:31:46.895  9107  9122 I ST-E2E  : overlay window: OK via id; desc='Xin chào thế giới
-12-14 02:31:46.895  9107  9122 I ST-E2E  : Chào buổi sáng
-12-14 02:31:46.895  9107  9122 I ST-E2E  : Thời tiết hôm nay thật đẹp
-12-14 02:31:46.895  9107  9122 I ST-E2E  : Xin hãy mở cửa
-12-14 02:31:46.895  9107  9122 I ST-E2E  : Cảm ơn bạn rất nhiều'
-12-14 02:31:46.895  9107  9122 I ST-E2E  : PASS mode=single-app sdk=36 blocks=5 matched=5
-12-14 02:31:46.895  9107  9122 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
-12-14 02:31:47.160  9107  9122 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-09-final.png
-12-14 02:31:47.180  9107  9122 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/single-app-final.xml
-12-14 02:31:47.185  9107  9269 I ScreenTranslator: projection stopped
-12-14 02:31:48.105  9096  9096 I AndroidRuntime: VM exiting with result code 0.
+12-14 03:19:14.196  7462  7462 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 03:19:14.202  7462  7462 I AndroidRuntime: Using default boot image
+12-14 03:19:14.202  7462  7462 I AndroidRuntime: Leaving lock profiling enabled
+12-14 03:19:14.312  7462  7462 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 03:19:14.875  7473  7487 I ST-E2E  : device sdk=36 release=16 fp=google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+12-14 03:19:16.535  7473  7487 I ST-E2E  : ==== START mode=single-app sdk=36
+12-14 03:19:16.653  7473  7487 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 03:19:18.848  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-01-sample.png
+12-14 03:19:20.673  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-02-main.png
+12-14 03:19:22.641  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-03-consent.png
+12-14 03:19:22.646  7473  7487 I ST-E2E  : consent dialog: spinner=true title='Share your screen with Dịch Màn Hình?' positive='Next'
+12-14 03:19:22.648  7473  7487 I ST-E2E  : spinner already on '(A single app|Share one app|Single app|One app)'
+12-14 03:19:23.342  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-04-consent-selected.png
+12-14 03:19:23.346  7473  7487 I ST-E2E  : click consent button 'Next'
+12-14 03:19:27.049  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-05-app-selector.png
+12-14 03:19:27.062  7473  7487 I ST-E2E  : app selector tasks (1): [ST E2E Sample]  [selector title='Choose app to share']
+12-14 03:19:27.068  7473  7487 I ST-E2E  : select task 'ST E2E Sample'
+12-14 03:19:27.783  7473  7639 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-14 03:19:27.805  7473  7639 I ScreenTranslator: captured content visible=true
+12-14 03:19:28.134  7473  7487 I ST-E2E  : service running=true lastError=null
+12-14 03:19:31.355  7473  7639 I ScreenTranslator: captured content visible=false
+12-14 03:19:34.854  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-06-home.png
+12-14 03:19:35.478  7473  7487 I ST-E2E  : hidden detected=true lastError=content hidden calls=0
+12-14 03:19:35.722  7473  7639 I ScreenTranslator: captured content visible=true
+12-14 03:19:38.580  7473  7487 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+12-14 03:19:38.890  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-07-before-tap.png
+12-14 03:19:39.977  7473  7473 I ScreenTranslator: no new frame after hiding overlay -> single-app capture
+12-14 03:19:39.977  7473  7473 I ScreenTranslator: capture singleApp=true newFrame=false frames=9 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-14 03:19:55.456  7473  7528 D ScreenTranslator: latin 'Hello world' box=423,508-784,564 minConf=0.8578125
+12-14 03:19:55.456  7473  7528 D ScreenTranslator: latin 'Good morning' box=373,682-832,759 minConf=0.8769531
+12-14 03:19:55.456  7473  7528 D ScreenTranslator: latin 'The weather is beautiful' box=210,871-994,928 minConf=0.8691406
+12-14 03:19:55.456  7473  7528 D ScreenTranslator: latin 'today' box=510,952-694,1027 minConf=0.93828124
+12-14 03:19:55.456  7473  7528 D ScreenTranslator: latin 'Please open the door' box=261,1132-947,1205 minConf=0.8808594
+12-14 03:19:55.456  7473  7528 D ScreenTranslator: latin 'Thank you very much' box=255,1320-951,1391 minConf=0.82942706
+12-14 03:19:55.463  7473  7473 I ScreenTranslator: ocr blocks=5 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 03:19:55.521  7473  7473 I ScreenTranslator: unit [en/translate:en] 'Hello world' -> 'Xin chào thế giới' rect=[423,508][784,564] lines=1
+12-14 03:19:55.521  7473  7473 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng' rect=[373,682][832,759] lines=1
+12-14 03:19:55.521  7473  7473 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp' rect=[210,871][994,1027] lines=2
+12-14 03:19:55.521  7473  7473 I ScreenTranslator: unit [en/translate:en] 'Please open the door' -> 'Xin hãy mở cửa' rect=[261,1132][947,1205] lines=1
+12-14 03:19:55.521  7473  7473 I ScreenTranslator: unit [en/translate:en] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều' rect=[255,1320][951,1391] lines=1
+12-14 03:19:55.521  7473  7473 I ScreenTranslator: result blocks=5 first='Xin chào thế giới'
+12-14 03:19:55.527  7473  7473 I ScreenTranslator: overlay shown TranslationOverlayView
+12-14 03:19:56.948  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-08-result.png
+12-14 03:19:56.948  7473  7487 I ST-E2E  : RESULT mode=single-app sdk=36 done=true results=1 calls=1 blocks=5 lastError=null
+12-14 03:19:56.948  7473  7487 I ST-E2E  :   block[0] 'Hello world' -> 'Xin chào thế giới'
+12-14 03:19:56.948  7473  7487 I ST-E2E  :   block[1] 'Good morning' -> 'Chào buổi sáng'
+12-14 03:19:56.948  7473  7487 I ST-E2E  :   block[2] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-14 03:19:56.948  7473  7487 I ST-E2E  :   block[3] 'Please open the door' -> 'Xin hãy mở cửa'
+12-14 03:19:56.948  7473  7487 I ST-E2E  :   block[4] 'Thank you very much' -> 'Cảm ơn bạn rất nhiều'
+12-14 03:19:56.950  7473  7487 I ST-E2E  : sample phrases recognized: 5/5
+12-14 03:19:56.950  7473  7487 I ST-E2E  : vietnamese-looking translations: 5/5
+12-14 03:19:57.325  7473  7487 I ST-E2E  : overlay window: OK via id; desc='Xin chào thế giới
+12-14 03:19:57.325  7473  7487 I ST-E2E  : Chào buổi sáng
+12-14 03:19:57.325  7473  7487 I ST-E2E  : Hôm nay thời tiết đẹp
+12-14 03:19:57.325  7473  7487 I ST-E2E  : Xin hãy mở cửa
+12-14 03:19:57.325  7473  7487 I ST-E2E  : Cảm ơn bạn rất nhiều'
+12-14 03:19:57.325  7473  7487 I ST-E2E  : PASS mode=single-app sdk=36 blocks=5 matched=5
+12-14 03:19:57.325  7473  7487 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=5 lastError=null
+12-14 03:19:57.603  7473  7487 I ST-E2E  : screenshot /data/local/tmp/st-e2e/single-app-09-final.png
+12-14 03:19:57.624  7473  7487 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/single-app-final.xml
+12-14 03:19:57.633  7473  7639 I ScreenTranslator: projection stopped
+12-14 03:19:58.646  7462  7462 I AndroidRuntime: VM exiting with result code 0.
