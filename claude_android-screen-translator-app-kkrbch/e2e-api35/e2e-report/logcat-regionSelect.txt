@@ -1,0 +1,43 @@
+12-14 02:24:53.169  5519  5519 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 02:24:53.172  5519  5519 I AndroidRuntime: Using default boot image
+12-14 02:24:53.172  5519  5519 I AndroidRuntime: Leaving lock profiling enabled
+12-14 02:24:53.282  5519  5519 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 02:24:53.748  5529  5543 I ST-E2E  : device sdk=35 release=15 fp=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+12-14 02:24:55.401  5529  5543 I ST-E2E  : ==== START mode=entire-screen sdk=35
+12-14 02:24:55.626  5529  5543 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 02:24:57.115  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-14 02:24:58.697  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-14 02:25:00.529  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-14 02:25:00.539  5529  5543 I ST-E2E  : consent dialog: spinner=true title='Start recording or casting with Dịch Màn Hình?' positive='Start'
+12-14 02:25:02.146  5529  5543 I ST-E2E  : spinner -> '(Entire screen|Share entire screen|Full screen)' selected=true
+12-14 02:25:02.393  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-consent-selected.png
+12-14 02:25:02.404  5529  5543 I ST-E2E  : click consent button 'Start'
+12-14 02:25:02.696  5529  5693 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-14 02:25:02.696  5529  5693 I ScreenTranslator: captured content visible=true
+12-14 02:25:02.967  5529  5543 I ST-E2E  : service running=true lastError=null
+12-14 02:25:05.505  5529  5543 I ST-E2E  : region to select: Rect(189, 617 - 1017, 1083)
+12-14 02:25:05.507  5529  5543 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 1002 - 113, 1081)
+12-14 02:25:05.751  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-before-tap.png
+12-14 02:25:06.248  5529  5529 I ScreenTranslator: overlay shown RegionSelectView
+12-14 02:25:07.093  5529  5543 I ST-E2E  : region selector shown=true
+12-14 02:25:07.330  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-region-selector.png
+12-14 02:25:10.721  5529  5529 I ScreenTranslator: capture singleApp=false newFrame=true frames=71 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-14 02:25:23.219  5529  5529 I ScreenTranslator: ocr blocks=2 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 02:25:23.279  5529  5529 I ScreenTranslator: unit [en/translate:en] 'Good morning' -> 'Chào buổi sáng'
+12-14 02:25:23.279  5529  5529 I ScreenTranslator: unit [en/translate:en] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-14 02:25:23.279  5529  5529 I ScreenTranslator: result blocks=2 first='Chào buổi sáng'
+12-14 02:25:23.285  5529  5529 I ScreenTranslator: overlay shown TranslationOverlayView
+12-14 02:25:24.694  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-07-result.png
+12-14 02:25:24.694  5529  5543 I ST-E2E  : RESULT mode=entire-screen sdk=35 done=true results=1 calls=1 blocks=2 lastError=null
+12-14 02:25:24.695  5529  5543 I ST-E2E  :   block[0] 'Good morning' -> 'Chào buổi sáng'
+12-14 02:25:24.695  5529  5543 I ST-E2E  :   block[1] 'The weather is beautiful today' -> 'Hôm nay thời tiết đẹp'
+12-14 02:25:24.697  5529  5543 I ST-E2E  : sample phrases recognized: 2/2
+12-14 02:25:24.698  5529  5543 I ST-E2E  : vietnamese-looking translations: 2/2
+12-14 02:25:24.716  5529  5543 I ST-E2E  : overlay window: OK via id; desc='Chào buổi sáng
+12-14 02:25:24.716  5529  5543 I ST-E2E  : Hôm nay thời tiết đẹp'
+12-14 02:25:24.716  5529  5543 I ST-E2E  : PASS mode=entire-screen sdk=35 blocks=2 matched=2
+12-14 02:25:24.716  5529  5543 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=2 lastError=null
+12-14 02:25:24.946  5529  5543 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-08-final.png
+12-14 02:25:24.967  5529  5543 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-14 02:25:24.977  5529  5693 I ScreenTranslator: projection stopped
+12-14 02:25:25.924  5519  5519 I AndroidRuntime: VM exiting with result code 0.
