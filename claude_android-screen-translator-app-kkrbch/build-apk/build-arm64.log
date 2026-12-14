@@ -42,11 +42,11 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseShaders UP-TO-DATE
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseAssets UP-TO-DATE
 > Task :app:compressReleaseAssets UP-TO-DATE
 > Task :app:extractReleaseVersionControlInfo UP-TO-DATE
 > Task :app:processReleaseJavaRes UP-TO-DATE
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseJavaResource UP-TO-DATE
 > Task :app:optimizeReleaseResources UP-TO-DATE
 > Task :app:collectReleaseDependencies UP-TO-DATE
@@ -58,7 +58,7 @@ Daemon will be stopped at the end of the build
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797214770734.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797217683702.json
 
-BUILD SUCCESSFUL in 11s
+BUILD SUCCESSFUL in 10s
 52 actionable tasks: 9 executed, 43 up-to-date

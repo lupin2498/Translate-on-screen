@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.BusyGateTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:19:03" hostname="runnervm5g69j" time="0.522">
+<testsuite name="com.dichmanhinh.screentranslator.BusyGateTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-14T03:07:23" hostname="ip-10-0-130-17" time="0.614">
   <properties/>
-  <testcase name="closeWhenIdleRecyclesAtOnce" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.001"/>
-  <testcase name="recycleNeverOverlapsAUse" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.519"/>
+  <testcase name="closeWhenIdleRecyclesAtOnce" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.002"/>
+  <testcase name="recycleNeverOverlapsAUse" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.61"/>
   <testcase name="closingTwiceRecyclesOnce" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.001"/>
   <testcase name="usesBeforeCloseKeepTheResource" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.0"/>
   <testcase name="closeDuringUseWaitsForTheUseToEnd" classname="com.dichmanhinh.screentranslator.BusyGateTest" time="0.0"/>

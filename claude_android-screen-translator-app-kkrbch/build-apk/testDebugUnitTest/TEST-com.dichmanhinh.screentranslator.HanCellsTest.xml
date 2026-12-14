@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.dichmanhinh.screentranslator.HanCellsTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-14T02:19:04" hostname="runnervm5g69j" time="0.047">
+<testsuite name="com.dichmanhinh.screentranslator.HanCellsTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-14T03:07:24" hostname="ip-10-0-130-17" time="0.029">
   <properties/>
-  <testcase name="decideBetweenReadings" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
-  <testcase name="doubtfulCells" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.009"/>
+  <testcase name="decideBetweenReadings" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.004"/>
+  <testcase name="doubtfulCells" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.004"/>
   <testcase name="shortCellKeepsWordsOfOtherScriptsApart" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
-  <testcase name="searchAreaStopsAtReliableLatinWords" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
-  <testcase name="hanGlyphMisreadFromLatinNeighbourIsTrimmed" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
-  <testcase name="mixedRowIsSplitBySymbolBoxesAndEnumeratorIsDropped" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
-  <testcase name="enumeratorOnlyDroppedWhenItIsOne" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
-  <testcase name="duplicatePiecesAreDropped" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
-  <testcase name="longSentenceAndLinesWithoutSymbolsAreKept" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.008"/>
+  <testcase name="searchAreaStopsAtReliableLatinWords" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
+  <testcase name="hanGlyphMisreadFromLatinNeighbourIsTrimmed" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
+  <testcase name="mixedRowIsSplitBySymbolBoxesAndEnumeratorIsDropped" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
+  <testcase name="enumeratorOnlyDroppedWhenItIsOne" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
+  <testcase name="duplicatePiecesAreDropped" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.005"/>
+  <testcase name="longSentenceAndLinesWithoutSymbolsAreKept" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
   <testcase name="latinLineIsCutAroundHan" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
   <testcase name="readingThatMissesAGlyphIsIncomplete" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
   <testcase name="readingOfCellImage" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
-  <testcase name="inkColumnsOfTightBox" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
+  <testcase name="inkColumnsOfTightBox" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.001"/>
   <testcase name="repairNeedsAnAnchorAndAConfidentReading" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.0"/>
-  <testcase name="tightBoxDropsRubyAboveAndNeighbourFragments" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.019"/>
+  <testcase name="tightBoxDropsRubyAboveAndNeighbourFragments" classname="com.dichmanhinh.screentranslator.HanCellsTest" time="0.007"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
