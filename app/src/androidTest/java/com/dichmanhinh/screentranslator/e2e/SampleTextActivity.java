@@ -3,12 +3,16 @@ package com.dichmanhinh.screentranslator.e2e;
 import android.app.Activity;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -65,6 +69,11 @@ public class SampleTextActivity extends Activity {
         }
         if ("navbar".equals(getIntent().getStringExtra("mode"))) {
             setContentView(buildNavBar());
+            return;
+        }
+        if (isFullscreen()) {
+            setContentView(buildFullscreen());
+            enterFullscreen();
             return;
         }
 
@@ -172,6 +181,74 @@ public class SampleTextActivity extends Activity {
         swatch.setBackgroundColor(0xFF0F0F0F);
         root.addView(swatch, new LinearLayout.LayoutParams(dp(6), dp(6)));
         return root;
+    }
+
+    public static final String TOP_SENTENCE = "Good morning my friend";
+    public static final String FULLSCREEN_SENTENCE = "The old town market opens every Sunday";
+
+    private boolean isFullscreen() {
+        return "fullscreen".equals(getIntent().getStringExtra("mode"));
+    }
+
+    /**
+     * Ứng dụng toàn màn hình (trình phát video, trò chơi): thanh trạng thái bị ẩn và có một dòng chữ
+     * nằm sát mép trên, gọn trong dải mà bình thường là thanh trạng thái. Lỗi cũ: dòng đó bị coi là
+     * đồng hồ/biểu tượng của hệ thống nên bị bỏ, không được dịch.
+     */
+    private View buildFullscreen() {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF101418);
+        root.setPadding(dp(72), 0, dp(12), dp(24));
+        TextView top = new TextView(this);
+        top.setText(TOP_SENTENCE);
+        top.setTextColor(Color.WHITE);
+        top.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        top.setIncludeFontPadding(false);
+        root.addView(top, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(new View(this), new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(160)));
+        TextView tv = new TextView(this);
+        tv.setText(FULLSCREEN_SENTENCE);
+        tv.setTextColor(Color.WHITE);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        root.addView(tv, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        swatch = new View(this);
+        swatch.setBackgroundColor(0xFF101418);
+        root.addView(swatch, new LinearLayout.LayoutParams(dp(6), dp(6)));
+        return root;
+    }
+
+    /** Ẩn thanh trạng thái và thanh điều hướng; nội dung vẽ tới sát mép màn hình (cả vùng tai thỏ). */
+    @SuppressWarnings("deprecation")
+    private void enterFullscreen() {
+        Window w = getWindow();
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = w.getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            w.setAttributes(lp);
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            w.setDecorFitsSystemWindows(false);
+            WindowInsetsController c = w.getInsetsController();
+            if (c != null) {
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsets.Type.systemBars());
+            }
+        } else {
+            w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && isFullscreen()) enterFullscreen();
     }
 
     private View buildParagraph() {

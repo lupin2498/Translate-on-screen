@@ -170,6 +170,12 @@ class ScreenCapturer(
                 delay(20); settle += 20
             }
         }
+        // Vừa đổi kích thước (xoay màn hình): bề mặt mới chưa nhận khung hình nào. Chờ thêm khung hình
+        // đầu tiên thay vì báo ngay "không chụp được".
+        var extra = 0L
+        while (!hasFrame && !released && extra < 1000) {
+            delay(25); extra += 25
+        }
         return withContext(Dispatchers.Default) {
             val bmp = synchronized(lock) { latest?.let { toBitmap(it) } }
             bmp?.let { mapToScreen(it) }

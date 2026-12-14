@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sao lưu tự động (Android 6–11): chỉ sao lưu các cài đặt. File mô hình AI (vài GB) và dữ liệu OCR tải
+  lại được, mà chỉ cần vượt hạn mức 25 MB là hệ thống bỏ cả bản sao lưu.
+-->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+</full-backup-content>

@@ -31,9 +31,13 @@ import com.dichmanhinh.screentranslator.ai.LlamaNative
 import com.dichmanhinh.screentranslator.ai.LocalAi
 import com.dichmanhinh.screentranslator.ai.ModelCatalog
 import com.dichmanhinh.screentranslator.ai.ModelManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -322,9 +326,17 @@ class ScreenTranslateE2ETest {
     @Test
     fun videoRussianCyrillic() {
         Prefs.save(ctx, "auto", "vi")
+        // Như máy vừa cài: chưa có dữ liệu chữ Kirin trong bộ nhớ ứng dụng. Dữ liệu đóng kèm trong bộ cài
+        // phải được dùng, không tải gì từ mạng (hạn chế cũ: lần đầu dịch chữ Kirin cần có mạng).
+        val rusData = File(ctx.filesDir, "tesseract/tessdata/rus.traineddata")
+        rusData.delete()
+        val downloads = DebugInfo.ocrDownloads
         startSession(Mode.ENTIRE_SCREEN, sampleArgs = "--es mode image --es asset video_text_ru.jpg", kind = "image")
         tapAndVerify(Mode.ENTIRE_SCREEN, expected = listOf("Губенко", "Высоцкий", "свадьбы"), minMatched = 1)
         reportUnits()
+        report("rus data: ${rusData.length()} bytes, downloads=${DebugInfo.ocrDownloads - downloads}")
+        assertTrue("bundled Cyrillic data was not installed: ${rusData.length()}", rusData.length() > 1_000_000)
+        assertEquals("Cyrillic OCR data must come from the APK, not the network", downloads, DebugInfo.ocrDownloads)
         assertTrue("Tesseract (rus) must be used: ${DebugInfo.lastOcr}", DebugInfo.lastOcr?.contains("rus") == true)
         val units = DebugInfo.lastUnits
         val garbage = units.filter { OcrQuality.isMisreadLine(it.original) }
@@ -381,6 +393,26 @@ class ScreenTranslateE2ETest {
             units.any { it.original.contains("cook rice") && it.action.startsWith("translate") && !it.translated.isNullOrBlank() }
         )
         report("PASS uiLabelsKept")
+    }
+
+    /**
+     * Ứng dụng toàn màn hình ẩn thanh trạng thái (video, trò chơi): dòng chữ sát mép trên là nội dung
+     * của ứng dụng nên phải được dịch. Lỗi cũ: mọi chữ nằm trong dải thanh trạng thái đều bị bỏ.
+     */
+    @Test
+    fun fullscreenTopText() {
+        Prefs.save(ctx, "auto", "vi")
+        startSession(Mode.ENTIRE_SCREEN, sampleArgs = "--es mode fullscreen", kind = "fullscreen")
+        tapAndVerify(Mode.ENTIRE_SCREEN, expected = listOf(SampleTextActivity.FULLSCREEN_SENTENCE), minMatched = 1)
+        reportUnits()
+        val units = DebugInfo.lastUnits
+        val top = units.filter { it.original.contains("morning", ignoreCase = true) }
+        assertTrue("text at the top edge of a fullscreen app was dropped: ${units.map { it.original }}", top.isNotEmpty())
+        assertTrue(
+            "text at the top edge must be translated: $top",
+            top.any { it.action.startsWith("translate") && !it.translated.isNullOrBlank() }
+        )
+        report("PASS fullscreenTopText")
     }
 
     // ------------------------------------------------------------------ AI trên máy
@@ -447,6 +479,30 @@ class ScreenTranslateE2ETest {
             }
             report("direct AI: $direct stats=${LocalAi.loaded?.lastStats}")
             assertTrue("AI generated nothing", (LocalAi.loaded?.lastStats?.genTokens ?: 0) > 0)
+
+            // 1b. Giải phóng mô hình GIỮA lúc đang sinh chữ (dừng dịch, xoá mô hình, máy đòi bộ nhớ).
+            // Lỗi cũ: bộ nhớ của mô hình bị trả khi mã gốc còn đang dùng -> ứng dụng sập. Lượt sinh phải
+            // dừng êm, và lần dùng tiếp theo nạp lại mô hình rồi chạy bình thường.
+            val after = runBlocking {
+                withTimeout(240_000) {
+                    val ai = LocalAi.obtain(ctx)
+                    val long = async(Dispatchers.Default) {
+                        runCatching { ai.generate(null, "Write a very long story about a dragon and a knight.", null, 400) }
+                    }
+                    val t = SystemClock.uptimeMillis()
+                    while (!ai.inUse && SystemClock.uptimeMillis() - t < 5_000) delay(20)
+                    delay(1_500)
+                    val busy = ai.inUse
+                    LocalAi.release()
+                    val r = long.await()
+                    report("release during generation: busy=$busy -> ${r.exceptionOrNull() ?: "finished, ${r.getOrNull()?.length} chars"}")
+                    assertTrue("released model must not stay loaded", LocalAi.loaded == null)
+                    AiTranslator(LocalAi.obtain(ctx)).translate(listOf("Good night"), listOf("en"), "vi")
+                }
+            }
+            report("after release: $after stats=${LocalAi.loaded?.lastStats}")
+            assertTrue("model not reloaded after release", LocalAi.loaded != null)
+            assertTrue("AI generated nothing after reload", (LocalAi.loaded?.lastStats?.genTokens ?: 0) > 0)
 
             // 2. Qua nút nổi
             DebugInfo.lastEngine = null
@@ -791,6 +847,7 @@ class ScreenTranslateE2ETest {
             "paragraph" -> By.pkg(TEST_PKG).textContains("Gazo")
             "image" -> By.pkg(TEST_PKG).desc("sample-image")
             "navbar" -> By.pkg(TEST_PKG).text("Shorts")
+            "fullscreen" -> By.pkg(TEST_PKG).text(SampleTextActivity.FULLSCREEN_SENTENCE)
             else -> By.pkg(TEST_PKG).text(SAMPLE_LINES[1])
         }
         return device.wait(Until.hasObject(sel), timeoutMs) == true

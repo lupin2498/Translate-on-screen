@@ -51,16 +51,25 @@ class TesseractEngine(context: Context) {
     private val appContext = context.applicationContext
     private val dataDir by lazy { File(appContext.filesDir, "tesseract") }
     private val mutex = Mutex()
+    private val dataMutex = Mutex()
     private var api: TessBaseAPI? = null
     private var apiLang: String? = null
+
+    /** [close] có thể được gọi khi một lượt nhận dạng còn chạy ở luồng nền: xem [BusyGate]. */
+    private val gate = BusyGate { recycleApi() }
 
     private fun dataFile(lang: String) = File(File(dataDir, "tessdata"), "$lang.traineddata")
 
     fun hasData(lang: String): Boolean = dataFile(lang).let { it.exists() && it.length() > 100_000 }
 
     /** Tải dữ liệu ngôn ngữ nếu chưa có. [onDownload] được gọi trước khi bắt đầu tải. */
-    suspend fun ensureData(lang: String, onDownload: (String) -> Unit): Boolean = withContext(Dispatchers.IO) {
-        if (hasData(lang)) return@withContext true
+    suspend fun ensureData(lang: String, onDownload: (String) -> Unit): Boolean {
+        if (hasData(lang)) return true
+        // Từng lượt một: hai lượt cùng chép/tải sẽ ghi đè lên cùng một file tạm
+        return dataMutex.withLock { if (hasData(lang)) true else fetchData(lang, onDownload) }
+    }
+
+    private suspend fun fetchData(lang: String, onDownload: (String) -> Unit): Boolean = withContext(Dispatchers.IO) {
         if (copyBundled(lang)) return@withContext true
         onDownload(lang)
         val target = dataFile(lang)
@@ -113,41 +122,40 @@ class TesseractEngine(context: Context) {
         bitmap: Bitmap, lang: String, region: Rect?, onDownload: (String) -> Unit
     ): List<TessLine> {
         if (!ensureData(lang, onDownload)) return emptyList()
-        return mutex.withLock {
-            withContext(Dispatchers.Default) {
-                val tess = obtain(lang) ?: return@withContext emptyList()
-                val out = ArrayList<TessLine>()
-                try {
-                    tess.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
-                    tess.setImage(bitmap)
-                    if (region != null) tess.setRectangle(region)
-                    tess.getUTF8Text() // chạy nhận dạng
-                    val iter = tess.getResultIterator() ?: return@withContext out
-                    try {
-                        iter.begin()
-                        var block = -1
-                        do {
-                            if (block < 0 || iter.isAtBeginningOf(TessBaseAPI.PageIteratorLevel.RIL_BLOCK)) block++
-                            val text = iter.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)?.trim()
-                            if (text.isNullOrEmpty()) continue
-                            val conf = iter.confidence(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)
-                            val b = iter.getBoundingBox(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)
-                            // [left, top, right, bottom]; phòng trường hợp trả về [x, y, w, h]
-                            val r = if (b[2] > b[0] && b[3] > b[1]) Rect(b[0], b[1], b[2], b[3])
-                            else Rect(b[0], b[1], b[0] + b[2], b[1] + b[3])
-                            out.add(TessLine(TextLine(text, r.left, r.top, r.right, r.bottom), conf, block))
-                        } while (iter.next(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE))
-                    } finally {
-                        iter.delete()
-                    }
-                } catch (e: Exception) {
-                    Log.e(TAG, "tesseract failed", e)
-                } finally {
-                    runCatching { tess.clear() }
-                }
-                out
+        return withApi(lang) { tess -> readPage(tess, bitmap, region) } ?: emptyList()
+    }
+
+    private fun readPage(tess: TessBaseAPI, bitmap: Bitmap, region: Rect?): List<TessLine> {
+        val out = ArrayList<TessLine>()
+        try {
+            tess.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
+            tess.setImage(bitmap)
+            if (region != null) tess.setRectangle(region)
+            tess.getUTF8Text() // chạy nhận dạng
+            val iter = tess.getResultIterator() ?: return out
+            try {
+                iter.begin()
+                var block = -1
+                do {
+                    if (block < 0 || iter.isAtBeginningOf(TessBaseAPI.PageIteratorLevel.RIL_BLOCK)) block++
+                    val text = iter.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)?.trim()
+                    if (text.isNullOrEmpty()) continue
+                    val conf = iter.confidence(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)
+                    val b = iter.getBoundingBox(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)
+                    // [left, top, right, bottom]; phòng trường hợp trả về [x, y, w, h]
+                    val r = if (b[2] > b[0] && b[3] > b[1]) Rect(b[0], b[1], b[2], b[3])
+                    else Rect(b[0], b[1], b[0] + b[2], b[1] + b[3])
+                    out.add(TessLine(TextLine(text, r.left, r.top, r.right, r.bottom), conf, block))
+                } while (iter.next(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE))
+            } finally {
+                iter.delete()
             }
+        } catch (e: Exception) {
+            Log.e(TAG, "tesseract failed", e)
+        } finally {
+            runCatching { tess.clear() }
         }
+        return out
     }
 
     /**
@@ -161,19 +169,16 @@ class TesseractEngine(context: Context) {
         bitmap: Bitmap, lang: String, crops: List<Rect>, onDownload: (String) -> Unit
     ): List<TessRow?> {
         if (crops.isEmpty() || !ensureData(lang, onDownload)) return List(crops.size) { null }
-        return mutex.withLock {
-            withContext(Dispatchers.Default) {
-                val tess = obtain(lang) ?: return@withContext List(crops.size) { null }
-                crops.map { r ->
-                    try {
-                        readRow(tess, bitmap, r)
-                    } catch (e: Exception) {
-                        Log.e(TAG, "tesseract row failed", e)
-                        null
-                    }
+        return withApi(lang) { tess ->
+            crops.map { r ->
+                try {
+                    readRow(tess, bitmap, r)
+                } catch (e: Exception) {
+                    Log.e(TAG, "tesseract row failed", e)
+                    null
                 }
             }
-        }
+        } ?: List(crops.size) { null }
     }
 
     private fun readRow(tess: TessBaseAPI, bitmap: Bitmap, crop: Rect): TessRow? {
@@ -219,10 +224,26 @@ class TesseractEngine(context: Context) {
         return out
     }
 
+    /**
+     * Chạy [block] với bộ nhận dạng của [lang], từng lượt một; null nếu đã [close] hoặc không khởi tạo
+     * được. Lượt đang chạy không bị ngắt giữa chừng: [close] gọi lúc đó chỉ đánh dấu, bộ nhận dạng
+     * được thu hồi khi lượt này xong (thu hồi ngay sẽ giải phóng vùng nhớ mà mã gốc còn đang dùng).
+     */
+    private suspend fun <T> withApi(lang: String, block: (TessBaseAPI) -> T): T? = mutex.withLock {
+        withContext(Dispatchers.Default) {
+            if (!gate.begin()) return@withContext null
+            try {
+                obtain(lang)?.let(block)
+            } finally {
+                gate.end()
+            }
+        }
+    }
+
+    /** Chỉ gọi trong một lượt [withApi] (giữa begin và end của [gate]). */
     private fun obtain(lang: String): TessBaseAPI? {
         api?.let { if (apiLang == lang) return it }
-        api?.recycle()
-        api = null
+        recycleApi()
         val t = TessBaseAPI()
         if (!t.init(dataDir.absolutePath, lang, TessBaseAPI.OEM_LSTM_ONLY)) {
             Log.e(TAG, "tesseract init failed: $lang")
@@ -234,8 +255,12 @@ class TesseractEngine(context: Context) {
         return t
     }
 
-    fun close() {
+    private fun recycleApi() {
         runCatching { api?.recycle() }
         api = null
+        apiLang = null
     }
+
+    /** Đóng hẳn: sau lệnh này mọi lượt nhận dạng trả về rỗng. An toàn khi một lượt còn đang chạy. */
+    fun close() = gate.close()
 }

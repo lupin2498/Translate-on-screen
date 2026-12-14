@@ -115,8 +115,15 @@ object ModelManager {
         else -> "tạm dừng"
     }
 
-    /** Trạng thái tải của một file; file đã tải xong thì kiểm tra rồi đổi sang tên chính thức. */
-    private fun checkDownload(ctx: Context, f: ModelFile, dm: DownloadManager): FileState {
+    /**
+     * Trạng thái tải của một file; file đã tải xong thì kiểm tra rồi đổi sang tên chính thức.
+     * Từng lượt một: màn hình AI (luồng giao diện) và lượt nạp mô hình (luồng nền) có thể cùng hỏi, lượt
+     * đến sau mà chạy xen vào sẽ thấy file tạm đã bị đổi tên và báo nhầm "file tải về bị lỗi".
+     */
+    private fun checkDownload(ctx: Context, f: ModelFile, dm: DownloadManager): FileState =
+        synchronized(this) { checkDownloadLocked(ctx, f, dm) }
+
+    private fun checkDownloadLocked(ctx: Context, f: ModelFile, dm: DownloadManager): FileState {
         if (isComplete(ctx, f)) return FileState(State.READY, file(ctx, f).length())
         val id = prefs(ctx).getLong(key(f), -1L)
         if (id < 0) return FileState(State.NOT_DOWNLOADED, 0)
@@ -276,8 +283,6 @@ object ModelManager {
             if (size > 0 && freeSpace(ctx) < size + 100_000_000L) {
                 throw IOException("Không đủ dung lượng trống (cần thêm ${size / 1_000_000} MB)")
             }
-            // Đang tải dở file này trong ứng dụng: dừng tải, dùng file người dùng nhập
-            match?.let { cancelFileDownload(ctx, it.second) }
             val dest = File(dir(ctx), name)
             val tmp = File(dir(ctx), "$name.importing")
             try {
@@ -311,6 +316,9 @@ object ModelManager {
                     }
                 } ?: throw IOException("Không mở được file")
                 if (size > 0 && tmp.length() != size) throw IOException("Chép thiếu dữ liệu, hãy thử lại")
+                // Đang tải dở file này trong ứng dụng: dừng tải, dùng file người dùng nhập. Chỉ dừng sau
+                // khi file nhập đã chép xong và đúng định dạng (file sai không được làm mất phần đã tải).
+                match?.let { cancelFileDownload(ctx, it.second) }
                 if (!tmp.renameTo(dest)) throw IOException("Không lưu được file")
             } finally {
                 tmp.delete()

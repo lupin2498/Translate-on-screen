@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+: sao lưu đám mây chỉ gồm các cài đặt (file mô hình AI vài GB vượt hạn mức 25 MB làm hỏng
+  cả bản sao lưu). Chuyển máy trực tiếp không bị giới hạn dung lượng nên giữ mặc định (chép cả mô hình).
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+</data-extraction-rules>

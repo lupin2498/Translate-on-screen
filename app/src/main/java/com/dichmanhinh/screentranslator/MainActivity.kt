@@ -45,6 +45,12 @@ class MainActivity : AppCompatActivity() {
      */
     private lateinit var projectionLauncher: ActivityResultLauncher<Intent>
 
+    /** Lượt dịch văn bản đang chạy (bấm lại thì bỏ lượt cũ, không để kết quả cũ đè kết quả mới). */
+    private var textJob: kotlinx.coroutines.Job? = null
+
+    /** Lúc bấm nút Bắt đầu/Dừng gần nhất (chặn bấm đúp mở hai hộp thoại xin quyền chụp). */
+    private var lastStartTap = 0L
+
     private fun onProjectionResult(result: ActivityResult) {
         val data = result.data
         if (result.resultCode != RESULT_OK || data == null) {
@@ -108,6 +114,9 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, AiSettingsActivity::class.java))
         }
         btnStart.setOnClickListener {
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - lastStartTap < 800) return@setOnClickListener
+            lastStartTap = now
             if (ScreenTranslateService.isRunning) {
                 startService(
                     Intent(this, ScreenTranslateService::class.java)
@@ -125,10 +134,11 @@ class MainActivity : AppCompatActivity() {
             val text = input.text.toString()
             if (text.isBlank()) return@setOnClickListener
             output.text = "…"
-            lifecycleScope.launch {
+            textJob?.cancel()
+            textJob = lifecycleScope.launch {
                 val src = Prefs.source(this@MainActivity)
                 val tgt = Prefs.target(this@MainActivity)
-                output.text = runCatching {
+                output.text = try {
                     if (Prefs.useAi(this@MainActivity) && LocalAi.isReady(this@MainActivity)) {
                         val ai = LocalAi.obtain(this@MainActivity)
                         AiTranslator(ai).translate(listOf(text), listOf(src), tgt).firstOrNull()
@@ -136,8 +146,20 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         GoogleTranslator.translate(text, src, tgt)
                     }
-                }.getOrElse { "Lỗi: ${it.message}" }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e // bị lượt bấm sau thay thế hoặc màn hình đã đóng: không ghi gì
+                } catch (e: Exception) {
+                    "Lỗi: ${e.message ?: e.javaClass.simpleName}"
+                }
             }
+        }
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // Ứng dụng đã xuống nền mà không bật dịch màn hình: không giữ mô hình AI (vài GB) trong bộ nhớ
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && !ScreenTranslateService.isRunning) {
+            LocalAi.trim()
         }
     }
 

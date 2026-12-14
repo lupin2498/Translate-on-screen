@@ -1,6 +1,7 @@
 package com.dichmanhinh.screentranslator
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.net.URLEncoder
@@ -44,5 +45,16 @@ class GoogleTranslatorTest {
     @Test
     fun shortTextIsSingleRequest() {
         assertEquals(listOf("Hello world"), GoogleTranslator.splitForRequest("Hello world", GoogleTranslator.MAX_Q))
+    }
+
+    @Test
+    fun onlyTemporaryServerErrorsAreRetried() {
+        for (code in listOf(429, 500, 502, 503, 504, 599)) {
+            assertTrue("HTTP $code phải được thử lại", GoogleTranslator.retryable(code))
+        }
+        // Trang chặn (302), lỗi của yêu cầu (4xx) và mã lạ: thử lại cũng vô ích
+        for (code in listOf(0, 200, 302, 400, 403, 404, 405, 451, 600)) {
+            assertFalse("HTTP $code không được thử lại", GoogleTranslator.retryable(code))
+        }
     }
 }

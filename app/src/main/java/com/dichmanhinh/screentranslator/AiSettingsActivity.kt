@@ -121,8 +121,9 @@ class AiSettingsActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         testJob?.cancel()
-        // Không giữ mô hình trong bộ nhớ khi chỉ thử ở màn hình này
-        if (!ScreenTranslateService.isRunning) LocalAi.release()
+        // Không giữ mô hình trong bộ nhớ khi chỉ thử ở màn hình này (xoay màn hình thì giữ; màn hình
+        // khác đang dùng thì không giật mô hình của nó)
+        if (!isChangingConfigurations && !ScreenTranslateService.isRunning) LocalAi.trim()
         super.onDestroy()
     }
 
@@ -279,7 +280,7 @@ class AiSettingsActivity : AppCompatActivity() {
                     Prefs.setEngine(this, Prefs.ENGINE_AI)
                     groupEngine.check(R.id.btnEngineAi)
                 } catch (e: Exception) {
-                    Toast.makeText(this, "Lỗi: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Lỗi: ${e.message ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
                 }
                 refreshStatuses()
             }
@@ -291,7 +292,11 @@ class AiSettingsActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setMessage(getString(R.string.ai_delete_confirm, spec.name))
             .setPositiveButton(R.string.ai_delete) { _, _ ->
-                if (LocalAi.isLoaded(spec)) LocalAi.release()
+                // Kể cả khi mô hình còn đang nạp dở hoặc đang chạy thử: dừng rồi mới trả bộ nhớ
+                if (LocalAi.holds(spec)) {
+                    testJob?.cancel()
+                    LocalAi.release()
+                }
                 ModelManager.delete(this, spec)
                 if (spec.custom) buildModelList() else refreshStatuses()
                 showDeviceInfo()
@@ -365,7 +370,7 @@ class AiSettingsActivity : AppCompatActivity() {
         val stats = findViewById<TextView>(R.id.txtTestStats)
         if (text.isEmpty()) return
         if (testJob?.isActive == true) {
-            testJob?.cancel(); LocalAi.cancel(); return
+            testJob?.cancel(); return // lượt sinh chữ của lần thử dừng theo
         }
         if (!LocalAi.isReady(this)) {
             Toast.makeText(this, R.string.ai_download_first, Toast.LENGTH_LONG).show(); return
@@ -391,7 +396,7 @@ class AiSettingsActivity : AppCompatActivity() {
                 out.text = getString(R.string.ai_cancelled)
                 throw e
             } catch (e: Exception) {
-                out.text = "Lỗi: ${e.message}"
+                out.text = "Lỗi: ${e.message ?: e.javaClass.simpleName}"
                 stats.text = ""
             } finally {
                 btn.setText(R.string.ai_test_run)

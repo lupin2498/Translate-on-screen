@@ -448,8 +448,9 @@ class ScreenTranslateService : Service() {
         if (busy) {
             // AI trên máy có thể chạy lâu: chạm nút nổi lần nữa để hủy
             if (aiRunning) {
+                // Huỷ lượt dịch của chính dịch vụ: lượt sinh chữ của nó dừng theo. Không dừng lượt đang
+                // chạy của màn hình khác (thử mô hình, dịch văn bản) nếu lượt của ta còn đang xếp hàng.
                 translateJob?.cancel()
-                LocalAi.cancel()
                 toast(getString(R.string.ai_cancelled))
             }
             return
@@ -500,6 +501,7 @@ class ScreenTranslateService : Service() {
                 }
                 val full = shot.bitmap
                 if (withContext(Dispatchers.Default) { isBlank(full) }) {
+                    full.recycle()
                     DebugInfo.lastError = "blank capture"
                     toast(getString(R.string.capture_blank), long = true)
                     return@launch
@@ -516,6 +518,7 @@ class ScreenTranslateService : Service() {
                     Rect(region).takeIf { it.intersect(0, 0, full.width, full.height) }
                 } else null
                 if (region != null && inPlace && area == null) {
+                    full.recycle()
                     toast(getString(R.string.no_text))
                     return@launch
                 }
@@ -531,9 +534,14 @@ class ScreenTranslateService : Service() {
                 val aiVision = aiReady && Prefs.aiVision(this@ScreenTranslateService) &&
                     ModelManager.hasVision(this@ScreenTranslateService, aiSpec)
 
-                val statusBar = if (inPlace && area == null) statusBarHeight() else 0
-                val blocks = ocr.recognize(input, src) { lang ->
-                    toast(getString(R.string.downloading_ocr_data, tessLangName(lang)), long = true)
+                val statusBar = if (inPlace && area == null && statusBarShown()) statusBarHeight() else 0
+                // Nhận dạng có phần xử lý ảnh nặng (chuẩn hoá dòng, đọc lại từng ô chữ): chạy ở luồng nền
+                // để nút nổi không bị đơ
+                val blocks = withContext(Dispatchers.Default) {
+                    ocr.recognize(input, src) { lang ->
+                        DebugInfo.ocrDownloads++
+                        toast(getString(R.string.downloading_ocr_data, tessLangName(lang)), long = true)
+                    }
                 }.map { b ->
                     // Bỏ ký tự rác do OCR đọc nhầm hình ảnh, khoảng trắng giữa chữ Hán ("不 是")
                     val rect = if (area != null) Rect(b.rect).apply { offset(area.left, area.top) } else b.rect
@@ -744,7 +752,8 @@ class ScreenTranslateService : Service() {
         if (level >= ComponentCallbacks2.TRIM_MEMORY_COMPLETE ||
             level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL
         ) {
-            if (!busy) LocalAi.release()
+            // Chỉ nhả khi không ai đang dùng: màn hình khác (thử mô hình, dịch văn bản) có thể đang chạy
+            if (!busy) LocalAi.trim()
         }
     }
 
@@ -770,6 +779,17 @@ class ScreenTranslateService : Service() {
     private fun sameText(a: String, b: String): Boolean {
         fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
         return norm(a) == norm(b)
+    }
+
+    /**
+     * Thanh trạng thái có đang hiện không. Video, trò chơi toàn màn hình ẩn nó: chữ sát mép trên lúc
+     * đó là nội dung cần dịch chứ không phải đồng hồ/biểu tượng của hệ thống.
+     */
+    private fun statusBarShown(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return true
+        return runCatching {
+            wm.currentWindowMetrics.windowInsets.isVisible(android.view.WindowInsets.Type.statusBars())
+        }.getOrDefault(true)
     }
 
     private fun statusBarHeight(): Int {

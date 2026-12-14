@@ -27,7 +27,11 @@ object GoogleTranslator {
      */
     const val MAX_Q = 1800
 
-    class TranslateException(message: String, val rateLimited: Boolean = false) : IOException(message)
+    class TranslateException(message: String, val rateLimited: Boolean = false, val code: Int = 0) :
+        IOException(message)
+
+    /** Lỗi tạm thời đáng thử lại: 429 và lỗi máy chủ 5xx. Trang chặn (3xx -> sorry) và 4xx khác thì không. */
+    internal fun retryable(code: Int): Boolean = code == 429 || code in 500..599
 
     /** Dịch một đoạn văn bản (tự chia nhỏ theo câu nếu quá dài). */
     suspend fun translate(text: String, source: String, target: String): String {
@@ -145,7 +149,7 @@ object GoogleTranslator {
                 return request(q, source, target)
             } catch (e: TranslateException) {
                 // 429/5xx: thử lại sau một chút. Trang chặn (302 -> sorry) thì không thử lại.
-                if (attempt >= 2 || !e.message.orEmpty().let { it.contains("429") || it.contains(" 5") }) throw e
+                if (attempt >= 2 || !retryable(e.code)) throw e
             }
             attempt++
             delay(700L * attempt)
@@ -167,8 +171,8 @@ object GoogleTranslator {
                 when {
                     code == 200 -> Unit
                     code == 429 || code in 300..399 ->
-                        throw TranslateException("Google Translate HTTP $code", rateLimited = true)
-                    else -> throw TranslateException("Google Translate HTTP $code")
+                        throw TranslateException("Google Translate HTTP $code", rateLimited = true, code = code)
+                    else -> throw TranslateException("Google Translate HTTP $code", code = code)
                 }
                 val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 try {

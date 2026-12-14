@@ -7,8 +7,6 @@ import android.os.Build
 import android.util.Log
 import com.dichmanhinh.screentranslator.Prefs
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.sqrt
@@ -19,12 +17,19 @@ import kotlin.math.sqrt
  */
 object LocalAi {
     private const val TAG = "ScreenAI"
-    private val mutex = Mutex()
 
-    @Volatile
-    private var backend: NativeBackend? = null
+    /**
+     * Nhận diện mô hình đang nạp: mã mô hình, hai file đã dùng và dấu vết của file (kích thước, giờ sửa).
+     * Có thêm file đọc ảnh, hoặc người dùng nhập đè một file mới cùng tên, thì lần dùng sau nạp lại.
+     */
+    private data class Key(val id: String, val model: String, val mmproj: String?, val stamp: String)
 
-    val loaded: NativeBackend? get() = backend
+    private fun stamp(path: String?): String =
+        if (path == null) "" else File(path).let { "${it.length()}:${it.lastModified()}" }
+
+    private val slot = ModelSlot<Key>()
+
+    val loaded: NativeBackend? get() = slot.current
 
     /** Mô hình người dùng đã chọn (kể cả chưa tải). */
     fun selected(ctx: Context): ModelSpec =
@@ -33,48 +38,42 @@ object LocalAi {
     /** Mô hình đã chọn đã tải xong chưa. */
     fun isReady(ctx: Context): Boolean = ModelManager.isReady(ctx, selected(ctx))
 
-    fun isLoaded(spec: ModelSpec): Boolean = backend?.spec?.id == spec.id
+    fun isLoaded(spec: ModelSpec): Boolean = slot.current?.spec?.id == spec.id
 
-    /** Nạp (nếu cần) mô hình đang chọn. Chậm ở lần đầu – vài giây. */
-    suspend fun obtain(ctx: Context): NativeBackend = mutex.withLock {
-        val spec = selected(ctx)
-        val paths = ModelManager.paths(ctx, spec) ?: throw AiException("Chưa tải mô hình ${spec.name}")
-        // Dùng lại mô hình đang nạp; nạp lại nếu vừa có thêm file đọc ảnh (mmproj)
-        backend?.let { if (it.spec.id == spec.id && loadedMmproj == paths.second) return@withLock it }
-        backend?.close()
-        backend = null
+    /** Mô hình [spec] đang nằm trong bộ nhớ hoặc đang được nạp dở. */
+    fun holds(spec: ModelSpec): Boolean = slot.holds { it.id == spec.id }
+
+    /**
+     * Nạp (nếu cần) mô hình đang chọn. Chậm ở lần đầu – vài giây.
+     * Người gọi bị hủy giữa lúc nạp: mô hình nạp xong vẫn được giữ cho lần sau. [release] giữa lúc nạp:
+     * ném [AiException] "đã được giải phóng".
+     */
+    suspend fun obtain(ctx: Context): NativeBackend {
         val app = ctx.applicationContext
-        val b = withContext(Dispatchers.IO) {
+        val spec = selected(app)
+        val key = withContext(Dispatchers.IO) {
+            ModelManager.paths(app, spec)?.let { Key(spec.id, it.first, it.second, stamp(it.first) + "|" + stamp(it.second)) }
+        } ?: throw AiException("Chưa tải mô hình ${spec.name}")
+        val libDir = app.applicationInfo.nativeLibraryDir
+        return slot.obtain(key) {
             val t0 = System.currentTimeMillis()
-            NativeBackend.load(
-                spec, paths.first, paths.second, threads(), app.applicationInfo.nativeLibraryDir
-            ).also {
+            NativeBackend.load(spec, key.model, key.mmproj, threads(), libDir).also {
                 Log.i(TAG, "loaded ${spec.id} in ${System.currentTimeMillis() - t0}ms: ${it.info}")
             }
         }
-        backend = b
-        loadedMmproj = paths.second
-        b
     }
 
-    /** mmproj dùng khi nạp mô hình hiện tại (null = không có). */
-    @Volatile
-    private var loadedMmproj: String? = null
+    /** Dừng lượt sinh đang chạy (nếu có). */
+    fun cancel() = slot.cancel()
 
-    fun cancel() {
-        backend?.cancel()
-    }
+    /**
+     * Giải phóng bộ nhớ của mô hình: báo dừng lượt sinh đang chạy, chờ nó trả về (trên luồng riêng) rồi mới
+     * trả bộ nhớ. Không chặn luồng gọi.
+     */
+    fun release() = slot.release()
 
-    /** Giải phóng bộ nhớ của mô hình. */
-    fun release() {
-        val b = backend
-        backend = null
-        if (b != null) {
-            b.cancel()
-            // chờ lượt sinh đang chạy (nếu có) kết thúc trong C++ trước khi giải phóng
-            Thread { b.close() }.start()
-        }
-    }
+    /** Hệ thống thiếu bộ nhớ: nhả mô hình nếu không ai đang dùng (đang sinh chữ hoặc đang nạp thì giữ). */
+    fun trim() = slot.trim()
 
     // ---------------------------------------------------------------- thiết bị
 

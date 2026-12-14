@@ -49,8 +49,11 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
 
     private val tess = TesseractEngine(context)
     private val recognizers = HashMap<Script, TextRecognizer>()
+    private var closed = false
 
     private fun recognizer(s: Script): TextRecognizer = synchronized(recognizers) {
+        // Sau close() không tạo lại bộ nhận dạng (lượt dịch dở dang ở luồng nền): không còn ai đóng nó
+        check(!closed) { "OCR đã đóng" }
         recognizers.getOrPut(s) {
             when (s) {
                 Script.LATIN -> TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
@@ -644,6 +647,7 @@ class OcrEngine(context: Context, private val detector: LanguageDetector) {
 
     fun close() {
         synchronized(recognizers) {
+            closed = true
             recognizers.values.forEach { runCatching { it.close() } }
             recognizers.clear()
         }

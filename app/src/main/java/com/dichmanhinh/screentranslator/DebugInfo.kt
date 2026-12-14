@@ -11,6 +11,8 @@ object DebugInfo {
     @Volatile var overlayShown = 0
     @Volatile var lastCapture: String? = null
     @Volatile var lastOcr: String? = null
+    /** Số lần phải tải dữ liệu OCR từ mạng (dữ liệu đóng kèm trong bộ cài thì không tính). */
+    @Volatile var ocrDownloads = 0
     @Volatile var lastUnits: List<UnitInfo> = emptyList()
     /** Bộ dịch đã dùng ở lần gần nhất ("google", "ai:<mô hình> ...") */
     @Volatile var lastEngine: String? = null
