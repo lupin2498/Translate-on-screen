@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest:
+INSTRUMENTATION_STATUS: test=fullscreenTopText
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: OCR did not read the sample app (matched=0): [Good morning my friend, Viewing full screen, To exit, swipe down from the top., Got it]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.tapAndVerify(ScreenTranslateE2ETest.kt:713)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.tapAndVerify$default(ScreenTranslateE2ETest.kt:663)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.fullscreenTopText(ScreenTranslateE2ETest.kt:406)
+
+INSTRUMENTATION_STATUS: stream=
+Error in fullscreenTopText(com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest):
+java.lang.AssertionError: OCR did not read the sample app (matched=0): [Good morning my friend, Viewing full screen, To exit, swipe down from the top., Got it]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.tapAndVerify(ScreenTranslateE2ETest.kt:713)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.tapAndVerify$default(ScreenTranslateE2ETest.kt:663)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.fullscreenTopText(ScreenTranslateE2ETest.kt:406)
+
+INSTRUMENTATION_STATUS: test=fullscreenTopText
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 61.983
+There was 1 failure:
+1) fullscreenTopText(com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest)
+java.lang.AssertionError: OCR did not read the sample app (matched=0): [Good morning my friend, Viewing full screen, To exit, swipe down from the top., Got it]
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.tapAndVerify(ScreenTranslateE2ETest.kt:713)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.tapAndVerify$default(ScreenTranslateE2ETest.kt:663)
+	at com.dichmanhinh.screentranslator.e2e.ScreenTranslateE2ETest.fullscreenTopText(ScreenTranslateE2ETest.kt:406)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

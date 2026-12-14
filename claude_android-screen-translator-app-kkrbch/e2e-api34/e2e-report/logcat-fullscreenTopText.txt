@@ -1,0 +1,37 @@
+12-14 02:37:46.695  9628  9628 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 02:37:46.699  9628  9628 I AndroidRuntime: Using default boot image
+12-14 02:37:46.699  9628  9628 I AndroidRuntime: Leaving lock profiling enabled
+12-14 02:37:46.785  9628  9628 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-14 02:37:47.322  9640  9659 I ST-E2E  : device sdk=34 release=14 fp=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+12-14 02:37:48.981  9640  9659 I ST-E2E  : ==== START mode=entire-screen sdk=34
+12-14 02:37:49.583  9640  9659 I ST-E2E  : translate pre-check: Chào buổi sáng
+12-14 02:37:52.342  9640  9659 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-01-sample.png
+12-14 02:37:54.648  9640  9659 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-02-main.png
+12-14 02:37:56.715  9640  9659 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-03-consent.png
+12-14 02:37:56.904  9640  9659 I ST-E2E  : consent dialog: spinner=false title='Start recording or casting with Dịch Màn Hình?' positive='Start now'
+12-14 02:37:57.715  9640  9800 I ScreenTranslator: captured content resized 1080x2400 (display 1080x2400)
+12-14 02:37:57.715  9640  9800 I ScreenTranslator: captured content visible=true
+12-14 02:37:57.778  9640  9659 I ST-E2E  : service running=true lastError=null
+12-14 02:38:00.428  9640  9659 I ST-E2E  : bubble found via a11y=true bounds=Rect(34, 935 - 113, 1014)
+12-14 02:38:00.749  9640  9659 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-04-before-tap.png
+12-14 02:38:01.174  9640  9640 I ScreenTranslator: capture singleApp=false newFrame=true frames=36 content=1080x2400 rect=Rect(0, 0 - 1080, 2400)
+12-14 02:38:43.961  9640  9640 I ScreenTranslator: ocr blocks=4 inPlace=true shot=Rect(0, 0 - 1080, 2400) report=Report(primary=LATIN, misreadLines=0, tesseractLang=null, tesseractLines=0, droppedGarbage=0, hanCells=0)
+12-14 02:38:45.187  9640  9640 I ScreenTranslator: unit [en/translate:en] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi'
+12-14 02:38:45.187  9640  9640 I ScreenTranslator: unit [en/translate:en] 'Viewing full screen' -> 'Xem toàn màn hình'
+12-14 02:38:45.187  9640  9640 I ScreenTranslator: unit [en/translate:en] 'To exit, swipe down from the top.' -> 'Để thoát, hãy vuốt từ trên xuống.'
+12-14 02:38:45.187  9640  9640 I ScreenTranslator: unit [en/translate:en] 'Got it' -> 'Hiểu rồi'
+12-14 02:38:45.188  9640  9640 I ScreenTranslator: result blocks=4 first='Chào buổi sáng bạn của tôi'
+12-14 02:38:45.205  9640  9640 I ScreenTranslator: overlay shown TranslationOverlayView
+12-14 02:38:46.768  9640  9659 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-05-result.png
+12-14 02:38:46.768  9640  9659 I ST-E2E  : RESULT mode=entire-screen sdk=34 done=true results=1 calls=1 blocks=4 lastError=null
+12-14 02:38:46.768  9640  9659 I ST-E2E  :   block[0] 'Good morning my friend' -> 'Chào buổi sáng bạn của tôi'
+12-14 02:38:46.768  9640  9659 I ST-E2E  :   block[1] 'Viewing full screen' -> 'Xem toàn màn hình'
+12-14 02:38:46.768  9640  9659 I ST-E2E  :   block[2] 'To exit, swipe down from the top.' -> 'Để thoát, hãy vuốt từ trên xuống.'
+12-14 02:38:46.768  9640  9659 I ST-E2E  :   block[3] 'Got it' -> 'Hiểu rồi'
+12-14 02:38:46.770  9640  9659 I ST-E2E  : sample phrases recognized: 0/1
+12-14 02:38:46.771  9640  9659 I ST-E2E  : STATE[tearDown] running=true calls=1 results=1 blocks=4 lastError=null
+12-14 02:38:47.086  9640  9659 I ST-E2E  : screenshot /data/local/tmp/st-e2e/entire-screen-06-final.png
+12-14 02:38:47.103  9640  9659 I ST-E2E  : hierarchy /storage/emulated/0/Android/data/com.dichmanhinh.screentranslator/files/e2e/entire-screen-final.xml
+12-14 02:38:47.112  9640  9800 I ScreenTranslator: projection stopped
+12-14 02:38:49.221  9640  9659 I ST-E2E  : FAIL fullscreenTopText: AssertionError: OCR did not read the sample app (matched=0): [Good morning my friend, Viewing full screen, To exit, swipe down from the top., Got it]
+12-14 02:38:49.287  9628  9628 I AndroidRuntime: VM exiting with result code 0.

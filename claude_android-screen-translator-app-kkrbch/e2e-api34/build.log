@@ -4,34 +4,39 @@ Daemon will be stopped at the end of the build
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors
-> Task :app:checkDebugAarMetadata
 > Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
 > Task :app:packageDebugResources
-> Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 > Task :app:parseDebugLocalResources
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
 > Task :app:mergeDebugStartupProfile
 > Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:processDebugManifestForPackage
 > Task :app:checkDebugDuplicateClasses
-> Task :app:compressDebugAssets
+> Task :app:mergeLibDexDebug
 > Task :app:processDebugResources
 
 > Task :app:configureCMakeRelease[arm64-v8a]
 Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
 License for package CMake 3.22.1 accepted.
 Preparing "Install CMake 3.22.1 v.3.22.1".
+
+> Task :app:mergeExtDexDebug
+
+> Task :app:configureCMakeRelease[arm64-v8a]
 "Install CMake 3.22.1 v.3.22.1" ready.
 Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
 "Install CMake 3.22.1 v.3.22.1" complete.
@@ -41,8 +46,6 @@ C/C++: CMake Warning at /home/runner/work/Translate-on-screen/Translate-on-scree
 C/C++:   Git repository not found; to enable automatic generation of build info,
 C/C++:   make sure Git is installed and the project is a Git repository.
 
-> Task :app:mergeLibDexDebug
-> Task :app:mergeExtDexDebug
 > Task :app:compileDebugKotlin
 > Task :app:buildCMakeRelease[arm64-v8a]
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
@@ -73,8 +76,8 @@ C/C++:   make sure Git is installed and the project is a Git repository.
 > Task :app:mapDebugAndroidTestSourceSetPaths
 > Task :app:generateDebugAndroidTestResources
 > Task :app:mergeDebugAndroidTestResources
-> Task :app:stripDebugDebugSymbols
 > Task :app:processDebugAndroidTestManifest
+> Task :app:stripDebugDebugSymbols
 > Task :app:javaPreCompileDebugAndroidTest
 > Task :app:mergeDebugAndroidTestShaders
 > Task :app:compileDebugAndroidTestShaders NO-SOURCE
@@ -83,8 +86,8 @@ C/C++:   make sure Git is installed and the project is a Git repository.
 > Task :app:compressDebugAndroidTestAssets
 > Task :app:desugarDebugAndroidTestFileDependencies
 > Task :app:checkDebugAndroidTestDuplicateClasses
-> Task :app:mergeDebugAndroidTestJniLibFolders
 > Task :app:processDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestJniLibFolders
 > Task :app:mergeLibDexDebugAndroidTest
 > Task :app:mergeExtDexDebugAndroidTest
 > Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
@@ -104,7 +107,7 @@ C/C++:   make sure Git is installed and the project is a Git repository.
 > Task :app:packageDebugAndroidTest
 > Task :app:createDebugAndroidTestApkListingFileRedirect
 > Task :app:assembleDebugAndroidTest
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797161519876.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797214490867.json
 
-BUILD SUCCESSFUL in 8m 34s
+BUILD SUCCESSFUL in 9m 14s
 71 actionable tasks: 71 executed
