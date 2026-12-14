@@ -1,0 +1,225 @@
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Use the context of the whole screen to infer the intended text. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+Source language (detected, may be wrong): Simplified Chinese
+Translate into Vietnamese:
+<s1>设置</s1>
+<s2>账号与安全</s2>
+<s3>我们明天去北京看李老师吧。</s3>
+<s4>他说你不用担心，一切都会好起来的。</s4>
+<s5>确定</s5>
+<s6>取消</s6><turn|>
+<|turn>model
+
+=== OUTPUT (90 tok, 5364 ms)
+<s1>Cài đặt</s1>
+<s2>Tài khoản và bảo mật</s2>
+<s3>Ngày mai chúng ta đi Bắc Kinh gặp thầy Lý nhé.</s3>
+<s4>Anh ấy nói em đừng lo, mọi chuyện sẽ ổn thôi.</s4>
+<s5>Xác nhận</s5>
+<s6>Hủy</s6>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Use the context of the whole screen to infer the intended text. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+Source language (detected, may be wrong): Russian
+Translate into Vietnamese:
+<s1>Привет, как дела?</s1>
+<s2>Сегодня мы будем изучать новые слова</s2>
+<s3>Нажмите кнопку «Продолжить»</s3><turn|>
+<|turn>model
+
+=== OUTPUT (50 tok, 2856 ms)
+<s1>Chào bạn, dạo này thế nào?</s1>
+<s2>Hôm nay chúng ta sẽ học từ mới</s2>
+<s3>Nhấn nút "Tiếp tục"</s3>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Use the context of the whole screen to infer the intended text. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+Source language (detected, may be wrong): English
+Translate into Vietnamese:
+<s1>Tap here to contiune</s1>
+<s2>Your account has been successfuly verifed</s2>
+<s3>Download the latest verslon of the app</s3>
+<s4>Settings</s4><turn|>
+<|turn>model
+
+=== OUTPUT (64 tok, 3823 ms)
+<s1>Nhấn tại đây để tiếp tục</s1>
+<s2>Tài khoản của bạn đã được xác minh thành công</s2>
+<s3>Tải phiên bản ứng dụng mới nhất</s3>
+<s4>Cài đặt</s4>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Use the context of the whole screen to infer the intended text. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+Translate into Vietnamese:
+<s1>今日は天気がいいですね。</s1>
+<s2>ログイン</s2>
+<s3>안녕하세요, 만나서 반갑습니다.</s3><turn|>
+<|turn>model
+
+=== OUTPUT (44 tok, 2511 ms)
+<s1>Hôm nay thời tiết đẹp nhỉ.</s1>
+<s2>Đăng nhập</s2>
+<s3>Xin chào, rất vui được gặp bạn.</s3>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Use the context of the whole screen to infer the intended text. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+Source language (detected, may be wrong): Simplified Chinese
+Translate into Vietnamese:
+<s1>哥哥，你什么时候回来？</s1>
+<s2>我下个月就回家了，你要好好照顾妈妈。</s2>
+<s3>知道了，你也要注意身体！</s3><turn|>
+<|turn>model
+
+=== OUTPUT (63 tok, 3656 ms)
+<s1>Anh ơi, anh về khi nào vậy?</s1>
+<s2>Em sẽ về nhà vào tháng sau, anh phải chăm sóc mẹ cho tốt nhé.</s2>
+<s3>Biết rồi, anh cũng phải giữ gìn sức khỏe nha!</s3>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app. You receive a screenshot. Read ALL text in the image in natural reading order (including stylized text, speech bubbles and signs), group it into lines or paragraphs, and translate each one into Vietnamese.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+Output only, one item per line: <p><o>original text</o><t>translation</t></p>
+Skip text that is already in Vietnamese. If there is no text, output <none/>.<turn|>
+<|turn>user
+<__media__>
+Read and translate the text in this screenshot into Vietnamese.<turn|>
+<|turn>model
+
+=== OUTPUT (467 tok, 28520 ms)
+<p><o>ОНА ПОЗВОНИЛА СОПЕРНИЦЕ ПРЯМО ПЕРЕД СВАДЬБОЙ — И ЖИЗНЬ ИЗМЕНИЛАСЬ НА 57 ЛЕТ</o><t>Cô ấy đã gọi cho đối thủ ngay trước đám cưới — và cuộc đời đã thay đổi ở tuổi 57</t></p>
+<p><o>Николай Губенко готовился жениться на актрисе Марианне Вертинской. Заявление подали, свидетелем должен был стать Владимир Высоцкий. Но за несколько дней до свадьбы звонок. Жанна Болотова, дружившая с Губенко ещё со студенческих лет, позвонила сопернице и произнесла одну фразу: как он может жениться, если у нас любовь? Свадьба сорвалась. Так начался роман, который продлился пятьдесят семь лет. А ведь путь Губенко начинался в одесских катакомбах, где он потерял мать. Детдомовце, мечтавший об актёрстве, стал последним министром культуры СССР. Поставьте лайк, если Вы считаете, что настоящую любовь стоит отстаивать, даже когда кажется, что уже слишком поздно.</o><t>Nikolai Gubenko chuẩn bị kết hôn với nữ diễn viên Marianne Vertinskaya. Lời tuyên bố đã được đưa ra, người làm chứng phải là Vladimir Vysotsky. Nhưng vài ngày trước đám cưới, có một cuộc gọi. Zhanna Bolotova, người đã là bạn của Gubenko từ thời sinh viên, đã gọi cho đối thủ và nói một câu: làm sao anh có thể kết hôn nếu chúng ta yêu nhau? Đám cưới đã bị hủy bỏ. Và thế là một mối tình bắt đầu, kéo dài năm mươi bảy năm. Mà con đường của Gubenko bắt đầu ở các hang động Odessa, nơi anh đã mất mẹ. Từ một đứa trẻ mồ côi, mơ ước trở thành diễn viên, anh đã trở thành bộ trưởng văn hóa Liên Xô. Hãy nhấn thích nếu bạn nghĩ rằng tình yêu đích thực đáng để đấu tranh, ngay cả khi dường như đã quá muộn.</t></p>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order, together with the screenshot itself.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Look at the image to read what is really written. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+<__media__>
+Translate into Vietnamese:
+<s1>Ceгoдня</s1>
+<s2>нoвые cлoвa</s2><turn|>
+<|turn>model
+
+=== OUTPUT (24 tok, 1393 ms)
+<s1>Hôm nay</s1>
+<s2>những từ mới</s2>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app. You receive a screenshot. Read ALL text in the image in natural reading order (including stylized text, speech bubbles and signs), group it into lines or paragraphs, and translate each one into Vietnamese.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+Output only, one item per line: <p><o>original text</o><t>translation</t></p>
+Skip text that is already in Vietnamese. If there is no text, output <none/>.<turn|>
+<|turn>user
+<__media__>
+Read and translate the text in this screenshot into Vietnamese.<turn|>
+<|turn>model
+
+=== OUTPUT (328 tok, 19875 ms)
+<p><o>Từ cơ bản hay dùng</o><t>Từ cơ bản hay dùng</t></p>
+<p><o>1. hảo de</o><t>1. hảo to Vâng!</t></p>
+<p><o>2. hảo ba</o><t>2. hảo ba Được thôi!</t></p>
+<p><o>3. bù shi</o><t>3. không phải</t></p>
+<p><o>4. bù dui</o><t>4. không phải tư</t></p>
+<p><o>5. 웨이 요</o><t>5. không có</t></p>
+<p><o>6. 可以</o><t>6. có thể</t></p>
+<p><o>7. 謝 谢</o><t>7. cảm ơn!</t></p>
+<p><o>8. bù yào</o><t>8. không cần</t></p>
+<p><o>9. bù xiàng</o><t>9. không muốn</t></p>
+<p><o>10. thật de</o><t>10. thật đấy</t></p>
+<p><o>11. bù dùng</o><t>11. không cần</t></p>
+<p><o>12. bù xing</o><t>12. không đi</t></p>
+
+=== PROMPT
+<|turn>system
+You are the translation engine of an on-screen translator app on a phone. The user sends text that OCR recognized from a screenshot, split into numbered segments <s1>…</s1>, <s2>…</s2>… in screen order, together with the screenshot itself.
+Rules:
+- OCR makes mistakes: wrong or missing diacritics, confused letters (rn/m, l/I/1, 0/O, Latin/Cyrillic look-alikes), wrong similar-looking Chinese characters, broken or merged words. Look at the image to read what is really written. Translate what is really meant, never the OCR noise.
+- Translate every segment into Vietnamese. Use the whole screen as context so terms, names and pronouns stay consistent.
+- Write natural, idiomatic Vietnamese as a native speaker would, not word-by-word.
+- Choose Vietnamese pronouns (tôi, bạn, anh, em, chị, cậu, tớ, ông, bà, ngài…) that fit the speakers' relationship and tone; keep them consistent across the screen. Consecutive subtitle or chat lines are often a dialogue: work out who says each line to whom (a reply comes from the other person) before choosing pronouns.
+- Chinese personal names, places, titles and martial-arts terms: use Sino-Vietnamese (Hán Việt) readings (e.g. 李明 -> Lý Minh, 北京 -> Bắc Kinh). Russian/Japanese/Korean names: keep the usual romanization.
+- UI labels (buttons, menus) should be short, like a Vietnamese app would say them.
+- Keep numbers, prices, dates, URLs, @handles, code and brand names as they are. A segment already in Vietnamese, or that is only a name/number, is copied unchanged.
+- Output ONLY the translations, each wrapped in the same tag as its segment (<s1>…</s1>, <s2>…</s2>…), one per line, same count and order. No notes, no explanations.<turn|>
+<|turn>user
+<__media__>
+Translate into Vietnamese:
+<s1>不對 pú tụy</s1>
+<s2>沒有 máy dầu</s2><turn|>
+<|turn>model
+
+=== OUTPUT (26 tok, 1535 ms)
+<s1>Không đúng pú tụy</s1>
+<s2>Không có máy dầu</s2>
+
