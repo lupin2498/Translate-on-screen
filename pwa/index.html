@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a7de1">
+  <meta name="description" content="Dịch chữ trên ảnh chụp màn hình sang tiếng Việt">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Dịch Màn Hình</title>
+</head>
+<body>
+  <header>
+    <h1>Dịch Màn Hình</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="apiKey">Khóa API Google Cloud Translation</label>
+      <div class="row">
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Nhập khóa API">
+        <button id="saveKey" type="button">Lưu</button>
+      </div>
+      <label for="ocrLang">Ngôn ngữ trên ảnh</label>
+      <select id="ocrLang">
+        <option value="eng" selected>Tiếng Anh</option>
+        <option value="chi_sim">Tiếng Trung (giản thể)</option>
+        <option value="jpn">Tiếng Nhật</option>
+        <option value="kor">Tiếng Hàn</option>
+        <option value="rus">Tiếng Nga</option>
+        <option value="fra">Tiếng Pháp</option>
+        <option value="deu">Tiếng Đức</option>
+        <option value="spa">Tiếng Tây Ban Nha</option>
+        <option value="vie">Tiếng Việt</option>
+      </select>
+      <p class="hint">Khóa được lưu trên thiết bị này. Ảnh được nhận dạng chữ ngay trên trình duyệt; chỉ phần chữ nhận dạng được gửi tới Google để dịch.</p>
+    </section>
+
+    <section class="card">
+      <button id="pick" type="button" class="primary">Chọn ảnh chụp màn hình</button>
+      <input id="file" type="file" accept="image/*">
+      <p class="hint">Trên Android (Chrome): sau khi cài ứng dụng, có thể chia sẻ ảnh chụp màn hình trực tiếp tới "Dịch Màn Hình".</p>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="card">
+      <canvas id="canvas" hidden></canvas>
+      <ul id="results"></ul>
+    </section>
+  </main>
+
+  <script src="vendor/tesseract/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
