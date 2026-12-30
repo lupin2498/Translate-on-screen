@@ -1,16 +1,18 @@
 'use strict';
 
-const VERSION = 'v1';
+// Tăng VERSION mỗi lần đổi tệp của ứng dụng; đổi app.js/styles.css thì tăng cả ?v= ở đây và trong index.html.
+const VERSION = 'v2';
 const SHELL_CACHE = `dms-shell-${VERSION}`;
-const LANG_CACHE = `dms-lang-${VERSION}`;
-const SHARE_CACHE = `dms-share-${VERSION}`;
+// Hai cache này không theo VERSION: giữ dữ liệu OCR đã tải, và app.js đọc ảnh chia sẻ theo đúng tên này.
+const LANG_CACHE = 'dms-lang-v1';
+const SHARE_CACHE = 'dms-share-v1';
 const KEEP = [SHELL_CACHE, LANG_CACHE, SHARE_CACHE];
 
 const SHELL = [
   './',
   'index.html',
-  'app.js',
-  'styles.css',
+  'app.js?v=2',
+  'styles.css?v=2',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -28,7 +30,7 @@ const LANG_PATH = '/npm/@tesseract.js-data/';
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) => cache.addAll(SHELL.map((path) => new Request(path, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });

@@ -42,7 +42,6 @@ label {
   margin: 8px 0 6px;
 }
 
-input[type="password"],
 select {
   width: 100%;
   padding: 10px 12px;
@@ -50,16 +49,6 @@ select {
   border: 1px solid #c9d1db;
   border-radius: 8px;
   background: #fff;
-}
-
-.row {
-  display: flex;
-  gap: 8px;
-}
-
-.row input {
-  flex: 1;
-  min-width: 0;
 }
 
 button {

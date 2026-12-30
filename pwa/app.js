@@ -1,18 +1,15 @@
 (() => {
   'use strict';
 
-  const KEY_STORAGE = 'dms.apiKey';
   const SHARE_CACHE = 'dms-share-v1';
-  const TRANSLATE_URL = 'https://translation.googleapis.com/language/translate/v2';
-  const TARGET_LANG = 'vi';
+  const TRANSLATE_URL = 'https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&tl=vi';
   const MIN_CONFIDENCE = 30;
-  const BATCH_SIZE = 100;
+  const BATCH_LINES = 100;
+  const BATCH_CHARS = 4000;
   // Đường dẫn tuyệt đối: Tesseract tải core bên trong Web Worker nên đường dẫn tương đối sẽ sai.
   const VENDOR = new URL('vendor/tesseract/', location.href).href;
 
   const $ = (id) => document.getElementById(id);
-  const apiKeyInput = $('apiKey');
-  const saveKeyBtn = $('saveKey');
   const ocrLang = $('ocrLang');
   const pickBtn = $('pick');
   const fileInput = $('file');
@@ -55,21 +52,58 @@
     }
   }
 
-  async function translate(texts, apiKey) {
-    const out = [];
-    for (let i = 0; i < texts.length; i += BATCH_SIZE) {
-      const chunk = texts.slice(i, i + BATCH_SIZE);
-      const res = await fetch(TRANSLATE_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey },
-        body: JSON.stringify({ q: chunk, target: TARGET_LANG, format: 'text' }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error((json.error && json.error.message) || `HTTP ${res.status}`);
+  function makeBatches(texts) {
+    const batches = [];
+    let current = [];
+    let chars = 0;
+    texts.forEach((t) => {
+      if (current.length && (current.length >= BATCH_LINES || chars + t.length > BATCH_CHARS)) {
+        batches.push(current);
+        current = [];
+        chars = 0;
       }
-      json.data.translations.forEach((t) => out.push(t.translatedText));
+      current.push(t);
+      chars += t.length;
+    });
+    if (current.length) batches.push(current);
+    return batches;
+  }
+
+  async function translateBatch(batch) {
+    // POST dạng form là "simple request": trình duyệt không cần hỏi trước (preflight).
+    const body = new URLSearchParams();
+    batch.forEach((t) => body.append('q', t));
+    for (let attempt = 0; ; attempt++) {
+      let res;
+      try {
+        res = await fetch(TRANSLATE_URL, { method: 'POST', body });
+      } catch (err) {
+        // Khi tạm chặn, Google chuyển hướng sang trang xác minh không có CORS nên fetch cũng báo lỗi mạng.
+        throw new Error(navigator.onLine === false
+          ? 'không có mạng, chưa dịch được.'
+          : 'không kết nối được Google Dịch. Kiểm tra mạng; nếu vừa dịch nhiều, đợi vài phút rồi thử lại.');
+      }
+      if (res.ok) {
+        const json = await res.json().catch(() => null);
+        // Mỗi phần tử là [bản dịch, ngôn ngữ nhận ra].
+        const out = Array.isArray(json) ? json.map((item) => (Array.isArray(item) ? item[0] : item)) : [];
+        if (out.length !== batch.length || out.some((t) => typeof t !== 'string')) {
+          throw new Error('Google Dịch trả về dữ liệu không hợp lệ.');
+        }
+        return out;
+      }
+      if (attempt >= 2 || !(res.status === 429 || res.status >= 500)) {
+        throw new Error(res.status === 429
+          ? 'Google Dịch đang giới hạn lượt dịch. Đợi vài phút rồi thử lại.'
+          : `Google Dịch báo lỗi HTTP ${res.status}.`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
     }
+  }
+
+  async function translate(texts) {
+    const out = [];
+    for (const batch of makeBatches(texts)) out.push(...await translateBatch(batch));
     return out;
   }
 
@@ -111,11 +145,6 @@
 
   async function processImage(source) {
     if (busy) return;
-    const apiKey = apiKeyInput.value.trim();
-    if (!apiKey) {
-      setStatus('Nhập khóa API Google Cloud Translation rồi bấm Lưu trước khi dịch.', true);
-      return;
-    }
     busy = true;
     pickBtn.disabled = true;
     results.replaceChildren();
@@ -135,7 +164,7 @@
       }
 
       setStatus(`Đang dịch ${lines.length} dòng…`);
-      const translated = await translate(lines.map((l) => l.text.trim()), apiKey);
+      const translated = await translate(lines.map((l) => l.text.trim()));
 
       drawOverlay(lines, translated);
       canvas.hidden = false;
@@ -168,17 +197,6 @@
   window.addEventListener('unhandledrejection', (e) => onUnhandled(e.reason));
   window.addEventListener('error', (e) => onUnhandled(e.error || e.message));
 
-  saveKeyBtn.addEventListener('click', () => {
-    const value = apiKeyInput.value.trim();
-    if (value) {
-      localStorage.setItem(KEY_STORAGE, value);
-      setStatus('Đã lưu khóa trên thiết bị này.');
-    } else {
-      localStorage.removeItem(KEY_STORAGE);
-      setStatus('Đã xóa khóa.');
-    }
-  });
-
   pickBtn.addEventListener('click', () => fileInput.click());
 
   fileInput.addEventListener('change', () => {
@@ -187,7 +205,8 @@
     if (file) processImage(file);
   });
 
-  apiKeyInput.value = localStorage.getItem(KEY_STORAGE) || '';
+  // Bản đầu tiên có lưu khóa API; nay không dùng nữa nên xóa khỏi thiết bị.
+  localStorage.removeItem('dms.apiKey');
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -195,9 +214,7 @@
 
   if (new URL(location.href).searchParams.has('shared')) {
     history.replaceState(null, '', './');
-    if (!apiKeyInput.value.trim()) {
-      setStatus('Nhập khóa API Google Cloud Translation rồi bấm Lưu, sau đó chia sẻ lại ảnh.', true);
-    } else takeSharedImage()
+    takeSharedImage()
       .then((blob) => {
         if (blob) processImage(blob);
         else setStatus('Không nhận được ảnh được chia sẻ.', true);

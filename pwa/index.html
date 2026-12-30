@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <title>Dịch Màn Hình</title>
 </head>
 <body>
@@ -18,11 +18,6 @@
 
   <main>
     <section class="card">
-      <label for="apiKey">Khóa API Google Cloud Translation</label>
-      <div class="row">
-        <input id="apiKey" type="password" autocomplete="off" placeholder="Nhập khóa API">
-        <button id="saveKey" type="button">Lưu</button>
-      </div>
       <label for="ocrLang">Ngôn ngữ trên ảnh</label>
       <select id="ocrLang">
         <option value="eng" selected>Tiếng Anh</option>
@@ -35,7 +30,7 @@
         <option value="spa">Tiếng Tây Ban Nha</option>
         <option value="vie">Tiếng Việt</option>
       </select>
-      <p class="hint">Khóa được lưu trên thiết bị này. Ảnh được nhận dạng chữ ngay trên trình duyệt; chỉ phần chữ nhận dạng được gửi tới Google để dịch.</p>
+      <p class="hint">Dịch bằng Google Dịch, cần có mạng. Ảnh được nhận dạng chữ ngay trên trình duyệt; chỉ phần chữ nhận dạng được gửi tới Google.</p>
     </section>
 
     <section class="card">
@@ -52,6 +47,6 @@
   </main>
 
   <script src="vendor/tesseract/tesseract.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
