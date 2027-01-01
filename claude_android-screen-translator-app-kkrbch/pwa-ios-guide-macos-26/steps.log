@@ -2,54 +2,59 @@
 [01-mo-ung-dung]
 chạm “Tạo phím tắt”
 [02-trinh-sua-trong]
-[01-mo-ung-dung]
-KHÔNG THẤY ["Tạo phím tắt", "Phím tắt mới", "Thêm"]
-[02-trinh-sua-trong]
 [03-tim-Chụp ảnh màn hình]
 CHƯA THÊM ĐƯỢC “Chụp ảnh màn hình”
 [04-chua-them-Chụp ảnh màn hình]
 [05-tim-Chụp ảnh màn hình]
-thêm “Chụp ảnh màn hình”
-[06-da-them-Chụp ảnh màn hình]
-[07-tim-Định cỡ lại hình ảnh]
+CHƯA THÊM ĐƯỢC “Chụp ảnh màn hình”
+[06-chua-them-Chụp ảnh màn hình]
+[07-tim-Chụp ảnh màn hình]
+CHƯA THÊM ĐƯỢC “Chụp ảnh màn hình”
+[08-chua-them-Chụp ảnh màn hình]
+[09-tim-Định cỡ lại hình ảnh]
+CHƯA THÊM ĐƯỢC “Định cỡ lại hình ảnh”
+[10-chua-them-Định cỡ lại hình ảnh]
+[11-tim-Định cỡ lại hình ảnh]
+CHƯA THÊM ĐƯỢC “Định cỡ lại hình ảnh”
+[12-chua-them-Định cỡ lại hình ảnh]
+[13-tim-Định cỡ lại hình ảnh]
 thêm “Định cỡ lại hình ảnh”
-[08-da-them-Định cỡ lại hình ảnh]
-[09-tim-Chuyển đổi hình ảnh]
+[14-da-them-Định cỡ lại hình ảnh]
+[15-tim-Chuyển đổi hình ảnh]
 thêm “Chuyển đổi hình ảnh”
-[10-da-them-Chuyển đổi hình ảnh]
-[11-tim-Mã hóa Base64]
+[16-da-them-Chuyển đổi hình ảnh]
+[17-tim-Mã hóa Base64]
 thêm “Mã hóa Base64”
-[12-da-them-Mã hóa Base64]
-[13-tim-URL]
+[18-da-them-Mã hóa Base64]
+[19-tim-URL]
 thêm “URL”
-[14-da-them-URL]
-[15-tim-Mở URL]
+[20-da-them-URL]
+[21-tim-Mở URL]
 thêm “Mở URL”
-[16-da-them-Mở URL]
-[17-du-tac-vu]
-[18-sua-chieu-rong]
-KHÔNG CÓ con trỏ để gõ “828”
-[19-da-sua-chieu-rong]
-[20-mo-rong-jpeg]
+[22-da-them-Mở URL]
+[23-du-tac-vu]
+[24-sua-chieu-rong]
+gõ 828
+đóng bàn phím
+[25-da-sua-chieu-rong]
+[26-mo-rong-jpeg]
 thanh trượt:  = 75%
-[21-chat-luong-giua]
-[22-mo-rong-base64]
-KHÔNG THẤY Mỗi 76 ký tự
-[23-truoc-khi-go-link]
-[24-o-link]
-KHÔNG CÓ con trỏ để gõ “http://localhost:8123/#”
-LINK GÕ VÀO KHÔNG ĐÚNG
-[25-da-go-link]
-chạm “Chọn biến, Menu Tác vụ”
-[26-chon-bien]
-KHÔNG THẤY biến
-[27-da-chen-bien]
-KHÔNG THẤY tên phím tắt
+kéo về giữa: 75%
+[27-chat-luong-giua]
+[28-mo-rong-base64]
+[29-chon-dau-xuong-dong]
+chọn Không có
+[30-da-chon-khong-co]
+[31-truoc-khi-dan-link]
+[32-o-link]
+[33-bang-dan]
+bấm Dán
+[34-da-dan-link]
+link đã vào ô
+chọn biến “Đã mã hóa Base64”
+đóng bàn phím
+[35-da-chen-bien]
+[36-menu-ten]
+chạm “Đổi tên”
+[37-da-doi-ten]
 chạm “phát”
-[28-chay-phim-tat-tu-tao]
-chạm “Quay lại”
-[29-thu-vien]
-== chạy Dịch màn hình 2027-01-01 21:35:36 +0000
-[30-hoi-quyen-tieng-anh-1]
-bấm “OK” 2027-01-01 21:35:38 +0000
-[31-ban-dich]

@@ -1,105 +1,283 @@
 Monitoring boot status for iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE).
-[2027-01-01 21:14:15 +0000] Status=2, isTerminal=NO, Elapsed=01:34.
+[2027-01-01 21:48:17 +0000] Status=2, isTerminal=NO, Elapsed=01:08.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:00 seconds
+
+[2027-01-01 21:48:18 +0000] Status=2, isTerminal=NO, Elapsed=01:09.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:01 seconds
+
+[2027-01-01 21:48:19 +0000] Status=2, isTerminal=NO, Elapsed=01:10.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:02 seconds
+
+[2027-01-01 21:48:20 +0000] Status=2, isTerminal=NO, Elapsed=01:11.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:03 seconds
+
+[2027-01-01 21:48:24 +0000] Status=2, isTerminal=NO, Elapsed=01:15.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic)
+		Migration Elapsed:01:04 seconds
+
+[2027-01-01 21:48:26 +0000] Status=2, isTerminal=NO, Elapsed=01:17.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:01:06 seconds
+
+[2027-01-01 21:48:29 +0000] Status=2, isTerminal=NO, Elapsed=01:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)
+		Migration Elapsed:01:08 seconds
+
+[2027-01-01 21:48:29 +0000] Status=2, isTerminal=NO, Elapsed=01:20.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:11 seconds
+
+[2027-01-01 21:48:30 +0000] Status=2, isTerminal=NO, Elapsed=01:21.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:12 seconds
+
+[2027-01-01 21:48:31 +0000] Status=2, isTerminal=NO, Elapsed=01:22.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:13 seconds
+
+[2027-01-01 21:48:31 +0000] Status=2, isTerminal=NO, Elapsed=01:22.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:14 seconds
+
+[2027-01-01 21:48:32 +0000] Status=2, isTerminal=NO, Elapsed=01:23.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:15 seconds
+
+[2027-01-01 21:48:34 +0000] Status=2, isTerminal=NO, Elapsed=01:25.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:16 seconds
+
+[2027-01-01 21:48:35 +0000] Status=2, isTerminal=NO, Elapsed=01:26.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:17 seconds
+
+[2027-01-01 21:48:35 +0000] Status=2, isTerminal=NO, Elapsed=01:26.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:18 seconds
+
+[2027-01-01 21:48:38 +0000] Status=2, isTerminal=NO, Elapsed=01:29.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:19 seconds
+
+[2027-01-01 21:48:39 +0000] Status=2, isTerminal=NO, Elapsed=01:29.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:20 seconds
+
+[2027-01-01 21:48:40 +0000] Status=2, isTerminal=NO, Elapsed=01:31.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:21 seconds
+
+[2027-01-01 21:48:41 +0000] Status=2, isTerminal=NO, Elapsed=01:32.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:22 seconds
+
+[2027-01-01 21:48:42 +0000] Status=2, isTerminal=NO, Elapsed=01:33.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:23 seconds
+
+[2027-01-01 21:48:42 +0000] Status=2, isTerminal=NO, Elapsed=01:33.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:24 seconds
+
+[2027-01-01 21:48:43 +0000] Status=2, isTerminal=NO, Elapsed=01:34.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:25 seconds
+
+[2027-01-01 21:48:44 +0000] Status=2, isTerminal=NO, Elapsed=01:35.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:26 seconds
+
+[2027-01-01 21:48:45 +0000] Status=2, isTerminal=NO, Elapsed=01:36.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:27 seconds
+
+[2027-01-01 21:48:46 +0000] Status=2, isTerminal=NO, Elapsed=01:37.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:28 seconds
+
+[2027-01-01 21:48:47 +0000] Status=2, isTerminal=NO, Elapsed=01:38.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:29 seconds
 
-[2027-01-01 21:14:16 +0000] Status=2, isTerminal=NO, Elapsed=01:35.
+[2027-01-01 21:48:48 +0000] Status=2, isTerminal=NO, Elapsed=01:39.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:30 seconds
 
-[2027-01-01 21:14:17 +0000] Status=2, isTerminal=NO, Elapsed=01:36.
+[2027-01-01 21:48:48 +0000] Status=2, isTerminal=NO, Elapsed=01:39.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:31 seconds
 
-[2027-01-01 21:14:18 +0000] Status=2, isTerminal=NO, Elapsed=01:37.
+[2027-01-01 21:48:50 +0000] Status=2, isTerminal=NO, Elapsed=01:41.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:32 seconds
 
-[2027-01-01 21:14:19 +0000] Status=2, isTerminal=NO, Elapsed=01:38.
+[2027-01-01 21:48:50 +0000] Status=2, isTerminal=NO, Elapsed=01:41.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:33 seconds
 
-[2027-01-01 21:14:21 +0000] Status=2, isTerminal=NO, Elapsed=01:39.
+[2027-01-01 21:48:51 +0000] Status=2, isTerminal=NO, Elapsed=01:42.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:34 seconds
 
-[2027-01-01 21:14:22 +0000] Status=2, isTerminal=NO, Elapsed=01:40.
+[2027-01-01 21:48:52 +0000] Status=2, isTerminal=NO, Elapsed=01:43.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:35 seconds
 
-[2027-01-01 21:14:22 +0000] Status=2, isTerminal=NO, Elapsed=01:41.
+[2027-01-01 21:48:53 +0000] Status=2, isTerminal=NO, Elapsed=01:44.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:36 seconds
 
-[2027-01-01 21:14:23 +0000] Status=2, isTerminal=NO, Elapsed=01:42.
+[2027-01-01 21:48:54 +0000] Status=2, isTerminal=NO, Elapsed=01:45.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:37 seconds
 
-[2027-01-01 21:14:24 +0000] Status=2, isTerminal=NO, Elapsed=01:43.
+[2027-01-01 21:48:55 +0000] Status=2, isTerminal=NO, Elapsed=01:46.
 	Waiting on Data Migration
 		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:38 seconds
 
-[2027-01-01 21:14:26 +0000] Status=2, isTerminal=NO, Elapsed=01:45.
+[2027-01-01 21:48:56 +0000] Status=2, isTerminal=NO, Elapsed=01:47.
 	Waiting on Data Migration
-		Reason:Running plugin com.apple.managedconfiguration.mdm.migrator (MCMDM.migrator)
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:39 seconds
 
-[2027-01-01 21:14:27 +0000] Status=2, isTerminal=NO, Elapsed=01:45.
+[2027-01-01 21:48:57 +0000] Status=2, isTerminal=NO, Elapsed=01:48.
 	Waiting on Data Migration
-		Reason:Running plugin com.apple.CloudTabsMigrator.migrator (CloudTabsMigrator.migrator)
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:40 seconds
 
-[2027-01-01 21:14:28 +0000] Status=2, isTerminal=NO, Elapsed=01:46.
+[2027-01-01 21:48:58 +0000] Status=2, isTerminal=NO, Elapsed=01:49.
 	Waiting on Data Migration
-		Reason:Running plugin com.apple.keyboards.migrator (KeyboardMigrator.migrator)
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:41 seconds
 
-[2027-01-01 21:14:31 +0000] Status=2, isTerminal=NO, Elapsed=01:49.
+[2027-01-01 21:48:59 +0000] Status=2, isTerminal=NO, Elapsed=01:50.
 	Waiting on Data Migration
-		Reason:Running plugin com.apple.coreaudio.HAENDataMigrator (HAENDataMigrator.migrator)
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
 		Migration Elapsed:01:42 seconds
 
-[2027-01-01 21:14:31 +0000] Status=4, isTerminal=NO, Elapsed=01:50.
+[2027-01-01 21:49:01 +0000] Status=2, isTerminal=NO, Elapsed=01:52.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:43 seconds
+
+[2027-01-01 21:49:02 +0000] Status=2, isTerminal=NO, Elapsed=01:53.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:44 seconds
+
+[2027-01-01 21:49:03 +0000] Status=2, isTerminal=NO, Elapsed=01:54.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:45 seconds
+
+[2027-01-01 21:49:03 +0000] Status=2, isTerminal=NO, Elapsed=01:54.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:46 seconds
+
+[2027-01-01 21:49:05 +0000] Status=2, isTerminal=NO, Elapsed=01:56.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:47 seconds
+
+[2027-01-01 21:49:06 +0000] Status=2, isTerminal=NO, Elapsed=01:57.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:48 seconds
+
+[2027-01-01 21:49:07 +0000] Status=2, isTerminal=NO, Elapsed=01:58.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.locationd.migrator (CoreLocationMigrator.migrator)
+		Migration Elapsed:01:49 seconds
+
+[2027-01-01 21:49:08 +0000] Status=2, isTerminal=NO, Elapsed=01:58.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.managedconfiguration.mdm.migrator (MCMDM.migrator)
+		Migration Elapsed:01:50 seconds
+
+[2027-01-01 21:49:09 +0000] Status=2, isTerminal=NO, Elapsed=01:59.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.CloudTabsMigrator.migrator (CloudTabsMigrator.migrator)
+		Migration Elapsed:01:51 seconds
+
+[2027-01-01 21:49:15 +0000] Status=2, isTerminal=NO, Elapsed=02:06.
+	Waiting on Data Migration
+		Reason:Running plugin com.apple.CloudTabsMigrator.migrator (CloudTabsMigrator.migrator)
+		Migration Elapsed:01:52 seconds
+
+[2027-01-01 21:49:17 +0000] Status=4, isTerminal=NO, Elapsed=02:08.
 	Waiting on System App
 
-[2027-01-01 21:14:32 +0000] Status=4, isTerminal=NO, Elapsed=01:50.
+[2027-01-01 21:49:20 +0000] Status=4, isTerminal=NO, Elapsed=02:11.
 	Waiting on System App
 
-[2027-01-01 21:14:33 +0000] Status=4, isTerminal=NO, Elapsed=01:51.
+[2027-01-01 21:49:21 +0000] Status=4, isTerminal=NO, Elapsed=02:12.
 	Waiting on System App
 
-[2027-01-01 21:14:34 +0000] Status=4, isTerminal=NO, Elapsed=01:52.
+[2027-01-01 21:49:21 +0000] Status=4, isTerminal=NO, Elapsed=02:12.
 	Waiting on System App
 
-[2027-01-01 21:14:35 +0000] Status=4, isTerminal=NO, Elapsed=01:54.
+[2027-01-01 21:49:22 +0000] Status=4, isTerminal=NO, Elapsed=02:13.
 	Waiting on System App
 
-[2027-01-01 21:14:36 +0000] Status=4, isTerminal=NO, Elapsed=01:54.
+[2027-01-01 21:49:23 +0000] Status=4, isTerminal=NO, Elapsed=02:13.
 	Waiting on System App
 
-[2027-01-01 21:14:37 +0000] Status=4, isTerminal=NO, Elapsed=01:55.
+[2027-01-01 21:49:24 +0000] Status=4, isTerminal=NO, Elapsed=02:15.
 	Waiting on System App
 
-[2027-01-01 21:14:37 +0000] Status=4, isTerminal=NO, Elapsed=01:56.
+[2027-01-01 21:49:25 +0000] Status=4, isTerminal=NO, Elapsed=02:15.
 	Waiting on System App
 
-[2027-01-01 21:14:40 +0000] Status=4, isTerminal=NO, Elapsed=01:58.
+[2027-01-01 21:49:26 +0000] Status=4, isTerminal=NO, Elapsed=02:17.
 	Waiting on System App
 
-[2027-01-01 21:14:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=02:05.
+[2027-01-01 21:49:33 +0000] Status=4, isTerminal=NO, Elapsed=02:24.
+	Waiting on System App
+
+[2027-01-01 21:49:40 +0000] Status=4294967295, isTerminal=YES, Elapsed=02:31.
 	Finished
 
 Monitoring boot status for iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE).
 Device already booted, nothing to do.
 
-com.apple.shortcuts: 5614
+com.apple.shortcuts: 5129
