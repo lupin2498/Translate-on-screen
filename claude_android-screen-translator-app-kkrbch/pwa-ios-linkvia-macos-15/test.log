@@ -1,0 +1,279 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=124A5207-8557-4449-A3CD-D20DDB70528D -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testChayPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+2027-01-01 19:38:11.281669+0000 PhimTatUITests-Runner[11251:38684] [Default] Running tests...
+2027-01-01 19:38:11.335101+0000 PhimTatUITests-Runner[11251:39020] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 19:38:11.379867+0000 PhimTatUITests-Runner[11251:39022] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 19:38:19.916.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 19:38:19.917.
+Test Suite 'ShortcutUITests' started at 2027-01-01 19:38:19.917.
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 19:38:19.918
+    t =     0.92s Set Up
+    t =     0.94s Opening default application for URL shortcuts://run-shortcut?name=Qua%20url
+    t =     2.34s     Wait for com.apple.mobilesafari to idle
+    t =     2.81s     Wait for com.apple.shortcuts to idle
+    t =     2.81s Checking existence of `"Always Allow" Button`
+    t =     3.30s Checking existence of `"Luôn cho phép" Button`
+    t =     3.51s Checking existence of `"Allow" Button`
+    t =     3.73s Checking existence of `"Cho phép" Button`
+    t =     4.41s Checking existence of `"Always Allow" Button`
+    t =     4.62s Checking existence of `"Luôn cho phép" Button`
+    t =     4.81s Checking existence of `"Allow" Button`
+    t =     5.16s Checking existence of `"Cho phép" Button`
+    t =     5.83s Checking existence of `"Always Allow" Button`
+    t =     6.45s Checking existence of `"Luôn cho phép" Button`
+    t =     7.19s Checking existence of `"Allow" Button`
+    t =     7.66s Checking existence of `"Cho phép" Button`
+    t =     8.34s Checking existence of `"Always Allow" Button`
+    t =     8.50s Checking existence of `"Luôn cho phép" Button`
+    t =     8.64s Checking existence of `"Allow" Button`
+    t =     9.07s Checking existence of `"Cho phép" Button`
+    t =     9.74s Checking existence of `"Always Allow" Button`
+    t =     9.97s Checking existence of `"Luôn cho phép" Button`
+    t =    10.12s Checking existence of `"Allow" Button`
+    t =    10.28s Checking existence of `"Cho phép" Button`
+    t =    10.80s Checking existence of `"Always Allow" Button`
+    t =    10.93s Checking existence of `"Luôn cho phép" Button`
+    t =    11.07s Checking existence of `"Allow" Button`
+    t =    11.19s Checking existence of `"Cho phép" Button`
+    t =    11.73s Checking existence of `"Always Allow" Button`
+    t =    11.86s Checking existence of `"Luôn cho phép" Button`
+    t =    12.01s Checking existence of `"Allow" Button`
+    t =    12.08s Checking existence of `"Cho phép" Button`
+    t =    12.63s Checking existence of `"Always Allow" Button`
+    t =    13.08s Checking existence of `"Luôn cho phép" Button`
+    t =    13.30s Checking existence of `"Allow" Button`
+    t =    13.44s Checking existence of `"Cho phép" Button`
+    t =    13.57s Checking existence of `"Always Allow" Button`
+    t =    14.19s Checking existence of `"Luôn cho phép" Button`
+    t =    14.39s Checking existence of `"Allow" Button`
+    t =    14.58s Checking existence of `"Cho phép" Button`
+    t =    15.16s Checking existence of `"Always Allow" Button`
+    t =    15.30s Checking existence of `"Luôn cho phép" Button`
+    t =    15.46s Checking existence of `"Allow" Button`
+    t =    15.58s Checking existence of `"Cho phép" Button`
+    t =    15.77s Checking existence of `"Always Allow" Button`
+    t =    16.11s Checking existence of `"Luôn cho phép" Button`
+    t =    16.27s Checking existence of `"Allow" Button`
+    t =    16.45s Checking existence of `"Cho phép" Button`
+    t =    17.01s Checking existence of `"Always Allow" Button`
+    t =    17.46s Checking existence of `"Luôn cho phép" Button`
+    t =    17.58s Checking existence of `"Allow" Button`
+    t =    18.11s Tap "Allow" Button
+    t =    18.11s     Wait for com.apple.springboard to idle
+    t =    18.11s     Find the "Allow" Button
+    t =    18.24s     Check for interrupting elements affecting "Allow" Button
+    t =    18.26s         Wait for com.apple.shortcuts to idle
+    t =    18.34s     Synthesize event
+    t =    19.07s     Wait for com.apple.springboard to idle
+    t =    20.09s Checking existence of `"Cho phép" Button`
+    t =    21.05s Checking existence of `"Always Allow" Button`
+    t =    21.36s Checking existence of `"Luôn cho phép" Button`
+    t =    21.63s Checking existence of `"Allow" Button`
+    t =    21.79s Checking existence of `"Cho phép" Button`
+    t =    22.41s Checking existence of `"Always Allow" Button`
+    t =    22.52s Checking existence of `"Luôn cho phép" Button`
+    t =    22.64s Checking existence of `"Allow" Button`
+    t =    22.75s Checking existence of `"Cho phép" Button`
+    t =    22.85s Checking existence of `"Always Allow" Button`
+    t =    22.96s Checking existence of `"Luôn cho phép" Button`
+    t =    23.10s Checking existence of `"Allow" Button`
+    t =    23.51s Checking existence of `"Cho phép" Button`
+    t =    24.31s Checking existence of `"Always Allow" Button`
+    t =    24.63s Checking existence of `"Luôn cho phép" Button`
+    t =    24.81s Checking existence of `"Allow" Button`
+    t =    24.97s Checking existence of `"Cho phép" Button`
+    t =    25.11s Checking existence of `"Always Allow" Button`
+    t =    25.30s Checking existence of `"Luôn cho phép" Button`
+    t =    25.49s Checking existence of `"Allow" Button`
+    t =    25.63s Checking existence of `"Cho phép" Button`
+    t =    26.16s Checking existence of `"Always Allow" Button`
+    t =    26.32s Checking existence of `"Luôn cho phép" Button`
+    t =    26.51s Checking existence of `"Allow" Button`
+    t =    26.72s Checking existence of `"Cho phép" Button`
+    t =    27.03s Checking existence of `"Always Allow" Button`
+    t =    27.28s Checking existence of `"Luôn cho phép" Button`
+    t =    27.48s Checking existence of `"Allow" Button`
+    t =    27.65s Checking existence of `"Cho phép" Button`
+    t =    28.25s Checking existence of `"Always Allow" Button`
+    t =    28.44s Checking existence of `"Luôn cho phép" Button`
+    t =    28.61s Checking existence of `"Allow" Button`
+    t =    28.77s Checking existence of `"Cho phép" Button`
+    t =    28.96s Checking existence of `"Always Allow" Button`
+    t =    29.12s Checking existence of `"Luôn cho phép" Button`
+    t =    29.27s Checking existence of `"Allow" Button`
+    t =    29.39s Checking existence of `"Cho phép" Button`
+    t =    29.94s Checking existence of `"Always Allow" Button`
+    t =    30.21s Checking existence of `"Luôn cho phép" Button`
+    t =    30.32s Checking existence of `"Allow" Button`
+    t =    30.47s Checking existence of `"Cho phép" Button`
+    t =    30.60s Checking existence of `"Always Allow" Button`
+    t =    30.72s Checking existence of `"Luôn cho phép" Button`
+    t =    30.86s Checking existence of `"Allow" Button`
+    t =    30.98s Checking existence of `"Cho phép" Button`
+    t =    31.49s Checking existence of `"Always Allow" Button`
+    t =    31.64s Checking existence of `"Luôn cho phép" Button`
+    t =    31.78s Checking existence of `"Allow" Button`
+    t =    31.89s Checking existence of `"Cho phép" Button`
+    t =    32.04s Checking existence of `"Always Allow" Button`
+    t =    32.20s Checking existence of `"Luôn cho phép" Button`
+    t =    32.39s Checking existence of `"Allow" Button`
+    t =    32.59s Checking existence of `"Cho phép" Button`
+    t =    33.15s Checking existence of `"Always Allow" Button`
+    t =    33.40s Checking existence of `"Luôn cho phép" Button`
+    t =    33.53s Checking existence of `"Allow" Button`
+    t =    33.66s Checking existence of `"Cho phép" Button`
+    t =    33.80s Checking existence of `"Always Allow" Button`
+    t =    33.95s Checking existence of `"Luôn cho phép" Button`
+    t =    34.13s Checking existence of `"Allow" Button`
+    t =    34.27s Checking existence of `"Cho phép" Button`
+    t =    34.80s Checking existence of `"Always Allow" Button`
+    t =    34.94s Checking existence of `"Luôn cho phép" Button`
+    t =    35.06s Checking existence of `"Allow" Button`
+    t =    35.20s Checking existence of `"Cho phép" Button`
+    t =    35.33s Checking existence of `"Always Allow" Button`
+    t =    35.46s Checking existence of `"Luôn cho phép" Button`
+    t =    35.62s Checking existence of `"Allow" Button`
+    t =    35.77s Checking existence of `"Cho phép" Button`
+    t =    36.36s Checking existence of `"Always Allow" Button`
+    t =    36.52s Checking existence of `"Luôn cho phép" Button`
+    t =    36.65s Checking existence of `"Allow" Button`
+    t =    37.00s Checking existence of `"Cho phép" Button`
+    t =    37.24s Checking existence of `"Always Allow" Button`
+    t =    37.42s Checking existence of `"Luôn cho phép" Button`
+    t =    37.70s Checking existence of `"Allow" Button`
+    t =    37.83s Checking existence of `"Cho phép" Button`
+    t =    38.43s Checking existence of `"Always Allow" Button`
+    t =    38.66s Checking existence of `"Luôn cho phép" Button`
+    t =    38.94s Checking existence of `"Allow" Button`
+    t =    39.09s Checking existence of `"Cho phép" Button`
+    t =    39.27s Checking existence of `"Always Allow" Button`
+    t =    39.44s Checking existence of `"Luôn cho phép" Button`
+    t =    39.61s Checking existence of `"Allow" Button`
+    t =    39.75s Checking existence of `"Cho phép" Button`
+    t =    40.27s Checking existence of `"Always Allow" Button`
+    t =    40.46s Checking existence of `"Luôn cho phép" Button`
+    t =    40.87s Checking existence of `"Allow" Button`
+    t =    41.41s Checking existence of `"Cho phép" Button`
+    t =    41.65s Checking existence of `"Always Allow" Button`
+    t =    41.83s Checking existence of `"Luôn cho phép" Button`
+    t =    41.93s Checking existence of `"Allow" Button`
+    t =    42.03s Checking existence of `"Cho phép" Button`
+    t =    42.58s Checking existence of `"Always Allow" Button`
+    t =    42.78s Checking existence of `"Luôn cho phép" Button`
+    t =    42.89s Checking existence of `"Allow" Button`
+    t =    43.02s Checking existence of `"Cho phép" Button`
+    t =    43.13s Checking existence of `"Always Allow" Button`
+    t =    43.26s Checking existence of `"Luôn cho phép" Button`
+    t =    43.37s Checking existence of `"Allow" Button`
+    t =    43.50s Checking existence of `"Cho phép" Button`
+    t =    44.04s Checking existence of `"Always Allow" Button`
+    t =    44.21s Checking existence of `"Luôn cho phép" Button`
+    t =    44.37s Checking existence of `"Allow" Button`
+    t =    44.48s Checking existence of `"Cho phép" Button`
+    t =    44.62s Checking existence of `"Always Allow" Button`
+    t =    44.72s Checking existence of `"Luôn cho phép" Button`
+    t =    44.88s Checking existence of `"Allow" Button`
+    t =    45.05s Checking existence of `"Cho phép" Button`
+    t =    45.65s Checking existence of `"Always Allow" Button`
+    t =    45.85s Checking existence of `"Luôn cho phép" Button`
+    t =    45.97s Checking existence of `"Allow" Button`
+    t =    46.10s Checking existence of `"Cho phép" Button`
+    t =    46.25s Checking existence of `"Always Allow" Button`
+    t =    46.42s Checking existence of `"Luôn cho phép" Button`
+    t =    46.53s Checking existence of `"Allow" Button`
+    t =    46.66s Checking existence of `"Cho phép" Button`
+    t =    47.19s Checking existence of `"Always Allow" Button`
+    t =    47.28s Checking existence of `"Luôn cho phép" Button`
+    t =    47.36s Checking existence of `"Allow" Button`
+    t =    47.45s Checking existence of `"Cho phép" Button`
+    t =    47.54s Checking existence of `"Always Allow" Button`
+    t =    47.67s Checking existence of `"Luôn cho phép" Button`
+    t =    47.81s Checking existence of `"Allow" Button`
+    t =    47.93s Checking existence of `"Cho phép" Button`
+    t =    48.47s Checking existence of `"Always Allow" Button`
+    t =    48.53s Checking existence of `"Luôn cho phép" Button`
+    t =    48.61s Checking existence of `"Allow" Button`
+    t =    48.70s Checking existence of `"Cho phép" Button`
+    t =    48.80s Checking existence of `"Always Allow" Button`
+    t =    48.93s Checking existence of `"Luôn cho phép" Button`
+    t =    49.05s Checking existence of `"Allow" Button`
+    t =    49.16s Checking existence of `"Cho phép" Button`
+    t =    49.71s Checking existence of `"Always Allow" Button`
+    t =    49.83s Checking existence of `"Luôn cho phép" Button`
+    t =    49.92s Checking existence of `"Allow" Button`
+    t =    50.03s Checking existence of `"Cho phép" Button`
+    t =    50.12s Checking existence of `"Always Allow" Button`
+    t =    50.26s Checking existence of `"Luôn cho phép" Button`
+    t =    50.38s Checking existence of `"Allow" Button`
+    t =    50.53s Checking existence of `"Cho phép" Button`
+    t =    51.06s Checking existence of `"Always Allow" Button`
+    t =    51.18s Checking existence of `"Luôn cho phép" Button`
+    t =    51.26s Checking existence of `"Allow" Button`
+    t =    51.35s Checking existence of `"Cho phép" Button`
+    t =    51.46s Checking existence of `"Always Allow" Button`
+    t =    51.59s Checking existence of `"Luôn cho phép" Button`
+    t =    51.70s Checking existence of `"Allow" Button`
+    t =    51.85s Checking existence of `"Cho phép" Button`
+    t =    52.40s Checking existence of `"Always Allow" Button`
+    t =    52.50s Checking existence of `"Luôn cho phép" Button`
+    t =    52.59s Checking existence of `"Allow" Button`
+    t =    52.69s Checking existence of `"Cho phép" Button`
+    t =    52.79s Checking existence of `"Always Allow" Button`
+    t =    52.92s Checking existence of `"Luôn cho phép" Button`
+    t =    53.03s Checking existence of `"Allow" Button`
+    t =    53.16s Checking existence of `"Cho phép" Button`
+    t =    53.72s Checking existence of `"Always Allow" Button`
+    t =    53.84s Checking existence of `"Luôn cho phép" Button`
+    t =    53.97s Checking existence of `"Allow" Button`
+    t =    54.07s Checking existence of `"Cho phép" Button`
+    t =    54.15s Checking existence of `"Always Allow" Button`
+    t =    54.28s Checking existence of `"Luôn cho phép" Button`
+    t =    54.41s Checking existence of `"Allow" Button`
+    t =    54.55s Checking existence of `"Cho phép" Button`
+    t =    55.10s Checking existence of `"Always Allow" Button`
+    t =    55.20s Checking existence of `"Luôn cho phép" Button`
+    t =    55.29s Checking existence of `"Allow" Button`
+    t =    55.37s Checking existence of `"Cho phép" Button`
+    t =    55.46s Checking existence of `"Always Allow" Button`
+    t =    55.60s Checking existence of `"Luôn cho phép" Button`
+    t =    55.74s Checking existence of `"Allow" Button`
+    t =    55.88s Checking existence of `"Cho phép" Button`
+    t =    56.02s Checking existence of `"Always Allow" Button`
+    t =    56.11s Checking existence of `"Luôn cho phép" Button`
+    t =    56.11s Checking existence of `"Allow" Button`
+    t =    56.12s Checking existence of `"Cho phép" Button`
+    t =    56.53s Checking existence of `"Always Allow" Button`
+    t =    56.62s Checking existence of `"Luôn cho phép" Button`
+    t =    56.69s Checking existence of `"Allow" Button`
+    t =    56.79s Checking existence of `"Cho phép" Button`
+    t =    56.87s Checking existence of `"Always Allow" Button`
+    t =    87.90s Checking existence of `"Always Allow" Button` (retry 1)
+    t =   118.94s Checking existence of `"Always Allow" Button` (retry 2)
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:85: error: -[PhimTatUITests.ShortcutUITests testChayPhimTat] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   149.66s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' failed (149.810 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-01 19:40:49.730.
+	 Executed 1 test, with 1 failure (0 unexpected) in 149.810 (149.812) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 19:40:49.731.
+	 Executed 1 test, with 1 failure (0 unexpected) in 149.810 (149.814) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 19:40:49.731.
+	 Executed 1 test, with 1 failure (0 unexpected) in 149.810 (149.815) seconds
+2027-01-01 19:41:28.532 xcodebuild[10004:35505] [MT] IDETestOperationsObserverDebug: 228.843 elapsed -- Testing started completed.
+2027-01-01 19:41:28.533 xcodebuild[10004:35505] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 19:41:28.533 xcodebuild[10004:35505] [MT] IDETestOperationsObserverDebug: 228.843 sec, +228.843 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_19-37-39-+0000.xcresult
+
+Failing tests:
+	ShortcutUITests.testChayPhimTat()
+
+** TEST EXECUTE FAILED **
+
+Testing started
