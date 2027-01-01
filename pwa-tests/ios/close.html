@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><h1>Thẻ này tự đóng sau 2 giây</h1>
+<script>
+// Safari có cho trang tự đóng thẻ do ứng dụng khác mở ra không?
+const tell = (event) => navigator.sendBeacon('/__report', JSON.stringify({ test: 'close', event, hidden: document.hidden, history: history.length }));
+addEventListener('pagehide', () => tell('pagehide')); document.addEventListener('visibilitychange', () => tell('visibilitychange'));
+tell('load'); setTimeout(() => { tell('close()'); window.close(); setTimeout(() => tell('còn mở'), 1500); }, 2000);
+</script>

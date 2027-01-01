@@ -64,35 +64,89 @@ final class ShortcutUITests: XCTestCase {
         note("da-them-\(step)")
     }
 
+    private func list(_ key: String) -> [String] { (env[key] ?? "").split(separator: "|").map(String.init) }
+    private var runSeconds: Double { Double(env["RUN_SECONDS"] ?? "") ?? 22 }
+
+    private func open(_ url: String) {
+        if #available(iOS 16.4, *) { XCUIDevice.shared.system.open(URL(string: url)!) }
+    }
+
+    private func startShortcut(_ name: String) {
+        log("== chạy \(name) \(Date())")
+        open("shortcuts://run-shortcut?name=" + name.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!)
+    }
+
+    /// Bấm đồng ý ở các hộp hỏi quyền hiện ra trong khoảng thời gian cho trước.
+    private func agree(_ name: String, seconds: Double) {
+        let labels = ["Always Allow", "Luôn cho phép", "Allow", "Cho phép"]
+        let hosts = [board, app, XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")]
+        let end = Date().addingTimeInterval(seconds)
+        var seen = 0
+        var settled = false
+        // Sau "Luôn cho phép" không còn hộp hỏi nào: thôi dò giao diện để không làm chậm Safari
+        while Date() < end && !settled {
+            for host in hosts where host.state != .notRunning && host.state != .unknown {
+                for label in labels {
+                    let b = host.buttons[label].firstMatch
+                    guard b.exists else { continue }
+                    seen += 1
+                    note("hoi-quyen-\(name)-\(seen)", tree: false)
+                    b.tap()
+                    log("bấm “\(label)” \(Date())")
+                    if label == "Always Allow" || label == "Luôn cho phép" { settled = true }
+                }
+            }
+            usleep(400_000)
+        }
+        while Date() < end { usleep(200_000) }
+    }
+
     /// Chạy các Phím tắt có sẵn (RUN="tên|tên"), bấm đồng ý ở hộp hỏi quyền lần đầu.
     func testChayPhimTat() throws {
         try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
-        let agree = ["Always Allow", "Luôn cho phép", "Allow", "Cho phép"]
-        let hosts = [board, app, XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")]
-        for name in (env["RUN"] ?? "").split(separator: "|").map(String.init) {
-            guard #available(iOS 16.4, *) else { return }
-            let query = name.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
-            log("== chạy \(name) \(Date())")
-            XCUIDevice.shared.system.open(URL(string: "shortcuts://run-shortcut?name=\(query)")!)
-            let end = Date().addingTimeInterval(Double(env["RUN_SECONDS"] ?? "") ?? 22)
-            var seen = false
-            var settled = false
-            // Sau "Luôn cho phép" không còn hộp hỏi nào: thôi dò giao diện để không làm chậm Safari
-            while Date() < end && !settled {
-                for host in hosts where host.state != .notRunning && host.state != .unknown {
-                    for label in agree {
-                        let b = host.buttons[label].firstMatch
-                        guard b.exists else { continue }
-                        if !seen { note("hoi-quyen-\(name)", tree: false); seen = true }
-                        b.tap()
-                        log("bấm “\(label)” \(Date())")
-                        if label == "Always Allow" || label == "Luôn cho phép" { settled = true }
-                    }
-                }
-                usleep(400_000)
-            }
-            while Date() < end { usleep(200_000) }
+        for name in list("RUN") {
+            startShortcut(name)
+            agree(name, seconds: runSeconds)
             note("sau-khi-chay-\(name)", tree: false)
+        }
+    }
+
+    /// Phím tắt (có chờ vài giây) chụp các màn hình mẫu đang mở trong Safari: SCREENS="ru_chat|zh_chat".
+    func testManHinhMau() throws {
+        for name in list("SCREENS") {
+            startShortcut(env["WAITING"] ?? "Cho roi dich")
+            sleep(2)
+            open("http://localhost:8123/screens.html?\(name)")
+            sleep(3)
+            note("man-hinh-\(name)", tree: false)
+            sleep(UInt32(runSeconds))
+            note("da-dich-\(name)", tree: false)
+        }
+    }
+
+    /// Chạy Phím tắt từ màn hình chính (tìm trong Spotlight), gần với cách AssistiveTouch chạy: không mở ứng dụng Phím tắt.
+    func testTuManHinhChinh() throws {
+        for name in list("SPOTLIGHT") {
+            XCUIDevice.shared.press(.home)
+            sleep(2)
+            board.swipeDown()
+            sleep(2)
+            let field = board.textFields.firstMatch.exists ? board.textFields.firstMatch : board.searchFields.firstMatch
+            guard field.waitForExistence(timeout: 5) else { note("khong-co-spotlight"); continue }
+            field.typeText(name)
+            sleep(4)
+            note("spotlight-\(name)", tree: false)
+            let p = NSPredicate(format: "label BEGINSWITH[c] %@ AND elementType != %d AND elementType != %d", name,
+                                XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.searchField.rawValue)
+            guard let hit = board.descendants(matching: .any).matching(p).allElementsBoundByIndex.last(where: { $0.isHittable }) else {
+                log("KHÔNG THẤY \(name) trong Spotlight")
+                try? board.debugDescription.write(toFile: out + "/spotlight.txt", atomically: true, encoding: .utf8)
+                continue
+            }
+            hit.tap()
+            log("== chạy \(name) từ màn hình chính \(Date())")
+            agree("spotlight-" + name, seconds: runSeconds)
+            note("sau-spotlight-\(name)", tree: false)
         }
     }
 

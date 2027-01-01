@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Màn hình mẫu có lời gốc biết trước, hiển thị bằng phông của iOS: screens.html?ru_chat -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#fff;color:#111;font:17px/1.45 -apple-system,sans-serif}
+.bar{padding:12px 20px;text-align:center;background:#f6f6f8;font-size:16px}.pad{padding:12px 20px}.pad p{margin:10px 0}h1{font-size:25px;line-height:1.25;margin:10px 0}.small{font-size:12px;color:#777}
+.btn{background:#1677ff;color:#fff;border-radius:10px;text-align:center;padding:11px;font-weight:700}.list p{padding:12px 20px;border-bottom:1px solid #ddd}
+.chat{background:#ededed;min-height:100vh;padding:12px}.chat .n{font-size:12px;color:#888;margin:8px 0 3px}.m{background:#fff;border-radius:8px;padding:9px 12px;max-width:290px;width:fit-content;font-size:16px}.me{background:#95ec69;margin:10px 0 10px auto}
+</style></head><body>
+<template id="en_article" lang="en"><div class=bar><b>The Daily Post</b></div><div class=pad><p class=small>WORLD NEWS · 5 MIN READ</p><h1>Scientists find a new way to cool buildings without electricity</h1><p class=small>By Anna Miller, updated 2 hours ago</p>
+<p>Researchers at a university laboratory have created a thin film that reflects almost all sunlight and sends heat back into the sky.</p><p>The team tested the material on the roof of an old warehouse for three months. On the hottest days, the rooms below stayed nine degrees cooler than the air outside.</p>
+<p>"We were surprised by how well it worked," said the lead author. "It costs less than paint and lasts for more than ten years."</p><p class=btn>Read more</p><p class=small>1,284 comments · Share · Save</p></div></template>
+<template id="ru_chat" lang="ru"><div class=bar><b>Семья</b></div><div class=chat><p class=n>Мама</p><p class=m>Привет! Ты уже купил билеты на поезд?</p><p class="m me">Да, мы приедем в субботу утром около девяти.</p><p class=n>Папа</p><p class=m>Отлично, я встречу вас на вокзале. Не забудьте тёплые вещи, у нас холодно.</p><p class=n>Мама</p><p class=m>Что приготовить на ужин?</p><p class="m me">Что угодно, спасибо большое!</p></div></template>
+<template id="zh_chat" lang="zh-Hans"><div class=bar><b>工作群</b></div><div class=chat><p class=n>王小明</p><p class=m>大家早上好，今天下午三点开会，请准时参加。</p><p class=n>李娜</p><p class=m>好的，我会把上个月的销售报告带过来。</p><p class=n>王小明</p><p class=m>谢谢！会议室在二楼，记得带笔记本电脑。</p><p class="m me">收到，我马上准备一下。</p><p class=n>张伟</p><p class=m>不好意思，我今天身体不舒服，可以在线参加吗？</p><p class="m me">没问题，我等一下把链接发给你。</p></div></template>
+<template id="ja_app" lang="ja"><div class=bar><b>設定</b></div><div class=list><p>通知とサウンド</p><p>画面表示と明るさ</p><p>プライバシーとセキュリティ</p><p>バッテリーの状態を確認する</p><p>アカウントからログアウトしますか？</p></div><div class=pad><p>この機能を使うと、写真の中の文字を自動で読み取って翻訳できます。</p><p class=small>インターネット接続が必要です。通信料がかかる場合があります。</p><p class=btn>次へ進む</p></div></template>
+<template id="ko_news" lang="ko"><div class=bar><b>오늘의 뉴스</b></div><div class=pad><h1>내일 전국에 비가 내리고 기온이 크게 떨어진다</h1><p class=small>기상청 발표 · 30분 전</p><p>내일은 전국이 흐리고 오전부터 비가 내리기 시작하겠습니다. 낮 최고 기온은 오늘보다 5도 이상 낮을 것으로 보입니다.</p><p>외출할 때는 우산을 챙기고 따뜻한 옷을 입는 것이 좋겠습니다.</p><p class=btn>자세히 보기</p></div></template>
+<template id="th_app" lang="th"><div class=bar><b>การตั้งค่า</b></div><div class=list><p>การแจ้งเตือนและเสียง</p><p>ความเป็นส่วนตัวและความปลอดภัย</p><p>ภาษาและภูมิภาค</p><p>ออกจากระบบ</p></div><div class=pad><p>คุณสามารถแปลข้อความในรูปภาพได้โดยอัตโนมัติ เพียงเลือกภาพที่ต้องการ</p><p class=small>จำเป็นต้องเชื่อมต่ออินเทอร์เน็ต อาจมีค่าบริการข้อมูล</p><p class=btn>ดำเนินการต่อ</p></div></template>
+<template id="ar_news" lang="ar"><div class=bar><b>الأخبار</b></div><div class=pad dir=rtl><h1>العلماء يكتشفون طريقة جديدة لتبريد المباني</h1><p class=small>قبل 3 ساعات · 120 تعليق</p><p>قال الباحثون إن المادة الجديدة تعكس ضوء الشمس وتقلل من استهلاك الكهرباء في الصيف.</p><p>سيتم اختبار المشروع في خمس مدن خلال العام القادم.</p><p class=btn>اقرأ المزيد</p></div></template>
+<script>
+const name=location.search.slice(1),t=document.getElementById(name); document.documentElement.lang=t.lang; document.title=name;
+document.body.replaceChildren(t.content.cloneNode(true));
+fetch('/__report',{method:'POST',body:JSON.stringify({test:'screen',name,text:document.body.innerText})});
+</script></body></html>
