@@ -1,0 +1,48 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testXemPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 19:56:52.344403+0000 PhimTatUITests-Runner[11357:43696] [Default] Running tests...
+objc[11357]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108248310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1082dc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 19:56:58.538.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 19:56:58.553.
+Test Suite 'ShortcutUITests' started at 2027-01-01 19:56:58.554.
+Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 19:56:58.556
+    t =     0.99s Set Up
+    t =     0.99s Opening default application for URL shortcuts://open-shortcut?name=Dich%20man%20hinh
+    t =     1.16s     Wait for com.apple.shortcuts to idle
+    t =    10.17s Requesting snapshot of accessibility hierarchy for app with pid 9877
+    t =    10.87s Requesting snapshot of accessibility hierarchy for app with pid 9877
+    t =    11.00s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Hiển thị thêm"'
+    t =    11.26s Requesting snapshot of accessibility hierarchy for app with pid 9877
+    t =    11.67s Requesting snapshot of accessibility hierarchy for app with pid 9877
+    t =    11.79s Swipe up Application 'com.apple.shortcuts'
+    t =    11.79s     Wait for com.apple.shortcuts to idle
+    t =    11.80s     Find the Application 'com.apple.shortcuts'
+    t =    11.85s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    11.94s     Synthesize event
+    t =    12.48s     Wait for com.apple.shortcuts to idle
+    t =    14.42s Requesting snapshot of accessibility hierarchy for app with pid 9877
+    t =    14.85s Requesting snapshot of accessibility hierarchy for app with pid 9877
+    t =    14.96s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' passed (15.121 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 19:57:13.677.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.121 (15.123) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 19:57:13.678.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.121 (15.124) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 19:57:13.678.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.121 (15.140) seconds
+2027-01-01 19:57:14.291 xcodebuild[10339:40918] [MT] IDETestOperationsObserverDebug: 43.906 elapsed -- Testing started completed.
+2027-01-01 19:57:14.292 xcodebuild[10339:40918] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 19:57:14.292 xcodebuild[10339:40918] [MT] IDETestOperationsObserverDebug: 43.906 sec, +43.906 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_19-56-23-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

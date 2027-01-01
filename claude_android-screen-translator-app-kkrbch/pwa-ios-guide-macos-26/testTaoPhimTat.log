@@ -1,0 +1,454 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testTaoPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 19:57:42.355222+0000 PhimTatUITests-Runner[13224:48524] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 19:57:43.901.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 19:57:43.903.
+Test Suite 'ShortcutUITests' started at 2027-01-01 19:57:43.903.
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' started.
+    t =     0.01s Start Test at 2027-01-01 19:57:43.913
+    t =     0.11s Set Up
+    t =     0.11s Open com.apple.shortcuts
+    t =     0.11s     Launch com.apple.shortcuts
+    t =     0.11s         Terminate com.apple.shortcuts:9877
+    t =     2.72s         Setting up automation session
+    t =     4.08s         Wait for com.apple.shortcuts to idle
+objc[13224]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b3d4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a88c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    13.67s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    14.47s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    15.14s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    16.03s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    16.45s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    16.58s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tạo phím tắt" OR placeholderValue ==[c] "Tạo phím tắt" OR value ==[c] "Tạo phím tắt"'
+    t =    16.64s Checking existence of `Any (Element at index 0)`
+    t =    16.71s Find the Any (Element at index 0)
+    t =    16.86s Tap "Tạo phím tắt" Button
+    t =    16.87s     Wait for com.apple.shortcuts to idle
+    t =    16.87s     Find the "Tạo phím tắt" Button
+    t =    16.94s     Check for interrupting elements affecting "Tạo phím tắt" Button
+    t =    17.05s     Synthesize event
+    t =    17.59s     Wait for com.apple.shortcuts to idle
+    t =    22.50s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    22.91s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    22.98s Waiting 10.0s for "Tìm kiếm tác vụ" SearchField to exist
+    t =    24.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Tìm kiếm tác vụ" SearchField`
+    t =    24.05s         Checking existence of `"Tìm kiếm tác vụ" SearchField`
+    t =    24.09s Tap "Tìm kiếm tác vụ" SearchField
+    t =    24.09s     Wait for com.apple.shortcuts to idle
+    t =    24.10s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    24.14s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    24.19s     Synthesize event
+    t =    24.50s     Wait for com.apple.shortcuts to idle
+    t =    36.94s Checking existence of `"Tiếp tục" Button`
+    t =    37.12s Checking existence of `"Xóa văn bản" Button`
+    t =    37.28s Type 'Chụp ảnh màn hình' into "Tìm kiếm tác vụ" SearchField
+    t =    37.28s     Wait for com.apple.shortcuts to idle
+    t =    37.29s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    37.41s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    37.50s     Synthesize event
+    t =    38.12s     Wait for com.apple.shortcuts to idle
+    t =    39.02s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chụp ảnh màn hình" AND elementType != 45'
+    t =    39.74s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chụp ảnh màn hình" AND elementType != 45'
+    t =    39.84s Find the Any (Element at index 0)
+    t =    40.01s Find the "Chụp ảnh màn hình" Cell
+    t =    40.12s Find the "Tìm kiếm tác vụ" SearchField
+    t =    40.52s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    41.37s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    41.54s Tap "Chụp ảnh màn hình" Cell
+    t =    41.54s     Wait for com.apple.shortcuts to idle
+    t =    41.55s     Find the "Chụp ảnh màn hình" Cell
+    t =    41.64s     Check for interrupting elements affecting "Chụp ảnh màn hình" Cell
+    t =    41.74s     Synthesize event
+    t =    42.20s     Wait for com.apple.shortcuts to idle
+    t =    46.64s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    47.04s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    47.18s Waiting 10.0s for "Tìm kiếm tác vụ" SearchField to exist
+    t =    48.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Tìm kiếm tác vụ" SearchField`
+    t =    48.23s         Checking existence of `"Tìm kiếm tác vụ" SearchField`
+    t =    48.35s Tap "Tìm kiếm tác vụ" SearchField
+    t =    48.35s     Wait for com.apple.shortcuts to idle
+    t =    48.36s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    48.43s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    48.49s     Synthesize event
+    t =    49.01s     Wait for com.apple.shortcuts to idle
+    t =    50.98s Checking existence of `"Tiếp tục" Button`
+    t =    51.50s Checking existence of `"Xóa văn bản" Button`
+    t =    51.84s Type 'Định cỡ lại hình ả...' into "Tìm kiếm tác vụ" SearchField
+    t =    51.84s     Wait for com.apple.shortcuts to idle
+    t =    51.84s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    52.04s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    52.16s     Synthesize event
+    t =    52.71s     Wait for com.apple.shortcuts to idle
+    t =    53.85s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" AND elementType != 45'
+    t =    53.96s Find the Any (Element at index 0)
+    t =    54.06s Find the "Định cỡ lại hình ảnh" Cell
+    t =    54.16s Find the "Tìm kiếm tác vụ" SearchField
+    t =    54.53s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    55.21s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    55.36s Tap "Định cỡ lại hình ảnh" Cell
+    t =    55.36s     Wait for com.apple.shortcuts to idle
+    t =    55.37s     Find the "Định cỡ lại hình ảnh" Cell
+    t =    55.43s     Check for interrupting elements affecting "Định cỡ lại hình ảnh" Cell
+    t =    55.50s     Synthesize event
+    t =    55.94s     Wait for com.apple.shortcuts to idle
+    t =    60.04s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    60.37s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    60.44s Waiting 10.0s for "Tìm kiếm tác vụ" SearchField to exist
+    t =    61.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Tìm kiếm tác vụ" SearchField`
+    t =    61.50s         Checking existence of `"Tìm kiếm tác vụ" SearchField`
+    t =    61.55s Tap "Tìm kiếm tác vụ" SearchField
+    t =    61.55s     Wait for com.apple.shortcuts to idle
+    t =    61.55s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    61.59s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    61.65s     Synthesize event
+    t =    62.20s     Wait for com.apple.shortcuts to idle
+    t =    63.90s Checking existence of `"Tiếp tục" Button`
+    t =    64.32s Checking existence of `"Xóa văn bản" Button`
+    t =    64.60s Type 'Chuyển đổi hình ảnh' into "Tìm kiếm tác vụ" SearchField
+    t =    64.60s     Wait for com.apple.shortcuts to idle
+    t =    64.61s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    64.73s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    64.87s     Synthesize event
+    t =    65.40s     Wait for com.apple.shortcuts to idle
+    t =    66.99s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" AND elementType != 45'
+    t =    67.45s Find the Any (Element at index 0)
+    t =    67.56s Find the "Chuyển đổi hình ảnh" Cell
+    t =    67.68s Find the "Tìm kiếm tác vụ" SearchField
+    t =    68.06s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    68.72s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    68.87s Tap "Chuyển đổi hình ảnh" Cell
+    t =    68.87s     Wait for com.apple.shortcuts to idle
+    t =    68.87s     Find the "Chuyển đổi hình ảnh" Cell
+    t =    68.98s     Check for interrupting elements affecting "Chuyển đổi hình ảnh" Cell
+    t =    69.07s     Synthesize event
+    t =    69.46s     Wait for com.apple.shortcuts to idle
+    t =    74.93s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    75.32s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    75.41s Waiting 10.0s for "Tìm kiếm tác vụ" SearchField to exist
+    t =    76.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Tìm kiếm tác vụ" SearchField`
+    t =    76.47s         Checking existence of `"Tìm kiếm tác vụ" SearchField`
+    t =    76.56s Tap "Tìm kiếm tác vụ" SearchField
+    t =    76.56s     Wait for com.apple.shortcuts to idle
+    t =    76.57s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    76.64s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    76.71s     Synthesize event
+    t =    77.11s     Wait for com.apple.shortcuts to idle
+    t =    79.06s Checking existence of `"Tiếp tục" Button`
+    t =    79.37s Checking existence of `"Xóa văn bản" Button`
+    t =    79.61s Type 'Mã hóa Base64' into "Tìm kiếm tác vụ" SearchField
+    t =    79.61s     Wait for com.apple.shortcuts to idle
+    t =    79.61s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    79.76s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    79.87s     Synthesize event
+    t =    80.31s     Wait for com.apple.shortcuts to idle
+    t =    80.66s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" AND elementType != 45'
+    t =    80.76s Find the Any (Element at index 0)
+    t =    80.95s Find the "Mã hóa Base64" Cell
+    t =    81.11s Find the "Tìm kiếm tác vụ" SearchField
+    t =    81.73s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    82.73s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    82.93s Tap "Mã hóa Base64" Cell
+    t =    82.93s     Wait for com.apple.shortcuts to idle
+    t =    82.94s     Find the "Mã hóa Base64" Cell
+    t =    83.04s     Check for interrupting elements affecting "Mã hóa Base64" Cell
+    t =    83.13s     Synthesize event
+    t =    83.50s     Wait for com.apple.shortcuts to idle
+    t =    87.94s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    88.34s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =    88.48s Waiting 10.0s for "Tìm kiếm tác vụ" SearchField to exist
+    t =    89.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Tìm kiếm tác vụ" SearchField`
+    t =    89.52s         Checking existence of `"Tìm kiếm tác vụ" SearchField`
+    t =    89.62s Tap "Tìm kiếm tác vụ" SearchField
+    t =    89.62s     Wait for com.apple.shortcuts to idle
+    t =    89.62s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    89.68s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    89.75s     Synthesize event
+    t =    90.09s     Wait for com.apple.shortcuts to idle
+    t =    91.96s Checking existence of `"Tiếp tục" Button`
+    t =    92.39s Checking existence of `"Xóa văn bản" Button`
+    t =    92.64s Type 'URL' into "Tìm kiếm tác vụ" SearchField
+    t =    92.64s     Wait for com.apple.shortcuts to idle
+    t =    92.65s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    92.86s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    93.03s     Synthesize event
+    t =    93.31s     Wait for com.apple.shortcuts to idle
+    t =   119.95s Get all elements bound by index for: Elements matching predicate 'label ==[c] "URL" AND elementType != 45'
+    t =   120.96s Find the Any (Element at index 0)
+    t =   121.07s Find the "URL" Cell
+    t =   121.15s Find the "Tìm kiếm tác vụ" SearchField
+    t =   121.48s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   122.12s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   122.30s Tap "URL" Cell
+    t =   122.30s     Wait for com.apple.shortcuts to idle
+    t =   122.31s     Find the "URL" Cell
+    t =   122.40s     Check for interrupting elements affecting "URL" Cell
+    t =   122.48s     Synthesize event
+    t =   122.81s     Wait for com.apple.shortcuts to idle
+    t =   125.81s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   126.20s Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   126.33s Waiting 10.0s for "Tìm kiếm tác vụ" SearchField to exist
+    t =   127.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Tìm kiếm tác vụ" SearchField`
+    t =   127.34s         Checking existence of `"Tìm kiếm tác vụ" SearchField`
+    t =   127.39s Tap "Tìm kiếm tác vụ" SearchField
+    t =   127.39s     Wait for com.apple.shortcuts to idle
+    t =   127.40s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   127.44s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   127.50s     Synthesize event
+    t =   128.06s     Wait for com.apple.shortcuts to idle
+    t =   129.67s Checking existence of `"Tiếp tục" Button`
+    t =   132.54s Checking existence of `"Xóa văn bản" Button`
+    t =   132.78s Type 'Mở URL' into "Tìm kiếm tác vụ" SearchField
+    t =   132.78s     Wait for com.apple.shortcuts to idle
+    t =   133.99s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   134.08s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   134.18s     Synthesize event
+    t =   134.20s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   134.26s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   134.61s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   134.84s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   135.02s         Find: Descendants matching type SearchField
+    t =   135.02s         Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+    t =   135.03s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   135.19s         Find: Descendants matching type SearchField
+    t =   135.20s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   135.42s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   135.67s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   135.83s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   136.01s         Find: Descendants matching type SearchField
+    t =   136.01s         Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+    t =   136.01s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   136.29s         Find: Descendants matching type SearchField
+    t =   136.30s         Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   136.52s         Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element debug description:
+Attributes: SearchField, 0x118ccbc00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element subtree:
+ →SearchField, 0x118ccbc00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    Image, 0x118ccbd40, {{32.0, 94.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Tìm kiếm'
+    Button, 0x118ccbe80, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+    Button, 0x117834000, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+Path to element:
+ →Application, 0x11783a800, pid: 13735, label: 'Phím tắt'
+  ↳Window (Main), 0x117838140, {{0.0, 0.0}, {402.0, 874.0}}
+   ↳Other, 0x11783b840, {{0.0, 0.0}, {402.0, 874.0}}
+    ↳Other, 0x117839900, {{0.0, 0.0}, {402.0, 874.0}}
+     ↳Other, 0x1187fe6c0, {{0.0, 0.0}, {402.0, 874.0}}
+      ↳Other, 0x1187fee40, {{0.0, 64.0}, {402.0, 810.0}}
+       ↳Other, 0x1187fe440, {{0.0, 64.0}, {402.0, 810.0}}
+        ↳Other, 0x1187ff840, {{0.0, 64.0}, {402.0, 810.0}}
+         ↳Other, 0x118ccb700, {{0.0, 64.0}, {402.0, 874.0}}
+          ↳Other, 0x118ccb840, {{0.0, 64.0}, {402.0, 63.0}}
+           ↳Other, 0x118ccb980, {{12.0, 81.0}, {378.0, 46.0}}
+            ↳Other, 0x118ccbac0, {{12.0, 81.0}, {378.0, 46.0}}
+             ↳SearchField, 0x118ccbc00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x118faf980, pid: 13735, label: 'Phím tắt'
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x118fae580, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    }
+    ↪︎Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+      Output: {
+        SearchField, 0x118f812c0, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+      }
+      ↪︎Find: First Match
+        Output: {
+          SearchField, 0x118f3c000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+        }
+
+    t =   136.53s     Wait for com.apple.shortcuts to idle
+    t =   137.55s     Retrying `Type 'Mở URL' into "Tìm kiếm tác vụ" SearchField` (attempt #2)
+    t =   137.55s         Wait for com.apple.shortcuts to idle
+    t =   137.55s         Find the "Tìm kiếm tác vụ" SearchField
+    t =   137.63s         Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   137.75s         Synthesize event
+    t =   137.76s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   137.85s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   138.17s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   138.36s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   138.52s             Find: Descendants matching type SearchField
+    t =   138.53s             Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+    t =   138.53s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   138.73s             Find: Descendants matching type SearchField
+    t =   138.74s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   138.94s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   139.22s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   139.39s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   139.54s             Find: Descendants matching type SearchField
+    t =   139.55s             Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+    t =   139.55s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   139.71s             Find: Descendants matching type SearchField
+    t =   139.71s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   139.87s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element debug description:
+Attributes: SearchField, 0x119013840, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element subtree:
+ →SearchField, 0x119013840, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    Image, 0x119013980, {{32.0, 94.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Tìm kiếm'
+    Button, 0x119013ac0, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+    Button, 0x119013c00, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+Path to element:
+ →Application, 0x118fd3980, pid: 13735, label: 'Phím tắt'
+  ↳Window (Main), 0x118fd3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+   ↳Other, 0x118fd3e80, {{0.0, 0.0}, {402.0, 874.0}}
+    ↳Other, 0x11908a580, {{0.0, 0.0}, {402.0, 874.0}}
+     ↳Other, 0x1187fe1c0, {{0.0, 0.0}, {402.0, 874.0}}
+      ↳Other, 0x1187ff0c0, {{0.0, 64.0}, {402.0, 810.0}}
+       ↳Other, 0x1187ff200, {{0.0, 64.0}, {402.0, 810.0}}
+        ↳Other, 0x1187ffc00, {{0.0, 64.0}, {402.0, 810.0}}
+         ↳Other, 0x119013340, {{0.0, 64.0}, {402.0, 874.0}}
+          ↳Other, 0x119013480, {{0.0, 64.0}, {402.0, 63.0}}
+           ↳Other, 0x1190135c0, {{12.0, 81.0}, {378.0, 46.0}}
+            ↳Other, 0x119013700, {{12.0, 81.0}, {378.0, 46.0}}
+             ↳SearchField, 0x119013840, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x118fa1040, pid: 13735, label: 'Phím tắt'
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x118f9bc00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    }
+    ↪︎Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+      Output: {
+        SearchField, 0x118f73c00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+      }
+      ↪︎Find: First Match
+        Output: {
+          SearchField, 0x11900bc00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+        }
+
+    t =   139.88s         Wait for com.apple.shortcuts to idle
+    t =   140.89s     Retrying `Type 'Mở URL' into "Tìm kiếm tác vụ" SearchField` (attempt #3)
+    t =   140.89s         Wait for com.apple.shortcuts to idle
+    t =   140.90s         Find the "Tìm kiếm tác vụ" SearchField
+    t =   140.95s         Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   141.02s         Synthesize event
+    t =   141.03s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   141.08s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   141.30s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   141.46s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   141.63s             Find: Descendants matching type SearchField
+    t =   141.64s             Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+    t =   141.64s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   141.81s             Find: Descendants matching type SearchField
+    t =   141.82s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   142.03s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   142.37s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   142.56s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   142.70s             Find: Descendants matching type SearchField
+    t =   142.70s             Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+    t =   142.71s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   142.86s             Find: Descendants matching type SearchField
+    t =   142.87s             Requesting snapshot of accessibility hierarchy for app with pid 13735
+    t =   143.11s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element debug description:
+Attributes: SearchField, 0x1181e8000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element subtree:
+ →SearchField, 0x1181e8000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    Image, 0x118fd3840, {{32.0, 94.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Tìm kiếm'
+    Button, 0x118fd3d40, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+    Button, 0x118fd2f80, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+Path to element:
+ →Application, 0x118fc7980, pid: 13735, label: 'Phím tắt'
+  ↳Window (Main), 0x118fc7ac0, {{0.0, 0.0}, {402.0, 874.0}}
+   ↳Other, 0x118fc7e80, {{0.0, 0.0}, {402.0, 874.0}}
+    ↳Other, 0x119082580, {{0.0, 0.0}, {402.0, 874.0}}
+     ↳Other, 0x11783b840, {{0.0, 0.0}, {402.0, 874.0}}
+      ↳Other, 0x117838780, {{0.0, 64.0}, {402.0, 810.0}}
+       ↳Other, 0x11783b200, {{0.0, 64.0}, {402.0, 810.0}}
+        ↳Other, 0x11783a800, {{0.0, 64.0}, {402.0, 810.0}}
+         ↳Other, 0x1181e8640, {{0.0, 64.0}, {402.0, 874.0}}
+          ↳Other, 0x1181e8780, {{0.0, 64.0}, {402.0, 63.0}}
+           ↳Other, 0x1181e88c0, {{12.0, 81.0}, {378.0, 46.0}}
+            ↳Other, 0x1181e8140, {{12.0, 81.0}, {378.0, 46.0}}
+             ↳SearchField, 0x1181e8000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x118f95040, pid: 13735, label: 'Phím tắt'
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x118f73340, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    }
+    ↪︎Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+      Output: {
+        SearchField, 0x119083340, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+      }
+      ↪︎Find: First Match
+        Output: {
+          SearchField, 0x118f37c00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+        }
+
+    t =   143.12s         Wait for com.apple.shortcuts to idle
+    t =   143.12s     Requesting snapshot of accessibility hierarchy for app with pid 13735
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:70: error: -[PhimTatUITests.ShortcutUITests testTaoPhimTat] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element debug description:
+Attributes: SearchField, 0x1181e8000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Element subtree:
+ →SearchField, 0x1181e8000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    Image, 0x118fd3840, {{32.0, 94.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Tìm kiếm'
+    Button, 0x118fd3d40, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+    Button, 0x118fd2f80, {{348.7, 93.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+Path to element:
+ →Application, 0x118fc7980, pid: 13735, label: 'Phím tắt'
+  ↳Window (Main), 0x118fc7ac0, {{0.0, 0.0}, {402.0, 874.0}}
+   ↳Other, 0x118fc7e80, {{0.0, 0.0}, {402.0, 874.0}}
+    ↳Other, 0x119082580, {{0.0, 0.0}, {402.0, 874.0}}
+     ↳Other, 0x11783b840, {{0.0, 0.0}, {402.0, 874.0}}
+      ↳Other, 0x117838780, {{0.0, 64.0}, {402.0, 810.0}}
+       ↳Other, 0x11783b200, {{0.0, 64.0}, {402.0, 810.0}}
+        ↳Other, 0x11783a800, {{0.0, 64.0}, {402.0, 810.0}}
+         ↳Other, 0x1181e8640, {{0.0, 64.0}, {402.0, 874.0}}
+          ↳Other, 0x1181e8780, {{0.0, 64.0}, {402.0, 63.0}}
+           ↳Other, 0x1181e88c0, {{12.0, 81.0}, {378.0, 46.0}}
+            ↳Other, 0x1181e8140, {{12.0, 81.0}, {378.0, 46.0}}
+             ↳SearchField, 0x1181e8000, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x118f95040, pid: 13735, label: 'Phím tắt'
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x118f73340, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+    }
+    ↪︎Find: Elements matching predicate '"Tìm kiếm tác vụ" IN identifiers'
+      Output: {
+        SearchField, 0x119083340, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+      }
+      ↪︎Find: First Match
+        Output: {
+          SearchField, 0x118f37c00, {{20.0, 82.0}, {362.0, 44.0}}, label: 'Tìm kiếm tác vụ', placeholderValue: 'Tìm kiếm tác vụ'
+        }
+
+    t =   150.05s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' failed (150.429 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-01 20:00:14.342.
+	 Executed 1 test, with 1 failure (0 unexpected) in 150.429 (150.439) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 20:00:14.342.
+	 Executed 1 test, with 1 failure (0 unexpected) in 150.429 (150.439) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 20:00:14.342.
+	 Executed 1 test, with 1 failure (0 unexpected) in 150.429 (150.441) seconds
+2027-01-01 20:00:49.096 xcodebuild[12696:47126] [MT] IDETestOperationsObserverDebug: 202.602 elapsed -- Testing started completed.
+2027-01-01 20:00:49.097 xcodebuild[12696:47126] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:00:49.097 xcodebuild[12696:47126] [MT] IDETestOperationsObserverDebug: 202.602 sec, +202.602 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_19-57-24-+0000.xcresult
+
+Failing tests:
+	ShortcutUITests.testTaoPhimTat()
+
+** TEST EXECUTE FAILED **
+
+Testing started

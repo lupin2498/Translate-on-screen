@@ -1,0 +1,24 @@
+== testTaoPhimTat
+KHÔNG THẤY ["Tiếp tục"]
+[01-mo-ung-dung]
+chạm “Tạo phím tắt”
+[02-trinh-sua-trong]
+[03-tim-Chụp ảnh màn hình]
+thêm “Chụp ảnh màn hình”
+[04-da-them-Chụp ảnh màn hình]
+[05-tim-Định cỡ lại hình ảnh]
+thêm “Định cỡ lại hình ảnh”
+[06-da-them-Định cỡ lại hình ảnh]
+[07-tim-Chuyển đổi hình ảnh]
+thêm “Chuyển đổi hình ảnh”
+[08-da-them-Chuyển đổi hình ảnh]
+[09-tim-Mã hóa Base64]
+thêm “Mã hóa Base64”
+[10-da-them-Mã hóa Base64]
+[11-tim-URL]
+thêm “URL”
+[12-da-them-URL]
+== testXemPhimTat
+[01-trinh-sua]
+[02-mo-rong]
+[03-cuon-xuong]
