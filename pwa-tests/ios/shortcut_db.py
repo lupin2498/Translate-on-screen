@@ -22,7 +22,7 @@ p.add_argument("page", nargs="?")
 p.add_argument("--image", help="dùng ảnh này thay cho Chụp ảnh màn hình")
 p.add_argument("--chars", type=int, help="chỉ thử Mở URL với link dài N ký tự")
 p.add_argument("--ladder", help="thử nhiều độ dài trong một Phím tắt, ví dụ 500,3000,60000")
-p.add_argument("--via", default="direct", choices=["text", "url", "direct", "web"],
+p.add_argument("--via", default="url", choices=["text", "url", "direct", "web"],
                help="cách đưa link vào: Văn bản, tác vụ URL, gõ thẳng vào Mở URL, Hiển thị trang web")
 p.add_argument("--wait", type=int, default=0, help="chờ vài giây rồi mới chụp, để kịp mở màn hình mẫu")
 p.add_argument("--width", type=int, default=828)
@@ -34,9 +34,17 @@ for fn in set(re.findall(r"NSCoreData\w+", " ".join(r[0] or "" for r in con.exec
     con.create_function(fn, -1, lambda *_: None)
 
 if args.op == "dump":
-    for table in ("Z_PRIMARYKEY", "ZSHORTCUT", "ZSHORTCUTACTIONS", "ZSHORTCUTICON", "ZLIBRARY", "ZCOLLECTION"):
+    for name, sql in con.execute("select name, sql from sqlite_master where type='table'"):
+        print(name, sql)
+    joins = [r[0] for r in con.execute("select name from sqlite_master where type='table' and name glob 'Z_[0-9]*'")]
+    for table in ["Z_PRIMARYKEY", "ZSHORTCUT", "ZSHORTCUTACTIONS", "ZSHORTCUTICON", "ZLIBRARY", "ZCOLLECTION"] + joins:
         print("==", table)
-        for r in con.execute(f"select * from {table}"):
+        try:
+            rows = con.execute(f"select * from {table}").fetchall()
+        except sqlite3.OperationalError as e:
+            print("  ", e)
+            continue
+        for r in rows:
             out = {}
             for k in r.keys():
                 v = r[k]
@@ -131,9 +139,22 @@ def clone(table, **change):
     return pk
 
 
+def join_like(old, new):
+    """iOS 26: Phím tắt chỉ hiện ra khi có trong thư viện, tức là có dòng ở bảng nối nhiều-nhiều (Z_<số>SHORTCUTS…)."""
+    for (t,) in con.execute("select name from sqlite_master where type='table' and name glob 'Z_[0-9]*'").fetchall():
+        names = [r[1] for r in con.execute(f"pragma table_info({t})")]
+        for col in [n for n in names if re.fullmatch(r"Z_\d+SHORTCUTS?\d*", n)]:
+            for row in con.execute(f"select * from {t} where {col}=?", (old,)).fetchall():
+                vals = [new if n == col else (row[n] or 0) + 1024 if n.startswith("Z_FOK") else row[n] for n in names]
+                con.execute(f"insert or ignore into {t} ({','.join(names)}) values ({','.join('?' * len(names))})", vals)
+                print("  nối", t, dict(zip(names, vals)))
+
+
+old = con.execute("select max(Z_PK) from ZSHORTCUT").fetchone()[0]
 s = clone("ZSHORTCUT", ZNAME=args.name, ZWORKFLOWID=new_id(), ZACTIONCOUNT=len(actions))
 x = clone("ZSHORTCUTACTIONS", ZSHORTCUT=s, ZDATA=plistlib.dumps(actions, fmt=plistlib.FMT_BINARY))
 i = clone("ZSHORTCUTICON", ZWORKFLOW=s)
 con.execute("update ZSHORTCUT set ZACTIONS=?, ZICON=? where Z_PK=?", (x, i, s))
+join_like(old, s)
 con.commit()
 print("đã thêm", args.name, "gồm", len(actions), "tác vụ, dòng", s)

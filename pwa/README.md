@@ -1,40 +1,50 @@
 # Dịch Màn Hình – bản PWA
 
-Bản web (Progressive Web App) của Dịch Màn Hình, chạy trên trình duyệt, không cần cài từ cửa hàng ứng dụng.
+Trang web nhận một ảnh chụp màn hình, tự nhận chữ, dịch sang tiếng Việt và vẽ đè bản dịch lên đúng chỗ chữ gốc. Không có máy chủ riêng: ảnh được xử lý ngay trên máy, chỉ phần chữ đọc được gửi tới Google Dịch.
 
-## Cách dùng
+Bản chạy sẵn: https://lupin2498.github.io/Translate-on-screen/
 
-Bản chạy sẵn: https://lupin2498.github.io/Translate-on-screen/ (mở bằng Chrome, bỏ qua bước 1).
+## Ảnh vào bằng cách nào
 
-1. Đưa thư mục này lên một máy chủ **HTTPS** (ví dụ GitHub Pages, Netlify, Cloudflare Pages). PWA không chạy trên `http://` thông thường.
-2. Mở địa chỉ đó trên Chrome (Android hoặc máy tính).
-3. Chọn ngôn ngữ trên ảnh, rồi bấm **Chọn ảnh chụp màn hình**. Không cần khóa API.
-4. Cài ứng dụng: menu Chrome → **Cài đặt ứng dụng** / **Thêm vào màn hình chính**. Sau khi cài trên Android, có thể chia sẻ ảnh chụp màn hình trực tiếp tới "Dịch Màn Hình".
+| Máy | Cách làm |
+|---|---|
+| iPhone (iOS 16.4 trở lên) | Phím tắt chụp màn hình, nén ảnh, gắn Base64 vào sau dấu `#` của link rồi mở trang. Gắn Phím tắt vào nút nổi AssistiveTouch để bấm lúc nào cũng được. Các bước nằm ngay trên trang, mục **iPhone**. |
+| Android | Mở trang bằng Chrome, chọn **Cài đặt ứng dụng**, rồi chia sẻ ảnh chụp màn hình tới “Dịch Màn Hình”. |
+| Máy tính | Bấm **Chọn ảnh chụp màn hình**. |
 
-## Giới hạn so với bản Android
+Phần sau dấu `#` không được trình duyệt gửi lên máy chủ. Trang đọc xong thì xóa ngay khỏi thanh địa chỉ.
 
-- Trình duyệt không chụp được màn hình: phải chọn ảnh hoặc chia sẻ ảnh chụp.
-- Không có nút nổi và không dịch trực tiếp trên ứng dụng khác.
-- Không có AI chạy trên máy; nhận dạng chữ bằng Tesseract.js, chính xác thấp hơn ML Kit.
+## Link nhận ảnh
+
+`https://…/Translate-on-screen/#<ảnh JPEG/PNG dạng Base64>`
+
+- Nhận cả Base64 thường, Base64 cho URL (`-` `_`), dạng mã hóa `%2B`, và `data:image/jpeg;base64,…`.
+- Nên thu ảnh về rộng 828 điểm ảnh, JPEG chất lượng 0,5: khoảng 75–200 nghìn ký tự mỗi màn hình, chữ vẫn đọc tốt.
+- Base64 phải liền một dòng. Trong Phím tắt: **Dấu xuống dòng** chọn **Không**.
+
+## Giới hạn
+
+- Lần đầu cần mạng để tải bộ nhận chữ (khoảng 14 MB; thêm 4–11 MB khi gặp chữ Nga, Hàn, Nhật, Thái, Ả Rập hoặc Hindi lần đầu). Sau đó trang mở được cả khi mất mạng, nhưng dịch thì luôn cần mạng.
 - Dịch bằng địa chỉ Google Dịch miễn phí, cùng nguồn với bản Android. Đây không phải API chính thức: Google có thể tạm chặn khi gọi quá nhiều hoặc thay đổi mà không báo trước.
-- Chia sẻ ảnh chỉ dùng được trên Chrome Android sau khi cài. iOS không hỗ trợ.
-- Dữ liệu ngôn ngữ OCR tải từ CDN ở lần dùng đầu tiên, sau đó được lưu cache để dùng offline.
+- Trên iPhone, mỗi lần bấm mở một thẻ Safari mới.
+- Chữ viết dọc, chữ viết tay và chữ cách điệu có thể đọc sai.
 
 ## Cấu trúc
 
 - `index.html`, `styles.css`, `app.js` – giao diện và luồng xử lý.
-- `sw.js` – service worker: cache ứng dụng, cache dữ liệu OCR, nhận ảnh chia sẻ (`share-target`).
-- `manifest.webmanifest` – thông tin cài đặt và `share_target`.
-- `vendor/tesseract/` – Tesseract.js 5.1.1 và core WASM (LSTM), giấy phép trong `LICENSE-tesseract.js.md`.
-- `icons/` – icon 192 và 512 px.
-- `DichManHinh-PWA.zip` – cùng nội dung, đóng gói sẵn để tải về.
+- `lib/link.js` – đọc ảnh từ link.
+- `lib/ocr.js`, `lib/ocr-worker.js`, `lib/ocr-core.js` – tải mô hình và chạy nhận chữ trong Web Worker.
+- `lib/recognize.js`, `lib/script-weights.js` – tự chọn mô hình theo loại chữ của từng dòng.
+- `lib/text.js`, `lib/layout.js` – làm sạch chữ, ghép dòng thành đoạn, tìm chỗ đặt bản dịch.
+- `lib/translate.js`, `lib/overlay.js` – gọi Google Dịch, vẽ đè lên ảnh.
+- `models/`, `vendor/ort/` – mô hình PP-OCR và ONNX Runtime Web; nguồn và giấy phép trong `NOTICE.md` của từng thư mục.
+- `sw.js` – cất ứng dụng trên máy, nhận ảnh chia sẻ. Đổi tệp nào của ứng dụng thì tăng `VERSION` trong `sw.js` và `?v=` trong `index.html`.
+- `DichManHinh-PWA.zip` – cùng nội dung, đóng gói sẵn để đưa lên máy chủ HTTPS khác.
 
 ## Kiểm thử
 
-Chạy trên Chromium headless, 22/22 kiểm tra đạt:
+Nằm trong `pwa-tests/` của kho mã:
 
-- Luồng chính với Google Dịch thật: OCR ảnh tiếng Anh, dịch, chia sẻ ảnh qua `share-target`, mở lại khi mất mạng.
-- Tình huống lỗi (mô phỏng): bị giới hạn lượt dịch, bị chặn, dữ liệu trả về thiếu.
-- Nâng cấp từ bản đầu tiên đang nằm trong cache.
-
-Chưa thử trên điện thoại thật và chưa thử OCR các ngôn ngữ ngoài tiếng Anh.
+- `node --test pwa-tests/unit.test.js` – link, quy tắc chữ, ghép dòng, chỗ đặt bản dịch, dịch.
+- `node pwa-tests/browser/main.js`, `errors.js`, `upgrade.js` – trang thật trên Chromium (cần Playwright), với bảng bản dịch ghi sẵn từ Google.
+- `pwa-tests/ios/` – Safari và ứng dụng Phím tắt trên iPhone Simulator, chạy bằng workflow **PWA trên iPhone**.

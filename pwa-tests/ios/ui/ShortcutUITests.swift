@@ -23,7 +23,12 @@ final class ShortcutUITests: XCTestCase {
         step += 1
         let tag = String(format: "%02d-%@", step, name)
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(out)/\(tag).png"))
-        if tree { try? app.debugDescription.write(toFile: "\(out)/\(tag).txt", atomically: true, encoding: .utf8) }
+        if tree {
+            // Chỉ giữ những dòng có chữ người dùng thấy được
+            let lines = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("label: ") || $0.contains("value: ") }
+            try? ("== \(tag)\n" + lines.map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: "\n") + "\n")
+                .write(toFile: "\(out)/\(tag).txt", atomically: true, encoding: .utf8)
+        }
         log("[\(tag)]")
     }
 
@@ -52,16 +57,39 @@ final class ShortcutUITests: XCTestCase {
         return false
     }
 
-    private func addAction(_ name: String, search: String) {
-        if !tap(["Tìm kiếm tác vụ", "Tìm kiếm ứng dụng và tác vụ"], contains: true, timeout: 8, last: true) { note("khong-thay-o-tim") }
+    /// Bước "tìm và thêm" trong hướng dẫn: gõ tên tác vụ vào ô tìm kiếm rồi chạm vào kết quả.
+    private func addAction(_ name: String) {
+        let field = app.searchFields["Tìm kiếm tác vụ"].firstMatch
+        guard field.waitForExistence(timeout: 10) else { log("KHÔNG THẤY ô tìm kiếm"); note("khong-co-o-tim-\(name)"); return }
+        field.tap()
         sleep(1)
-        let field = app.searchFields.allElementsBoundByIndex.last(where: { $0.isHittable }) ?? app.textFields.allElementsBoundByIndex.last(where: { $0.isHittable })
-        if let f = field { f.tap(); f.typeText(search) } else { app.typeText(search) }
+        let tutorial = app.buttons["Tiếp tục"].firstMatch
+        if tutorial.exists && tutorial.isHittable { tutorial.tap(); sleep(1) }
+        let clear = app.buttons["Xóa văn bản"].firstMatch
+        if clear.exists && clear.isHittable { clear.tap() }
+        field.typeText(name)
+        // Kết quả là mọi thứ mang đúng tên đó, trừ chính ô tìm kiếm và những tác vụ đã thêm phía sau bảng tìm
+        let p = NSPredicate(format: "label ==[c] %@ AND elementType != %lu", name, XCUIElement.ElementType.searchField.rawValue)
+        let end = Date().addingTimeInterval(firstSearch ? 90 : 12)
+        firstSearch = false
+        var hit: XCUIElement?
+        repeat {
+            hit = app.descendants(matching: .any).matching(p).allElementsBoundByIndex.first { $0.isHittable && $0.frame.minY > field.frame.maxY }
+            if hit == nil { usleep(500_000) }
+        } while hit == nil && Date() < end
+        note("tim-\(name)")
+        guard let found = hit else { log("KHÔNG THẤY tác vụ \(name)"); return }
+        found.tap()
+        log("thêm “\(name)”")
         sleep(2)
-        note("tim-\(step)")
-        if !tap([name], timeout: 5, last: true) { tap([name], contains: true, timeout: 3, last: true) }
-        sleep(2)
-        note("da-them-\(step)")
+        note("da-them-\(name)")
+    }
+    private var firstSearch = true
+
+    /// Nút Xong trên bàn phím (không phải nút Xong ở góc trên, nút đó đóng trình sửa).
+    private func closeKeyboard() {
+        let all = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Xong")).allElementsBoundByIndex
+        if let b = all.last(where: { $0.isHittable && $0.frame.minY > 300 }) { b.tap(); log("chạm “Xong” trên bàn phím") }
     }
 
     private func list(_ key: String) -> [String] { (env[key] ?? "").split(separator: "|").map(String.init) }
@@ -136,7 +164,7 @@ final class ShortcutUITests: XCTestCase {
             field.typeText(name)
             sleep(4)
             note("spotlight-\(name)", tree: false)
-            let p = NSPredicate(format: "label BEGINSWITH[c] %@ AND elementType != %d AND elementType != %d", name,
+            let p = NSPredicate(format: "label BEGINSWITH[c] %@ AND elementType != %lu AND elementType != %lu", name,
                                 XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.searchField.rawValue)
             guard let hit = board.descendants(matching: .any).matching(p).allElementsBoundByIndex.last(where: { $0.isHittable }) else {
                 log("KHÔNG THẤY \(name) trong Spotlight")
@@ -150,24 +178,65 @@ final class ShortcutUITests: XCTestCase {
         }
     }
 
+    /// Mở một Phím tắt có sẵn trong trình sửa, mở rộng từng tác vụ: ảnh đối chiếu cho hướng dẫn.
+    func testXemPhimTat() throws {
+        try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
+        open("shortcuts://open-shortcut?name=" + (env["OPEN"] ?? "Dich man hinh").addingPercentEncoding(withAllowedCharacters: .alphanumerics)!)
+        sleep(8)
+        note("trinh-sua")
+        for k in 0..<6 {
+            guard let more = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Hiển thị thêm")).allElementsBoundByIndex.first(where: { $0.isHittable }) else { break }
+            more.tap()
+            sleep(1)
+            log("mở rộng lần \(k + 1)")
+        }
+        note("mo-rong")
+        app.swipeUp()
+        sleep(1)
+        note("cuon-xuong")
+    }
+
     func testTaoPhimTat() throws {
         try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
         app.launch()
-        sleep(4)
-        tap(["Tiếp tục"], timeout: 3)
+        sleep(5)
+        tap(["Tiếp tục"], timeout: 2)
         note("mo-ung-dung")
-        if !tap(["Tạo phím tắt", "Phím tắt mới", "Thêm"], timeout: 4) {
-            if #available(iOS 16.4, *) { XCUIDevice.shared.system.open(URL(string: "shortcuts://create-shortcut")!) }
-        }
+        tap(["Tạo phím tắt", "Phím tắt mới", "Thêm"], timeout: 5)
         sleep(3)
         note("trinh-sua-trong")
-        addAction("Chụp ảnh màn hình", search: "Chụp ảnh màn hình")
-        addAction("Định cỡ lại hình ảnh", search: "Định cỡ lại")
-        addAction("Chuyển đổi hình ảnh", search: "Chuyển đổi hình ảnh")
-        addAction("Mã hóa Base64", search: "Base64")
-        addAction("Văn bản", search: "Văn bản")
-        addAction("Mở URL", search: "Mở URL")
-        note("du-tac-vu")
-        log("xong phần thêm tác vụ")
+        for name in ["Chụp ảnh màn hình", "Định cỡ lại hình ảnh", "Chuyển đổi hình ảnh", "Mã hóa Base64", "URL", "Mở URL"] { addAction(name) }
+
+        // Chiều rộng 828
+        if let w = find("640", contains: true, timeout: 4) {
+            w.tap(); sleep(1); note("sua-chieu-rong")
+            let box = app.textFields.allElementsBoundByIndex.last { $0.isHittable }
+            if let old = box?.value as? String { app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: max(4, old.count))) }
+            app.typeText("828"); sleep(1); closeKeyboard(); sleep(1); note("da-sua-chieu-rong")
+        } else { log("KHÔNG THẤY 640") }
+
+        // Mở rộng từng tác vụ để thấy Chất lượng và Dấu xuống dòng
+        for k in 0..<4 {
+            guard let more = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "Hiển thị thêm")).allElementsBoundByIndex.first(where: { $0.isHittable }) else { break }
+            more.tap(); sleep(1); note("mo-rong-\(k + 1)")
+        }
+        if let b = find("Mỗi 76 ký tự", contains: true, timeout: 3) {
+            b.tap(); sleep(1); note("chon-dau-xuong-dong"); tap(["Không"], timeout: 3); sleep(1); note("da-chon-khong")
+        } else { log("KHÔNG THẤY Mỗi 76 ký tự") }
+
+        // Link và biến
+        if let u = find("apple.com", contains: true, timeout: 4) {
+            u.tap(); sleep(1); app.typeText(page); sleep(1); note("da-go-link")
+            tap(["Chọn biến", "Chọn biến ma thuật"], contains: true, timeout: 4); sleep(2); note("chon-bien")
+            tap(["Đã mã hóa Base64"], timeout: 4, last: true); sleep(1); note("da-chen-bien")
+            closeKeyboard(); sleep(1)
+        } else { log("KHÔNG THẤY ô URL") }
+        note("xong-phim-tat")
+        app.swipeUp(); sleep(1); note("xong-phim-tat-cuoi")
+
+        // Chạy thử ngay trong trình sửa
+        tap(["Chạy phím tắt", "Chạy", "Phát"], timeout: 4)
+        agree("tu-tao", seconds: 30)
+        note("chay-phim-tat-tu-tao", tree: false)
     }
 }
