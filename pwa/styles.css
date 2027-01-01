@@ -147,6 +147,11 @@ body[data-view="image"] #bar[data-kind="empty"]:not(:has(button:not([hidden]))) 
 body[data-view="image"] #bar:not(:has(button:not([hidden]))) { padding-right: 16px; }
 body[data-view="image"] #bar button { flex: none; border-color: transparent; border-radius: 18px; padding: 7px 16px; font-weight: 600; }
 
+/* Xem video ngang: phụ đề nằm giữa phía dưới, nút dời sang góc */
+@media (orientation: landscape) {
+  body[data-view="image"] #bar { left: auto; right: calc(14px + env(safe-area-inset-right)); transform: none; }
+}
+
 @media (min-width: 740px) {
   body[data-view="image"] #stage { width: min(100%, calc(94vh * var(--ratio))); margin: 12px auto; }
 }

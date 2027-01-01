@@ -28,6 +28,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      # Bộ đóng gói để đưa lên máy chủ khác: luôn đúng bản đang chạy, không phải cất trong kho mã
+      - run: cd pwa && zip -qr DichManHinh-PWA.zip .
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pwa

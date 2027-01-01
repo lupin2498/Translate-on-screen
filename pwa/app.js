@@ -174,6 +174,8 @@
     const css = ui.stage.clientWidth || img.width;
     // Vẽ theo độ nét của màn hình; iPhone không cho canvas quá 16,7 triệu điểm ảnh
     const scale = Math.min(3, Math.max(1, css * (window.devicePixelRatio || 1) / img.width), Math.sqrt(16e6 / (img.width * img.height)));
+    if (page.scale && Math.abs(scale / page.scale - 1) < 0.1) return;
+    page.scale = scale;
     overlay.draw(ui.canvas, img, items, lines, scale);
   }
 
@@ -232,6 +234,8 @@
   ui.toggle.addEventListener('click', () => showOriginal(!ui.canvas.hidden));
   ui.retry.addEventListener('click', () => { if (page && !busy) work(job); });
   window.addEventListener('hashchange', fromLink);
+  // Xoay ngang điện thoại: ảnh to ra thì vẽ lại cho nét
+  window.addEventListener('resize', () => { if (page && page.items) paint(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) rest();
     else if (!job && !engine && ocr.supported()) home();

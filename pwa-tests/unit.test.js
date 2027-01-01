@@ -59,6 +59,17 @@ test('hệ chữ: số, giờ và dấu câu không bị coi là chữ lạ', ()
   }
 });
 
+test('tiếng Ả Rập: đọc đúng chiều và không mất chữ số', () => {
+  // "قبل 3 ساعات" theo thứ tự nhìn từ trái sang phải; mô hình Ả Rập bỏ trống chỗ số 3, lần đọc đầu thấy số 3 nhưng đọc sai chữ
+  const seen = [...'تاعاس'];
+  const own = { text: [...seen, ' ', ...'لبق'], pos: [0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75, 0.8, 0.85] };
+  const line = { left: 0, top: 0, right: 200, bottom: 40, chars: [...'w 3 5'], pos: [0.1, 0.3, 0.5, 0.7, 0.8] };
+  const full = recognize.fillDigits(own, line);
+  assert.equal(recognize.fromVisualOrder(full.text, full.pos).chars.join('').replace(/ +/g, ' '), 'قبل 3 ساعات');
+  const none = recognize.fillDigits(own, { ...line, chars: [...'4581'], pos: [0.1, 0.2, 0.78, 0.85] });
+  assert.deepEqual(none.text, own.text);
+});
+
 // ---- Ghép dòng và chỗ đặt bản dịch ------------------------------------------------------------------
 const W = 828;
 function picture(h, paint = []) {
@@ -75,6 +86,15 @@ const wrap = (s, size, width) => {
   if (cur) lines.push(cur);
   return { lines, width: Math.max(...lines.map((l) => l.length * size * 0.52)) };
 };
+
+test('màu chữ: phụ đề trắng viền đen ra màu trắng, chữ màu trên nền trắng giữ nguyên màu', () => {
+  const box = { left: 0, top: 0, right: 200, bottom: 30 };
+  const strokes = (outer, inner) => Array.from({ length: 12 }, (_, i) => [[8 + 16 * i, 4, 16 + 16 * i, 26, outer], [11 + 16 * i, 7, 14 + 16 * i, 23, inner]]).flat();
+  const video = picture(30, [[0, 0, W, 30, [70, 100, 120, 255]], ...strokes([0, 0, 0, 255], [255, 255, 255, 255])]);
+  assert.deepEqual(layout.inkColor(video, box, [70, 100, 120]), [255, 255, 255]);
+  const note = picture(30, strokes([170, 140, 180, 255], [105, 26, 134, 255]).concat(strokes([105, 26, 134, 255], [105, 26, 134, 255])));
+  assert.deepEqual(layout.inkColor(note, box, [255, 255, 255]), [105, 26, 134]);
+});
 
 test('các dòng của một đoạn được ghép lại, tiêu đề và đoạn kế bên thì không', () => {
   const img = picture(600);
@@ -160,6 +180,12 @@ test('dịch: chữ IN HOA, chữ không có hoa thường, phiên âm, từ rá
   };
   const out = await translate.translatePage(['HE WAITED 20 YEARS FOR THIS MOMENT', '不是', '不對', 'nǐ hǎo ma', 'uru'].map((t, i) => block(t, i)), { fetch: google(table) });
   assert.deepEqual(out.map((b) => b.translated), ['ANH ĐÃ CHỜ ĐỢI 20 NĂM CHO KHOẢNH KHẮC NÀY', 'Không', 'Sai']);
+});
+
+test('dịch: nhãn lẫn chữ La-tinh và chữ Nhật vẫn được dịch', async () => {
+  const table = { '今日は本当に疲れた。': ['Hôm nay tôi thực sự mệt mỏi.', 'ja'], 'YouTube で見る': ['Xem trên YouTube', 'ja'] };
+  const out = await translate.translatePage(['今日は本当に疲れた。', 'YouTube で見る'].map((t, i) => block(t, i)), { fetch: google(table) });
+  assert.deepEqual(out.map((b) => b.translated), ['Hôm nay tôi thực sự mệt mỏi.', 'Xem trên YouTube']);
 });
 
 test('dịch: quá tải thì thử lại 3 lần, lỗi khác báo ngay', async () => {

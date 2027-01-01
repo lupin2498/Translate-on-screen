@@ -94,6 +94,12 @@
     const ink = samples(img, Math.floor(box.left), Math.floor(box.top), Math.ceil(box.right), Math.ceil(box.bottom), 160, 40)
       .filter((c) => far(rgb(c), background) > 70);
     const top = dominant(ink, 40);
+    // Chữ sáng viền đen trong video: chữ nhỏ thì viền chiếm nhiều điểm ảnh hơn ruột chữ
+    if (top && luminance(top.color) < 0.25) {
+      const bright = ink.filter((c) => luminance(rgb(c)) > Math.max(0.6, 2 * luminance(background)));
+      const fill = dominant(bright, 40);
+      if (fill && fill.share * bright.length >= 0.15 * ink.length) return fill.color;
+    }
     return top && top.share >= 0.35 ? top.color : null;
   }
 

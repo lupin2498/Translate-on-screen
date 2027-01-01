@@ -39,7 +39,8 @@ Phần sau dấu `#` không được trình duyệt gửi lên máy chủ. Trang
 - `lib/translate.js`, `lib/overlay.js` – gọi Google Dịch, vẽ đè lên ảnh.
 - `models/`, `vendor/ort/` – mô hình PP-OCR và ONNX Runtime Web; nguồn và giấy phép trong `NOTICE.md` của từng thư mục.
 - `sw.js` – cất ứng dụng trên máy, nhận ảnh chia sẻ. Đổi tệp nào của ứng dụng thì tăng `VERSION` trong `sw.js` và `?v=` trong `index.html`.
-- `DichManHinh-PWA.zip` – cùng nội dung, đóng gói sẵn để đưa lên máy chủ HTTPS khác.
+
+Bản đóng gói để đưa lên máy chủ HTTPS khác được tạo mỗi lần triển khai: https://lupin2498.github.io/Translate-on-screen/DichManHinh-PWA.zip
 
 ## Kiểm thử
 

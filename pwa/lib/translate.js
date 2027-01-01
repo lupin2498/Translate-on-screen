@@ -33,6 +33,8 @@
   const letters = (t) => T.count(t, T.isLetter);
   const family = (t) => {
     const n = Math.max(1, letters(t));
+    // "YouTube で見る" phần lớn là chữ La-tinh nhưng vẫn là tiếng Nhật
+    if (T.count(t, (c) => T.isLetter(c) && T.isCjk(c))) return 'other';
     if (T.count(t, T.isLatin) >= 0.7 * n) return 'latin';
     if (T.count(t, T.isCyrillic) >= 0.6 * n) return 'cyrillic';
     return 'other';

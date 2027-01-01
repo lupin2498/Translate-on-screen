@@ -80,8 +80,29 @@
     return { chars: c, pos: p };
   }
 
+  /**
+   * Mô hình Ả Rập hay bỏ trống chỗ có chữ số ("قبل 3 ساعات"): lấy số ở lần đọc đầu đặt vào đúng chỗ trống đó.
+   * Số nằm trùng chỗ với chữ Ả Rập là chữ Ả Rập bị đọc sai ở lần đầu, không lấy.
+   */
+  function fillDigits(r, line) {
+    const text = r.text.slice();
+    const pos = r.pos.slice();
+    const half = 0.25 * (line.bottom - line.top) / Math.max(1, line.right - line.left);
+    for (const m of line.chars.join('').matchAll(/\d+(?:[.,:]\d+)*%?/g)) {
+      const from = line.pos[m.index];
+      const to = line.pos[m.index + m[0].length - 1];
+      if (pos.some((p, i) => text[i] !== ' ' && p > from - half && p < to + half)) continue;
+      let k = pos.findIndex((p) => p > from);
+      if (k < 0) k = pos.length;
+      text.splice(k, 0, ' ', ...m[0], ' ');
+      pos.splice(k, 0, from, ...Array.from(m[0], (_, i) => line.pos[m.index + i]), to);
+    }
+    return { text, pos };
+  }
+
   function apply(line, script, r) {
-    const fixed = script.id === 'arabic' ? fromVisualOrder(r.text, r.pos) : { chars: r.text, pos: r.pos };
+    const full = script.id === 'arabic' ? fillDigits(r, line) : r;
+    const fixed = script.id === 'arabic' ? fromVisualOrder(full.text, full.pos) : { chars: r.text, pos: r.pos };
     Object.assign(line, fixed, { score: r.score, script: script.id, settled: true });
   }
 
@@ -171,5 +192,5 @@
     return lines;
   }
 
-  return { readPage, splitRuby, features, evidence, suspect, fromVisualOrder, SCRIPTS, ENOUGH };
+  return { readPage, splitRuby, features, evidence, suspect, fromVisualOrder, fillDigits, SCRIPTS, ENOUGH };
 });
