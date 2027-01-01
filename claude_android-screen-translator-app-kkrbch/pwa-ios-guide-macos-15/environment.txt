@@ -1,4 +1,3 @@
     iPhone 16 (124A5207-8557-4449-A3CD-D20DDB70528D) (Shutdown) 
 dựng: 0
 testXemPhimTat OPEN=Trang thật: 0
-testNutNoi NAME=Dịch màn hình SCREEN=ru_chat RUN_SECONDS=45: 0

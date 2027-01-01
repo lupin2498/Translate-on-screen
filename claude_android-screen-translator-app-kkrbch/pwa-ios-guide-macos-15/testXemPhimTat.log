@@ -4,118 +4,118 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
 { platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
-2027-01-01 20:40:27.476430+0000 PhimTatUITests-Runner[15344:51108] [Default] Running tests...
-2027-01-01 20:40:27.516819+0000 PhimTatUITests-Runner[15344:51303] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2027-01-01 20:40:27.563290+0000 PhimTatUITests-Runner[15344:51309] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2027-01-01 22:24:46.059539+0000 PhimTatUITests-Runner[17603:56765] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-01 20:40:35.353.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:40:35.359.
-Test Suite 'ShortcutUITests' started at 2027-01-01 20:40:35.359.
+Test Suite 'Selected tests' started at 2027-01-01 22:24:54.074.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 22:24:54.075.
+Test Suite 'ShortcutUITests' started at 2027-01-01 22:24:54.075.
 Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' started.
-    t =     0.00s Start Test at 2027-01-01 20:40:35.361
-    t =     1.03s Set Up
-    t =     1.04s Opening default application for URL shortcuts://open-shortcut?name=Trang%20th%E1%BA%ADt
-    t =     2.32s     Wait for com.apple.mobilesafari to idle
-    t =     3.01s     Wait for com.apple.shortcuts to idle
-    t =    15.19s Requesting snapshot of accessibility hierarchy for app with pid 13252
-    t =    15.69s Requesting snapshot of accessibility hierarchy for app with pid 13252
-    t =    15.75s Swipe up Application 'com.apple.shortcuts'
-    t =    15.75s     Wait for com.apple.shortcuts to idle
-    t =    15.76s     Find the Application 'com.apple.shortcuts'
-    t =    15.79s     Check for interrupting elements affecting "Phím tắt" Application
-    t =    15.83s     Synthesize event
-    t =    16.39s     Wait for com.apple.shortcuts to idle
-    t =    18.00s Swipe down Application 'com.apple.shortcuts'
-    t =    18.00s     Wait for com.apple.shortcuts to idle
-    t =    18.11s     Find the Application 'com.apple.shortcuts'
-    t =    18.16s     Check for interrupting elements affecting "Phím tắt" Application
-    t =    18.20s     Synthesize event
-    t =    18.63s     Wait for com.apple.shortcuts to idle
-    t =    20.12s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Chuyển đổi ,"'
-    t =    20.18s Find the Other (Element at index 0)
-    t =    20.33s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (116.0, 383.7)
-    t =    20.33s     Wait for com.apple.shortcuts to idle
-    t =    20.36s     Find the Application 'com.apple.shortcuts'
-    t =    20.40s     Check for interrupting elements affecting "Phím tắt" Application
-    t =    20.44s     Synthesize event
-    t =    20.44s         Find the Application 'com.apple.shortcuts'
-    t =    20.46s         Find the Application 'com.apple.shortcuts'
-    t =    20.50s         Find the Application 'com.apple.shortcuts'
-    t =    20.81s     Wait for com.apple.shortcuts to idle
-    t =    23.24s Requesting snapshot of accessibility hierarchy for app with pid 13252
-    t =    23.59s Requesting snapshot of accessibility hierarchy for app with pid 13252
-    t =    23.68s Checking existence of `Slider (First Match)`
-    t =    23.74s Find the Slider (First Match)
-    t =    23.82s Find the "50%" Slider
-    t =    23.90s Set normalized position of "50%" Slider to 0.50
-    t =    23.90s     Wait for com.apple.shortcuts to idle
-    t =    23.90s     Find the "50%" Slider
-    t =    23.97s     Check for interrupting elements affecting "50%" Slider
-    t =    24.03s     Synthesize event
-    t =    24.52s     Wait for com.apple.shortcuts to idle
-    t =    25.69s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Mã hóa,"'
-    t =    25.73s Find the Other (Element at index 0)
-    t =    25.77s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (120.0, 598.8)
-    t =    25.77s     Wait for com.apple.shortcuts to idle
-    t =    25.77s     Find the Application 'com.apple.shortcuts'
-    t =    25.81s     Check for interrupting elements affecting "Phím tắt" Application
-    t =    25.85s     Synthesize event
-    t =    25.85s         Find the Application 'com.apple.shortcuts'
-    t =    25.88s         Find the Application 'com.apple.shortcuts'
-    t =    25.92s         Find the Application 'com.apple.shortcuts'
-    t =    26.23s     Wait for com.apple.shortcuts to idle
-    t =    28.50s Requesting snapshot of accessibility hierarchy for app with pid 13252
-    t =    28.77s Requesting snapshot of accessibility hierarchy for app with pid 13252
-    t =    28.86s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    29.22s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    29.59s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    29.95s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    30.30s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    30.65s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    31.02s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    31.37s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    31.71s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
-    t =    32.08s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    32.13s Checking existence of `Any (Element at index 0)`
-    t =    32.17s Find the Any (Element at index 0)
-    t =    32.56s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    32.63s Checking existence of `Any (Element at index 0)`
-    t =    32.67s Find the Any (Element at index 0)
-    t =    33.04s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    33.10s Checking existence of `Any (Element at index 0)`
-    t =    33.16s Find the Any (Element at index 0)
-    t =    33.55s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    33.62s Checking existence of `Any (Element at index 0)`
-    t =    33.69s Find the Any (Element at index 0)
-    t =    34.09s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    34.13s Checking existence of `Any (Element at index 0)`
-    t =    34.20s Find the Any (Element at index 0)
-    t =    34.56s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    34.62s Checking existence of `Any (Element at index 0)`
-    t =    34.66s Find the Any (Element at index 0)
-    t =    35.05s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    35.08s Checking existence of `Any (Element at index 0)`
-    t =    35.14s Find the Any (Element at index 0)
-    t =    35.49s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    35.53s Checking existence of `Any (Element at index 0)`
-    t =    35.60s Find the Any (Element at index 0)
-    t =    35.97s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Translate-on-screen" OR placeholderValue CONTAINS[c] "Translate-on-screen" OR value CONTAINS[c] "Translate-on-screen"'
-    t =    36.04s Checking existence of `Any (Element at index 0)`
-    t =    36.10s Find the Any (Element at index 0)
-    t =    36.48s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' passed (36.539 seconds).
-Test Suite 'ShortcutUITests' passed at 2027-01-01 20:41:11.899.
-	 Executed 1 test, with 0 failures (0 unexpected) in 36.539 (36.540) seconds
-Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:41:11.901.
-	 Executed 1 test, with 0 failures (0 unexpected) in 36.539 (36.542) seconds
-Test Suite 'Selected tests' passed at 2027-01-01 20:41:11.901.
-	 Executed 1 test, with 0 failures (0 unexpected) in 36.539 (36.548) seconds
-2027-01-01 20:41:12.895 xcodebuild[14219:48236] [MT] IDETestOperationsObserverDebug: 74.944 elapsed -- Testing started completed.
-2027-01-01 20:41:12.897 xcodebuild[14219:48236] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-01 20:41:12.897 xcodebuild[14219:48236] [MT] IDETestOperationsObserverDebug: 74.950 sec, +74.950 sec -- end
+    t =     0.00s Start Test at 2027-01-01 22:24:54.076
+    t =     1.01s Set Up
+    t =     1.02s Opening default application for URL shortcuts://open-shortcut?name=Trang%20th%E1%BA%ADt
+    t =     2.77s     Wait for com.apple.shortcuts to idle
+    t =     7.92s     Wait for com.apple.mobilesafari to idle
+    t =    16.17s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    16.84s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    16.97s Swipe up Application 'com.apple.shortcuts'
+    t =    16.98s     Wait for com.apple.shortcuts to idle
+    t =    16.98s     Find the Application 'com.apple.shortcuts'
+    t =    17.03s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    17.08s     Synthesize event
+    t =    17.65s     Wait for com.apple.shortcuts to idle
+    t =    19.30s Swipe down Application 'com.apple.shortcuts'
+    t =    19.30s     Wait for com.apple.shortcuts to idle
+    t =    19.36s     Find the Application 'com.apple.shortcuts'
+    t =    19.40s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    19.45s     Synthesize event
+    t =    19.88s     Wait for com.apple.shortcuts to idle
+    t =    21.35s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Chuyển đổi ,"'
+    t =    21.39s Find the Other (Element at index 0)
+    t =    21.44s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (116.0, 383.7)
+    t =    21.44s     Wait for com.apple.shortcuts to idle
+    t =    21.61s     Find the Application 'com.apple.shortcuts'
+    t =    21.65s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    21.69s     Synthesize event
+    t =    21.69s         Find the Application 'com.apple.shortcuts'
+    t =    21.72s         Find the Application 'com.apple.shortcuts'
+    t =    21.76s         Find the Application 'com.apple.shortcuts'
+    t =    22.08s     Wait for com.apple.shortcuts to idle
+    t =    24.35s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    24.70s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    24.82s Checking existence of `Slider (First Match)`
+    t =    24.90s Find the Slider (First Match)
+    t =    25.02s Find the "50%" Slider
+    t =    25.23s Find the "50%" Slider
+    t =    25.32s Set normalized position of "50%" Slider to 0.50
+    t =    25.32s     Wait for com.apple.shortcuts to idle
+    t =    25.32s     Find the "50%" Slider
+    t =    25.40s     Check for interrupting elements affecting "50%" Slider
+    t =    25.48s     Synthesize event
+    t =    25.99s     Wait for com.apple.shortcuts to idle
+    t =    27.00s Find the "50%" Slider
+    t =    27.20s Find the "51%" Slider
+    t =    27.52s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Mã hóa,"'
+    t =    27.58s Find the Other (Element at index 0)
+    t =    27.66s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (120.0, 598.8)
+    t =    27.66s     Wait for com.apple.shortcuts to idle
+    t =    27.66s     Find the Application 'com.apple.shortcuts'
+    t =    27.72s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    27.78s     Synthesize event
+    t =    27.78s         Find the Application 'com.apple.shortcuts'
+    t =    27.82s         Find the Application 'com.apple.shortcuts'
+    t =    27.87s         Find the Application 'com.apple.shortcuts'
+    t =    28.20s     Wait for com.apple.shortcuts to idle
+    t =    30.57s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    31.03s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    31.10s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    31.48s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    31.86s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    32.22s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    32.58s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    32.95s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    33.31s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    33.69s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    34.05s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =    34.39s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "https://"'
+    t =    34.44s Find the Other (Element at index 0)
+    t =    34.51s Press Application 'com.apple.shortcuts'[0.50, 0.55] for 0.1 seconds, then drag to Application 'com.apple.shortcuts'[0.50, 0.35] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    34.51s     Wait for com.apple.shortcuts to idle
+    t =    34.52s     Find the Application 'com.apple.shortcuts'
+    t =    34.56s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    34.64s     Synthesize event
+    t =    34.64s         Find the Application 'com.apple.shortcuts'
+    t =    34.69s         Find the Application 'com.apple.shortcuts'
+    t =    34.73s         Find the Application 'com.apple.shortcuts'
+    t =    34.76s         Find the Application 'com.apple.shortcuts'
+    t =    34.81s         Find the Application 'com.apple.shortcuts'
+    t =    35.50s     Wait for com.apple.shortcuts to idle
+    t =    36.93s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "https://"'
+    t =    37.02s Find the Other (Element at index 0)
+    t =    37.07s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (196.5, 522.8)
+    t =    37.07s     Wait for com.apple.shortcuts to idle
+    t =    37.25s     Find the Application 'com.apple.shortcuts'
+    t =    37.29s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    37.34s     Synthesize event
+    t =    37.34s         Find the Application 'com.apple.shortcuts'
+    t =    37.37s         Find the Application 'com.apple.shortcuts'
+    t =    37.42s         Find the Application 'com.apple.shortcuts'
+    t =    37.74s     Wait for com.apple.shortcuts to idle
+    t =    42.95s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    44.00s Requesting snapshot of accessibility hierarchy for app with pid 14495
+    t =    44.16s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' passed (44.294 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 22:25:38.370.
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.294 (44.295) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 22:25:38.371.
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.294 (44.296) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 22:25:38.372.
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.294 (44.297) seconds
+2027-01-01 22:25:40.066 xcodebuild[15929:52551] [MT] IDETestOperationsObserverDebug: 86.031 elapsed -- Testing started completed.
+2027-01-01 22:25:40.066 xcodebuild[15929:52551] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 22:25:40.066 xcodebuild[15929:52551] [MT] IDETestOperationsObserverDebug: 86.031 sec, +86.031 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-39-57-+0000.xcresult
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_22-24-13-+0000.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 

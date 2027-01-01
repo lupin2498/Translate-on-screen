@@ -1,14 +1,10 @@
-== testNutNoi
-vào “Trợ năng”
-[01-tro-nang]
-KHÔNG THẤY ["Cảm ứng", "Touch"]
-[02-khong-co-cam-ung]
 == testXemPhimTat
 [01-trinh-sua]
 [02-cuon-xuong]
 [03-mo-rong-jpeg]
 thanh trượt:  = 50%
+kéo về giữa: 51%
 [04-chat-luong-giua]
 [05-mo-rong-base64]
 KHÔNG THẤY Mỗi 76 ký tự
-KHÔNG THẤY link
+[06-sua-link]
