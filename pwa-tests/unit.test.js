@@ -131,6 +131,20 @@ test('chữ ở mép phải nới sang trái, chữ trong thẻ không tràn ra 
   assert.ok(card.right > 300 && card.right <= 385, `mép phải ${card.right}`);
 });
 
+test('chữ gốc căn giữa thì bản dịch căn giữa, chữ gốc thẳng lề trái thì bản dịch thẳng lề trái', () => {
+  const align = (...lines) => layout.blocks(lines, picture(600)).map((b) => b.align);
+  // Bóng thoại lệch sang trái màn hình, hộp thoại thẳng lề, hai dòng dài bằng nhau
+  assert.deepEqual(align(line(170, 40, 210, 38, 'Do you really not'), line(120, 88, 310, 38, 'remember who I am after all')), ['center']);
+  assert.deepEqual(align(line(76, 40, 640, 38, 'The old wizard needs three red mushrooms from'), line(76, 88, 420, 38, 'the forest before sunset')), ['left']);
+  assert.deepEqual(align(line(90, 40, 640, 38, 'The old wizard needs three red mushrooms from'), line(92, 88, 638, 38, 'the forest before sunset and a broken old sword')), [null]);
+  // Bình luận tình cờ nằm gần giữa màn hình nhưng thẳng lề với dòng trên; nút bấm nằm đúng giữa màn hình
+  const comment = layout.place([item(154, 637, 389, 33, 'Đây là đâu?'), item(151, 678, 480, 37, 'Công viên Tương Sơn, vé vào cửa chỉ có mười tệ thôi')], picture(900), wrap)[1];
+  assert.equal(comment.align, 'left');
+  assert.equal(comment.lines.length, 1);
+  const button = layout.place([item(300, 400, 228, 40, 'TIẾP TỤC'), item(292, 500, 246, 40, 'XEM QUẢNG CÁO')], picture(900), wrap)[1];
+  assert.equal(button.align, 'center');
+});
+
 test('giá in to và số lượt mua in nhỏ sát nhau được tách ra, số không dính vào nhau', () => {
   // "¥59.90" cao 29, "1万+人付款" cao 20, cùng chân chữ
   const glyphs = [...'59.90'].map((c, i) => [60 + 20 * i, c === '.' ? 33 : 9, 74 + 20 * i, 38, [255, 80, 0, 255]])
