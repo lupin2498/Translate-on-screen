@@ -21,6 +21,9 @@ p.add_argument("name", nargs="?")
 p.add_argument("page", nargs="?")
 p.add_argument("--image", help="dùng ảnh này thay cho Chụp ảnh màn hình")
 p.add_argument("--chars", type=int, help="chỉ thử Mở URL với link dài N ký tự")
+p.add_argument("--ladder", help="thử nhiều độ dài trong một Phím tắt, ví dụ 500,3000,60000")
+p.add_argument("--via", default="text", choices=["text", "url", "direct", "web"],
+               help="cách đưa link vào: Văn bản, tác vụ URL, gõ thẳng vào Mở URL, Hiển thị trang web")
 p.add_argument("--width", type=int, default=828)
 p.add_argument("--quality", type=float, default=0.5)
 args = p.parse_args()
@@ -65,8 +68,32 @@ def action(kind, **params):
     return {"WFWorkflowActionIdentifier": "is.workflow.actions." + kind, "WFWorkflowActionParameters": params}
 
 
+def sample(n):
+    """Chuỗi Base64 dài đúng n ký tự, giống dữ liệu ảnh thật."""
+    raw = b"\xff\xd8\xff" + bytes((i * 7919 + i // 251) % 256 for i in range(n))
+    return base64.b64encode(raw).decode()[:n]
+
+
+def open_link(n, via):
+    """Các tác vụ mở một link có n ký tự sau dấu #."""
+    page, i, j = f"{args.page}?{via}={n}#", new_id(), new_id()
+    if via == "text":
+        return [action("gettext", UUID=i, WFTextActionText=page + sample(n)), action("openurl", WFInput=output(i, "Text"))]
+    first = action("gettext", UUID=i, WFTextActionText=sample(n))
+    if via == "direct":
+        return [first, action("openurl", WFInput=text(page, i, "Text"))]
+    link = action("url", UUID=j, WFURLActionURL=text(page, i, "Text"))
+    if via == "web":
+        return [first, link, action("showwebpage", WFURL=output(j, "URL"))]
+    return [first, link, action("openurl", WFInput=output(j, "URL"))]
+
+
 a, b, c, d, e = (new_id() for _ in range(5))
-if args.chars:
+if args.ladder:
+    actions = []
+    for n in map(int, args.ladder.split(",")):
+        actions += open_link(n, args.via) + [action("delay", WFDelayTime=3)]
+elif args.chars:
     actions = [action("gettext", UUID=a, WFTextActionText=f"{args.page}?phimtat={args.chars}#" + "C" * args.chars),
                action("openurl", WFInput=output(a, "Text"))]
 else:

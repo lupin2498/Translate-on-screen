@@ -74,9 +74,11 @@ final class ShortcutUITests: XCTestCase {
             let query = name.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
             log("== chạy \(name) \(Date())")
             XCUIDevice.shared.system.open(URL(string: "shortcuts://run-shortcut?name=\(query)")!)
-            let end = Date().addingTimeInterval(22)
+            let end = Date().addingTimeInterval(Double(env["RUN_SECONDS"] ?? "") ?? 22)
             var seen = false
-            while Date() < end {
+            var settled = false
+            // Sau "Luôn cho phép" không còn hộp hỏi nào: thôi dò giao diện để không làm chậm Safari
+            while Date() < end && !settled {
                 for host in hosts where host.state != .notRunning && host.state != .unknown {
                     for label in agree {
                         let b = host.buttons[label].firstMatch
@@ -84,10 +86,12 @@ final class ShortcutUITests: XCTestCase {
                         if !seen { note("hoi-quyen-\(name)", tree: false); seen = true }
                         b.tap()
                         log("bấm “\(label)” \(Date())")
+                        if label == "Always Allow" || label == "Luôn cho phép" { settled = true }
                     }
                 }
                 usleep(400_000)
             }
+            while Date() < end { usleep(200_000) }
             note("sau-khi-chay-\(name)", tree: false)
         }
     }
