@@ -1,0 +1,5 @@
+== Ký tệp Phím tắt
+Error: In order to do this, you must be signed into iCloud.
+--mode anyone: mã thoát 1, tệp: 
+Error: Shortcuts are shared using iCloud. To share this shortcut, sign in to iCloud first.
+--mode people-who-know-me: mã thoát 1, tệp: 
