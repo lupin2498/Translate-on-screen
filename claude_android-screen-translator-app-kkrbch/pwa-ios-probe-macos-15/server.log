@@ -1,0 +1,4 @@
+18:43:32 "GET / HTTP/1.1" 200 -
+18:43:34 "POST /__report HTTP/1.1" 204 -
+18:43:35 code 404, message File not found
+18:43:35 "GET /favicon.ico HTTP/1.1" 404 -

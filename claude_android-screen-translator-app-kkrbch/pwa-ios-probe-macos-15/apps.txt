@@ -1,0 +1,27 @@
+        CFBundleIdentifier = "com.apple.Bridge";
+        CFBundleIdentifier = "com.apple.DocumentsApp";
+        CFBundleIdentifier = "com.apple.Fitness";
+        CFBundleIdentifier = "com.apple.Health";
+        CFBundleIdentifier = "com.apple.Maps";
+        CFBundleIdentifier = "com.apple.MobileAddressBook";
+        CFBundleIdentifier = "com.apple.MobileSMS";
+        CFBundleIdentifier = "com.apple.Passbook";
+        CFBundleIdentifier = "com.apple.Passwords";
+        CFBundleIdentifier = "com.apple.Preferences";
+        CFBundleIdentifier = "com.apple.PreviewShell";
+        CFBundleIdentifier = "com.apple.mobilecal";
+        CFBundleIdentifier = "com.apple.mobilesafari";
+        CFBundleIdentifier = "com.apple.mobileslideshow";
+        CFBundleIdentifier = "com.apple.news";
+        CFBundleIdentifier = "com.apple.reminders";
+    "com.apple.shortcuts" =     {
+        Bundle = "file:///Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2018.5.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app/";
+        CFBundleDisplayName = Shortcuts;
+        CFBundleExecutable = Shortcuts;
+        CFBundleIdentifier = "com.apple.shortcuts";
+        CFBundleName = Shortcuts;
+            "group.com.apple.shortcuts" = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/124A5207-8557-4449-A3CD-D20DDB70528D/data/Containers/Shared/AppGroup/6F20974B-C4A2-4062-B7B1-959ABD3A4E95/";
+            "group.is.workflow.shortcuts" = "file:///Users/runner/Library/Developer/CoreSimulator/Devices/124A5207-8557-4449-A3CD-D20DDB70528D/data/Containers/Shared/AppGroup/61AEE106-A0B9-4D0A-BC69-13C227D16AD7/";
+        Path = "/Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts.app";
+        CFBundleIdentifier = "com.apple.webapp";
+com.apple.shortcuts: 7969
