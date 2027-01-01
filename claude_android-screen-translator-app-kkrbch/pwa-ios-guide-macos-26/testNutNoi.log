@@ -1,0 +1,101 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testNutNoi" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 20:49:05.567001+0000 PhimTatUITests-Runner[21881:70531] [Default] Running tests...
+2027-01-01 20:49:05.883431+0000 PhimTatUITests-Runner[21881:70933] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2027-01-01 20:49:08.201588+0000 PhimTatUITests-Runner[21881:70935] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-01 20:49:08.362.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:49:08.363.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:49:08.364.
+Test Case '-[PhimTatUITests.ShortcutUITests testNutNoi]' started.
+    t =     0.00s Start Test at 2027-01-01 20:49:08.366
+    t =     0.36s Set Up
+    t =     0.37s Open com.apple.Preferences
+    t =     0.37s     Launch com.apple.Preferences
+    t =     2.62s         Setting up automation session
+objc[21881]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a048310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a0d0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     5.65s         Wait for com.apple.Preferences to idle
+    t =    16.54s Get all elements bound by index for: Elements matching predicate 'label IN {"Trợ năng", "Accessibility"}'
+    t =    17.18s Find the Any (Element at index 0)
+    t =    17.55s Tap "com.apple.settings.accessibility" Button
+    t =    17.55s     Wait for com.apple.Preferences to idle
+    t =    17.59s     Find the "com.apple.settings.accessibility" Button
+    t =    17.74s     Check for interrupting elements affecting "com.apple.settings.accessibility" Button
+    t =    18.04s     Synthesize event
+    t =    18.49s     Wait for com.apple.Preferences to idle
+    t =    25.46s Requesting snapshot of accessibility hierarchy for app with pid 22125
+    t =    27.30s Requesting snapshot of accessibility hierarchy for app with pid 22125
+    t =    27.49s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    27.57s Swipe up Application 'com.apple.Preferences'
+    t =    27.57s     Wait for com.apple.Preferences to idle
+    t =    27.58s     Find the Application 'com.apple.Preferences'
+    t =    27.65s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    27.71s     Synthesize event
+    t =    28.23s     Wait for com.apple.Preferences to idle
+    t =    30.37s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    30.49s Swipe up Application 'com.apple.Preferences'
+    t =    30.49s     Wait for com.apple.Preferences to idle
+    t =    30.62s     Find the Application 'com.apple.Preferences'
+    t =    30.69s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    30.75s     Synthesize event
+    t =    31.19s     Wait for com.apple.Preferences to idle
+    t =    32.69s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    32.78s Swipe up Application 'com.apple.Preferences'
+    t =    32.78s     Wait for com.apple.Preferences to idle
+    t =    32.95s     Find the Application 'com.apple.Preferences'
+    t =    33.00s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    33.07s     Synthesize event
+    t =    33.52s     Wait for com.apple.Preferences to idle
+    t =    35.02s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    35.12s Swipe up Application 'com.apple.Preferences'
+    t =    35.12s     Wait for com.apple.Preferences to idle
+    t =    35.28s     Find the Application 'com.apple.Preferences'
+    t =    35.33s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    35.38s     Synthesize event
+    t =    35.82s     Wait for com.apple.Preferences to idle
+    t =    37.85s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    37.92s Swipe up Application 'com.apple.Preferences'
+    t =    37.92s     Wait for com.apple.Preferences to idle
+    t =    37.92s     Find the Application 'com.apple.Preferences'
+    t =    38.00s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    38.06s     Synthesize event
+    t =    38.50s     Wait for com.apple.Preferences to idle
+    t =    39.99s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    40.07s Swipe up Application 'com.apple.Preferences'
+    t =    40.07s     Wait for com.apple.Preferences to idle
+    t =    40.23s     Find the Application 'com.apple.Preferences'
+    t =    40.28s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    40.34s     Synthesize event
+    t =    40.77s     Wait for com.apple.Preferences to idle
+    t =    42.52s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    42.64s Swipe up Application 'com.apple.Preferences'
+    t =    42.64s     Wait for com.apple.Preferences to idle
+    t =    42.65s     Find the Application 'com.apple.Preferences'
+    t =    42.72s     Check for interrupting elements affecting "Cài đặt" Application
+    t =    42.80s     Synthesize event
+    t =    43.22s     Wait for com.apple.Preferences to idle
+    t =    44.76s Get all elements bound by index for: Elements matching predicate 'label IN {"Cảm ứng", "Touch"}'
+    t =    45.10s Requesting snapshot of accessibility hierarchy for app with pid 22125
+    t =    45.56s Requesting snapshot of accessibility hierarchy for app with pid 22125
+    t =    45.69s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testNutNoi]' passed (56.609 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 20:50:04.976.
+	 Executed 1 test, with 0 failures (0 unexpected) in 56.609 (56.612) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:50:04.977.
+	 Executed 1 test, with 0 failures (0 unexpected) in 56.609 (56.613) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 20:50:04.978.
+	 Executed 1 test, with 0 failures (0 unexpected) in 56.609 (56.615) seconds
+2027-01-01 20:50:07.038 xcodebuild[20953:67967] [MT] IDETestOperationsObserverDebug: 84.201 elapsed -- Testing started completed.
+2027-01-01 20:50:07.039 xcodebuild[20953:67967] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:50:07.041 xcodebuild[20953:67967] [MT] IDETestOperationsObserverDebug: 84.201 sec, +84.200 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-48-34-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
