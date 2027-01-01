@@ -1,0 +1,34 @@
+== 01-thu-vien-tieng-anh
+Attributes: Application, 0x106a72d00, pid: 45384, label: 'Shortcuts'
+→Application, 0x106a72d00, pid: 45384, label: 'Shortcuts'
+Button, 0x106a73d40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Library'
+Button, 0x106a73e80, {{271.7, 66.0}, {54.3, 36.0}}, label: 'Edit'
+Button, 0x114c78000, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Create Shortcut'
+SearchField, 0x114c78140, {{16.0, 169.0}, {370.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+Button, 0x114c78280, {{352.7, 180.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+Image, 0x114c783c0, {{28.0, 181.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+Button, 0x114c78500, {{352.7, 180.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+StaticText, 0x114c78640, {{16.0, 119.7}, {205.3, 40.7}}, label: 'All Shortcuts'
+Cell, 0x114c78f00, {{16.0, 228.0}, {180.0, 112.0}}, label: 'Dịch màn hình, 6 actions'
+Button, 0x114c79400, {{16.0, 228.0}, {180.0, 112.0}}, label: 'Dịch màn hình'
+Button, 0x114c79680, {{151.3, 242.7}, {29.0, 29.0}}, identifier: 'ellipsis.circle.fill', label: 'More'
+StaticText, 0x114c797c0, {{32.0, 305.0}, {112.7, 20.3}}, label: 'Dịch màn hình'
+Button, 0x114c79e00, {{20.0, 365.0}, {93.7, 24.0}}, label: 'Files'
+StaticText, 0x114c7a080, {{54.0, 365.0}, {42.3, 24.0}}, label: 'Files'
+Image, 0x114c7a1c0, {{105.3, 370.0}, {8.3, 14.3}}, identifier: 'chevron.forward', label: 'Forward'
+Other, 0x114c7a940, {{30.8, 421.0}, {58.3, 95.3}}, label: 'Scan Document'
+Button, 0x114c7aa80, {{32.0, 421.0}, {56.0, 56.0}}, identifier: 'doc.viewfinder.fill', label: 'doc.viewfinder.fill'
+StaticText, 0x114c7abc0, {{30.8, 486.0}, {58.3, 30.3}}, label: 'Scan Document'
+Other, 0x114c7ae40, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+Other, 0x114c7b0c0, {{62.0, 758.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+Other, 0x114c7b340, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+Other, 0x114c7b5c0, {{62.0, 758.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+TabBar, 0x114c7bd40, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+Button, 0x114c80280, {{64.0, 795.0}, {96.7, 54.0}}, label: 'Library', Selected
+Image, 0x114c803c0, {{97.0, 800.0}, {30.0, 31.3}}, identifier: 'rectangle.stack.fill', label: 'Album'
+Button, 0x114c80500, {{152.7, 795.0}, {96.7, 54.0}}, label: 'Automation'
+Image, 0x114c80640, {{187.7, 801.0}, {27.3, 27.7}}, identifier: 'deskclock.fill', label: 'deskclock.fill'
+Button, 0x114c80780, {{241.3, 795.0}, {96.7, 54.0}}, label: 'Gallery'
+Image, 0x114c808c0, {{276.3, 802.3}, {27.0, 25.0}}, identifier: 'square.grid.2x2.fill', label: 'grid 2x2'
+→Application, 0x106a72d00, pid: 45384, label: 'Shortcuts'
+Application, 0x114c821c0, pid: 45384, label: 'Shortcuts'

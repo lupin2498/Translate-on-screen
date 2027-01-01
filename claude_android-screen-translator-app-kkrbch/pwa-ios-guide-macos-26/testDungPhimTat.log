@@ -1,0 +1,90 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testDungPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 22:46:07.924756+0000 PhimTatUITests-Runner[44571:128067] [Default] Running tests...
+2027-01-01 22:46:08.170844+0000 PhimTatUITests-Runner[44571:129775] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2027-01-01 22:46:09.999459+0000 PhimTatUITests-Runner[44571:129776] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-01 22:46:10.174.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 22:46:10.175.
+Test Suite 'ShortcutUITests' started at 2027-01-01 22:46:10.176.
+Test Case '-[PhimTatUITests.ShortcutUITests testDungPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 22:46:10.178
+    t =     0.29s Set Up
+    t =     0.29s Open com.apple.shortcuts
+    t =     0.30s     Launch com.apple.shortcuts
+    t =     0.30s         Terminate com.apple.shortcuts:9792
+objc[44571]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a7dc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a864398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     4.82s         Setting up automation session
+    t =    12.12s         Wait for com.apple.shortcuts to idle
+    t =    23.12s Requesting snapshot of accessibility hierarchy for app with pid 45384
+    t =    23.72s Requesting snapshot of accessibility hierarchy for app with pid 45384
+    t =    23.83s Find the Application 'com.apple.shortcuts'
+    t =    23.94s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (106.0, 284.0)
+    t =    23.94s     Wait for com.apple.shortcuts to idle
+    t =    23.94s     Find the Application 'com.apple.shortcuts'
+    t =    23.99s     Check for interrupting elements affecting "Shortcuts" Application
+    t =    24.07s     Synthesize event
+    t =    24.07s         Find the Application 'com.apple.shortcuts'
+    t =    24.11s         Find the Application 'com.apple.shortcuts'
+    t =    24.16s         Find the Application 'com.apple.shortcuts'
+    t =    24.63s     Wait for com.apple.shortcuts to idle
+    t =    24.88s Find the Application 'com.apple.springboard'
+    t =    25.18s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    25.18s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    25.27s Find the Application 'com.apple.shortcuts'
+    t =    26.08s Find the Application 'com.apple.springboard'
+    t =    26.12s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    26.13s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    26.19s Find the Application 'com.apple.shortcuts'
+    t =    27.02s Find the Application 'com.apple.springboard'
+    t =    27.06s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    27.07s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    27.13s Find the Application 'com.apple.shortcuts'
+    t =    27.97s Find the Application 'com.apple.springboard'
+    t =    28.00s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    28.00s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    28.04s Find the Application 'com.apple.shortcuts'
+    t =    29.32s Find the Application 'com.apple.springboard'
+    t =    29.35s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    29.36s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    29.46s Find the Application 'com.apple.shortcuts'
+    t =    30.30s Find the Application 'com.apple.springboard'
+    t =    30.39s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    30.41s Ignoring failure to get hierarchy for remote element in process 15820 (Error getting main window kAXErrorServerNotFound)
+    t =    30.56s Find the Application 'com.apple.ShortcutsUI'
+    t =    90.90s     Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    92.41s     Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    93.42s     Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    94.44s     Find the Application 'com.apple.ShortcutsUI' (retry 1)
+    t =    94.44s         Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    95.45s         Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    96.46s         Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    97.47s     Find the Application 'com.apple.ShortcutsUI' (retry 2)
+    t =    97.47s         Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    98.47s         Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =    99.49s         Requesting snapshot of accessibility hierarchy for app with pid 46520
+    t =   101.17s Find the Application 'com.apple.shortcuts'
+    t =   132.21s     Find the Application 'com.apple.shortcuts' (retry 1)
+    t =   163.25s     Find the Application 'com.apple.shortcuts' (retry 2)
+    t =   194.44s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testDungPhimTat]' passed (195.216 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 22:49:25.396.
+	 Executed 1 test, with 0 failures (0 unexpected) in 195.216 (195.221) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 22:49:25.397.
+	 Executed 1 test, with 0 failures (0 unexpected) in 195.216 (195.222) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 22:49:25.397.
+	 Executed 1 test, with 0 failures (0 unexpected) in 195.216 (195.223) seconds
+2027-01-01 22:49:27.351 xcodebuild[43645:125808] [MT] IDETestOperationsObserverDebug: 218.393 elapsed -- Testing started completed.
+2027-01-01 22:49:27.351 xcodebuild[43645:125808] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 22:49:27.351 xcodebuild[43645:125808] [MT] IDETestOperationsObserverDebug: 218.393 sec, +218.393 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_22-45-40-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
