@@ -1,0 +1,94 @@
+Attributes: Application, 0x1072730c0, pid: 6970, label: 'Phím tắt'
+Element subtree:
+ →Application, 0x1072730c0, pid: 6970, label: 'Phím tắt'
+    Window (Main), 0x107273200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x107273340, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x107273480, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1072735c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x107273700, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x107273840, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x107273980, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x107273ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x107273c00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x107273d40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x107273e80, {{0.0, 0.0}, {402.0, 874.0}}
+                          NavigationBar, 0x117a18000, {{0.0, 62.0}, {402.0, 169.7}}, identifier: 'Tất cả phím tắt'
+                            Button, 0x117a18140, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Thư viện'
+                            Button, 0x117a18280, {{272.0, 66.0}, {54.0, 36.0}}, label: 'Sửa'
+                            Button, 0x117a183c0, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Tạo phím tắt'
+                            StaticText, 0x117a18500, {{16.0, 120.0}, {232.3, 46.3}}, label: 'Tất cả phím tắt'
+                            SearchField, 0x117a18640, {{16.0, 172.7}, {370.0, 44.0}}, label: 'Tìm kiếm', placeholderValue: 'Tìm kiếm'
+                              Button, 0x117a18780, {{352.7, 183.7}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+                              Image, 0x117a188c0, {{28.0, 184.7}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Tìm kiếm'
+                              Button, 0x117a18a00, {{352.7, 183.7}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Đọc chính tả'
+                          Other, 0x117a18b40, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x117a18c80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x117a18dc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'all_shortcuts_library'
+                                CollectionView, 0x117a18f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x117a19040, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x117a19180, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x117a192c0, {{0.0, 246.7}, {402.0, 10.0}}
+                                  Other, 0x117a19400, {{0.0, 256.7}, {402.0, 25.9}}
+                                    Other, 0x117a19540, {{15.0, 256.7}, {372.0, 26.0}}
+                                      Other, 0x117a19680, {{15.0, 256.7}, {372.0, 26.0}}
+                                        Button, 0x117a197c0, {{20.0, 256.7}, {85.3, 26.0}}, label: 'Tệp'
+                                          Image, 0x117a19900, {{20.0, 257.7}, {24.0, 24.0}}
+                                          StaticText, 0x117a19a40, {{54.0, 256.7}, {34.0, 26.0}}, label: 'Tệp'
+                                          Image, 0x117a19b80, {{97.0, 262.7}, {8.3, 14.3}}, identifier: 'chevron.forward', label: 'Tiếp Theo'
+                                  Cell, 0x117a19cc0, {{16.0, 297.7}, {370.0, 134.0}}
+                                    Other, 0x117a19e00, {{16.0, 297.7}, {370.0, 134.0}}
+                                      Other, 0x117a19f40, {{16.0, 297.7}, {370.0, 134.0}}
+                                        Other, 0x117a1a080, {{16.0, 297.7}, {370.0, 134.0}}
+                                          Other, 0x117a1a1c0, {{32.0, 314.7}, {56.0, 99.3}}
+                                            Other, 0x117a1a300, {{32.0, 314.7}, {56.0, 99.3}}, label: 'Quét tài liệu'
+                                              Button, 0x117a1a440, {{32.0, 314.7}, {56.0, 56.0}}, identifier: 'doc.viewfinder.fill', label: 'doc.viewfinder.fill'
+                                              StaticText, 0x117a1a580, {{41.3, 379.7}, {37.3, 34.3}}, label: 'Quét tài liệu'
+                                  Other, 0x117a1a6c0, {{0.0, 446.7}, {402.0, 10.0}}
+                                  Other, 0x117a1a800, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Thanh cuộn dọc, 1 trang', value: 0%
+                                    Other, 0x117a1a940, {{396.0, 738.3}, {3.0, 49.7}}
+                                  Other, 0x117a1aa80, {{62.0, 758.0}, {278.0, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
+                                    Other, 0x117a1abc0, {{330.0, 785.0}, {7.0, 3.0}}
+                                  Other, 0x117a1ad00, {{369.0, 116.0}, {30.0, 675.0}}, label: 'Thanh cuộn dọc, 1 trang', value: 0%
+                                    Other, 0x117a1ae40, {{396.0, 738.3}, {3.0, 49.7}}
+                                  Other, 0x117a1af80, {{62.0, 758.0}, {278.0, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
+                                    Other, 0x117a1b0c0, {{330.0, 785.0}, {7.0, 3.0}}
+                          Other, 0x117a1b200, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x117a1b340, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117a1b480, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x117a1b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        TabBar, 0x117a1b700, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Thanh tab'
+                          Other, 0x117a1b840, {{53.0, 791.0}, {296.0, 62.0}}
+                            Other, 0x117a1b980, {{53.0, 791.0}, {101.3, 54.0}}
+                            Other, 0x117a1bac0, {{53.0, 791.0}, {296.0, 62.0}}
+                              Button, 0x117a1bc00, {{57.0, 795.0}, {101.3, 54.0}}, label: 'Thư viện', Selected
+                                Image, 0x117a1bd40, {{93.0, 800.0}, {30.0, 31.3}}, identifier: 'rectangle.stack.fill', label: 'Album'
+                              Button, 0x117a1be80, {{150.3, 795.0}, {101.3, 54.0}}, label: 'Tự động hóa'
+                                Image, 0x117a2c000, {{187.3, 801.0}, {27.3, 27.7}}, identifier: 'deskclock.fill', label: 'deskclock.fill'
+                              Button, 0x117a2c140, {{243.7, 795.0}, {101.3, 54.0}}, label: 'Bộ sưu tập'
+                                Image, 0x117a2c280, {{280.7, 802.3}, {27.0, 25.0}}, identifier: 'square.grid.2x2.fill', label: 'lưới 2x2'
+                            Other, 0x117a2c3c0, {{57.0, 795.0}, {101.3, 54.0}}
+                              Other, 0x117a2c500, {{57.0, 795.0}, {101.3, 54.0}}
+                                Other, 0x117a2c640, {{57.0, 795.0}, {101.3, 54.0}}
+                                Other, 0x117a2c780, {{57.0, 795.0}, {101.3, 54.0}}
+                                  Other, 0x117a2c8c0, {{57.0, 795.0}, {101.3, 54.0}}
+                                    Other, 0x117a2ca00, {{57.0, 795.0}, {101.3, 54.0}}
+                                      Other, 0x117a2cb40, {{57.0, 795.0}, {101.3, 54.0}}
+                                    Other, 0x117a2cc80, {{57.0, 795.0}, {101.3, 54.0}}
+                                  Other, 0x117a2cdc0, {{57.0, 795.0}, {101.3, 54.0}}
+                      Other, 0x117a2cf00, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x117a2d040, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x117a2d180, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x117a2d2c0, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x117a2d400, {{0.0, 791.0}, {402.0, 83.0}}
+                                Other, 0x117a2d540, {{0.0, 791.0}, {402.0, 83.0}}
+                            Other, 0x117a2d680, {{0.0, 791.0}, {402.0, 83.0}}
+                              Other, 0x117a2d7c0, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x117a2d900, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117a2da40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1072730c0, pid: 6970, label: 'Phím tắt'
+Query chain:
+ →Find: Application 'com.apple.shortcuts'
+  Output: {
+    Application, 0x117a2db80, pid: 6970, label: 'Phím tắt'
+  }

@@ -1,0 +1,300 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 19:12:34.320999+0000 PhimTatUITests-Runner[6185:27231] [Default] Running tests...
+2027-01-01 19:12:34.396094+0000 PhimTatUITests-Runner[6185:28134] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 19:12:34.441870+0000 PhimTatUITests-Runner[6185:28134] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[6185]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106fcc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106eb0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 19:12:45.670.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 19:12:45.671.
+Test Suite 'ShortcutUITests' started at 2027-01-01 19:12:45.671.
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 19:12:45.672
+    t =     1.52s Set Up
+    t =     1.53s Open com.apple.shortcuts
+    t =     1.53s     Launch com.apple.shortcuts
+    t =    13.08s         Setting up automation session
+    t =    13.19s         Wait for com.apple.shortcuts to idle
+    t =    18.21s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    19.15s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    19.88s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    20.56s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tiếp tục" OR placeholderValue ==[c] "Tiếp tục" OR value ==[c] "Tiếp tục"'
+    t =    21.59s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    22.13s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    22.28s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tạo phím tắt" OR placeholderValue ==[c] "Tạo phím tắt" OR value ==[c] "Tạo phím tắt"'
+    t =    22.35s Checking existence of `Any (Element at index 0)`
+    t =    22.40s Find the Any (Element at index 0)
+    t =    22.50s Tap "Tạo phím tắt" Button
+    t =    22.50s     Wait for com.apple.shortcuts to idle
+    t =    22.52s     Find the "Tạo phím tắt" Button
+    t =    22.61s     Check for interrupting elements affecting "Tạo phím tắt" Button
+    t =    22.72s     Synthesize event
+    t =    23.24s     Wait for com.apple.shortcuts to idle
+    t =    30.09s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    30.41s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    30.49s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Tìm kiếm tác vụ" OR placeholderValue CONTAINS[c] "Tìm kiếm tác vụ" OR value CONTAINS[c] "Tìm kiếm tác vụ"'
+    t =    30.53s Checking existence of `Any (Element at index 0)`
+    t =    30.57s Find the Any (Element at index 0)
+    t =    30.63s Tap "Tìm kiếm tác vụ" SearchField
+    t =    30.63s     Wait for com.apple.shortcuts to idle
+    t =    30.64s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    30.67s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    30.71s     Synthesize event
+    t =    31.02s     Wait for com.apple.shortcuts to idle
+    t =    33.28s Get all elements bound by index for: Descendants matching type SearchField
+    t =    33.35s Find the SearchField (Element at index 0)
+    t =    33.43s Tap "Tìm kiếm tác vụ" SearchField
+    t =    33.43s     Wait for com.apple.shortcuts to idle
+    t =    33.43s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    33.47s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    33.52s     Synthesize event
+    t =    33.81s     Wait for com.apple.shortcuts to idle
+    t =    33.82s Type 'Chụp ảnh màn hình' into "Tìm kiếm tác vụ" SearchField
+    t =    33.82s     Wait for com.apple.shortcuts to idle
+    t =    33.82s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    33.96s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    34.08s     Synthesize event
+    t =    34.59s     Wait for com.apple.shortcuts to idle
+    t =    37.06s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    37.44s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    37.56s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chụp ảnh màn hình" OR placeholderValue ==[c] "Chụp ảnh màn hình" OR value ==[c] "Chụp ảnh màn hình"'
+    t =    37.64s Checking existence of `Any (Element at index 0)`
+    t =    37.72s Find the Any (Element at index 0)
+    t =    37.81s Tap "Tìm kiếm tác vụ" SearchField
+    t =    37.82s     Wait for com.apple.shortcuts to idle
+    t =    37.82s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    37.89s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    37.96s     Synthesize event
+    t =    38.29s     Wait for com.apple.shortcuts to idle
+    t =    40.69s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    41.21s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    41.33s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Tìm kiếm tác vụ" OR placeholderValue CONTAINS[c] "Tìm kiếm tác vụ" OR value CONTAINS[c] "Tìm kiếm tác vụ"'
+    t =    41.38s Checking existence of `Any (Element at index 0)`
+    t =    41.44s Find the Any (Element at index 0)
+    t =    41.51s Tap "Tìm kiếm tác vụ" SearchField
+    t =    41.51s     Wait for com.apple.shortcuts to idle
+    t =    41.51s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    41.56s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    41.61s     Synthesize event
+    t =    41.92s     Wait for com.apple.shortcuts to idle
+    t =    80.47s Get all elements bound by index for: Descendants matching type SearchField
+    t =    80.58s Find the SearchField (Element at index 0)
+    t =    80.71s Tap "Tìm kiếm tác vụ" SearchField
+    t =    80.71s     Wait for com.apple.shortcuts to idle
+    t =    80.72s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    80.81s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    80.90s     Synthesize event
+    t =    81.22s     Wait for com.apple.shortcuts to idle
+    t =    81.54s Type 'Định cỡ lại' into "Tìm kiếm tác vụ" SearchField
+    t =    81.54s     Wait for com.apple.shortcuts to idle
+    t =    81.59s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    81.68s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    81.77s     Synthesize event
+    t =    82.20s     Wait for com.apple.shortcuts to idle
+    t =    84.58s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    86.14s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    86.34s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    87.09s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    87.77s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    88.49s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    89.19s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    89.87s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    90.58s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    91.31s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" OR placeholderValue ==[c] "Định cỡ lại hình ảnh" OR value ==[c] "Định cỡ lại hình ảnh"'
+    t =    91.99s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Định cỡ lại hình ảnh" OR placeholderValue CONTAINS[c] "Định cỡ lại hình ảnh" OR value CONTAINS[c] "Định cỡ lại hình ảnh"'
+    t =    92.68s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Định cỡ lại hình ảnh" OR placeholderValue CONTAINS[c] "Định cỡ lại hình ảnh" OR value CONTAINS[c] "Định cỡ lại hình ảnh"'
+    t =    93.37s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Định cỡ lại hình ảnh" OR placeholderValue CONTAINS[c] "Định cỡ lại hình ảnh" OR value CONTAINS[c] "Định cỡ lại hình ảnh"'
+    t =    94.04s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Định cỡ lại hình ảnh" OR placeholderValue CONTAINS[c] "Định cỡ lại hình ảnh" OR value CONTAINS[c] "Định cỡ lại hình ảnh"'
+    t =    94.75s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Định cỡ lại hình ảnh" OR placeholderValue CONTAINS[c] "Định cỡ lại hình ảnh" OR value CONTAINS[c] "Định cỡ lại hình ảnh"'
+    t =    97.70s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    98.67s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =    98.92s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Tìm kiếm tác vụ" OR placeholderValue CONTAINS[c] "Tìm kiếm tác vụ" OR value CONTAINS[c] "Tìm kiếm tác vụ"'
+    t =    99.01s Checking existence of `Any (Element at index 0)`
+    t =    99.10s Find the Any (Element at index 0)
+    t =    99.23s Tap "Tìm kiếm tác vụ" SearchField
+    t =    99.23s     Wait for com.apple.shortcuts to idle
+    t =    99.24s     Find the "Tìm kiếm tác vụ" SearchField
+    t =    99.30s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =    99.39s     Synthesize event
+    t =    99.74s     Wait for com.apple.shortcuts to idle
+    t =   100.76s Get all elements bound by index for: Descendants matching type SearchField
+    t =   100.84s Find the SearchField (Element at index 0)
+    t =   100.93s Tap "Tìm kiếm tác vụ" SearchField
+    t =   100.93s     Wait for com.apple.shortcuts to idle
+    t =   100.94s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   101.01s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   101.10s     Synthesize event
+    t =   101.45s     Wait for com.apple.shortcuts to idle
+    t =   101.73s Type 'Chuyển đổi hình ảnh' into "Tìm kiếm tác vụ" SearchField
+    t =   101.73s     Wait for com.apple.shortcuts to idle
+    t =   101.73s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   101.82s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   101.96s     Synthesize event
+    t =   102.52s     Wait for com.apple.shortcuts to idle
+    t =   104.80s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   105.44s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   105.54s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   106.20s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   106.86s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   107.57s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   108.27s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   109.01s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   109.70s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   110.43s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" OR placeholderValue ==[c] "Chuyển đổi hình ảnh" OR value ==[c] "Chuyển đổi hình ảnh"'
+    t =   111.11s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Chuyển đổi hình ảnh" OR placeholderValue CONTAINS[c] "Chuyển đổi hình ảnh" OR value CONTAINS[c] "Chuyển đổi hình ảnh"'
+    t =   111.18s Checking existence of `Any (Element at index 0)`
+    t =   111.25s Find the Any (Element at index 0)
+    t =   111.34s Tap "Tìm kiếm tác vụ" SearchField
+    t =   111.34s     Wait for com.apple.shortcuts to idle
+    t =   111.35s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   111.40s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   111.48s     Synthesize event
+    t =   111.81s     Wait for com.apple.shortcuts to idle
+    t =   114.30s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   114.82s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   114.91s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Tìm kiếm tác vụ" OR placeholderValue CONTAINS[c] "Tìm kiếm tác vụ" OR value CONTAINS[c] "Tìm kiếm tác vụ"'
+    t =   114.97s Checking existence of `Any (Element at index 0)`
+    t =   115.02s Find the Any (Element at index 0)
+    t =   115.08s Tap "Tìm kiếm tác vụ" SearchField
+    t =   115.08s     Wait for com.apple.shortcuts to idle
+    t =   115.08s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   115.14s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   115.19s     Synthesize event
+    t =   115.52s     Wait for com.apple.shortcuts to idle
+    t =   116.64s Get all elements bound by index for: Descendants matching type SearchField
+    t =   116.74s Find the SearchField (Element at index 0)
+    t =   116.84s Tap "Tìm kiếm tác vụ" SearchField
+    t =   116.84s     Wait for com.apple.shortcuts to idle
+    t =   116.84s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   116.93s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   117.00s     Synthesize event
+    t =   117.31s     Wait for com.apple.shortcuts to idle
+    t =   117.61s Type 'Base64' into "Tìm kiếm tác vụ" SearchField
+    t =   117.62s     Wait for com.apple.shortcuts to idle
+    t =   117.62s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   117.73s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   117.79s     Synthesize event
+    t =   118.11s     Wait for com.apple.shortcuts to idle
+    t =   120.41s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   120.88s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   120.99s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   121.67s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   122.36s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   123.04s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   123.72s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   124.43s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   125.12s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   125.81s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" OR placeholderValue ==[c] "Mã hóa Base64" OR value ==[c] "Mã hóa Base64"'
+    t =   126.52s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mã hóa Base64" OR placeholderValue CONTAINS[c] "Mã hóa Base64" OR value CONTAINS[c] "Mã hóa Base64"'
+    t =   127.18s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mã hóa Base64" OR placeholderValue CONTAINS[c] "Mã hóa Base64" OR value CONTAINS[c] "Mã hóa Base64"'
+    t =   127.88s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mã hóa Base64" OR placeholderValue CONTAINS[c] "Mã hóa Base64" OR value CONTAINS[c] "Mã hóa Base64"'
+    t =   128.56s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mã hóa Base64" OR placeholderValue CONTAINS[c] "Mã hóa Base64" OR value CONTAINS[c] "Mã hóa Base64"'
+    t =   129.24s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mã hóa Base64" OR placeholderValue CONTAINS[c] "Mã hóa Base64" OR value CONTAINS[c] "Mã hóa Base64"'
+    t =   132.17s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   132.58s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   132.66s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Tìm kiếm tác vụ" OR placeholderValue CONTAINS[c] "Tìm kiếm tác vụ" OR value CONTAINS[c] "Tìm kiếm tác vụ"'
+    t =   132.71s Checking existence of `Any (Element at index 0)`
+    t =   132.76s Find the Any (Element at index 0)
+    t =   132.82s Tap "Tìm kiếm tác vụ" SearchField
+    t =   132.82s     Wait for com.apple.shortcuts to idle
+    t =   132.82s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   132.87s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   132.93s     Synthesize event
+    t =   133.24s     Wait for com.apple.shortcuts to idle
+    t =   136.14s Get all elements bound by index for: Descendants matching type SearchField
+    t =   136.22s Find the SearchField (Element at index 0)
+    t =   136.31s Tap "Tìm kiếm tác vụ" SearchField
+    t =   136.31s     Wait for com.apple.shortcuts to idle
+    t =   136.32s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   136.42s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   136.52s     Synthesize event
+    t =   136.85s     Wait for com.apple.shortcuts to idle
+    t =   137.13s Type 'Văn bản' into "Tìm kiếm tác vụ" SearchField
+    t =   137.13s     Wait for com.apple.shortcuts to idle
+    t =   137.14s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   137.24s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   137.29s     Synthesize event
+    t =   137.63s     Wait for com.apple.shortcuts to idle
+    t =   139.89s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   140.36s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   140.48s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   141.15s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   141.83s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   142.51s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   143.19s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   143.84s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   144.51s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   145.17s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Văn bản" OR placeholderValue ==[c] "Văn bản" OR value ==[c] "Văn bản"'
+    t =   145.83s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Văn bản" OR placeholderValue CONTAINS[c] "Văn bản" OR value CONTAINS[c] "Văn bản"'
+    t =   145.93s Checking existence of `Any (Element at index 0)`
+    t =   146.00s Find the Any (Element at index 0)
+    t =   146.07s Checking existence of `Any (Element at index 1)`
+    t =   146.14s Find the Any (Element at index 1)
+    t =   146.21s Tap "Xóa văn bản" Button
+    t =   146.21s     Wait for com.apple.shortcuts to idle
+    t =   146.21s     Find the "Xóa văn bản" Button
+    t =   146.31s     Check for interrupting elements affecting "Xóa văn bản" Button
+    t =   146.44s     Synthesize event
+    t =   146.81s     Wait for com.apple.shortcuts to idle
+    t =   149.22s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   149.68s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   149.77s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Tìm kiếm tác vụ" OR placeholderValue CONTAINS[c] "Tìm kiếm tác vụ" OR value CONTAINS[c] "Tìm kiếm tác vụ"'
+    t =   149.82s Checking existence of `Any (Element at index 0)`
+    t =   149.87s Find the Any (Element at index 0)
+    t =   149.93s Tap "Tìm kiếm tác vụ" SearchField
+    t =   149.93s     Wait for com.apple.shortcuts to idle
+    t =   149.94s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   149.99s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   150.05s     Synthesize event
+    t =   150.36s     Wait for com.apple.shortcuts to idle
+    t =   151.36s Get all elements bound by index for: Descendants matching type SearchField
+    t =   151.44s Find the SearchField (Element at index 0)
+    t =   151.52s Tap "Tìm kiếm tác vụ" SearchField
+    t =   151.52s     Wait for com.apple.shortcuts to idle
+    t =   151.52s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   151.59s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   151.65s     Synthesize event
+    t =   151.98s     Wait for com.apple.shortcuts to idle
+    t =   152.24s Type 'Mở URL' into "Tìm kiếm tác vụ" SearchField
+    t =   152.24s     Wait for com.apple.shortcuts to idle
+    t =   152.25s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   152.35s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   152.41s     Synthesize event
+    t =   152.72s     Wait for com.apple.shortcuts to idle
+    t =   159.18s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   159.70s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   159.91s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mở URL" OR placeholderValue ==[c] "Mở URL" OR value ==[c] "Mở URL"'
+    t =   159.98s Checking existence of `Any (Element at index 0)`
+    t =   160.05s Find the Any (Element at index 0)
+    t =   160.12s Tap "Tìm kiếm tác vụ" SearchField
+    t =   160.12s     Wait for com.apple.shortcuts to idle
+    t =   160.12s     Find the "Tìm kiếm tác vụ" SearchField
+    t =   160.17s     Check for interrupting elements affecting "Tìm kiếm tác vụ" SearchField
+    t =   160.25s     Synthesize event
+    t =   160.58s     Wait for com.apple.shortcuts to idle
+    t =   162.83s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   163.22s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   163.57s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   163.94s Requesting snapshot of accessibility hierarchy for app with pid 6970
+    t =   164.15s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' passed (164.827 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 19:15:30.501.
+	 Executed 1 test, with 0 failures (0 unexpected) in 164.827 (164.830) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 19:15:30.502.
+	 Executed 1 test, with 0 failures (0 unexpected) in 164.827 (164.831) seconds
+Test Suite 'All tests' passed at 2027-01-01 19:15:30.503.
+	 Executed 1 test, with 0 failures (0 unexpected) in 164.827 (164.833) seconds
+2027-01-01 19:15:34.240 xcodebuild[3937:20362] [MT] IDETestOperationsObserverDebug: 232.142 elapsed -- Testing started completed.
+2027-01-01 19:15:34.246 xcodebuild[3937:20362] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 19:15:34.246 xcodebuild[3937:20362] [MT] IDETestOperationsObserverDebug: 232.142 sec, +232.142 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_19-11-35-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
