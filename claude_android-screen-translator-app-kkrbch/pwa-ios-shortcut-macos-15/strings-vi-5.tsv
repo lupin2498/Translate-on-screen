@@ -1,0 +1,857 @@
+dcg9h0	Tối	dcg9h0	ActionKit.framework/Actions.strings
+decimal|math	thập phân|toán	decimal|math	WorkflowKit.framework/Localizable.strings
+decimal|math|generate|generator	thập phân|toán|tạo|trình tạo	decimal|math|generate|generator	WorkflowKit.framework/Localizable.strings
+define|word|dictionary|lookup|term	định nghĩa|từ|từ điển|tra cứu|thuật ngữ	define|word|dictionary|lookup|term	WorkflowKit.framework/Localizable.strings
+degrees|distance|pressure|measure|speed|weather	độ|khoảng cách|áp suất|đo|tốc độ|thời tiết	degrees|distance|pressure|measure|speed|weather	WorkflowKit.framework/Localizable.strings
+delete|files|remove|obliterate	xóa|tệp|xóa bỏ|gỡ bỏ|loại bỏ	delete|files|remove|obliterate	WorkflowKit.framework/Localizable.strings
+desktop|screensaver|flurry	màn hình nền|trình bảo vệ màn hình|mờ	desktop|screensaver|flurry	WorkflowKit.framework/Localizable.strings
+device|airplay|playback|audio|route	thiết bị|airplay|phát lại|âm thanh|định tuyến	device|airplay|playback|audio|route	WorkflowKit.framework/Localizable.strings
+device|airplay|playback|audio|route|set	thiết bị|airplay|phát lại|âm thanh|tuyến|đặt	device|airplay|playback|audio|route|set	WorkflowKit.framework/Localizable.strings
+device|airpods|noise|control|cancellation|focus|presence|aripods	thiết bị|airpods|tiếng ồn|kiểm soát|khử|tập trung|hiện diện|aripods	device|airpods|noise|control|cancellation|focus|presence|ari	WorkflowKit.framework/Localizable.strings
+dfiQ3w	Còi báo	dfiQ3w	AccessibilityUtilities.framework/Intents.strings
+dg70J2	${displayName} không thể cao hơn ${maximumValue}.	dg70J2	ActionKit.framework/Actions.strings
+dgd5A1	Bắt đầu Đọc màn hình 	dgd5A1	AccessibilityUtilities.framework/Intents.strings
+dhAhX6	Bạn muốn bật hay tắt Đơn âm sắc?	dhAhX6	AccessibilityUtilities.framework/Intents.strings
+digits|decimal	chữ số|thập phân	digits|decimal	ActionKit.framework/Localizable.strings
+directory	thư mục	directory	WorkflowKit.framework/Localizable.strings
+directory|files	thư mục|tệp	directory|files	WorkflowKit.framework/Localizable.strings
+disk	đĩa	disk	ActionKit.framework/AppIntents.strings
+display	màn hình	display	ActionKit.framework/Localizable.strings
+display|aod	màn hình|luôn bật|aod	display|aod	WorkflowKit.framework/Localizable.strings
+display|brightness	màn hình|độ sáng	display|brightness	WorkflowKit.framework/Localizable.strings
+display|brightness|blue light	màn hình|độ sáng|ánh sáng màu lam	display|brightness|blue light	WorkflowKit.framework/Localizable.strings
+djLx87	Đặt Wi-Fi	djLx87	ActionKit.framework/Actions.strings
+dkF8SY	Trạng thái	dkF8SY	AccessibilityUtilities.framework/Intents.strings
+dkvBKT	Bạn muốn làm gì?	dkvBKT	AccessibilityUtilities.framework/Intents.strings
+dnd|disturb|silence	dnd|làm phiền|tắt tiếng	dnd|disturb|silence	WorkflowKit.framework/Localizable.strings
+dnd|toggle|turn|do|not|disturb|silence	dnd|chuyển đổi|chuyển|không|làm phiền|tắt tiếng	dnd|toggle|turn|do|not|disturb|silence	WorkflowKit.framework/Localizable.strings
+document	tài liệu	document	WorkflowKit.framework/Localizable.strings
+document|query|find	tài liệu|truy vấn|tìm	document|query|find	WorkflowKit.framework/Localizable.strings
+does not contain	không chứa	does not contain	WorkflowKit.framework/Localizable.strings
+dpNoYd	${operation} Bluetooth thành ${state}	dpNoYd	ActionKit.framework/Actions.strings
+draft|notes|document	bản nháp|ghi chú|tài liệu	draft|notes|document	WorkflowKit.framework/Localizable.strings
+dragging	đang kéo	dragging	WorkflowEditor.framework/Localizable.strings
+drive	ổ đĩa	drive	ActionKit.framework/AppIntents.strings
+dul2t8	Thao tác	dul2t8	ActionKit.framework/Actions.strings
+dvoY1X	Văn bản	dvoY1X	ActionKit.framework/Actions.strings
+dyfNZf-FkUkAM	Đặt Giờ kết thúc của hẹn giờ âm thanh trong nền	dyfNZf-FkUkAM	AccessibilityUtilities.framework/Intents.strings
+dyfNZf-acUpzr	Đặt Thời lượng của hẹn giờ âm thanh trong nền	dyfNZf-acUpzr	AccessibilityUtilities.framework/Intents.strings
+e5hJoM	Bạn muốn làm gì?	e5hJoM	AccessibilityUtilities.framework/Intents.strings
+eB4rT8	Các bộ lọc màu có thể được sử dụng để giúp người dùng bị mù màu phân biệt các màu sắc và hỗ trợ người dùng gặp khó khăn trong việc đọc văn bản trên màn hình. Các bộ lọc màu cũng có thể được bật trong phần Trợ năng trong Cài đặt.	eB4rT8	AccessibilityUtilities.framework/Intents.strings
+eC1BpR	Sử dụng công nghệ thông minh trên thiết bị để tự động hiển thị chú thích. Chú thích trực tiếp cũng có thể được bật bên dưới Trợ năng trong Cài đặt.	eC1BpR	AccessibilityUtilities.framework/Intents.strings
+eDd2fA-TamFnH	Chuyển đổi Cân bằng trái/phải thành ${value}	eDd2fA-TamFnH	AccessibilityUtilities.framework/Intents.strings
+eDd2fA-u5afjR	Chuyển Cân bằng trái/phải thành ${value}	eDd2fA-u5afjR	AccessibilityUtilities.framework/Intents.strings
+eGkCp6	${operation} Tắt tiếng cuộc gọi lạ	eGkCp6	ActionKit.framework/Actions.strings
+eIONxj	Đã xảy ra sự cố khi đặt Chế độ máy bay.	eIONxj	ActionKit.framework/Actions.strings
+eP4qjs-TamFnH	Có ${count} tùy chọn khớp với ‘Chuyển đổi’.	eP4qjs-TamFnH	AccessibilityUtilities.framework/Intents.strings
+eP4qjs-u5afjR	Có ${count} tùy chọn khớp với ‘Chuyển’.	eP4qjs-u5afjR	AccessibilityUtilities.framework/Intents.strings
+ea4yju	Không thể bắt đầu Truy cập được hướng dẫn trong khi thiết bị của bạn đang khôi phục hoặc đồng bộ hóa với iTunes.	ea4yju	AccessibilityUtilities.framework/Intents.strings
+edit|photo|modify|picture|aviary|adobe|pdf|sign|draw|document	sửa|ảnh|sửa đổi|hình ảnh|trên cao|adobe|pdf|ký|vẽ|tài liệu	edit|photo|modify|picture|aviary|adobe|pdf|sign|draw|documen	WorkflowKit.framework/Localizable.strings
+efTlE4	Tách ${text} bằng ${separator} ${customSeparator}	efTlE4	ActionKit.framework/Actions.strings
+el5lIT-2rTP4g	Hãy xác nhận rằng bạn muốn ‘chữ thường’?	el5lIT-2rTP4g	ActionKit.framework/Actions.strings
+el5lIT-UaHuGN	Hãy xác nhận rằng bạn muốn ‘vIếT hOa XeN kẼ’?	el5lIT-UaHuGN	ActionKit.framework/Actions.strings
+el5lIT-WeBovm	Hãy xác nhận rằng bạn muốn ‘Viết hoa chữ cái đầu từng từ’?	el5lIT-WeBovm	ActionKit.framework/Actions.strings
+el5lIT-aPxnEq	Hãy xác nhận rằng bạn muốn ‘Viết hoa chữ cái đầu câu’?	el5lIT-aPxnEq	ActionKit.framework/Actions.strings
+el5lIT-pl0qrD	Hãy xác nhận rằng bạn muốn ‘Viết Hoa Chữ Cái Đầu Từng Từ’?	el5lIT-pl0qrD	ActionKit.framework/Actions.strings
+el5lIT-w6H3ZT	Hãy xác nhận rằng bạn muốn ‘CHỮ HOA’?	el5lIT-w6H3ZT	ActionKit.framework/Actions.strings
+emails|e-mails|address	email|e-mail|địa chỉ|thư điện tử	emails|e-mails|address	WorkflowKit.framework/Localizable.strings
+email|e-mail|mail|send|gmail|yahoo|hotmail|icloud|aol	email|e-mail|thư|gửi|gmail|yahoo|hotmail|icloud|aol|thư điện tử	email|e-mail|mail|send|gmail|yahoo|hotmail|icloud|aol	WorkflowKit.framework/Localizable.strings
+episodes|podcast|show|library	tập|podcast|chương trình|thư viện	episodes|podcast|show|library	WorkflowKit.framework/Localizable.strings
+error	lỗi	ERROR	AccessibilitySettings.bundle/SoundDetection.strings
+euviuY	${operation} Màn hình luôn bật	euviuY	ActionKit.framework/Actions.strings
+evaluate|expression|math|currency|convert|conversion|measure|measurement	đánh giá|biểu thức|toán|toán học|loại tiền|chuyển đổi|phép chuyển đổi|đo|phép đo	evaluate|expression|math|currency|convert|conversion|measure	WorkflowKit.framework/Localizable.strings
+example	ví dụ	example (Parameter Placeholder)	WorkflowKit.framework/Localizable.strings
+example, tags	ví dụ, thẻ	example, tags (WFPocketTags)	WorkflowKit.framework/Localizable.strings
+export|song|music|itunes|library	xuất|bài hát|nhạc|itunes|thư viện	export|song|music|itunes|library	WorkflowKit.framework/Localizable.strings
+extract|clipboard|copy|paste	trích xuất|bảng nhớ tạm|sao chép|dán	extract|clipboard|copy|paste	WorkflowKit.framework/Localizable.strings
+extract|unarchive|unzip|contents|gzip	trích xuất|hủy lưu trữ|giải nén|nội dung|gzip	extract|unarchive|unzip|contents|gzip	WorkflowKit.framework/Localizable.strings
+eylXal	Bạn muốn thiết lập Thu phóng như thế nào?	eylXal	AccessibilityUtilities.framework/Intents.strings
+f0lk6K-TamFnH	Có ${count} tùy chọn khớp với ‘Chuyển đổi’.	f0lk6K-TamFnH	AccessibilityUtilities.framework/Intents.strings
+f0lk6K-u5afjR	Có ${count} tùy chọn khớp với ‘Chuyển’.	f0lk6K-u5afjR	AccessibilityUtilities.framework/Intents.strings
+f0w2u0	Bật	f0w2u0	ActionKit.framework/Actions.strings
+f1OUUl	đúng	f1OUUl	ActionKit.framework/Actions.strings
+f3BIF2-TamFnH	Hãy xác nhận rằng bạn muốn ‘Chuyển đổi’?	f3BIF2-TamFnH	AccessibilityUtilities.framework/Intents.strings
+f3BIF2-u5afjR	Hãy xác nhận rằng bạn muốn ‘Chuyển’?	f3BIF2-u5afjR	AccessibilityUtilities.framework/Intents.strings
+f6QDAd	Nhóm sẽ được truy xuất từ những kết quả nào?	f6QDAd	ActionKit.framework/Actions.strings
+fHxYMe-TamFnH-42JfW1	Tắt bộ lọc màu	fHxYMe-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+fHxYMe-TamFnH-RtgXTY	Bật bộ lọc màu	fHxYMe-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+fHxYMe-u5afjR-42JfW1	Tắt bộ lọc màu	fHxYMe-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+fHxYMe-u5afjR-RtgXTY	Bật bộ lọc màu	fHxYMe-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+fRy52k	Thao tác	fRy52k	ActionKit.framework/Actions.strings
+fY5ZNe	Khoảng thời gian	fY5ZNe	AccessibilityUtilities.framework/Intents.strings
+fgyFOn	Đặt Điều khiển công tắc	fgyFOn	AccessibilityUtilities.framework/Intents.strings
+fhVaI7	Bạn muốn đối chiếu văn bản nào?	fhVaI7	ActionKit.framework/Actions.strings
+field	trường	field (WFFormValues)	WorkflowKit.framework/Localizable.strings
+file|document	tệp|tài liệu	file|document	WorkflowKit.framework/Localizable.strings
+file|document|filepicker|move|folder|rename	tệp|tài liệu|bộ chọn tệp|di chuyển|thư mục|đổi tên	file|document|filepicker|move|folder|rename	WorkflowKit.framework/Localizable.strings
+file|document|filepicker|rename|folder|move	tệp|tài liệu|bộ chọn tệp|đổi tên|thư mục|di chuyển	file|document|filepicker|rename|folder|move	WorkflowKit.framework/Localizable.strings
+file|document|filepicker|select	tệp|tài liệu|bộ chọn tệp|chọn	file|document|filepicker|select	WorkflowKit.framework/Localizable.strings
+file|document|filepicker|select|folder	tệp|tài liệu|bộ chọn tệp|chọn|thư mục	file|document|filepicker|select|folder	WorkflowKit.framework/Localizable.strings
+file|document|picker|open|folder	tệp|tài liệu|bộ chọn|mở|thư mục	file|document|picker|open|folder	WorkflowKit.framework/Localizable.strings
+file|files|folder|root	tệp|thư mục|gốc	file|files|folder|root	WorkflowKit.framework/Localizable.strings
+filter|sort|find|search|library	lọc|sắp xếp|tìm|tìm kiếm|thư viện	filter|sort|find|search|library	WorkflowKit.framework/Localizable.strings
+finding|matching|searching|regular|expression|regexp	tìm|đối chiếu|tìm kiếm|thông thường|biểu thức|regexp	finding|matching|searching|regular|expression|regexp	ActionKit.framework/Localizable.strings
+find|detect|people|person|email|e-mail|phone	tìm|phát hiện|người|thư điện tử|email|e-mail|điện thoại	find|detect|people|person|email|e-mail|phone	WorkflowKit.framework/Localizable.strings
+find|search|detect|scan|e-mail|emails	tìm|tìm kiếm|phát hiện|quét|e-mail|thư điện tử	find|search|detect|scan|e-mail|emails	WorkflowKit.framework/Localizable.strings
+find|search|detect|scan|e-mail|emails|photos	tìm|tìm kiếm|phát hiện|quét|e-mail|email|ảnh	find|search|detect|scan|e-mail|emails|photos	WorkflowKit.framework/Localizable.strings
+flash|torch|turn	đèn flash|đèn pin|chuyển	flash|torch|turn	WorkflowKit.framework/Localizable.strings
+fn85DI	Trạng thái	fn85DI	ActionKit.framework/Actions.strings
+fnut8j	Ghép đôi Apple Watch được hỗ trợ để sử dụng màn hình Watch từ xa	fnut8j	AccessibilityUtilities.framework/Intents.strings
+fsX8WY	Bạn muốn bật hay tắt Thu phóng?	fsX8WY	AccessibilityUtilities.framework/Intents.strings
+function run(input, parameters) {⏎    // Your script goes here⏎    return input;⏎}	function run(input, parameters) {⏎    // Tập lệnh của bạn chuyển vào đây⏎    return input;⏎}	function run(input, parameters) {⏎    // Your script goes he	WorkflowKit.framework/Localizable.strings
+fzuTv4-42JfW1	Tắt	fzuTv4-42JfW1	AccessibilityUtilities.framework/Intents.strings
+fzuTv4-RtgXTY	Bật	fzuTv4-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+g3IXt3	Trạng thái	g3IXt3	AccessibilityUtilities.framework/Intents.strings
+g3f7i7	Trạng thái	g3f7i7	AccessibilityUtilities.framework/Intents.strings
+g4CBvw	Thao tác	g4CBvw	AccessibilityUtilities.framework/Intents.strings
+g5FveL	Trạng thái	g5FveL	ActionKit.framework/Actions.strings
+g6Gw43	Lửa	g6Gw43	AccessibilityUtilities.framework/Intents.strings
+g8hwb3	Trạng thái	g8hwb3	ActionKit.framework/Actions.strings
+gC4BUw	Đặt Điểm truy cập cá nhân	gC4BUw	ActionKit.framework/Actions.strings
+gIvjpV	Không xác định	gIvjpV	AccessibilityUtilities.framework/Intents.strings
+gLs1FZ	Bạn muốn thiết lập Mô tả âm thanh như thế nào?	gLs1FZ	AccessibilityUtilities.framework/Intents.strings
+geocode|latitude|longitude	mã địa lý|vĩ độ|kinh độ	geocode|latitude|longitude	WorkflowKit.framework/Localizable.strings
+get	lấy	get (Find/Filter search keyword)	WorkflowKit.framework/Localizable.strings
+get|maps|search|query|place|location|find|waze|google|transit|citymapper	lấy|bản đồ|tìm kiếm|truy vấn|địa điểm|vị trí|tìm|waze|google|phương tiện công cộng|citymapper	get|maps|search|query|place|location|find|waze|google|transi	WorkflowKit.framework/Localizable.strings
+get|number|length|list|file|document	lấy|số|chiều dài|danh sách|tệp|tài liệu	get|number|length|list|file|document	ActionKit.framework/Localizable.strings
+get|sheet|contents	lấy|trang tính|nội dung	get|sheet|contents	WorkflowKit.framework/Localizable.strings
+gi859e	AssistiveTouch cho phép bạn sử dụng thiết bị nếu bạn gặp khó khăn trong việc chạm vào màn hình hoặc nếu bạn cần có phụ kiện thích ứng. Bạn cũng có thể bật AssistiveTouch trong phần Trợ năng trong Cài đặt.	gi859e	AccessibilityUtilities.framework/Intents.strings
+gif|search	gif|tìm kiếm	gif|search	WorkflowKit.framework/Localizable.strings
+gliiCL	${operation} giao diện	gliiCL	ActionKit.framework/Actions.strings
+gnGcjW-TamFnH	Có ${count} tùy chọn khớp với ‘Chuyển đổi’.	gnGcjW-TamFnH	AccessibilityUtilities.framework/Intents.strings
+gnGcjW-u5afjR	Có ${count} tùy chọn khớp với ‘Chuyển’.	gnGcjW-u5afjR	AccessibilityUtilities.framework/Intents.strings
+gps|map|place|address	gps|bản đồ|địa điểm|địa chỉ	gps|map|place|address	WorkflowKit.framework/Localizable.strings
+grape	nho	grape (Parameter Placeholder)	WorkflowKit.framework/Localizable.strings
+groceries, errands	hàng tạp hóa, việc lặt vặt	groceries, errands (Parameter Placeholder)	WorkflowKit.framework/Localizable.strings
+h2XgH4	Loại đầu vào	h2XgH4	ActionKit.framework/Actions.strings
+h5344R-TamFnH-42JfW1	Tắt Khẩu lệnh	h5344R-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+h5344R-TamFnH-RtgXTY	Bật Khẩu lệnh	h5344R-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+h5344R-u5afjR-42JfW1	Tắt Khẩu lệnh	h5344R-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+h5344R-u5afjR-RtgXTY	Bật Khẩu lệnh	h5344R-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+h8f0Gh	Bạn muốn bật hay tắt Giảm độ trong suốt?	h8f0Gh	AccessibilityUtilities.framework/Intents.strings
+hGNB5e	Trạng thái	hGNB5e	AccessibilityUtilities.framework/Intents.strings
+hHXbef	Bạn muốn bật hay tắt Điểm trắng?	hHXbef	AccessibilityUtilities.framework/Intents.strings
+hOmJej	Thao tác	hOmJej	AccessibilityUtilities.framework/Intents.strings
+hQli3w	Màn hình này không hỗ trợ Night Shift.	hQli3w	ActionKit.framework/Actions.strings
+hS4zDn	Thao tác	hS4zDn	AccessibilityUtilities.framework/Intents.strings
+hSzuUH	${displayName} không thể cao hơn ${maximumValue}.	hSzuUH	ActionKit.framework/Actions.strings
+hairforce|caption|meme	hairforce|chú thích|meme	hairforce|caption|meme	WorkflowKit.framework/Localizable.strings
+hbK5c4	Bạn muốn làm gì?	hbK5c4	AccessibilityUtilities.framework/Intents.strings
+header	tiêu đề	header (WFHTTPHeaders)	WorkflowKit.framework/Localizable.strings
+health|quantity|steps|weight|fitness	sức khỏe|số lượng|bước|cân nặng|thể chất	health|quantity|steps|weight|fitness	WorkflowKit.framework/Localizable.strings
+health|workout|sport|fitness|activity	sức khỏe|bài tập|luyện tập|thể thao|thể chất|hoạt động	health|workout|sport|fitness|activity	WorkflowKit.framework/Localizable.strings
+hide|kill|close	ẩn|tắt|đóng	hide|kill|close	WorkflowKit.framework/Localizable.strings
+hl3Jw6	Có ${count} tùy chọn khớp với ‘${switches}’.	hl3Jw6	AccessibilityUtilities.framework/Intents.strings
+hmAyDG	Tự động trả lời cuộc gọi	hmAyDG	AccessibilityUtilities.framework/Intents.strings
+hmOnxx	Không xác định	hmOnxx	AccessibilityUtilities.framework/Intents.strings
+home, work	nhà, công ty	home, work (Parameter Placeholder)	WorkflowKit.framework/Localizable.strings
+homekit|accessories|accessory|automation|smart|house|my|home|control	homekit|phụ kiện|tự động hóa|thông minh|nhà|của tôi|điều khiển	homekit|accessories|accessory|automation|smart|house|my|home	WorkflowKit.framework/Localizable.strings
+homekit|accessories|accessory|automation|smart|house|scene	homekit|phụ kiện|tự động hóa|thông minh|nhà|cảnh	homekit|accessories|accessory|automation|smart|house|scene	WorkflowKit.framework/Localizable.strings
+home|screen|SpringBoard	màn hình|chính|SpringBoard	home|screen|SpringBoard	WorkflowKit.framework/Localizable.strings
+horizontal|vertical|grid|photos|compile|connect|montage|photos	ngang|dọc|lưới|ảnh|biên soạn|kết nối|dựng phim	horizontal|vertical|grid|photos|compile|connect|montage|phot	WorkflowKit.framework/Localizable.strings
+hqkoEn	Chó	hqkoEn	AccessibilityUtilities.framework/Intents.strings
+hqpwGr	Đặt khoảng thời gian hẹn giờ cho âm thanh trong nền. Âm thanh trong nền che lấp tiếng ồn môi trường không mong muốn và có thể được sử dụng khi phương tiện đang phát. Bạn cũng có thể bật âm thanh trong nền trong Trợ năng trong Cài đặt.	hqpwGr	AccessibilityUtilities.framework/Intents.strings
+htWutK-TamFnH	Hãy xác nhận rằng bạn muốn ‘Chuyển đổi’?	htWutK-TamFnH	AccessibilityUtilities.framework/Intents.strings
+htWutK-u5afjR	Hãy xác nhận rằng bạn muốn ‘Chuyển’?	htWutK-u5afjR	AccessibilityUtilities.framework/Intents.strings
+html2text|source	html2text|nguồn	html2text|source	WorkflowKit.framework/Localizable.strings
+html|convert	html|chuyển đổi	html|convert	WorkflowKit.framework/Localizable.strings
+html|get	html|lấy	html|get	WorkflowKit.framework/Localizable.strings
+hwueS0	Văn bản	hwueS0	ActionKit.framework/Actions.strings
+i7zPgh	Bạn muốn tắt hay bật Màn hình luôn bật?	i7zPgh	ActionKit.framework/Actions.strings
+iCPcm6	Kết hợp dấu phân cách văn bản	iCPcm6	ActionKit.framework/Actions.strings
+iCloud Link	Liên kết iCloud	iCloud Link	WorkflowUI.framework/Localizable.strings
+iCloud Shortcuts Deleted	Phím tắt iCloud đã bị xóa	iCloud Shortcuts Deleted	WorkflowKit.framework/Localizable.strings
+iCloud Sync	Đồng bộ hóa iCloud	iCloud Sync	ShortcutsSettings.bundle/Localizable.strings
+iCloud Sync Unavailable	Đồng bộ hóa iCloud không khả dụng	iCloud Sync Unavailable	Shortcuts.app/Localizable.strings
+iCloud could not get a link to this %@ because it is a bundle (a bundle is a folder that acts like a file).	iCloud không thể lấy liên kết đến %@ này vì đó là một gói (gói là một thư mục đóng vai trò như một tệp).	iCloud could not get a link to this %@ because it is a bundl	ActionKit.framework/Localizable.strings
+iCloud could not get a link to this file because it is a folder. iCloud only supports getting links to regular files.	iCloud không thể lấy liên kết đến tệp này vì đó là một thư mục. iCloud chỉ hỗ trợ lấy liên kết đến các tệp thông thường.	iCloud could not get a link to this file because it is a fol	ActionKit.framework/Localizable.strings
+iIcDb9	${operation} bộ lọc màu	iIcDb9	AccessibilityUtilities.framework/Intents.strings
+iKHWQ5	Xe buýt	iKHWQ5	AccessibilityUtilities.framework/Intents.strings
+iPad Audio	Âm thanh của iPad	LIVE_CAPTIONS_SOURCE_AUDIO_IPAD	AccessibilitySettings.bundle/BrailleUI.strings
+iPad Screenshot URLs	URL ảnh màn hình iPad	iPad Screenshot URLs (Content Property Name)	WorkflowKit.framework/Localizable.strings
+iPad can learn to detect appliances, alarms, doorbells, and other electronic sounds	iPad có thể ghi nhớ để phát hiện âm thanh của thiết bị gia dụng, còi báo động, chuông cửa và các âm thanh điện tử khác	INFO_ELECTRONIC_SOUNDS_DETAIL_IPAD	AccessibilitySettings.bundle/SoundDetection.strings
+iPad will check for attention before dimming the display or lowering the volume of alerts.	iPad sẽ kiểm tra sự chú ý trước khi làm tối màn hình hoặc giảm âm lượng của các cảnh báo.	Pearl_Attention_Footer_IPAD	AccessibilitySettings.bundle/Accessibility.strings
+iPad will listen for “%@” and perform action: %@.	iPad sẽ lắng nghe “%@” và thực hiện tác vụ: %@.	COMPLETED_AVS_SUBTITLE_IPAD	AdaptiveVoiceShortcuts.framework/Localizable.strings
+iPhone Audio	Âm thanh của iPhone	LIVE_CAPTIONS_SOURCE_AUDIO_IPHONE	AccessibilitySettings.bundle/BrailleUI.strings
+iPhone Audio & Visual Settings	Cài đặt âm thanh & hình ảnh iPhone	PERSONAL_AUDIO_AIRPODS_BUTTON_IPHONE	AccessibilityUtilities.framework/AXAirPods.strings
+iPhone can learn to detect appliances, alarms, doorbells, and other electronic sounds.	iPhone có thể ghi nhớ để phát hiện âm thanh của thiết bị gia dụng, còi báo động, chuông cửa và các âm thanh điện tử khác.	INFO_ELECTRONIC_SOUNDS_DETAIL_IPHONE	AccessibilitySettings.bundle/SoundDetection.strings
+iPhone or iPod touch	iPhone hoặc iPod touch	iPhone or iPod touch	WorkflowKit.framework/Localizable.strings
+iPhone will check for attention before dimming the display, expanding a notification when locked, or lowering the volume of some alerts.	iPhone sẽ kiểm tra sự chú ý trước khi làm tối màn hình, mở rộng thông báo khi được khóa hoặc giảm âm lượng của một số cảnh báo.	Pearl_Attention_Footer_IPHONE	AccessibilitySettings.bundle/Accessibility.strings
+iPhone will listen for “%@” and perform action: %@.	iPhone sẽ lắng nghe “%@” và thực hiện tác vụ: %@.	COMPLETED_AVS_SUBTITLE_IPHONE	AdaptiveVoiceShortcuts.framework/Localizable.strings
+iPod Audio	Âm thanh của iPod	LIVE_CAPTIONS_SOURCE_AUDIO_IPOD	AccessibilitySettings.bundle/BrailleUI.strings
+iPod touch can learn to detect appliances, alarms, doorbells, and other electronic sounds.	iPod touch có thể ghi nhớ để phát hiện âm thanh của thiết bị gia dụng, còi báo động, chuông cửa và các âm thanh điện tử khác.	INFO_ELECTRONIC_SOUNDS_DETAIL_IPOD	AccessibilitySettings.bundle/SoundDetection.strings
+iQgkLQ	Thông điệp lời nhắc	iQgkLQ	WorkflowKit.framework/WFAlert.strings
+iTunes Product	Sản phẩm iTunes	iTunes Product	WorkflowKit.framework/Localizable.strings
+iTunes Products	Sản phẩm iTunes	iTunes Products	WorkflowKit.framework/Localizable.strings
+iTunes artist	Nghệ sĩ iTunes	iTunes artist	WorkflowKit.framework/Localizable.strings
+iTunes artists	Nghệ sĩ iTunes	iTunes artists	WorkflowKit.framework/Localizable.strings
+iWkV0g	Âm thanh	iWkV0g	AccessibilityUtilities.framework/Intents.strings
+iZia6f	Văn bản	iZia6f	ActionKit.framework/Actions.strings
+iedGzQ	${operation} Night Shift thành ${state}	iedGzQ	ActionKit.framework/Actions.strings
+ijNnhI	Bạn muốn làm gì?	ijNnhI	AccessibilityUtilities.framework/Intents.strings
+ilPVMR	Trạng thái	ilPVMR	AccessibilityUtilities.framework/Intents.strings
+imWpks	Chỉ mục	imWpks	ActionKit.framework/Actions.strings
+images	hình ảnh	images	ActionKit.framework/Localizable.strings
+image|reddit|album|photo	hình ảnh|reddit|album|ảnh	image|reddit|album|photo	WorkflowKit.framework/Localizable.strings
+incomplete	chưa hoàn thành	INCOMPLETE	AccessibilitySettings.bundle/SoundDetection.strings
+indices|index|subset|first|last|random	chỉ số|chỉ mục|tập hợp con|đầu tiên|cuối cùng|ngẫu nhiên	indices|index|subset|first|last|random	WorkflowKit.framework/Localizable.strings
+insert|append|prepend|document	chèn|nối vào cuối|nối vào đầu|tài liệu	insert|append|prepend|document	WorkflowKit.framework/Localizable.strings
+installed|downloaded|workflow	đã cài đặt|đã tải về|quy trình	installed|downloaded|workflow	WorkflowKit.framework/Localizable.strings
+ipod|track|music|itunes|next	ipod|bài|nhạc|itunes|tiếp theo	ipod|track|music|itunes|next	WorkflowKit.framework/Localizable.strings
+ipod|track|music|itunes|previous	ipod|bài|nhạc|itunes|trước đó	ipod|track|music|itunes|previous	WorkflowKit.framework/Localizable.strings
+ipod|track|music|itunes|skip	ipod|bài|nhạc|itunes|bỏ qua	ipod|track|music|itunes|skip	WorkflowKit.framework/Localizable.strings
+ir9QW8	Đặt Màn hình luôn bật	ir9QW8	ActionKit.framework/Actions.strings
+irwheA-80dKuO	Hãy xác nhận rằng bạn muốn ‘Âm lượng’?	irwheA-80dKuO	AccessibilityUtilities.framework/Intents.strings
+irwheA-UL8V8S	Hãy xác nhận rằng bạn muốn ‘Âm lượng khi phương tiện đang phát’?	irwheA-UL8V8S	AccessibilityUtilities.framework/Intents.strings
+irwheA-hmOnxx	Hãy xác nhận rằng bạn muốn ‘Không xác định’?	irwheA-hmOnxx	AccessibilityUtilities.framework/Intents.strings
+is after	sau	is after	WorkflowKit.framework/Localizable.strings
+is before	trước	is before	WorkflowKit.framework/Localizable.strings
+is exactly	phải là	is exactly	WorkflowKit.framework/Localizable.strings
+is larger than	lớn hơn	is larger than	WorkflowKit.framework/Localizable.strings
+is larger than or equal to	lớn hơn hoặc bằng	is larger than or equal to	WorkflowKit.framework/Localizable.strings
+is longer than	dài hơn	is longer than	WorkflowKit.framework/Localizable.strings
+is longer than or equal to	dài hơn hoặc bằng	is longer than or equal to	WorkflowKit.framework/Localizable.strings
+is not exactly	không phải là	is not exactly	WorkflowKit.framework/Localizable.strings
+is not on	không phải là ngày	is not on	WorkflowKit.framework/Localizable.strings
+is on	là ngày	is on	WorkflowKit.framework/Localizable.strings
+is shorter than	ngắn hơn	is shorter than	WorkflowKit.framework/Localizable.strings
+is shorter than or equal to	ngắn hơn hoặc bằng	is shorter than or equal to	WorkflowKit.framework/Localizable.strings
+is smaller than	nhỏ hơn	is smaller than	WorkflowKit.framework/Localizable.strings
+is smaller than or equal to	nhỏ hơn hoặc bằng	is smaller than or equal to	WorkflowKit.framework/Localizable.strings
+is0wmd	Bạn muốn làm gì?	is0wmd	AccessibilityUtilities.framework/Intents.strings
+iw354J	Văn bản	iw354J	ActionKit.framework/Actions.strings
+j2otS3	${operation} Đảo ngược cổ điển sang ${state}	j2otS3	AccessibilityUtilities.framework/Intents.strings
+j2otS3-TamFnH-42JfW1	Tắt Đảo ngược cổ điển	j2otS3-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+j2otS3-TamFnH-RtgXTY	Bật Đảo ngược cổ điển	j2otS3-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+j2otS3-u5afjR-42JfW1	Tắt Đảo ngược cổ điển	j2otS3-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+j2otS3-u5afjR-RtgXTY	Bật Đảo ngược cổ điển	j2otS3-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+j3h4is	Thời lượng hẹn giờ phải dưới 24 giờ.	j3h4is	AccessibilityUtilities.framework/Intents.strings
+jB9Uc2	Đã xảy ra sự cố khi đặt Chế độ nguồn điện thấp.	jB9Uc2	ActionKit.framework/Actions.strings
+jSdl3D	Bạn muốn tắt hay bật Dữ liệu di động?	jSdl3D	ActionKit.framework/Actions.strings
+jeYW9l	${question}	jeYW9l	ActionKit.framework/Actions.strings
+journal|notes|diary	nhật ký|ghi chú|ghi chép	journal|notes|diary	WorkflowKit.framework/Localizable.strings
+jpeg|jpg|png|bmp|tiff|strip|remove|preserve|metadata|photos	jpeg|jpg|png|bmp|tiff|dải|xóa|bảo lưu|siêu dữ liệu|ảnh	jpeg|jpg|png|bmp|tiff|strip|remove|preserve|metadata|photos	WorkflowKit.framework/Localizable.strings
+json|plist|xml|urlencoded|query|string|for|key	json|plist|xml|được mã hóa url|truy vấn|chuỗi|cho|khóa	json|plist|xml|urlencoded|query|string|for|key	ActionKit.framework/Localizable.strings
+json|plist|xml|urlencoded|query|string|for|key|update|merge	json|plist|xml|được mã hóa url|truy vấn|chuỗi|cho|khóa|cập nhật|hợp nhất	json|plist|xml|urlencoded|query|string|for|key|update|merge	WorkflowKit.framework/Localizable.strings
+json|xml|plist|www|urlencoded|form|query|string	json|xml|plist|www|được mã hóa url|biểu mẫu|truy vấn|chuỗi	json|xml|plist|www|urlencoded|form|query|string	WorkflowKit.framework/Localizable.strings
+jtADOt	Bạn muốn thiết lập Đảo ngược thông minh như thế nào?	jtADOt	AccessibilityUtilities.framework/Intents.strings
+juKrbZ	Đặt Khóa hướng	juKrbZ	ActionKit.framework/Actions.strings
+jxa|apple|script|applescript|event|OSA	jxa|apple|tập lệnh|applescript|sự kiện|OSA	jxa|apple|script|applescript|event|OSA	WorkflowKit.framework/Localizable.strings
+jyL0hw	Bạn muốn thiết lập Chú thích chi tiết + SDH như thế nào?	jyL0hw	AccessibilityUtilities.framework/Intents.strings
+jyzj5G-TamFnH-42JfW1	Tắt VoiceOver	jyzj5G-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+jyzj5G-TamFnH-RtgXTY	Bật VoiceOver	jyzj5G-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+jyzj5G-u5afjR-42JfW1	Tắt VoiceOver	jyzj5G-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+jyzj5G-u5afjR-RtgXTY	Bật VoiceOver	jyzj5G-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+k7SZNO	Bạn muốn bật hay tắt Giảm chuyển động? 	k7SZNO	AccessibilityUtilities.framework/Intents.strings
+k9HL2D-42JfW1	Có ${count} tùy chọn khớp với ‘Tắt’.	k9HL2D-42JfW1	AccessibilityUtilities.framework/Intents.strings
+k9HL2D-RtgXTY	Có ${count} tùy chọn khớp với ‘Bật’.	k9HL2D-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+kAH2cN	${operation} Đèn LED sang ${state}	kAH2cN	AccessibilityUtilities.framework/Intents.strings
+kAH2cN-TamFnH-42JfW1	Tắt Đèn LED	kAH2cN-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+kAH2cN-TamFnH-RtgXTY	Bật Đèn LED	kAH2cN-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+kAH2cN-u5afjR-42JfW1	Tắt Đèn LED	kAH2cN-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+kAH2cN-u5afjR-RtgXTY	Bật Đèn LED	kAH2cN-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+kEP1a2	Gõ cửa	kEP1a2	AccessibilityUtilities.framework/Intents.strings
+kFTTVD	Bạn muốn làm gì?	kFTTVD	AccessibilityUtilities.framework/Intents.strings
+kFgiqi	Thao tác	kFgiqi	ActionKit.framework/Actions.strings
+kJu7CK-TamFnH	Chuyển đổi Cân bằng trái/phải	kJu7CK-TamFnH	AccessibilityUtilities.framework/Intents.strings
+kJu7CK-u5afjR	Chuyển Cân bằng trái/phải	kJu7CK-u5afjR	AccessibilityUtilities.framework/Intents.strings
+kKOVNS	Bật	kKOVNS	ActionKit.framework/Actions.strings
+kSQB8B	Văn bản	kSQB8B	ActionKit.framework/Actions.strings
+kTwMxk	Bạn muốn tắt hay bật Chế độ máy bay?	kTwMxk	ActionKit.framework/Actions.strings
+kURS08	Thao tác	kURS08	AccessibilityUtilities.framework/Intents.strings
+kYajYn	${operation} Điều khiển công tắc sang ${state}	kYajYn	AccessibilityUtilities.framework/Intents.strings
+keychain	chuỗi khóa	keychain	ActionKit.framework/Localizable.strings
+kiUjjV	Bạn muốn bật hay tắt VoiceOver?	kiUjjV	AccessibilityUtilities.framework/Intents.strings
+kill|close	tắt|đóng	kill|close	WorkflowKit.framework/Localizable.strings
+kogIdP-2rTP4g	Hãy xác nhận rằng bạn muốn ‘chữ thường’?	kogIdP-2rTP4g	ActionKit.framework/Actions.strings
+kogIdP-UaHuGN	Hãy xác nhận rằng bạn muốn ‘vIếT hOa XeN kẼ’?	kogIdP-UaHuGN	ActionKit.framework/Actions.strings
+kogIdP-WeBovm	Hãy xác nhận rằng bạn muốn ‘Viết hoa chữ cái đầu từng từ’?	kogIdP-WeBovm	ActionKit.framework/Actions.strings
+kogIdP-aPxnEq	Hãy xác nhận rằng bạn muốn ‘Viết hoa chữ cái đầu câu’?	kogIdP-aPxnEq	ActionKit.framework/Actions.strings
+kogIdP-pl0qrD	Hãy xác nhận rằng bạn muốn ‘Viết Hoa Chữ Cái Đầu Từng Từ’?	kogIdP-pl0qrD	ActionKit.framework/Actions.strings
+kogIdP-w6H3ZT	Hãy xác nhận rằng bạn muốn ‘CHỮ HOA’?	kogIdP-w6H3ZT	ActionKit.framework/Actions.strings
+kpJgcK	URL	kpJgcK	ActionKit.framework/Actions.strings
+kwySvq	Bạn muốn bật hay tắt Tăng độ tương phản? 	kwySvq	AccessibilityUtilities.framework/Intents.strings
+l0QTws	Ảnh	l0QTws	ActionKit.framework/Actions.strings
+l2WpZr	Bạn muốn làm gì?	l2WpZr	AccessibilityUtilities.framework/Intents.strings
+l4DfPF	Trạng thái	l4DfPF	AccessibilityUtilities.framework/Intents.strings
+l58PwS	Kết quả	l58PwS	ActionKit.framework/Actions.strings
+l5TyCf	Không thể bắt đầu Truy cập được hướng dẫn.	l5TyCf	AccessibilityUtilities.framework/Intents.strings
+lC3vqe	Bạn muốn thiết lập Tăng độ tương phản như thế nào?	lC3vqe	AccessibilityUtilities.framework/Intents.strings
+lEAlap	đúng	lEAlap	ActionKit.framework/Actions.strings
+lHyd26	Giảm chuyển động của giao diện người dùng, bao gồm hiệu ứng thị sai của các biểu tượng. Bạn cũng có thể bật Giảm chuyển động trong phần Trợ năng trong Cài đặt.	lHyd26	AccessibilityUtilities.framework/Intents.strings
+lNjinB	Đèn flash quá nóng. Vui lòng để đèn flash hạ nhiệt và thử lại.	lNjinB	ActionKit.framework/Actions.strings
+lPlBov	Bật	lPlBov	ActionKit.framework/Actions.strings
+lVEQ2k	Hỏi ${question}	lVEQ2k	ActionKit.framework/Actions.strings
+lYVVJH	${operation} Tăng độ tương phản sang ${state}	lYVVJH	AccessibilityUtilities.framework/Intents.strings
+lYVVJH-TamFnH-42JfW1	Tắt Tăng độ tương phản	lYVVJH-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+lYVVJH-TamFnH-RtgXTY	Bật Tăng độ tương phản	lYVVJH-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+lYVVJH-u5afjR-42JfW1	Tắt Tăng độ tương phản	lYVVJH-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+lYVVJH-u5afjR-RtgXTY	Bật Tăng độ tương phản	lYVVJH-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+label|file|document|tag|color	nhãn|tệp|tài liệu|thẻ|màu	label|file|document|tag|color	WorkflowKit.framework/Localizable.strings
+launch|run|switch	khởi chạy|chạy|chuyển đổi	launch|run|switch	WorkflowKit.framework/Localizable.strings
+laxQjG	Là tùy chỉnh	laxQjG	AccessibilityUtilities.framework/Intents.strings
+lb4DjS	${operation} bộ lọc màu sang ${state}	lb4DjS	AccessibilityUtilities.framework/Intents.strings
+lgO4SP	Bạn muốn làm gì?	lgO4SP	AccessibilityUtilities.framework/Intents.strings
+lgsqyR	Hiển thị một lời nhắc thông minh để cấp phép hoặc từ chối một quyền riêng tư của Phím tắt.	lgsqyR	WorkflowKit.framework/WFAlert.strings
+line|naver	đường|naver	line|naver	WorkflowKit.framework/Localizable.strings
+link|location|app	liên kết|vị trí|ứng dụng	link|location|app	WorkflowKit.framework/Localizable.strings
+link|web|site|detect|scan	liên kết|trang web|phát hiện|quét	link|web|site|detect|scan	WorkflowKit.framework/Localizable.strings
+list|prompt|select|action|sheet|switch	danh sách|lời nhắc|chọn|tác vụ|trang|chuyển đổi	list|prompt|select|action|sheet|switch	WorkflowKit.framework/Localizable.strings
+lj1eeK	Trạng thái	lj1eeK	AccessibilityUtilities.framework/Intents.strings
+lj6Cvi-80dKuO	Đặt Âm lượng của âm thanh trong nền thành ${volumeValue}	lj6Cvi-80dKuO	AccessibilityUtilities.framework/Intents.strings
+lj6Cvi-UL8V8S	Đặt Âm lượng khi phương tiện đang phát của âm thanh trong nền thành ${volumeValue}	lj6Cvi-UL8V8S	AccessibilityUtilities.framework/Intents.strings
+lj6Cvi-hmOnxx	Đặt âm thanh Không xác định trong nền thành ${volumeValue}	lj6Cvi-hmOnxx	AccessibilityUtilities.framework/Intents.strings
+lmASBh	Đặt Tắt tiếng cuộc gọi lạ	lmASBh	ActionKit.framework/Actions.strings
+local|notification|show|alert|reminder|push	cục bộ|thông báo|hiển thị|cảnh báo|lời nhắc|đẩy	local|notification|show|alert|reminder|push	WorkflowKit.framework/Localizable.strings
+lock|protect|authentication|private	khóa|bảo vệ|xác thực|riêng tư	lock|protect|authentication|private	ActionKit.framework/Localizable.strings
+log|out|logout|user	đăng xuất|người dùng	log|out|logout|user	ActionKit.framework/Localizable.strings
+loop|while|for	lặp lại|một lát|trong	loop|while|for	WorkflowKit.framework/Localizable.strings
+lowercase	chữ thường	lowercase (CaseCase)	WorkflowKit.framework/Localizable.strings
+luh5no	Bạn muốn thay đổi thành kiểu viết hoa nào?	luh5no	ActionKit.framework/Actions.strings
+lxPPrK	Đặt Dữ liệu di động của thiết bị thành bật hoặc tắt.	lxPPrK	ActionKit.framework/Actions.strings
+m5csVh	Mục danh sách	m5csVh	ActionKit.framework/Actions.strings
+m6txna	Loại Yêu cầu đầu vào	m6txna	ActionKit.framework/Actions.strings
+m8GMNm	Đèn LED nhấp nháy để cảnh báo. Bạn cũng có thể bật Đèn LED trong phần Trợ năng trong Cài đặt.	m8GMNm	AccessibilityUtilities.framework/Intents.strings
+mDdT6a	Bạn muốn độ sáng của đèn flash như thế nào, từ 0 đến 1?	mDdT6a	ActionKit.framework/Actions.strings
+mFyRvS	${operation} Thích nghi cảm ứng thành ${state}	mFyRvS	AccessibilityUtilities.framework/Intents.strings
+mLSRjC	Bắt đầu màn hình Apple Watch từ xa	mLSRjC	AccessibilityUtilities.framework/Intents.strings
+mOFyF9	Trạng thái	mOFyF9	AccessibilityUtilities.framework/Intents.strings
+mPERDx	Trạng thái	mPERDx	AccessibilityUtilities.framework/Intents.strings
+mQrnre	Thay đổi kiểu viết hoa	mQrnre	ActionKit.framework/Actions.strings
+mSGIzO	Đặt cỡ chữ	mSGIzO	AccessibilityUtilities.framework/Intents.strings
+make|document	tạo|tài liệu	make|document	WorkflowKit.framework/Localizable.strings
+make|generate|gzip	tạo|tạo ra|gzip	make|generate|gzip	WorkflowKit.framework/Localizable.strings
+make|generate|pdf|print	tạo|pdf|in	make|generate|pdf|print	WorkflowKit.framework/Localizable.strings
+make|save	tạo|lưu	make|save	WorkflowKit.framework/Localizable.strings
+maps|directions|calculate	bản đồ|chỉ đường|tính toán	maps|directions|calculate	WorkflowKit.framework/Localizable.strings
+maps|directions|calculate|estimated|arrival|eta|driving|walking|transit	bản đồ|chỉ đường|tính toán|ước tính|đến nơi|giờ đến|lái xe|đi bộ|phương tiện công cộng	maps|directions|calculate|estimated|arrival|eta|driving|walk	WorkflowKit.framework/Localizable.strings
+maps|search|query|places|waze|google	bản đồ|tìm kiếm|truy vấn|địa điểm|waze|google	maps|search|query|places|waze|google	WorkflowKit.framework/Localizable.strings
+maps|search|query|place|location|find	bản đồ|tìm kiếm|truy vấn|địa điểm|vị trí|tìm	maps|search|query|place|location|find	WorkflowKit.framework/Localizable.strings
+maps|search|query|place|location|nearby|find|local|businesses	bản đồ|tìm kiếm|truy vấn|địa điểm|vị trí|ở gần|tìm|địa phương|doanh nghiệp	maps|search|query|place|location|nearby|find|local|businesse	WorkflowKit.framework/Localizable.strings
+mcNmI7-TamFnH-42JfW1	Tắt Thích nghi cảm ứng	mcNmI7-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+mcNmI7-TamFnH-RtgXTY	Bật Thích nghi cảm ứng	mcNmI7-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+mcNmI7-u5afjR-42JfW1	Tắt Thích nghi cảm ứng	mcNmI7-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+mcNmI7-u5afjR-RtgXTY	Bật Thích nghi cảm ứng	mcNmI7-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+mdm|content source|data info	mdm|nguồn nội dung|thông tin dữ liệu	mdm|content source|data info	WorkflowKit.framework/Localizable.strings
+message|ask|display|prompt|show|confirmation	thông báo|hỏi|hiển thị|lời nhắc|xác nhận	message|ask|display|prompt|show|confirmation	ActionKit.framework/Localizable.strings
+message|sms|send|text	tin nhắn|sms|gửi|văn bản	message|sms|send|text	WorkflowKit.framework/Localizable.strings
+messenger|facebook|fb|send|text|gif|image|video	messenger|facebook|fb|gửi|văn bản|gif|hình ảnh|video	messenger|facebook|fb|send|text|gif|image|video	WorkflowKit.framework/Localizable.strings
+mfgmAa-TamFnH	Chuyển đổi thu phóng	mfgmAa-TamFnH	AccessibilityUtilities.framework/Intents.strings
+mfgmAa-u5afjR	Chuyển Thu phóng	mfgmAa-u5afjR	AccessibilityUtilities.framework/Intents.strings
+miPvVP	Bạn muốn thiết lập Chú thích chi tiết + SDH như thế nào?	miPvVP	AccessibilityUtilities.framework/Intents.strings
+mid.left.accessibility.description	Bên trái ở giữa	mid.left.accessibility.description	AccessibilitySettings.bundle/HandSettings.strings
+mid.middle.accessibility.description	Giữa	mid.middle.accessibility.description	AccessibilitySettings.bundle/HandSettings.strings
+mid.right.accessibility.description	Bên phải ở giữa	mid.right.accessibility.description	AccessibilitySettings.bundle/HandSettings.strings
+mkopE3	Chỉ mục nào trong nhóm?	mkopE3	ActionKit.framework/Actions.strings
+modified %@	sửa đổi: %@	modified %@	ActionKitUI.framework/Localizable.strings
+monthly on the %@	hàng tháng vào ngày %@	monthly on the %@	WorkflowKit.framework/Localizable.strings
+moved above %@	đã di chuyển lên trên %@	moved above %@	WorkflowEditor.framework/Localizable.strings
+moved below %@	đã di chuyển xuống dưới %@	moved below %@	WorkflowEditor.framework/Localizable.strings
+mr5KXC-TamFnH	Chuyển đổi hẹn giờ âm thanh trong nền	mr5KXC-TamFnH	AccessibilityUtilities.framework/Intents.strings
+mr5KXC-u5afjR	Chuyển hẹn giờ âm thanh trong nền	mr5KXC-u5afjR	AccessibilityUtilities.framework/Intents.strings
+mshVyc	Biểu tượng quyền riêng tư	mshVyc	WorkflowKit.framework/WFAlert.strings
+mvUEqN	${operation} Điểm truy cập cá nhân thành ${state}	mvUEqN	ActionKit.framework/Actions.strings
+my external drive	ổ đĩa bên ngoài của tôi	my external drive	WorkflowKit.framework/Localizable.strings
+my file	tệp của tôi	my file	WorkflowKit.framework/Localizable.strings
+my folder	thư mục của tôi	my folder	WorkflowKit.framework/Localizable.strings
+n9xEAT	Cảnh báo khói	n9xEAT	AccessibilityUtilities.framework/Intents.strings
+nFtu0o	Tăng độ tương phản màu giữa các màu trong nền trước và nền sau của ứng dụng. Bạn cũng có thể bật Tăng độ tương phản trong phần Trợ năng trong Cài đặt.	nFtu0o	AccessibilityUtilities.framework/Intents.strings
+nJFeID	Thao tác	nJFeID	AccessibilityUtilities.framework/Intents.strings
+nJYZPI-TamFnH	Có ${count} tùy chọn khớp với ‘Chuyển đổi’.	nJYZPI-TamFnH	AccessibilityUtilities.framework/Intents.strings
+nJYZPI-u5afjR	Có ${count} tùy chọn khớp với ‘Chuyển’.	nJYZPI-u5afjR	AccessibilityUtilities.framework/Intents.strings
+nMLAc4	Thời gian	nMLAc4	AccessibilityUtilities.framework/Intents.strings
+name|model|screen|dimensions|version|system|os|ios|software|current|brightness|volume|firmware	tên|kiểu máy|màn hình|kích thước|phiên bản|hệ thống|hệ điều hành|hđh|ios|phần mềm|hiện tại|độ sáng|âm lượng|vi chương trình	name|model|screen|dimensions|version|system|os|ios|software|	WorkflowKit.framework/Localizable.strings
+network|local|external|cellular|wi-fi|wifi	mạng|cục bộ|bên ngoài|di động|wi-fi|wifi	network|local|external|cellular|wi-fi|wifi	WorkflowKit.framework/Localizable.strings
+new field	trường mới	new field (WFFormValues)	WorkflowKit.framework/Localizable.strings
+new header	tiêu đề mới	new header (WFHTTPHeaders)	WorkflowKit.framework/Localizable.strings
+new item	mục mới	new item	WorkflowEditor.framework/Localizable.strings
+nil|nothing|empty|discard|clear	không|không có|trống|bỏ qua|hủy|xóa	nil|nothing|empty|discard|clear	WorkflowKit.framework/Localizable.strings
+nlHgmv	Khoảng trống	nlHgmv	ActionKit.framework/Actions.strings
+note|attach|prepend|append	ghi chú|đính kèm|nối vào đầu|nối vào cuối	note|attach|prepend|append	WorkflowKit.framework/Localizable.strings
+note|document	ghi chú|tài liệu	note|document	WorkflowKit.framework/Localizable.strings
+note|explain	ghi chú|giải thích	note|explain	WorkflowKit.framework/Localizable.strings
+note|text|todo|to-do|task	ghi chú|văn bản|nhắc việc|việc cần làm|nhiệm vụ|công việc	note|text|todo|to-do|task	WorkflowKit.framework/Localizable.strings
+notification|audio|music	thông báo|âm thanh|nhạc	notification|audio|music	WorkflowKit.framework/Localizable.strings
+number|average|mean|mode|median|maximum|deviation|sum|minimum	số|trung bình|trung vị|mode|tối đa|độ lệch|tổng|tối thiểu	number|average|mean|mode|median|maximum|deviation|sum|minimu	WorkflowKit.framework/Localizable.strings
+numeric|digits|detect|extract|scan	số|chữ số|phát hiện|trích xuất|quét	numeric|digits|detect|extract|scan	WorkflowKit.framework/Localizable.strings
+nx8kZx	Tiếng ồn tối	nx8kZx	AccessibilityUtilities.framework/Intents.strings
+nyBf82	Bạn muốn yêu cầu người dùng sử dụng loại đầu vào nào?	nyBf82	ActionKit.framework/Actions.strings
+o1Tq1f	Sửa chính tả	o1Tq1f	ActionKit.framework/Actions.strings
+o3QEoS	${operation} Chế độ máy bay	o3QEoS	ActionKit.framework/Actions.strings
+oAkbwF-TamFnH	Chuyển đổi Đảo ngược thông minh	oAkbwF-TamFnH	AccessibilityUtilities.framework/Intents.strings
+oAkbwF-u5afjR	Chuyển Đảo ngược thông minh	oAkbwF-u5afjR	AccessibilityUtilities.framework/Intents.strings
+oKp3iz	Mô hình	oKp3iz	ActionKit.framework/Actions.strings
+oSjQmQ	Trạng thái	oSjQmQ	AccessibilityUtilities.framework/Intents.strings
+oThkqh	Bạn muốn bật hay tắt Đơn âm sắc?	oThkqh	AccessibilityUtilities.framework/Intents.strings
+oTxJbB	Dấu phân cách tách văn bản	oTxJbB	ActionKit.framework/Actions.strings
+oWZ9Mw	Âm thanh trong nền	oWZ9Mw	AccessibilityUtilities.framework/Intents.strings
+occupying %@ of the view	đang chiếm %@ màn hình	COVERAGE_PERCENTAGE	AccessibilityUtilities.framework/ARDescriptionFormatting.strings
+ocr|vision|photos	ocr|vision|ảnh	ocr|vision|photos	WorkflowKit.framework/Localizable.strings
+ofwVeN	có	ofwVeN	ActionKit.framework/Actions.strings
+okXZ0l	Âm lượng âm thanh trong nền	okXZ0l	AccessibilityUtilities.framework/Intents.strings
+on run {input, parameters}⏎    (* Your script goes here *)⏎    return input⏎end run	on run {input, parameters}⏎    (* Tập lệnh của bạn chuyển vào đây *)⏎    return input⏎end run	on run {input, parameters}⏎    (* Your script goes here *)⏎ 	WorkflowKit.framework/Localizable.strings
+on|screen	trên|màn hình	on|screen	WorkflowKit.framework/Localizable.strings
+opIV1F-TamFnH	Chuyển đổi VoiceOver	opIV1F-TamFnH	AccessibilityUtilities.framework/Intents.strings
+opIV1F-u5afjR	Chuyển VoiceOver	opIV1F-u5afjR	AccessibilityUtilities.framework/Intents.strings
+open|file|document|in|app|application|uidocumentinteractioncontroller	mở|tệp|tài liệu|trong|ứng dụng|giao diện người dùng|tương tác|bộ điều khiển	open|file|document|in|app|application|uidocumentinteractionc	WorkflowKit.framework/Localizable.strings
+optional	tùy chọn	optional (WFContactEmails)	ActionKit.framework/Localizable.strings
+optional, tags	tùy chọn, thẻ	optional, tags (Parameter Placeholder)	WorkflowKit.framework/Localizable.strings
+orl0Zi	Đã xảy ra sự cố khi đặt Bluetooth.	orl0Zi	ActionKit.framework/Actions.strings
+ovVibg	Cách viết hoa	ovVibg	ActionKit.framework/Actions.strings
+oxEXRD	Đặt Dữ liệu di động	oxEXRD	ActionKit.framework/Actions.strings
+oypmr1	${operation} Đơn âm sắc sang ${state}	oypmr1	AccessibilityUtilities.framework/Intents.strings
+oypmr1-TamFnH-42JfW1	Tắt Đơn âm sắc	oypmr1-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+oypmr1-TamFnH-RtgXTY	Bật Đơn âm sắc	oypmr1-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+oypmr1-u5afjR-42JfW1	Tắt Đơn âm sắc	oypmr1-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+oypmr1-u5afjR-RtgXTY	Bật Đơn âm sắc	oypmr1-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+p10euy	Lời nhắc thông minh nhạy cảm	p10euy	WorkflowKit.framework/WFAlert.strings
+p1xGeD-TamFnH-42JfW1	Tắt AssistiveTouch	p1xGeD-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+p1xGeD-TamFnH-RtgXTY	Bật AssistiveTouch	p1xGeD-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+p1xGeD-u5afjR-42JfW1	Tắt AssistiveTouch	p1xGeD-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+p1xGeD-u5afjR-RtgXTY	Bật AssistiveTouch	p1xGeD-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+p23Gfk	Đặt Chú thích chi tiết+SDH	p23Gfk	AccessibilityUtilities.framework/Intents.strings
+pABkNq	Mở khóa thiết bị của bạn để sử dụng màn hình Watch từ xa	pABkNq	AccessibilityUtilities.framework/Intents.strings
+pP9c5V	Bạn muốn thiết lập Đơn âm sắc như thế nào?	pP9c5V	AccessibilityUtilities.framework/Intents.strings
+pXL6Jy	Đặt Đọc thông báo thành bật hoặc tắt. Khi được bật, Siri sẽ đọc thông báo từ các ứng dụng mới gửi thông báo gấp hoặc tin nhắn trực tiếp.	pXL6Jy	ActionKit.framework/Actions.strings
+pYrZHr	Đã sửa chính tả	pYrZHr	ActionKit.framework/Actions.strings
+pYvpo3	Biểu thức thông thường không hợp lệ. ${errorDescription}	pYvpo3	ActionKit.framework/Actions.strings
+page|source|web|get	trang|nguồn|web|lấy	page|source|web|get	WorkflowKit.framework/Localizable.strings
+pause|play|song|podcast|ipod|track|music|itunes	tạm dừng|phát|bài hát|podcast|ipod|bài|nhạc|itunes	pause|play|song|podcast|ipod|track|music|itunes	WorkflowKit.framework/Localizable.strings
+pcF9AT	Bạn muốn bật hay tắt Đèn LED?	pcF9AT	AccessibilityUtilities.framework/Intents.strings
+pdf|page|convert	pdf|trang|chuyển đổi	pdf|page|convert	WorkflowKit.framework/Localizable.strings
+pdf|print|printer|airprint	pdf|in|máy in|airprint	pdf|print|printer|airprint	WorkflowKit.framework/Localizable.strings
+pdzyml	Bạn muốn âm thanh trong nền phát ở mức âm lượng nào?	pdzyml	AccessibilityUtilities.framework/Intents.strings
+phone	điện thoại	phone	ActionKit.framework/AppIntents.strings
+phone number, URL, etc.	số điện thoại, URL, v.v.	phone number, URL, etc. (Parameter Placeholder)	WorkflowKit.framework/Localizable.strings
+phone|number|call	điện thoại|số|gọi	phone|number|call	ActionKit.framework/Localizable.strings
+phone|number|detect|scan	điện thoại|số|phát hiện|quét	phone|number|detect|scan	WorkflowKit.framework/Localizable.strings
+phone|number|dial|mobile|telephone	điện thoại|số|quay số|di động|điện thoại di động	phone|number|dial|mobile|telephone	ActionKit.framework/Localizable.strings
+phone|number|mobile|home|cellular|telephone	điện thoại|số|di động|nhà|điện thoại di động	phone|number|mobile|home|cellular|telephone	WorkflowKit.framework/Localizable.strings
+phone|spam|scam	điện thoại|cuộc gọi rác|lừa đảo|giả mạo	phone|spam|scam	WorkflowKit.framework/Localizable.strings
+photos|transform|overlay|clip|corner|radius	ảnh|biến đổi|lớp phủ|clip|góc|bán kính	photos|transform|overlay|clip|corner|radius	WorkflowKit.framework/Localizable.strings
+photo|lock|home|screen	ảnh|khóa|chính|màn hình	photo|lock|home|screen	ActionKit.framework/Localizable.strings
+photo|video|media	ảnh|video|phương tiện	photo|video|media	WorkflowKit.framework/Localizable.strings
+piFyB1	Cải thiện độ tương phản bằng cách giảm độ trong suốt và độ mờ trên một số nền để tăng khả năng đọc. Bạn cũng có thể bật Giảm độ trong suốt trong phần Trợ năng trong Cài đặt.	piFyB1	AccessibilityUtilities.framework/Intents.strings
+piQObm-ADGQPf	Hãy xác nhận rằng bạn muốn ‘Chuyển’?	piQObm-ADGQPf	ActionKit.framework/Actions.strings
+piQObm-vCdNhQ	Hãy xác nhận rằng bạn muốn ‘Chuyển đổi’?	piQObm-vCdNhQ	ActionKit.framework/Actions.strings
+pick|select|file|document|filepicker.io|filepicker|ink	chọn|lựa chọn|tệp|tài liệu|filepicker.io|filepicker|ink	pick|select|file|document|filepicker.io|filepicker|ink	WorkflowKit.framework/Localizable.strings
+picture|edit|editor|photos	hình ảnh|sửa|trình sửa|ảnh	picture|edit|editor|photos	WorkflowKit.framework/Localizable.strings
+pjKt8F	Khớp văn bản	pjKt8F	ActionKit.framework/Actions.strings
+pkZ6Hn	Đặt cài đặt “Màn hình luôn bật” trên iPhone thành bật hoặc tắt.	pkZ6Hn	ActionKit.framework/Actions.strings
+pl0qrD	Viết Hoa Chữ Cái Đầu Từng Từ	pl0qrD	ActionKit.framework/Actions.strings
+plan	gói cước	plan	ActionKit.framework/AppIntents.strings
+play|podcast|show|library	phát|podcast|chương trình|thư viện	play|podcast|show|library	WorkflowKit.framework/Localizable.strings
+play|song|ipod|track|music|itunes|library	phát|bài hát|ipod|bài|nhạc|itunes|thư viện	play|song|ipod|track|music|itunes|library	WorkflowKit.framework/Localizable.strings
+podcast|overcast|feed|rss	podcast|overcast|bảng tin|rss	podcast|overcast|feed|rss	WorkflowKit.framework/Localizable.strings
+podcast|search	podcast|tìm kiếm	podcast|search	WorkflowKit.framework/Localizable.strings
+podcast|show|library	podcast|chương trình|thư viện	podcast|show|library	WorkflowKit.framework/Localizable.strings
+portrait|landscape|degrees|rotation|orientation|photos	dọc|ngang|độ|xoay|hướng|ảnh	portrait|landscape|degrees|rotation|orientation|photos	ActionKit.framework/Localizable.strings
+portrait|landscape|horizontal|vertical|photos	hướng dọc|hướng ngang|ngang|dọc|ảnh	portrait|landscape|horizontal|vertical|photos	WorkflowKit.framework/Localizable.strings
+post|stream|share|with|icloud|photo|sharing	đăng|truyền phát|chia sẻ|với|icloud|ảnh	post|stream|share|with|icloud|photo|sharing	WorkflowKit.framework/Localizable.strings
+pqD3s6	Bạn muốn bật hay tắt Giảm chuyển động? 	pqD3s6	AccessibilityUtilities.framework/Intents.strings
+pqSAOL	Bạn muốn làm gì?	pqSAOL	AccessibilityUtilities.framework/Intents.strings
+preview|show|file|document|quicklook|quick look	xem trước|hiển thị|tệp|tài liệu|xem nhanh	preview|show|file|document|quicklook|quick look	WorkflowKit.framework/Localizable.strings
+programming|scripting|var	lập trình|tập lệnh|biến	programming|scripting|var	WorkflowKit.framework/Localizable.strings
+property|properties|add|update	thuộc tính|thêm|cập nhật	property|properties|add|update	WorkflowKit.framework/Localizable.strings
+property|properties|fetch	thuộc tính|tìm nạp	property|properties|fetch	WorkflowKit.framework/Localizable.strings
+pua6Gm	Đã xảy ra sự cố khi đặt Màn hình luôn bật.	pua6Gm	ActionKit.framework/Actions.strings
+px4Fvq-TamFnH	Hãy xác nhận rằng bạn muốn ‘Chuyển đổi’?	px4Fvq-TamFnH	AccessibilityUtilities.framework/Intents.strings
+px4Fvq-u5afjR	Hãy xác nhận rằng bạn muốn ‘Chuyển’?	px4Fvq-u5afjR	AccessibilityUtilities.framework/Intents.strings
+q32ow7	${operation} Nhận biết tên thành ${state}	q32ow7	AccessibilityUtilities.framework/Intents.strings
+q9IJg7	${displayName} không thể là số âm.	q9IJg7	ActionKit.framework/Actions.strings
+qC4OdY	Giao diện	qC4OdY	ActionKit.framework/Actions.strings
+qEIyKI	Tham số	qEIyKI	AccessibilityUtilities.framework/Intents.strings
+qFnAQS	Thao tác	qFnAQS	AccessibilityUtilities.framework/Intents.strings
+qPPqbl	Kết hợp bằng dấu phân cách nào?	qPPqbl	ActionKit.framework/Actions.strings
+qXazLk	Trạng thái	qXazLk	ActionKit.framework/Actions.strings
+qa9qtp	Ngày	qa9qtp	ActionKit.framework/Actions.strings
+qafXXQ	Thay đổi âm thanh trong nền thành ${backgroundSound}	qafXXQ	AccessibilityUtilities.framework/Intents.strings
+qatja8	Đọc màn hình cho phép bạn nghe nội dung của màn hình. Bạn cũng có thể bật Đọc màn hình trong phần Trợ năng trong Cài đặt.	qatja8	AccessibilityUtilities.framework/Intents.strings
+qhHIUn	Trạng thái	qhHIUn	AccessibilityUtilities.framework/Intents.strings
+qjrhgm	Lấy ${type} trong ${matches}	qjrhgm	ActionKit.framework/Actions.strings
+qlSbFz	Bạn muốn bật hay tắt Mô tả âm thanh?	qlSbFz	AccessibilityUtilities.framework/Intents.strings
+quEypn	${operation} Chú thích trực tiếp	quEypn	AccessibilityUtilities.framework/Intents.strings
+quarterly-results	kết quả hàng quý	quarterly-results (Slug)	WorkflowKit.framework/Localizable.strings
+quicktime|render|audio|transcode|metadata|artwork|id3|video	quicktime|kết xuất|âm thanh|chuyển mã|siêu dữ liệu|hình minh họa|id3|video	quicktime|render|audio|transcode|metadata|artwork|id3|video	WorkflowKit.framework/Localizable.strings
+quit|return|workflow	thoát|trở lại|quy trình	quit|return|workflow	WorkflowKit.framework/Localizable.strings
+qunxXW	Đặt Đảo ngược thông minh	qunxXW	AccessibilityUtilities.framework/Intents.strings
+quote|book|add	trích dẫn|sách|thêm	quote|book|add	WorkflowKit.framework/Localizable.strings
+r230Nf	Ấm đun nước	r230Nf	AccessibilityUtilities.framework/Intents.strings
+r5tUka	Ban đêm	r5tUka	AccessibilityUtilities.framework/Intents.strings
+r7mdKG	Cho phép số âm	r7mdKG	ActionKit.framework/Actions.strings
+r99jkU	Bạn có muốn luôn sử dụng hẹn giờ này với âm thanh trong nền không?	r99jkU	AccessibilityUtilities.framework/Intents.strings
+rDBK5e	Bạn muốn tự động sửa văn bản nào?	rDBK5e	ActionKit.framework/Actions.strings
+rFsrZk	Tùy chỉnh	rFsrZk	ActionKit.framework/Actions.strings
+rIRXiI	Trạng thái	rIRXiI	ActionKit.framework/Actions.strings
+rIVn4m	Mô hình	rIVn4m	ActionKit.framework/Actions.strings
+rIfSqp	Vui lòng cung cấp thời lượng cho hẹn giờ.	rIfSqp	AccessibilityUtilities.framework/Intents.strings
+rJYelu	Đặt AssistiveTouch	rJYelu	AccessibilityUtilities.framework/Intents.strings
+rMC2FH	Trợ năng lớn	rMC2FH	AccessibilityUtilities.framework/Intents.strings
+rRrFLl	Bật	rRrFLl	ActionKit.framework/Actions.strings
+rUdmp6	Đảo ngược các màu của màn hình. Bạn cũng có thể bật Đảo ngược cổ điển trong phần Trợ năng trong Cài đặt.	rUdmp6	AccessibilityUtilities.framework/Intents.strings
+raYBOu	Tắt	raYBOu	ActionKit.framework/Actions.strings
+rc8BGo	Trạng thái	rc8BGo	AccessibilityUtilities.framework/Intents.strings
+reboot|restart|turn|off|halt|power|down	khởi động lại|tắt|dừng|tắt nguồn	reboot|restart|turn|off|halt|power|down	ActionKit.framework/Localizable.strings
+record|playback|automation|event	ghi|phát lại|tự động hóa|sự kiện	record|playback|automation|event	WorkflowKit.framework/Localizable.strings
+remaining|percentage|left|power|charging|charger|plugged|outlet|level|connected|lightning|usb	còn lại|phần trăm|nguồn|nguồn điện|sạc|bộ sạc|đã cắm|ổ cắm|mức|được kết nối|lightning|usb	remaining|percentage|left|power|charging|charger|plugged|out	ActionKit.framework/Localizable.strings
+reminder	lời nhắc	reminder	WorkflowKit.framework/Localizable.strings
+removed %@	đã xóa %@	removed %@	WorkflowEditor.framework/Localizable.strings
+remove|background|subject|photos	xóa|nền|chủ thể|ảnh	remove|background|subject|photos	WorkflowKit.framework/Localizable.strings
+remove|photo|photos|picture|image|album	xóa|ảnh|hình ảnh|album	remove|photo|photos|picture|image|album	WorkflowKit.framework/Localizable.strings
+remove|trash|picture	xóa|thùng rác|hình ảnh	remove|trash|picture	ActionKit.framework/Localizable.strings
+reryMX	Trạng thái	reryMX	AccessibilityUtilities.framework/Intents.strings
+ride|request|taxi	chuyến xe|yêu cầu|taxi	ride|request|taxi	WorkflowKit.framework/Localizable.strings
+rikUSm	Trạng thái	rikUSm	AccessibilityUtilities.framework/Intents.strings
+rjKEXu	Tắt	rjKEXu	ActionKit.framework/Actions.strings
+rjO7z8	Nhóm chỉ mục	rjO7z8	ActionKit.framework/Actions.strings
+rjxmiI	Đặt độ sáng của thiết bị.	rjxmiI	ActionKit.framework/Actions.strings
+rknjfV	Dòng mới	rknjfV	ActionKit.framework/Actions.strings
+rlMaMo	${operation} Đèn LED	rlMaMo	AccessibilityUtilities.framework/Intents.strings
+rlMaMo-TamFnH	Chuyển đổi Đèn LED	rlMaMo-TamFnH	AccessibilityUtilities.framework/Intents.strings
+rlMaMo-u5afjR	Chuyển Đèn LED	rlMaMo-u5afjR	AccessibilityUtilities.framework/Intents.strings
+rm6dEW	Trung bình	rm6dEW	AccessibilityUtilities.framework/Intents.strings
+root	gốc	root (WFSSHUser)	WorkflowKit.framework/Localizable.strings
+rotation|rotate	xoay|xoay hướng	rotation|rotate	WorkflowKit.framework/Localizable.strings
+rqssy0	Thao tác	rqssy0	ActionKit.framework/Actions.strings
+ruqvsQ	Nhận biết âm thanh sẽ liên tục lắng nghe một số âm thanh nhất định và sử dụng công nghệ thông minh trên thiết bị để thông báo cho bạn khi nhận ra âm thanh. Bạn cũng có thể bật tính năng Nhận biết âm thanh tại phần Trợ năng trong Cài đặt.	ruqvsQ	AccessibilityUtilities.framework/Intents.strings
+s88VZv	Đã xảy ra sự cố khi đặt Wi-Fi.	s88VZv	ActionKit.framework/Actions.strings
+sIWTPy	Bạn muốn bật hay tắt Đảo ngược cổ điển?	sIWTPy	AccessibilityUtilities.framework/Intents.strings
+sRjzbE-42JfW1	Hãy xác nhận rằng bạn muốn ‘Tắt’?	sRjzbE-42JfW1	AccessibilityUtilities.framework/Intents.strings
+sRjzbE-RtgXTY	Hãy xác nhận rằng bạn muốn ‘Bật’?	sRjzbE-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+sSN5HN	Khoảng trống	sSN5HN	ActionKit.framework/Actions.strings
+sSfXxf	Bạn muốn thiết lập Điều khiển công tắc như thế nào?	sSfXxf	AccessibilityUtilities.framework/Intents.strings
+sU3f27	Bạn muốn thiết lập Khẩu lệnh như thế nào?	sU3f27	AccessibilityUtilities.framework/Intents.strings
+sX0hCN	${operation} bộ nhận biết âm thanh sang ${state} cho ${parameter}	sX0hCN	AccessibilityUtilities.framework/Intents.strings
+safari|view|controller|open|website|preview|quick look	safari|xem|bộ điều khiển|mở|trang web|xem trước|xem nhanh	safari|view|controller|open|website|preview|quick look	WorkflowKit.framework/Localizable.strings
+save	lưu	save	ActionKit.framework/AppIntents.strings
+save|file|document	lưu|tệp|tài liệu	save|file|document	WorkflowKit.framework/Localizable.strings
+save|file|document|icloud|cloud|upload|copy	lưu|tệp|tài liệu|icloud|đám mây|tải lên|sao chép	save|file|document|icloud|cloud|upload|copy	WorkflowKit.framework/Localizable.strings
+save|file|document|upload|dropbox	lưu|tệp|tài liệu|tải lên|dropbox	save|file|document|upload|dropbox	WorkflowKit.framework/Localizable.strings
+save|photo|photos|picture|image|camera|roll	lưu|ảnh|hình ảnh|camera|máy ảnh|cuộn phim	save|photo|photos|picture|image|camera|roll	WorkflowKit.framework/Localizable.strings
+scale|transform|shrink|stretch|expand|width|height|photos	tỷ lệ|biến đổi|thu nhỏ|kéo giãn|mở rộng|chiều rộng|chiều cao|ảnh	scale|transform|shrink|stretch|expand|width|height|photos	WorkflowKit.framework/Localizable.strings
+scientific|math|calculator|number|add|addition|subtract|subtraction|multiply|multiplication|times|divide|division|modulus|square|squared|exponent|exponential|power|^|ln|log|logarithm|root|sin|cos|tan|sine|cosine|tangent|trig|abs|absolute|value|factorial	khoa học|toán học|máy tính|số|thêm|cộng|trừ|bớt|nhân|chia|mô-đun|bình phương|lũy thừa|số mũ|^|ln|logarit|căn|sin|cos|tan|sine|cosine|tangent|lượng giác|abs|giá trị tuyệt đối|giá trị|tuyệt đối|phân số	scientific|math|calculator|number|add|addition|subtract|subt	WorkflowKit.framework/Localizable.strings
+screen|display|backlight	màn hình|chiếu sáng nền	screen|display|backlight	WorkflowKit.framework/Localizable.strings
+screen|off|monitor|idle|standby|shut|turn	màn hình|tắt|không hoạt động|rảnh|chờ	screen|off|monitor|idle|standby|shut|turn	ActionKit.framework/Localizable.strings
+script|safari|java|javascript|web page|webkit|browser|json|web|page|website	tập lệnh|safari|java|javascript|trang web|webkit|trình duyệt|json|web|trang	script|safari|java|javascript|web page|webkit|browser|json|w	WorkflowKit.framework/Localizable.strings
+script|terminal|bash|zsh	tập lệnh|terminal|bash|zsh	script|terminal|bash|zsh	WorkflowKit.framework/Localizable.strings
+sdvtVO	Chọn từ danh sách	sdvtVO	ActionKit.framework/Actions.strings
+search|tag	tìm kiếm|thẻ	search|tag	WorkflowKit.framework/Localizable.strings
+select|email|address|e-mail|addressbook	chọn|email|địa chỉ|e-mail|thư điện tử|sổ địa chỉ	select|email|address|e-mail|addressbook	WorkflowKit.framework/Localizable.strings
+select|person|people|contact|addressbook	chọn|người|liên hệ|sổ địa chỉ	select|person|people|contact|addressbook	WorkflowKit.framework/Localizable.strings
+select|phone|number|telephone|addressbook	chọn|điện thoại|số|sổ địa chỉ	select|phone|number|telephone|addressbook	WorkflowKit.framework/Localizable.strings
+select|photo|from|library|picture	chọn|ảnh|từ|thư viện|hình ảnh	select|photo|from|library|picture	WorkflowKit.framework/Localizable.strings
+send|text|gif|image|video	gửi|văn bản|gif|hình ảnh|video	send|text|gif|image|video	WorkflowKit.framework/Localizable.strings
+separate|delimiter	tách|dấu phân tách	separate|delimiter	ActionKit.framework/Localizable.strings
+server|connect|internet|smb	máy chủ|kết nối|internet|smb	server|connect|internet|smb	WorkflowKit.framework/Localizable.strings
+service|phone|airplane|turn	dịch vụ|điện thoại|máy bay|chuyển	service|phone|airplane|turn	WorkflowKit.framework/Localizable.strings
+set|wallpaper|current|photo|lock|home|screen	đặt|hình nền|hiện tại|ảnh|khóa|chính|màn hình	set|wallpaper|current|photo|lock|home|screen	ActionKit.framework/Localizable.strings
+share|file|document|send	chia sẻ|tệp|tài liệu|gửi	share|file|document|send	WorkflowKit.framework/Localizable.strings
+share|text|post|facebook|fb	chia sẻ|văn bản|đăng|bài đăng|facebook|fb	share|text|post|facebook|fb	WorkflowKit.framework/Localizable.strings
+shortcuts, apple	phím tắt, apple	shortcuts, apple (WFPostTags)	WorkflowKit.framework/Localizable.strings
+show|apple	hiển thị|apple	show|apple	ActionKit.framework/Localizable.strings
+show|file|document	hiển thị|tệp|tài liệu	show|file|document	WorkflowKit.framework/Localizable.strings
+silq9M	Đặt Wi-Fi của thiết bị thành bật hoặc tắt.	silq9M	ActionKit.framework/Actions.strings
+slXKkQ	Xóa ${photos}	slXKkQ	ActionKit.framework/Actions.strings
+snV4tM-8uUCnb	Đặt cỡ chữ thành Trợ năng trung bình	snV4tM-8uUCnb	AccessibilityUtilities.framework/Intents.strings
+snV4tM-C1HEKU	Đặt cỡ chữ thành Rất rất lớn	snV4tM-C1HEKU	AccessibilityUtilities.framework/Intents.strings
+snV4tM-GPl0Qq	Đặt cỡ chữ thành Trợ năng rất rất lớn	snV4tM-GPl0Qq	AccessibilityUtilities.framework/Intents.strings
+snV4tM-J1exBO	Đặt cỡ chữ thành Không xác định	snV4tM-J1exBO	AccessibilityUtilities.framework/Intents.strings
+snV4tM-LmC9s6	Đặt cỡ chữ thành Trợ năng rất rất rất lớn	snV4tM-LmC9s6	AccessibilityUtilities.framework/Intents.strings
+snV4tM-P2GlaO	Đặt cỡ chữ thành Rất nhỏ	snV4tM-P2GlaO	AccessibilityUtilities.framework/Intents.strings
+snV4tM-Qkjwnn	Đặt cỡ chữ thành Trợ năng rất lớn	snV4tM-Qkjwnn	AccessibilityUtilities.framework/Intents.strings
+snV4tM-Vlrxn5	Đặt cỡ chữ thành Nhỏ	snV4tM-Vlrxn5	AccessibilityUtilities.framework/Intents.strings
+snV4tM-WMlaBI	Đặt cỡ chữ thành Rất rất rất lớn	snV4tM-WMlaBI	AccessibilityUtilities.framework/Intents.strings
+snV4tM-YLoRyU	Đặt cỡ chữ thành Rất lớn	snV4tM-YLoRyU	AccessibilityUtilities.framework/Intents.strings
+snV4tM-ZxsRU3	Đặt cỡ chữ thành Mặc định	snV4tM-ZxsRU3	AccessibilityUtilities.framework/Intents.strings
+snV4tM-rMC2FH	Đặt cỡ chữ thành Trợ năng lớn	snV4tM-rMC2FH	AccessibilityUtilities.framework/Intents.strings
+snV4tM-rm6dEW	Đặt cỡ chữ thành Trung bình	snV4tM-rm6dEW	AccessibilityUtilities.framework/Intents.strings
+song|identification|shazam|music	bài hát|nhận dạng|shazam|nhạc	song|identification|shazam|music	WorkflowKit.framework/Localizable.strings
+song|music|itunes|playlist|apple|album	bài hát|nhạc|itunes|playlist|danh sách phát|apple|album	song|music|itunes|playlist|apple|album	WorkflowKit.framework/Localizable.strings
+song|music|itunes|up next|apple|album|next|play	bài hát|nhạc|itunes|tiếp theo|apple|album|sau|phát	song|music|itunes|up next|apple|album|next|play	WorkflowKit.framework/Localizable.strings
+song|music|itunes|up next|apple|album|next|play|clear	bài hát|nhạc|itunes|tiếp theo|apple|album|sau|phát|xóa	song|music|itunes|up next|apple|album|next|play|clear	WorkflowKit.framework/Localizable.strings
+song|track	bài hát|bài	song|track	WorkflowKit.framework/Localizable.strings
+sound	âm thanh	SOUND	AccessibilitySettings.bundle/SoundDetection.strings
+sound|speaker|loud|ringtone|alert	âm thanh|loa|lớn|nhạc chuông|cảnh báo	sound|speaker|loud|ringtone|alert	WorkflowKit.framework/Localizable.strings
+speak|dictate|text|say|speech|talk|out|loud	đọc|đọc chính tả|văn bản|nói|lời nói|nói to|đọc to	speak|dictate|text|say|speech|talk|out|loud	WorkflowKit.framework/Localizable.strings
+speech recognition	nhận dạng lời nói	speech recognition	ActionKit.framework/Localizable.strings
+speech|detection|dictation|speak|say|voice|recognize|microphone|transcribe|transcription|siri	đọc văn bản|phát hiện|đọc chính tả|đọc|nói|giọng nói|nhận dạng|micrô|chép lại|bản chép lại|siri	speech|detection|dictation|speak|say|voice|recognize|microph	WorkflowKit.framework/Localizable.strings
+split|generate|pdf|Documents|break	tách|tạo|pdf|tài liệu|chia	split|generate|pdf|Documents|break	WorkflowKit.framework/Localizable.strings
+split|tile|window|open	tách|ghép|cửa sổ|mở	split|tile|window|open	WorkflowKit.framework/Localizable.strings
+ssNLyw	Xóa ảnh	ssNLyw	ActionKit.framework/Actions.strings
+st56xL	${operation} hẹn giờ âm thanh trong nền thành ${state}	st56xL	AccessibilityUtilities.framework/Intents.strings
+standby	chờ|chế độ chờ	standby	ActionKit.framework/Localizable.strings
+state	trạng thái	GbjXnr	WorkflowKit.framework/Intents.strings
+statement|conditional|then	mệnh đề|điều kiện|thì	statement|conditional|then	WorkflowKit.framework/Localizable.strings
+stock market, trends	thị trường chứng khoán, xu hướng	stock market, trends (Tags)	WorkflowKit.framework/Localizable.strings
+style|mode|dark|appearance	kiểu|chế độ|tối|giao diện	style|mode|dark|appearance	WorkflowKit.framework/Localizable.strings
+suEzAp	Đặt ${interval} của hẹn giờ âm thanh trong nền	suEzAp	AccessibilityUtilities.framework/Intents.strings
+t33L3e	Bạn muốn chuyển đổi sang kiểu giao diện nào?	t33L3e	ActionKit.framework/Actions.strings
+t4orav	Lấy văn bản khớp với một nhóm ghi cụ thể hoặc tất cả các nhóm ghi từ đầu ra của tác vụ Khớp văn bản.	t4orav	ActionKit.framework/Actions.strings
+t77YwC	Bạn muốn chia văn bản nào?	t77YwC	ActionKit.framework/Actions.strings
+t7WCKz	${prompt}	t7WCKz	ActionKit.framework/Actions.strings
+t7j5u5	Hiển thị một lời nhắc thông minh để cấp phép hoặc từ chối một quyền riêng tư của Phím tắt.	t7j5u5	WorkflowKit.framework/WFAlert.strings
+tGupOD	Bạn muốn bật hay tắt VoiceOver?	tGupOD	AccessibilityUtilities.framework/Intents.strings
+tI4kY6	${operation} Tắt tiếng cuộc gọi lạ thành ${state}	tI4kY6	ActionKit.framework/Actions.strings
+tK3B8w	Bạn muốn hẹn giờ cho âm thanh trong nền kết thúc vào lúc nào?	tK3B8w	AccessibilityUtilities.framework/Intents.strings
+tMgTI6	Trạng thái	tMgTI6	AccessibilityUtilities.framework/Intents.strings
+tSQpbm	Thao tác	tSQpbm	AccessibilityUtilities.framework/Intents.strings
+tSp6G2-TamFnH-42JfW1	Tắt Đảo ngược thông minh	tSp6G2-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+tSp6G2-TamFnH-RtgXTY	Bật Đảo ngược thông minh	tSp6G2-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+tSp6G2-u5afjR-42JfW1	Tắt Đảo ngược thông minh	tSp6G2-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+tSp6G2-u5afjR-RtgXTY	Bật Đảo ngược thông minh	tSp6G2-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+task|create|todo|to-do|clear	nhiệm vụ|tạo|nhắc việc|việc cần làm|xóa	task|create|todo|to-do|clear	WorkflowKit.framework/Localizable.strings
+task|todo|to-do	nhiệm vụ|nhắc việc|việc cần làm	task|todo|to-do	WorkflowKit.framework/Localizable.strings
+tcs3Iy	Thao tác	tcs3Iy	ActionKit.framework/Actions.strings
+text|clipboard|copy|paste|contents|of	văn bản|bảng nhớ tạm|sao chép|dán|nội dung|của	text|clipboard|copy|paste|contents|of	ActionKit.framework/Localizable.strings
+text|clipboard|copy|paste|set	văn bản|bảng nhớ tạm|sao chép|dán|đặt	text|clipboard|copy|paste|set	ActionKit.framework/Localizable.strings
+text|pdf|ocr|string|scan	văn bản|pdf|ocr|chuỗi|quét	text|pdf|ocr|string|scan	WorkflowKit.framework/Localizable.strings
+text|result|string|display|alert|present|reveal|notification|image|output	văn bản|kết quả|chuỗi|hiển thị|cảnh báo|hiện hữu|thông báo|hình ảnh|đầu ra	text|result|string|display|alert|present|reveal|notification	WorkflowKit.framework/Localizable.strings
+text|speak|speech|audio|file|tts|aiff	văn bản|nói|lời nói|âm thanh|tệp|tts|aiff	text|speak|speech|audio|file|tts|aiff	WorkflowKit.framework/Localizable.strings
+text|spell|spelling|correct|autocorrect	văn bản|chính tả|sửa|sửa tự động	text|spell|spelling|correct|autocorrect	ActionKit.framework/Localizable.strings
+text|such text|very speech|much words|so wow	văn bản|văn bản đó|lời nói|từ ngữ|tuyệt vời	text|such text|very speech|much words|so wow	ActionKit.framework/Localizable.strings
+text|such text|very speech|much words|so wow|string	văn bản|văn bản đó|lời nói|từ ngữ|tuyệt vời|chuỗi	text|such text|very speech|much words|so wow|string	WorkflowKit.framework/Localizable.strings
+tgpnEt	${operation} Chế độ nguồn điện thấp	tgpnEt	ActionKit.framework/Actions.strings
+tiIgWZ	Trạng thái	tiIgWZ	AccessibilityUtilities.framework/Intents.strings
+timer|set|clock|watch	hẹn giờ|đặt|đồng hồ|đồng hồ đeo tay	timer|set|clock|watch	WorkflowKit.framework/Localizable.strings
+time|delay|wait|seconds	giờ|trì hoãn|chờ|giây	time|delay|wait|seconds	ActionKit.framework/Localizable.strings
+title	tiêu đề	title	WorkflowKit.framework/Localizable.strings
+tkJj8m-TamFnH	Chuyển đổi Tự động trả lời cuộc gọi	tkJj8m-TamFnH	AccessibilityUtilities.framework/Intents.strings
+tkJj8m-u5afjR	Chuyển Tự động trả lời cuộc gọi	tkJj8m-u5afjR	AccessibilityUtilities.framework/Intents.strings
+tlKaCP	URL	tlKaCP	ActionKit.framework/Actions.strings
+to stdin	đến stdin	to stdin (InputMode)	WorkflowKit.framework/Localizable.strings
+to stdin: The input will be converted to a file and directed to the stdin pipe of the script.⏎as arguments: The input will be converted to a list of strings and passed as arguments to the script.	thành stdin: Đầu vào sẽ được chuyển đổi thành một tệp và được định hướng đến ống stdin của tập lệnh.⏎dưới dạng đối số: Đầu vào sẽ được chuyển đổi thành một danh sách các chuỗi và được chuyển dưới dạng đối số cho tập lệnh.	to stdin: The input will be converted to a file and directed	WorkflowKit.framework/Localizable.strings
+to5L4k	Trạng thái	to5L4k	AccessibilityUtilities.framework/Intents.strings
+todo|task	nhắc việc|việc cần làm|nhiệm vụ	todo|task	WorkflowKit.framework/Localizable.strings
+todo|to-do	nhắc việc|việc cần làm	todo|to-do	WorkflowKit.framework/Localizable.strings
+todo|to-do|task	nhắc việc|việc cần làm|nhiệm vụ	todo|to-do|task	WorkflowKit.framework/Localizable.strings
+todo|to-do|task|thl	nhắc việc|việc cần làm|nhiệm vụ|thl	todo|to-do|task|thl	WorkflowKit.framework/Localizable.strings
+top.left.accessibility.description	Trên cùng bên trái	top.left.accessibility.description	AccessibilitySettings.bundle/HandSettings.strings
+top.middle.accessibility.description	Trên cùng ở giữa	top.middle.accessibility.description	AccessibilitySettings.bundle/HandSettings.strings
+top.right.accessibility.description	Trên cùng bên phải	top.right.accessibility.description	AccessibilitySettings.bundle/HandSettings.strings
+tqXIHY	Bạn muốn thiết lập Giảm chuyển động như thế nào?	tqXIHY	AccessibilityUtilities.framework/Intents.strings
+transform|shrink|stretch|expand|rectangle|clip|canvas|photos	biến đổi|thu nhỏ|kéo giãn|mở rộng|hình chữ nhật|clip|khung hình|ảnh	transform|shrink|stretch|expand|rectangle|clip|canvas|photos	WorkflowKit.framework/Localizable.strings
+translation|language	bản dịch|ngôn ngữ	translation|language	ActionKit.framework/Localizable.strings
+twVgC1	Chuông cửa	twVgC1	AccessibilityUtilities.framework/Intents.strings
+twitter|post	twitter|đăng	twitter|post	WorkflowKit.framework/Localizable.strings
+twitter|tweet|social|media|sharing|share	twitter|tweet|xã hội|truyền thông|phương tiện|chia sẻ	twitter|tweet|social|media|sharing|share	WorkflowKit.framework/Localizable.strings
+tzTtNf	Nối văn bản cùng nhau, chèn dấu phân cách giữa mỗi lần nối.	tzTtNf	ActionKit.framework/Actions.strings
+u03jj0	Đã xảy ra sự cố khi đặt đèn flash.	u03jj0	ActionKit.framework/Actions.strings
+u5afjR	Chuyển	u5afjR	AccessibilityUtilities.framework/Intents.strings
+uLLBcU	Đặt Giảm chuyển động	uLLBcU	AccessibilityUtilities.framework/Intents.strings
+uLiHU9	Trạng thái	uLiHU9	ActionKit.framework/Actions.strings
+uNHnne	Đại dương	uNHnne	AccessibilityUtilities.framework/Intents.strings
+uQSZYg	${displayName} không thể thấp hơn ${minimumValue}.	uQSZYg	ActionKit.framework/Actions.strings
+uaQNXt	${displayName} không thể cao hơn ${maximumValue}.	uaQNXt	AccessibilityUtilities.framework/Intents.strings
+ubth1Y	${displayName} không thể thấp hơn ${minimumValue}.	ubth1Y	ActionKit.framework/Actions.strings
+uinp1p	Bạn muốn bật hay tắt Đảo ngược thông minh?	uinp1p	AccessibilityUtilities.framework/Intents.strings
+unix|shell|script|ssh|terminal|linux|mac	unix|shell|tập lệnh|ssh|terminal|linux|mac	unix|shell|script|ssh|terminal|linux|mac	WorkflowKit.framework/Localizable.strings
+upAPQ7	Chia văn bản	upAPQ7	ActionKit.framework/Actions.strings
+upload|ftp|sftp|webdav|amazon|s3|transmit|panic	tải lên|ftp|sftp|webdav|amazon|s3|transmit|panic	upload|ftp|sftp|webdav|amazon|s3|transmit|panic	WorkflowKit.framework/Localizable.strings
+uppercase|lowercase|title|transform|text|capitalize	chữ hoa|chữ thường|tiêu đề|biến đổi|văn bản|viết hoa	uppercase|lowercase|title|transform|text|capitalize	ActionKit.framework/Localizable.strings
+url|share	url|chia sẻ	url|share	WorkflowKit.framework/Localizable.strings
+url|webpage|safari|website|current|web	url|trang web|safari|hiện tại|web	url|webpage|safari|website|current|web	WorkflowKit.framework/Localizable.strings
+usage	mức sử dụng	usage	ActionKit.framework/AppIntents.strings
+uucueI-42JfW1	Tắt	uucueI-42JfW1	AccessibilityUtilities.framework/Intents.strings
+uucueI-RtgXTY	Bật	uucueI-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+uzWyVh	${operation} Mô tả âm thanh sang ${state}	uzWyVh	AccessibilityUtilities.framework/Intents.strings
+uzWyVh-TamFnH-42JfW1	Tắt Mô tả âm thanh	uzWyVh-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+uzWyVh-TamFnH-RtgXTY	Bật Mô tả âm thanh	uzWyVh-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+uzWyVh-u5afjR-42JfW1	Tắt Mô tả âm thanh	uzWyVh-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+uzWyVh-u5afjR-RtgXTY	Bật Mô tả âm thanh	uzWyVh-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+v7m8AW	Bạn muốn đặt giá trị nào cho Cân bằng trái/phải?	v7m8AW	AccessibilityUtilities.framework/Intents.strings
+vC1sSZ	Bật	vC1sSZ	ActionKit.framework/Actions.strings
+vCdNhQ	Chuyển đổi	vCdNhQ	ActionKit.framework/Actions.strings
+vCw25b	Trạng thái	vCw25b	AccessibilityUtilities.framework/Intents.strings
+vDeRWF	Tàu điện	vDeRWF	AccessibilityUtilities.framework/Intents.strings
+vK56hf	Thao tác	vK56hf	AccessibilityUtilities.framework/Intents.strings
+vN2Y3N	Sử dụng chú thích chi tiết cho người điếc và khiếm thính. Bạn cũng có thể bật Chú thích chi tiết trong phần Trợ năng trong Cài đặt.	vN2Y3N	AccessibilityUtilities.framework/Intents.strings
+vQnHhX	Chọn âm thanh mà bạn muốn được phát hiện khi Nhận biết âm thanh được bật. Khi âm thanh này được nhận biết, bạn sẽ nhận được một thông báo. Bạn có thể định cấu hình Âm thanh đã nhận biết bất kỳ lúc nào trong phần Trợ năng trong Cài đặt.	vQnHhX	AccessibilityUtilities.framework/Intents.strings
+vRhh37	Thao tác	vRhh37	AccessibilityUtilities.framework/Intents.strings
+vSh9ix	Bạn muốn làm gì với Màn hình luôn bật?	vSh9ix	ActionKit.framework/Actions.strings
+var result = [];⏎// Get all links from the page⏎var elements = document.querySelectorAll("a");⏎for (let element of elements) {⏎    result.push({⏎        "url": element.href,⏎        "text": element.innerText⏎    });⏎}⏎⏎// Call completion to finish⏎completion(result);	var result = [];⏎// Lấy tất cả liên kết từ trang⏎var elements = document.querySelectorAll("a");⏎for (let element of elements) {⏎    result.push({⏎        "url": element.href,⏎        "text": element.innerText⏎    });⏎}⏎⏎// Gọi completion để hoàn tất⏎completion(result);	Run JavaScript on Web Page (Description Summary)	WorkflowKit.framework/Localizable.strings
+venmo|money|send|pay|request|cash|currency|dollars	tiền|gửi|trả|thanh toán|yêu cầu|tiền mặt|tiền tệ|đô la	venmo|money|send|pay|request|cash|currency|dollars	WorkflowKit.framework/Localizable.strings
+vi0UjT	Bạn muốn làm gì?	vi0UjT	AccessibilityUtilities.framework/Intents.strings
+vibration|taptic|haptic|notification|alert	rung|taptic|cảm ứng|thông báo|cảnh báo	vibration|taptic|haptic|notification|alert	WorkflowKit.framework/Localizable.strings
+video|camera|roll|movie	video|camera|máy quay|cuộn phim|phim	video|camera|roll|movie	WorkflowKit.framework/Localizable.strings
+video|gif|convert|make	video|gif|chuyển đổi|tạo	video|gif|convert|make	WorkflowKit.framework/Localizable.strings
+video|phone|number|dial|mobile|telephone	video|điện thoại|số|quay số|di động	video|phone|number|dial|mobile|telephone	WorkflowKit.framework/Localizable.strings
+virtual|private|network|secure|connect|tunnel	mạng|riêng|ảo|đường hầm|kết nối|bảo mật	virtual|private|network|secure|connect|tunnel	ActionKit.framework/Localizable.strings
+vkBgss	Mở Kính lúp	vkBgss	AccessibilityUtilities.framework/Intents.strings
+voice	thoại	voice	ActionKit.framework/AppIntents.strings
+vrk9E9	Hãy xác nhận rằng bạn muốn ‘${selectedButton}’?	vrk9E9	WorkflowKit.framework/WFAlert.strings
+vszRov	Tiêu đề quyền riêng tư	vszRov	WorkflowKit.framework/WFAlert.strings
+vtoF07	Bạn muốn thiết lập AssistiveTouch như thế nào?	vtoF07	AccessibilityUtilities.framework/Intents.strings
+w6H3ZT	CHỮ HOA	w6H3ZT	ActionKit.framework/Actions.strings
+w8SmsK	Thao tác	w8SmsK	AccessibilityUtilities.framework/Intents.strings
+wCTwWP	Đặt Chú thích trực tiếp	wCTwWP	AccessibilityUtilities.framework/Intents.strings
+wCoful	Bạn muốn hỏi câu hỏi nào?	wCoful	ActionKit.framework/Actions.strings
+wDii4i	Dấu phân cách	wDii4i	ActionKit.framework/Actions.strings
+wRnwqP	Chỉ mục mà bạn chỉ định nằm ngoài phạm vi có thể có (bạn đã yêu cầu nhóm ${rangeErrorGroupNumber} và kết quả chỉ có ${rangeErrorGroupCount})	wRnwqP	ActionKit.framework/Actions.strings
+wait	đợi	wait	WorkflowKit.framework/Localizable.strings
+warning	cảnh báo	WARNING	AccessibilitySettings.bundle/SoundDetection.strings
+watch|fitness	watch|đồng hồ|thể dục	watch|fitness	WorkflowKit.framework/Localizable.strings
+web|pages|author|word|excerpt|title|content|body|published|reader	web|trang|tác giả|từ|đoạn trích|tiêu đề|nội dung|đã xuất bản|người đọc|độc giả	web|pages|author|word|excerpt|title|content|body|published|r	WorkflowKit.framework/Localizable.strings
+weekdays	ngày thường	weekdays	WorkflowKit.framework/Localizable.strings
+weekends	cuối tuần	weekends	WorkflowKit.framework/Localizable.strings
+whTVhO-FkUkAM	Đặt Giờ kết thúc của hẹn giờ âm thanh trong nền thành ${duration}	whTVhO-FkUkAM	AccessibilityUtilities.framework/Intents.strings
+whTVhO-acUpzr	Đặt Thời lượng của hẹn giờ âm thanh trong nền thành ${duration}	whTVhO-acUpzr	AccessibilityUtilities.framework/Intents.strings
+whitespace|trim|regex|newline|format	khoảng trắng|cắt|regex|biểu thức chính quy|dòng mới|định dạng	whitespace|trim|regex|newline|format	WorkflowKit.framework/Localizable.strings
+wifi|wi-fi|mac|address|name|technology|code|radio|country|carrier|cellular|wlan	wifi|wi-fi|mac|địa chỉ|tên|công nghệ|mã|vô tuyến|quốc gia|nhà cung cấp|nhà mạng|di động|wlan	wifi|wi-fi|mac|address|name|technology|code|radio|country|ca	WorkflowKit.framework/Localizable.strings
+window|set	cửa sổ|đặt	window|set	WorkflowKit.framework/Localizable.strings
+wireless|accessories|accessory|turn	không dây|phụ kiện|chuyển	wireless|accessories|accessory|turn	WorkflowKit.framework/Localizable.strings
+wireless|accessories|accessory|turn|tethering|cellular|internet|sharing|data|3g|4g|5g	không dây|phụ kiện|chuyển|kết nối mạng|di động|internet|chia sẻ|dữ liệu|3g|4g|5g	wireless|accessories|accessory|turn|tethering|cellular|inter	WorkflowKit.framework/Localizable.strings
+word	từ	word (Word)	WorkflowKit.framework/Localizable.strings
+workflow|automation|url schemes|real magic	quy trình|tự động hóa|giao thức url|kỳ diệu	workflow|automation|url schemes|real magic	WorkflowKit.framework/Localizable.strings
+workout|watch|fitness	bài tập|đồng hồ|thể chất	workout|watch|fitness	WorkflowKit.framework/Localizable.strings
+wrFh4F	Bạn muốn tắt hay bật Bluetooth?	wrFh4F	ActionKit.framework/Actions.strings
+x0iVmp	Phân biệt chữ hoa/thường	x0iVmp	ActionKit.framework/Actions.strings
+x86eKW	Mưa trên mái nhà	x86eKW	AccessibilityUtilities.framework/Intents.strings
+xHlr2O	Bạn muốn bật hay tắt Thu phóng?	xHlr2O	AccessibilityUtilities.framework/Intents.strings
+xL2PlA-80dKuO	Có ${count} tùy chọn khớp với ‘Âm lượng’.	xL2PlA-80dKuO	AccessibilityUtilities.framework/Intents.strings
+xL2PlA-UL8V8S	Có ${count} tùy chọn khớp với ‘Âm lượng khi phương tiện đang phát’.	xL2PlA-UL8V8S	AccessibilityUtilities.framework/Intents.strings
+xL2PlA-hmOnxx	Có ${count} tùy chọn khớp với ‘Không xác định’.	xL2PlA-hmOnxx	AccessibilityUtilities.framework/Intents.strings
+xYKMXR	Trạng thái	xYKMXR	AccessibilityUtilities.framework/Intents.strings
+xdM6g6	Bạn muốn thời lượng hẹn giờ của âm thanh trong nền là bao nhiêu?	xdM6g6	AccessibilityUtilities.framework/Intents.strings
+xghuNW-TamFnH-42JfW1	Tắt Tự động trả lời cuộc gọi	xghuNW-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+xghuNW-TamFnH-RtgXTY	Bật Tự động trả lời cuộc gọi	xghuNW-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+xghuNW-u5afjR-42JfW1	Tắt Tự động trả lời cuộc gọi	xghuNW-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+xghuNW-u5afjR-RtgXTY	Bật Tự động trả lời cuộc gọi	xghuNW-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+xr6GgV-42JfW1	Hãy xác nhận rằng bạn muốn ‘Tắt’?	xr6GgV-42JfW1	AccessibilityUtilities.framework/Intents.strings
+xr6GgV-RtgXTY	Hãy xác nhận rằng bạn muốn ‘Bật’?	xr6GgV-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+xrjETb	Bắt đầu màn hình Apple Watch từ xa	xrjETb	AccessibilityUtilities.framework/Intents.strings
+y0ABhC	[0-9a-zA-Z]	y0ABhC	ActionKit.framework/Actions.strings
+y9mi4Y	Bắt đầu Truy cập được hướng dẫn	y9mi4Y	AccessibilityUtilities.framework/Intents.strings
+yA5wOT	Thay đổi âm thanh trong nền thành ${backgroundSound}	yA5wOT	AccessibilityUtilities.framework/Intents.strings
+yC359s	Bạn muốn bật hay tắt Khẩu lệnh?	yC359s	AccessibilityUtilities.framework/Intents.strings
+yG5XWG	${displayName} không thể thấp hơn ${minimumValue}.	yG5XWG	ActionKit.framework/Actions.strings
+yKBrn0-TamFnH-42JfW1	Chuyển đổi bộ nhận biết âm thanh cho Tắt	yKBrn0-TamFnH-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yKBrn0-TamFnH-RtgXTY	Chuyển đổi bộ nhận biết âm thanh cho Bật	yKBrn0-TamFnH-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yKBrn0-u5afjR-42JfW1	Chuyển bộ nhận biết âm thanh cho Tắt	yKBrn0-u5afjR-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yKBrn0-u5afjR-RtgXTY	Chuyển bộ nhận biết âm thanh cho Bật	yKBrn0-u5afjR-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yMxmhL	Dấu phân cách	yMxmhL	ActionKit.framework/Actions.strings
+yW0e0W	Không xác định	yW0e0W	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-TamFnH-7xniG5-42JfW1	Tắt Âm thanh trong nền khi phát phương tiện	yd8yhD-TamFnH-7xniG5-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-TamFnH-7xniG5-RtgXTY	Bật Âm thanh trong nền khi phát phương tiện	yd8yhD-TamFnH-7xniG5-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-TamFnH-oWZ9Mw-42JfW1	Tắt Âm thanh trong nền	yd8yhD-TamFnH-oWZ9Mw-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-TamFnH-oWZ9Mw-RtgXTY	Bật Âm thanh trong nền	yd8yhD-TamFnH-oWZ9Mw-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-TamFnH-yW0e0W-42JfW1	Tắt Không xác định	yd8yhD-TamFnH-yW0e0W-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-TamFnH-yW0e0W-RtgXTY	Bật Không xác định	yd8yhD-TamFnH-yW0e0W-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-u5afjR-7xniG5-42JfW1	Tắt Âm thanh trong nền khi phát phương tiện	yd8yhD-u5afjR-7xniG5-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-u5afjR-7xniG5-RtgXTY	Bật Âm thanh trong nền khi phát phương tiện	yd8yhD-u5afjR-7xniG5-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-u5afjR-oWZ9Mw-42JfW1	Tắt Âm thanh trong nền	yd8yhD-u5afjR-oWZ9Mw-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-u5afjR-oWZ9Mw-RtgXTY	Bật Âm thanh trong nền	yd8yhD-u5afjR-oWZ9Mw-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-u5afjR-yW0e0W-42JfW1	Tắt Không xác định	yd8yhD-u5afjR-yW0e0W-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yd8yhD-u5afjR-yW0e0W-RtgXTY	Bật Không xác định	yd8yhD-u5afjR-yW0e0W-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+ygrV9t	Dấu phân cách	ygrV9t	ActionKit.framework/Actions.strings
+yjtT4y	Thay đổi âm thanh trong nền	yjtT4y	AccessibilityUtilities.framework/Intents.strings
+yl1PX1	Đặt trạng thái Điều khiển công tắc	yl1PX1	AccessibilityUtilities.framework/Intents.strings
+yljVpk	Truy cập được hướng dẫn phải được bật trong cài đặt Trợ năng trước khi chạy phím tắt này.	yljVpk	AccessibilityUtilities.framework/Intents.strings
+your %@ account	tài khoản %@ của bạn	your %@ account	ActionKit.framework/Localizable.strings
+your Evernote account	tài khoản Evernote của bạn	your Evernote account	ActionKit.framework/Localizable.strings
+your Health data	dữ liệu Sức khỏe của bạn	your Health data	ActionKit.framework/Localizable.strings
+your Instapaper account	tài khoản Instapaper của bạn	your Instapaper account	ActionKit.framework/Localizable.strings
+your Pinboard account	tài khoản Pinboard của bạn	your Pinboard account	ActionKit.framework/Localizable.strings
+your Pocket account	tài khoản Pocket của bạn	your Pocket account	ActionKit.framework/Localizable.strings
+your Tumblr account	tài khoản Tumblr của bạn	your Tumblr account	ActionKit.framework/Localizable.strings
+your Ulysses library	thư viện Ulysses của bạn	your Ulysses library	ActionKit.framework/Localizable.strings
+your location	vị trí của bạn	your location	WorkflowKit.framework/Localizable.strings
+your shortcut	phím tắt của bạn	your shortcut	VoiceShortcuts.framework/Localizable.strings
+yvbMxK	Thay đổi cách viết hoa của văn bản được chuyển vào tác vụ thành CHỮ HOA, chữ thường hoặc Viết hoa chữ cái đầu tiên.	yvbMxK	ActionKit.framework/Actions.strings
+yvxHxm-42JfW1	Có ${count} tùy chọn khớp với ‘Tắt’.	yvxHxm-42JfW1	AccessibilityUtilities.framework/Intents.strings
+yvxHxm-RtgXTY	Có ${count} tùy chọn khớp với ‘Bật’.	yvxHxm-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+ywErdn	Thuyền	ywErdn	AccessibilityUtilities.framework/Intents.strings
+yxXKEC	Ho	yxXKEC	AccessibilityUtilities.framework/Intents.strings
+z4SNXL	${operation} AssistiveTouch sang ${state}	z4SNXL	AccessibilityUtilities.framework/Intents.strings
+z5naYu-42JfW1	Có ${count} tùy chọn khớp với ‘Tắt’.	z5naYu-42JfW1	AccessibilityUtilities.framework/Intents.strings
+z5naYu-RtgXTY	Có ${count} tùy chọn khớp với ‘Bật’.	z5naYu-RtgXTY	AccessibilityUtilities.framework/Intents.strings
+z70kSs	Thao tác	z70kSs	ActionKit.framework/Actions.strings
+zGQX7u	Mưa	zGQX7u	AccessibilityUtilities.framework/Intents.strings
+zI0FhN-TamFnH	Hãy xác nhận rằng bạn muốn ‘Chuyển đổi’?	zI0FhN-TamFnH	AccessibilityUtilities.framework/Intents.strings
+zI0FhN-u5afjR	Hãy xác nhận rằng bạn muốn ‘Chuyển’?	zI0FhN-u5afjR	AccessibilityUtilities.framework/Intents.strings
+zM59yW	${operation} Điểm truy cập cá nhân	zM59yW	ActionKit.framework/Actions.strings
+zPAPyO	Loại công tắc	zPAPyO	AccessibilityUtilities.framework/Intents.strings
+zThf40	${operation} đèn flash thành ${state}	zThf40	ActionKit.framework/Actions.strings
+zbAR9Z	Kết hợp ${text} với ${separator}	zbAR9Z	ActionKit.framework/Actions.strings
+ziTZYW-TamFnH	Toggleswitch ${switches}	ziTZYW-TamFnH	AccessibilityUtilities.framework/Intents.strings
+ziTZYW-u5afjR	Turnswitch ${switches}	ziTZYW-u5afjR	AccessibilityUtilities.framework/Intents.strings
+zicMwm	Trạng thái	zicMwm	AccessibilityUtilities.framework/Intents.strings
+znGGk2	Trạng thái	znGGk2	AccessibilityUtilities.framework/Intents.strings
+zoQSFy	Bạn muốn bật hay tắt Khẩu lệnh?	zoQSFy	AccessibilityUtilities.framework/Intents.strings
+zpGmVg	Bạn muốn thiết lập AssistiveTouch như thế nào?	zpGmVg	AccessibilityUtilities.framework/Intents.strings
+zuWN8m	${operation} Thích nghi cảm ứng	zuWN8m	AccessibilityUtilities.framework/Intents.strings
+zw48Yg	Thao tác	zw48Yg	AccessibilityUtilities.framework/Intents.strings
+“%1$@” could not open the app because the %2$@ is locked.	“%1$@” không thể mở ứng dụng vì %2$@ bị khóa.	“%1$@” could not open the app because the %2$@ is locked.	WorkflowKit.framework/Localizable.strings
+“%1$@” could not open “%2$@” because an unknown error occurred.	“%1$@” không thể mở “%2$@” vì đã xảy ra lỗi không xác định.	“%1$@” could not open “%2$@” because an unknown error occurr	WorkflowKit.framework/Localizable.strings
+“%1$@” could not open “%2$@” because the %3$@ is locked.	“%1$@” không thể mở “%2$@” vì %3$@ bị khóa.	“%1$@” could not open “%2$@” because the %3$@ is locked.	WorkflowKit.framework/Localizable.strings
+“%1$@” doesn’t look like %2$@. Did you mean to add a contact?	“%1$@” trông không giống %2$@. Có phải bạn định thêm liên hệ?	“%1$@” doesn’t look like %2$@. Did you mean to add a contact	WorkflowEditor.framework/Localizable.strings
+“%1$@” encountered an error: %2$@	“%1$@” đã gặp phải lỗi: %2$@	“%1$@” encountered an error: %2$@	VoiceShortcuts.framework/Localizable.strings
+“%@” Can't Be Opened	Không thể mở “%@”	“%@” Can't Be Opened	WorkflowUI.framework/Localizable.strings
+“%@” Can’t Be Imported	Không thể nhập “%@”	“%@” Can’t Be Imported	WorkflowKit.framework/Localizable.strings
+“%@” Can’t Be Opened	Không thể mở “%@”	“%@” Can’t Be Opened	WorkflowKit.framework/Localizable.strings
+“%@” Can’t Be Run	Không thể chạy “%@”	“%@” Can’t Be Run	WorkflowKit.framework/Localizable.strings
+“%@” Not Installed	“%@” không được cài đặt	“%@” Not Installed	ActionKit.framework/Localizable.strings
+“%@” connected	“%@” đã kết nối	“%@” connected	WorkflowKit.framework/Localizable.strings
+“%@” connected or disconnected	“%@” được kết nối hoặc ngắt kết nối	“%@” connected or disconnected	WorkflowKit.framework/Localizable.strings
+“%@” contains known malware. You should delete this shortcut.	“%@” chứa phần mềm độc hại được xác định. Bạn nên xóa phím tắt này.	“%@” contains known malware. You should delete this shortcut	WorkflowKit.framework/Localizable.strings
+“%@” contains no actions.	“%@” không có tác vụ nào.	“%@” contains no actions.	WorkflowKit.framework/Localizable.strings
+“%@” could not be saved because it is a folder or package. Consider zipping this file using Make Archive before saving.	Không thể lưu “%@” vì tệp là một thư mục hoặc gói. Hãy cân nhắc nén tệp này bằng tác vụ Tạo bộ lưu trữ trước khi lưu.	“%@” could not be saved because it is a folder or package. C	ActionKit.framework/Localizable.strings
+“%@” could not open the app because an unknown error occurred.	“%@” không thể mở ứng dụng vì đã xảy ra lỗi không xác định.	“%@” could not open the app because an unknown error occurre	WorkflowKit.framework/Localizable.strings
+“%@” detected	Đã phát hiện “%@”	“%@” detected	WorkflowKit.framework/Localizable.strings
+“%@” disconnected	Đã ngắt kết nối “%@”	“%@” disconnected	WorkflowKit.framework/Localizable.strings
+“%@” does not exist.	“%@” không tồn tại.	“%@” does not exist.	WorkflowKit.framework/Localizable.strings
+“%@” is a bundle	“%@” là một gói	“%@” is a bundle	ActionKit.framework/Localizable.strings
+“%@” is a folder	“%@” là một thư mục	“%@” is a folder	ActionKit.framework/Localizable.strings
+“%@” is available during phone and FaceTime calls for hang up requests when supported headphones are connected.⏎⏎Voice input is processed on iPad, and transcripts and audio are not sent to Apple.	“%@” khả dụng trong các cuộc gọi điện thoại và FaceTime đối với các yêu cầu gác máy khi các tai nghe được hỗ trợ được kết nối.⏎⏎Dữ liệu nhập bằng giọng nói được xử lý trên iPad và bản chép lại cũng như âm thanh không được gửi đến Apple.	CALL_HANG_UP_EXPLANATION_HEADPHONES_ONLY_IPAD	AccessibilitySettings.bundle/Accessibility.strings
+“%@” is available during phone and FaceTime calls for hang up requests when supported headphones are connected.⏎⏎Voice input is processed on iPhone, and transcripts and audio are not sent to Apple.	“%@” khả dụng trong các cuộc gọi điện thoại và FaceTime đối với các yêu cầu gác máy khi các tai nghe được hỗ trợ được kết nối.⏎⏎Dữ liệu nhập bằng giọng nói được xử lý trên iPhone và bản chép lại cũng như âm thanh không được gửi đến Apple.	CALL_HANG_UP_EXPLANATION_HEADPHONES_ONLY_IPHONE	AccessibilitySettings.bundle/Accessibility.strings
+“%@” is not a valid wallpaper location, please provide a valid location.	“%@” không phải là vị trí hình nền hợp lệ, vui lòng cung cấp một vị trí hợp lệ.	“%@” is not a valid wallpaper location, please provide a val	ActionKit.framework/Localizable.strings
+“%@” is not uploaded to iCloud	“%@” không được tải lên iCloud	“%@” is not uploaded to iCloud	ActionKit.framework/Localizable.strings
+“%@” is supported during phone and FaceTime calls.⏎⏎When a call is connected, voice input is processed on iPad, and transcripts and audio are not sent to Apple.	“%@” được hỗ trợ trong cuộc gọi điện thoại và FaceTime.⏎⏎Khi cuộc gọi được kết nối, đầu vào bằng giọng nói được xử lý trên iPad và bản chép lại cũng như âm thanh không được gửi đến Apple.	CALL_HANG_UP_EXPLANATION_IPAD	AccessibilitySettings.bundle/Accessibility.strings
+“%@” is supported during phone and FaceTime calls.⏎⏎When a call is connected, voice input is processed on iPhone, and transcripts and audio are not sent to Apple.	“%@” được hỗ trợ trong cuộc gọi điện thoại và FaceTime.⏎⏎Khi cuộc gọi được kết nối, đầu vào bằng giọng nói được xử lý trên iPhone và bản chép lại cũng như âm thanh không được gửi đến Apple.	CALL_HANG_UP_EXPLANATION_IPHONE	AccessibilitySettings.bundle/Accessibility.strings
+“%@” is taking a photo...	“%@” đang chụp ảnh...	“%@” is taking a photo...	ActionKitUI.framework/Localizable.strings
+“%@” or “%@”	“%@” hoặc “%@”	SIRI_SETTINGS_VOICE_ACTIVATION_HS_JS	AccessibilitySettings.bundle/Accessibility.strings
+“%@” took too long to run.	“%@” mất quá nhiều thời gian để chạy.	“%@” took too long to run.	WorkflowKit.framework/Localizable.strings
+“15 minutes before I leave for work”	“15 phút trước khi tôi đi làm”	“15 minutes before I leave for work”	WorkflowKit.framework/Localizable.strings
+“At 8:00 AM, weekdays”	“Lúc 8:00 SA, ngày thường”	“At 8:00 AM, weekdays”	WorkflowKit.framework/Localizable.strings
+“When Airplane Mode is turned on”	“Khi Chế độ máy bay được bật”	“When Airplane Mode is turned on”	WorkflowKit.framework/Localizable.strings
+“When CarPlay is connected”	“Khi CarPlay được kết nối”	“When CarPlay is connected”	WorkflowKit.framework/Localizable.strings
+“When Do Not Disturb is turned on”	“Khi Không làm phiền được bật”	“When Do Not Disturb is turned on”	WorkflowKit.framework/Localizable.strings
+“When I arrive at the gym”	“Khi tôi đến phòng gym”	“When I arrive at the gym”	WorkflowKit.framework/Localizable.strings
+“When I get a message from Mom”	“Khi tôi nhận tin nhắn từ Mẹ”	“When I get a message from Mom”	WorkflowKit.framework/Localizable.strings
+“When I get an email from Jane”	“Khi tôi nhận được email từ Jane”	“When I get an email from Jane”	WorkflowKit.framework/Localizable.strings
+“When I leave work”	“Khi tôi rời khỏi công ty”	“When I leave work”	WorkflowKit.framework/Localizable.strings
+“When I start a workout”	“Khi tôi bắt đầu một bài tập”	“When I start a workout”	WorkflowKit.framework/Localizable.strings
+“When I tap a Wallet Card or Pass”	“Khi tôi chạm vào một thẻ hoặc vé trong Ví”	“When I tap a Wallet Card or Pass”	WorkflowKit.framework/Localizable.strings
+“When I tap an NFC tag”	“Khi tôi chạm vào thẻ NFC”	“When I tap an NFC tag”	WorkflowKit.framework/Localizable.strings
+“When Low Power Mode is turned off”	“Khi Chế độ nguồn điện thấp được tắt”	“When Low Power Mode is turned off”	WorkflowKit.framework/Localizable.strings
+“When Stage Manager is turned on”	“Khi Quản lý màn hình được bật”	“When Stage Manager is turned on”	WorkflowKit.framework/Localizable.strings
+“When Weather is opened or closed”	“Khi mở hoặc đóng ứng dụng Thời tiết”	“When Weather is opened or closed”	WorkflowKit.framework/Localizable.strings
+“When Wind Down starts”	“Khi bắt đầu thư giãn”	“When Wind Down starts”	WorkflowKit.framework/Localizable.strings
+“When battery level rises above 50%”	“Khi mức pin tăng lên trên 50%”	“When battery level rises above 50%”	WorkflowKit.framework/Localizable.strings
+“When files are added to my Documents folder”	“Khi các tệp được thêm vào thư mục Tài liệu của tôi”	“When files are added to my Documents folder”	WorkflowKit.framework/Localizable.strings
+“When my %@ connects to AirPods”	“Khi %@ của tôi kết nối với AirPods”	“When my %@ connects to AirPods”	WorkflowKit.framework/Localizable.strings
+“When my %@ connects to power”	“Khi %@ của tôi kết nối vào nguồn điện”	“When my %@ connects to power”	WorkflowKit.framework/Localizable.strings
+“When my %@ joins the Home network”	“Khi %@ của tôi kết nối vào mạng gia đình”	“When my %@ joins the Home network”	WorkflowKit.framework/Localizable.strings
+“When my %@ recognizes a doorbell sound”	“Khi %@ của tôi nhận ra tiếng chuông cửa”	“When my %@ recognizes a doorbell sound”	WorkflowKit.framework/Localizable.strings
+“When my Budget spreadsheet is modified”	“Khi bảng tính Ngân sách của tôi được sửa đổi”	“When my Budget spreadsheet is modified”	WorkflowKit.framework/Localizable.strings
+“When my alarm is stopped”	“Khi báo thức của tôi dừng”	“When my alarm is stopped”	WorkflowKit.framework/Localizable.strings
+“When my camera memory card is connected”	“Khi thẻ nhớ của camera được kết nối”	“When my camera memory card is connected”	WorkflowKit.framework/Localizable.strings
+“When my display is connected”	“Khi màn hình của tôi được kết nối”	“When my display is connected”	WorkflowKit.framework/Localizable.strings
+“When turning %@ on”	“Khi bật %@”	“When turning %@ on”	WorkflowKit.framework/Localizable.strings
+“When turning on Work”	“Khi bật chế độ Làm việc”	“When turning on Work”	WorkflowKit.framework/Localizable.strings
+“When “Mail” is closed”	“Khi “Mail” được đóng”	“When “Mail” is closed”	WorkflowKit.framework/Localizable.strings
+•  Double-tap to activate the selected item.	•  Chạm hai lần để kích hoạt mục được chọn.	PRESS_ITEM_INSTRUCTION	AccessibilitySettings.bundle/VoiceOverSettings.strings
+•  Double-tap to expand to fullscreen or collapse to compact mode	•  Chạm hai lần để mở rộng thành toàn màn hình hoặc thu gọn thành chế độ thu gọn	LIVE_CAPTIONS_DOUBLE_TAP_INSTRUCTIONS	AccessibilitySettings.bundle/Accessibility.strings
+•  Swipe left or right to hide	•  Vuốt sang trái hoặc phải để ẩn	LIVE_CAPTIONS_SWIPE_INSTRUCTIONS	AccessibilitySettings.bundle/Accessibility.strings
+•  Tap once to select an item.	•  Chạm một lần để chọn một mục.	SELECT_ITEM_INSTRUCTION	AccessibilitySettings.bundle/VoiceOverSettings.strings
+•  To activate: %@	•  Để kích hoạt: %@	ACTIVATE_ITEM_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To go Home: %@	•  Để đi tới Màn hình chính: %@	HOME_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To move backward: %@	•  Để di chuyển về phía sau: %@	MOVE_BACKWARD_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To move forward: %@	•  Để di chuyển về phía trước: %@	MOVE_FORWARD_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To show Help: %@	•  Để hiển thị Trợ giúp: %@	HELP_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To use the App Switcher: %@	•  Để sử dụng Bộ chuyển đổi ứng dụng: %@	APP_SWITCHER_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To use the Control Center: %@	•  Để sử dụng Trung tâm điều khiển: %@	CONTROL_CENTER_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+•  To use the Notification Center: %@	•  Để sử dụng Trung tâm thông báo: %@	NOTIFICATION_CENTER_INSTRUCTION	AccessibilitySettings.bundle/FullKeyboardAccessSettings.strings
+• Ignore allows the voice synthesizer to interpret punctuation.⏎• Replace will substitute the replacement text.⏎• Remove will remove punctuation from being output.	• Bỏ qua cho phép bộ tổng hợp giọng nói diễn giải dấu câu.⏎• Thay thế sẽ thay thế văn bản thay thế.⏎• Xóa sẽ xóa dấu câu khỏi đầu ra.	PUNCTUATION_RULE_FOOTER	AccessibilitySettings.bundle/VoiceOverSettings.strings
+• List Style	• Kiểu danh sách	• List Style (ListStyle)	WorkflowKit.framework/Localizable.strings
+• Swipe from top/bottom/left/right. ⏎• Add line above/below. ⏎• Show/Hide text editing numbers. ⏎• Turn on/off Eye Tracking. ⏎• Turn on/off Head Tracking. ⏎• Type to Siri.	• Vuốt từ trên/dưới/trái/phải. ⏎• Thêm dòng ở trên/dưới. ⏎• Hiển thị/ẩn số sửa văn bản. ⏎• Bật/tắt Theo dõi mắt. ⏎• Bật/tắt Theo dõi đầu.⏎• Nhập liệu vào Siri.	VC_NEW_COMMANDS_DESCRIPTION	AccessibilityUtilities.framework/TeachableMomentItems-26.0-iOS.strings
+• Take screenshots or screen recordings.⏎• Access transcription history for up to 24 hours.⏎• Copy, paste, or clear transcriptions.⏎• Toggle "Save Call Captions" to make phone call captions available for copying and screenshotting.	• Chụp ảnh màn hình hoặc ghi màn hình.⏎• Truy cập lịch sử chép lại trong vòng 24 giờ.⏎• Sao chép, dán hoặc xóa bản chép lại.⏎• Chuyển đổi "Lưu chú thích cuộc gọi" để cho phép sao chép và chụp ảnh màn hình chú thích cuộc gọi điện thoại.	LC_PRIVACY_DESCRIPTION	AccessibilityUtilities.framework/TeachableMomentItems-26.0-iOS.strings

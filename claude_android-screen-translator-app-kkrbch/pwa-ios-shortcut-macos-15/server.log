@@ -1,0 +1,8 @@
+18:57:40 "GET /?openurl=50000 HTTP/1.1" 200 -
+18:57:41 "POST /__report HTTP/1.1" 204 -
+18:57:42 code 404, message File not found
+18:57:42 "GET /favicon.ico HTTP/1.1" 404 -
+18:57:52 "GET /?openurl=200000 HTTP/1.1" 200 -
+18:57:52 "POST /__report HTTP/1.1" 204 -
+18:58:01 "GET /?openurl=600000 HTTP/1.1" 200 -
+18:58:02 "POST /__report HTTP/1.1" 204 -
