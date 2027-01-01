@@ -13,6 +13,7 @@ const SHELL = [
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'phim-tat.webp',
   'vendor/ort/ort.wasm.min.js',
   ...['app.js', 'styles.css', 'lib/link.js', 'lib/text.js', 'lib/layout.js', 'lib/script-weights.js', 'lib/recognize.js', 'lib/ocr.js',
     'lib/ocr-core.js', 'lib/ocr-worker.js', 'lib/translate.js', 'lib/overlay.js'].map((path) => `${path}?v=${VERSION}`),

@@ -157,11 +157,12 @@
   async function read(id, target) {
     const eng = start();
     try {
-      target.lines = await recognize.readPage(eng, target.img, {
+      const found = await recognize.readPage(eng, target.img, {
         baseModel: ocr.BASE,
         limit: target.limit,
         onScript: (script) => remember(LAST_SCRIPT, script),
       });
+      target.lines = layout.split(found, target.img);
       target.blocks = layout.blocks(target.lines, target.img);
     } catch (e) {
       if (id === job && engine === eng) { engine = null; eng.close(); }

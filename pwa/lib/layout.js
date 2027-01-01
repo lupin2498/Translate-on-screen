@@ -104,6 +104,8 @@
   }
 
   // ---- Dòng -------------------------------------------------------------------------------------
+  const middle = (list) => list.slice().sort((a, b) => a - b)[list.length >> 1];
+
   /**
    * Bộ đọc hay nuốt dấu cách ở chữ IN HOA và tiếng Hàn ("ОНАПОЗВОНИЛА"): thêm lại ở chỗ khoảng trống giữa hai chữ
    * rộng hẳn so với các chữ khác trong dòng. Chỉ xét được khi nền một màu.
@@ -114,7 +116,7 @@
     const word = (c) => T.isHangul(c) || (T.isLetter(c) && !T.isCjk(c) && !/[\u0e00-\u0e7f\u0600-\u06ff\u0900-\u097f]/.test(c));
     const pairs = [];
     line.chars.forEach((c, i) => { if (word(c) && word(line.chars[i + 1])) pairs.push(i); });
-    if (pairs.length < 5 || h > w) return line;
+    if (pairs.length < 3 || h > w) return line;
     const style = regionStyle(img, line);
     if (!style || !style.flat) return line;
     const y0 = Math.round(line.top + 0.12 * h);
@@ -141,7 +143,8 @@
     for (const ink of [null, [255, 255, 255], [0, 0, 0]]) {
       if (ink && far(ink, style.color) < 120) continue;
       const gaps = gapsWith(ink ? (c) => far(c, ink) <= 90 : (c) => far(c, style.color) > 60);
-      const usual = gaps.slice().sort((a, b) => a - b)[gaps.length >> 1];
+      // Dòng ngắn: tới nửa số khoảng trống là dấu cách ("너 정말 나를") nên lấy mốc thấp hơn trung vị
+      const usual = gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length * (gaps.length < 10 ? 0.34 : 0.5))];
       if (usual > 0.15 * h) continue;
       wide = new Set(pairs.filter((_, k) => gaps[k] >= Math.max(0.16 * h, 2.2 * usual + 2)));
       if (wide.size) break;
@@ -167,6 +170,8 @@
     line.chars.forEach((c, i) => { if (c.trim()) solid.push(i); });
     if (solid.length < 2 || h > 1.5 * w) return [line];
     const x = (i) => line.left + line.pos[i] * w;
+    const pace = middle(solid.slice(1).map((j, k) => x(j) - x(solid[k])));
+    const square = (c) => hanLike(c) || T.isHangul(c);
     const parts = [];
     let from = 0;
     for (let k = 1; k < solid.length; k++) {
@@ -175,7 +180,8 @@
       const dist = x(j) - x(i);
       const a = line.chars[i];
       const b = line.chars[j];
-      let cut = dist > 1.9 * h;
+      // Hàng thẻ "同城  关注  推荐": khoảng trống chưa tới 1,9 lần chiều cao nhưng hơn hẳn nhịp chữ trong dòng
+      let cut = dist > 1.9 * h || (square(a) && square(b) && dist > 1.5 * h && dist > 1.7 * pace);
       if (!cut && dist > 0.78 * h && (hanLike(a) ? T.isLatin(b) : T.isLatin(a) && hanLike(b))) {
         const edge = x(j) - (hanLike(b) ? 0.38 : 0.25) * h;
         cut = dist > 1.1 * h || all.filter((o) => o !== line && Math.abs(o.left - edge) <= 0.5 * h).length >= 2;
@@ -194,6 +200,63 @@
       const part = { ...line, left: Math.round(left), right: Math.round(right), chars: line.chars.slice(a, b) };
       part.pos = line.pos.slice(a, b).map((p) => (line.left + p * w - part.left) / Math.max(1, part.right - part.left));
       if (endX !== null) left = Math.max(right, nextX - (hanLike(line.chars[b]) ? 0.5 : 0.35) * h);
+      return part;
+    });
+  }
+
+  const SHORT_HAN = '一二三四口日曰工土士小';
+
+  /**
+   * Tách chỗ đổi cỡ chữ ngay cạnh một chữ số: "¥59.90" in to rồi tới "1万+人付款" in nhỏ. Bộ tìm khung gộp làm một,
+   * bộ đọc nuốt khoảng trống, giá thành "59.901万". Chỉ đo chữ số và chữ Hán vì các chữ này cao đều nhau.
+   */
+  function splitSizes(line, img) {
+    const h = height(line);
+    const w = width(line);
+    if (h > w || !line.chars.some(T.isDigit)) return [line];
+    const style = regionStyle(img, line);
+    if (!style || !style.flat) return [line];
+    const x = (i) => line.left + line.pos[i] * w;
+    const last = line.chars.length - 1;
+    const glyphs = line.chars.map((c, i) => {
+      if (!T.isDigit(c) && (!T.isHan(c) || SHORT_HAN.includes(c))) return null;
+      const from = Math.round(Math.max(line.left, x(i) - 0.5 * h, i ? (x(i - 1) + x(i)) / 2 : 0));
+      const to = Math.round(Math.min(line.right, x(i) + 0.5 * h, i < last ? (x(i) + x(i + 1)) / 2 : Infinity));
+      let top = -1;
+      let bottom = -1;
+      for (let y = Math.max(0, Math.round(line.top)); y < Math.min(img.height, line.bottom); y++) {
+        for (let k = from; k < to; k++) {
+          const o = (y * img.width + k) * 4;
+          if (far([img.data[o], img.data[o + 1], img.data[o + 2]], style.color) <= 60) continue;
+          if (top < 0) top = y;
+          bottom = y + 1;
+          break;
+        }
+      }
+      return top < 0 ? null : { top, bottom, size: (bottom - top) / (T.isDigit(c) ? 0.72 : 0.88) };
+    });
+    let cut = null;
+    for (let b = 1; b <= last; b++) {
+      if (!T.isDigit(line.chars[b - 1]) && !T.isDigit(line.chars[b])) continue;
+      const before = glyphs.slice(0, b).filter(Boolean).slice(-4).map((g) => g.size);
+      const after = glyphs.slice(b).filter(Boolean).slice(0, 4).map((g) => g.size);
+      if (!before.length || !after.length || before.length + after.length < 3) continue;
+      if ([before, after].some((l) => Math.max(...l) > 1.25 * Math.min(...l))) continue;
+      const ratio = Math.max(middle(before) / middle(after), middle(after) / middle(before));
+      if (ratio >= 1.3 && (!cut || ratio > cut.ratio)) cut = { b, ratio };
+    }
+    if (!cut) return [line];
+    const reach = (i, list) => { const g = glyphs[i]; return (T.isHan(line.chars[i]) ? 0.52 : 0.32) * (g ? g.size : middle(list.map((e) => e.size))); };
+    const end = x(cut.b - 1) + reach(cut.b - 1, glyphs.slice(0, cut.b).filter(Boolean));
+    const start = x(cut.b) - reach(cut.b, glyphs.slice(cut.b).filter(Boolean));
+    const half = (end + start) / 2;
+    return [[0, cut.b, line.left, Math.min(end, Math.max(half, x(cut.b - 1)))], [cut.b, last + 1, Math.max(start, Math.min(half, x(cut.b))), line.right]].map(([a, b, left, right]) => {
+      const ink = glyphs.slice(a, b).filter(Boolean);
+      const pad = 0.17 * (Math.max(...ink.map((g) => g.bottom)) - Math.min(...ink.map((g) => g.top)));
+      const part = { ...line, sized: true, left: Math.round(left), right: Math.round(right), chars: line.chars.slice(a, b) };
+      part.top = Math.max(line.top, Math.round(Math.min(...ink.map((g) => g.top)) - pad));
+      part.bottom = Math.min(line.bottom, Math.round(Math.max(...ink.map((g) => g.bottom)) + pad));
+      part.pos = line.pos.slice(a, b).map((p) => (line.left + p * w - part.left) / Math.max(1, part.right - part.left));
       return part;
     });
   }
@@ -226,6 +289,7 @@
         const han = hanLike(a) || hanLike(b);
         if (han && T.isLetter(a) && T.isLetter(b) && hanLike(a) !== hanLike(b)) return false;
         const small = Math.min(height(p), h);
+        if (p.sized && l.sized && big > 1.2 * small) return false;
         // Một chữ Hán có khung ôm luôn phiên âm phía trên: chân chữ vẫn thẳng hàng
         const level = big <= 1.4 * small ? Math.abs(midY(p) - midY(l)) <= 0.3 * big : hanLike(a) && hanLike(b) && big <= 2 * small && Math.abs(p.bottom - l.bottom) <= 0.2 * small;
         return level && gap > -0.6 * small && gap <= (han ? 0.5 * big : 0.3 * small) && sameBackground(p, l);
@@ -259,6 +323,13 @@
     return all.reduce((w, o) => (Math.abs(o[edge] - l[edge]) <= height(l) && height(o) <= 1.4 * height(l) && height(l) <= 1.4 * height(o) ? Math.max(w, width(o)) : w), width(l));
   }
 
+  /** Tên hàng trong lưới: dòng trên viết kín cột, dòng dưới là phần còn lại ("…短袖男士宽松 / 圆领上衣"). */
+  function isWrapped(prev, l, all) {
+    const long = T.count(prev.text, T.isCjk) >= 8 || prev.text.length >= 18;
+    return long && !endsSentence(prev.text) && width(l) < width(prev) && Math.abs(prev.left - l.left) <= 0.35 * height(l)
+      && l.top - prev.bottom <= 0.25 * height(l) && width(prev) >= 0.85 * columnWidth(prev, all, false);
+  }
+
   /** Chỗ bắt đầu câu hoặc ý mới: không ghép với dòng trên. */
   function isHardBreak(prev, next, all) {
     const c = firstChar(next.text);
@@ -266,7 +337,9 @@
     if ((T.isUpper(c) || T.isDigit(c)) && endsSentence(prev.text)) return true;
     if (T.isAllCaps(prev.text) && !T.isAllCaps(next.text) && T.isUpper(c) && T.count(next.text, T.isLower)) return true;
     const h = Math.max(height(prev), height(next));
-    const centered = Math.abs(prev.left + prev.right - next.left - next.right) / 2 <= h && Math.abs(prev.left - next.left) > h;
+    const shift = Math.abs(prev.left + prev.right - next.left - next.right) / 2;
+    const indent = Math.abs(prev.left - next.left);
+    const centered = (shift <= h && indent > h) || (shift <= 0.25 * h && indent > 0.5 * h);
     if (centered) return false;
     const rtl = next.script === 'arabic';
     const cased = T.isUpper(c) && (T.trimStart(next.text, LEADING).length === 1 || !T.isUpper(T.trimStart(next.text, LEADING)[1]));
@@ -290,7 +363,46 @@
     return s;
   }
 
-  function paragraphs(lines, sameBackground) {
+  /**
+   * Biểu tượng cảm xúc giữa dòng làm dòng chữ bị đọc thành hai nửa: nối lại khi giữa hai nửa có hình
+   * và dòng kề trên hoặc dưới vắt ngang qua chỗ đó (hai ô của một bảng thì không có).
+   */
+  function joinAcross(rows, img, style, sameInk) {
+    const out = rows.slice();
+    const alike = (a, b) => Math.max(height(a), height(b)) <= 1.35 * Math.min(height(a), height(b));
+    for (const b of rows.slice().sort((x, y) => x.left - y.left)) {
+      const h = height(b);
+      const a = out.filter((o) => o !== b && o.right <= b.left && Math.abs(midY(o) - midY(b)) <= 0.3 * h).sort((x, y) => y.right - x.right)[0];
+      if (!a || b.left - a.right > 2.6 * h || !alike(a, b) || !sameInk(a, b)) continue;
+      const bridge = rows.some((o) => o !== a && o !== b && alike(o, b) && o.left <= a.right - h && o.right >= b.left + h
+        && Math.max(o.top - b.bottom, b.top - o.bottom) <= 0.6 * h);
+      const back = bridge && style(b);
+      if (!back || !back.flat) continue;
+      let busy = 0;
+      for (let x = Math.round(a.right); x < b.left; x++) {
+        let odd = 0;
+        for (let y = Math.round(b.top + 0.15 * h); y < b.bottom - 0.15 * h && odd < 3; y++) {
+          const o = (y * img.width + x) * 4;
+          if (far([img.data[o], img.data[o + 1], img.data[o + 2]], back.color) > 60) odd++;
+        }
+        if (odd >= 3) busy++;
+      }
+      if (busy < 0.35 * (b.left - a.right)) continue;
+      const [first, second] = b.script === 'arabic' ? [b, a] : [a, b];
+      // Nửa trái nhận cả dòng; nửa phải bỏ đi
+      out[out.indexOf(a)] = { ...a, ...union(a, b), text: joinLines([first.text, second.text]), score: Math.min(a.score, b.score) };
+      out.splice(out.indexOf(b), 1);
+    }
+    return out.sort(byRow);
+  }
+
+  /** Hình bị đọc thành chữ, nút nằm đè lên một đoạn: bản dịch của đoạn sẽ che mất nên bỏ. */
+  function dropInside(paras) {
+    const shared = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    return paras.filter((q) => q.lines.length > 1 || !paras.some((p) => p !== q && p.lines.length > 1 && shared(q, p) >= 0.8 * width(q) * height(q)));
+  }
+
+  function paragraphs(lines, sameBackground, sameInk = () => true) {
     const list = lines.slice().sort(byRow);
     const cell = new Map(list.map((l) => [l, isCell(l, list)]));
     const paras = [];
@@ -302,20 +414,24 @@
         const small = Math.min(height(l), height(prev));
         const big = Math.max(height(l), height(prev));
         const gap = l.top - prev.bottom;
-        if (big > 1.4 * small || gap < -0.5 * small || gap > 0.5 * big || gap >= bestGap) continue;
+        if (big > 1.4 * small || gap < -0.5 * small || gap > 0.5 * big || Math.abs(gap) >= Math.abs(bestGap)) continue;
         // Khoảng cách rộng hơn hẳn các dòng trước trong đoạn: sang đoạn mới
         if (p.gap !== null && gap > p.gap + 0.3 * big) continue;
         const overlap = Math.min(l.right, p.right) - Math.max(l.left, p.left);
         const aligned = Math.abs(l.left - p.left) <= small || Math.abs(l.right - p.right) <= small * (l.script === 'arabic' ? 1 : 0)
           || overlap >= 0.6 * Math.min(width(l), p.right - p.left);
-        if (!aligned || isHardBreak(prev, l, list) || !sameBackground(prev, l)) continue;
-        if (cell.get(prev) || (cell.get(l) && !isContinuation(prev.text, l.text))) continue;
+        // Một bên ngắn hẳn mà không thẳng lề cũng không giữa: nhãn của nút nằm đè lên đoạn, không phải dòng kế
+        const start = l.script === 'arabic' ? p.right - l.right : l.left - p.left;
+        const stray = Math.min(width(l), width(p)) < 0.35 * Math.max(width(l), width(p))
+          && Math.abs(start) > 2.5 * small && Math.abs(p.left + p.right - l.left - l.right) / 2 > small;
+        if (!aligned || stray || isHardBreak(prev, l, list) || !sameBackground(prev, l)) continue;
+        if (cell.get(prev) || (cell.get(l) && !isContinuation(prev.text, l.text) && !(isWrapped(prev, l, list) && sameInk(prev, l)))) continue;
         best = p;
         bestGap = gap;
       }
       if (best) { Object.assign(best, union(best, l)); best.gap = Math.max(bestGap, best.gap === null ? -Infinity : best.gap); best.lines.push(l); } else paras.push({ ...union(l, l), lines: [l], gap: null });
     }
-    return paras.map((p) => ({
+    return dropInside(paras).map((p) => ({
       left: p.left, top: p.top, right: p.right, bottom: p.bottom, lines: p.lines.length,
       lineHeight: p.lines.reduce((s, l) => s + height(l), 0) / p.lines.length,
       text: T.clean(T.fixOcrCase(joinLines(p.lines.map((l) => l.text)))),
@@ -329,12 +445,15 @@
     return !n || l.score < 0.4 || (l.score < 0.6 && n <= 3) || (l.score < 0.75 && n <= 1) || (l.score < 0.93 && /^[a-z]{1,3}$/.test(l.text));
   };
 
+  /** Tách các dòng bị gộp: nhiều ô của bảng, hoặc hai cỡ chữ cạnh nhau. */
+  const split = (read, img) => read.flatMap((l) => splitLine(l, read)).flatMap((l) => splitSizes(l, img));
+
   /**
-   * Từ kết quả đọc tới các khối chữ đáng dịch.
-   * @param {Array} read  kết quả của recognize.readPage
+   * Từ các dòng đã tách tới các khối chữ đáng dịch.
+   * @param {Array} separate  kết quả của recognize.readPage đã qua split()
    * @param {ImageData} img
    */
-  function blocks(read, img) {
+  function blocks(separate, img) {
     const styles = new Map();
     const style = (l) => { if (!styles.has(l)) styles.set(l, regionStyle(img, l)); return styles.get(l); };
     const sameBackground = (a, b) => {
@@ -342,11 +461,13 @@
       const y = style(b);
       return !x || !y || !x.flat || !y.flat || far(x.color, y.color) <= 60;
     };
-    const lines = read.flatMap((l) => splitLine(l, read)).map((l) => restoreSpaces(l, img))
+    const ink = (l) => { const s = style(l); return s && inkColor(img, l, s.color); };
+    const sameInk = (a, b) => { const x = ink(a); const y = ink(b); return !x || !y || far(x, y) <= 90; };
+    const lines = separate.map((l) => restoreSpaces(l, img))
       .map((l) => ({ ...l, text: l.chars.join('').trim() })).filter((l) => l.text && !isNoise(l));
-    const rows = joinRows(lines, sameBackground);
+    const rows = joinAcross(joinRows(lines, sameBackground), img, style, sameInk);
     const ruby = new Set(findRuby(rows));
-    return paragraphs(rows.filter((l) => !ruby.has(l)), sameBackground).filter((b) => T.isTranslatable(b.text)).map((b) => {
+    return paragraphs(rows.filter((l) => !ruby.has(l)), sameBackground, sameInk).filter((b) => T.isTranslatable(b.text)).map((b) => {
       // Phiên âm là cách đọc của chính đoạn chữ Hán bên dưới: che luôn khi vẽ bản dịch
       if (![...b.text].some(T.isHan)) return b;
       for (const r of ruby) {
@@ -373,17 +494,27 @@
     const hi = Math.min(sideways ? img.height : img.width, Math.round(sideways ? f.bottom : f.right));
     const end = sideways ? img.width : img.height;
     let clear = 0;
+    const shade = [];
     for (let k = 0; k < reach; k++) {
       const at = from + sign * k;
       if (at < 0 || at >= end) break;
+      const sum = [0, 0, 0];
       // Sát mép chữ ảnh JPEG bị nhòe (khối 8 điểm ảnh) nên cho lệch màu nhiều hơn
       const limit = k < 8 ? 110 : 36;
       let odd = 0;
       for (let j = lo; j < hi && odd < 2; j++) {
         const o = 4 * (sideways ? at + j * img.width : j + at * img.width);
         if (Math.abs(img.data[o] - color[0]) + Math.abs(img.data[o + 1] - color[1]) + Math.abs(img.data[o + 2] - color[2]) > limit) odd++;
+        for (let c = 0; c < 3; c++) sum[c] += img.data[o + c];
       }
       if (odd >= 2) break;
+      // Mép thẻ trắng trên nền xám nhạt: từng điểm lệch ít nhưng cả hàng cùng đổi màu một lúc
+      shade.push(sum.map((v) => v / Math.max(1, hi - lo)));
+      const drift = (ref) => shade[k].reduce((d, v, c) => d + Math.abs(v - ref[c]), 0);
+      // Gần chữ màu, ảnh JPEG loang màu tới 16 điểm ảnh nhưng độ sáng vẫn đúng
+      const before = k >= 12 ? shade[k - 4] : color;
+      if (k >= 8 && Math.abs(luminance(shade[k]) - luminance(before)) > 0.02) return k - 4;
+      if (k >= 20 && drift(before) > 12) return k - 4;
       clear = k + 1;
     }
     return clear;
@@ -421,9 +552,18 @@
     const inside = (o) => items.some((b) => Math.min(b.right, o.right) - Math.max(b.left, o.left) > 0.5 * width(o) && Math.min(b.bottom, o.bottom) - Math.max(b.top, o.top) > 0.5 * height(o));
     const others = [...frames.map((f, i) => ({ f, i })), ...blockers.filter((o) => !inside(o)).map((f) => ({ f, i: -1 }))];
 
+    const looks = items.map((b, i) => {
+      const back = regionStyle(img, b) || { color: [255, 255, 255], flat: false };
+      const bold = b.lines <= 3 && (b.lineHeight >= 1.3 * usual || !back.flat);
+      // Khung của chữ nhỏ có phần đệm lớn hơn nên trừ thêm
+      const wish = Math.min(m.maxText, Math.max(m.minText, Math.min(b.lineHeight / 1.2, b.lineHeight - 3.5 * m.unit)));
+      const full = wrap(b.translated, wish, 1e6, bold).width + 2 * m.pad + 1;
+      return { back, bold, wish, full, tight: full > b.lines * width(frames[i]) };
+    });
+
     return items.map((b, i) => {
       const f = { ...frames[i] };
-      const back = regionStyle(img, b) || { color: [255, 255, 255], flat: false };
+      const { back, bold, wish, full } = looks[i];
       const ink = inkColor(img, b, back.color);
       const rtl = b.script === 'arabic';
       const gap = 0.35 * b.lineHeight;
@@ -433,23 +573,26 @@
       const space = (dir, x) => {
         const near = dir === 'left' || dir === 'right' ? beside : stacked(x);
         const edge = 5 * m.unit;
-        let room;
-        if (dir === 'left') room = x.left - Math.max(edge, ...near.filter((o) => o.f.right <= x.left + 2 * m.pad).map((o) => o.f.right + gap));
-        if (dir === 'right') room = Math.min(w - edge, ...near.filter((o) => o.f.left >= x.right - 2 * m.pad).map((o) => o.f.left - gap)) - x.right;
-        if (dir === 'up') room = x.top - Math.max(0, ...near.filter((o) => o.f.bottom <= x.top + 2 * m.pad).map((o) => o.f.bottom + 1));
-        if (dir === 'down') room = Math.min(h, ...near.filter((o) => o.f.top >= x.bottom - 2 * m.pad).map((o) => o.f.top - 1)) - x.bottom;
+        let free;
+        if (dir === 'left') free = (o) => (o.f.right <= x.left + 2 * m.pad ? x.left - o.f.right - gap : Infinity);
+        if (dir === 'right') free = (o) => (o.f.left >= x.right - 2 * m.pad ? o.f.left - gap - x.right : Infinity);
+        if (dir === 'up') free = (o) => (o.f.bottom <= x.top + 2 * m.pad ? x.top - o.f.bottom - 1 : Infinity);
+        if (dir === 'down') free = (o) => (o.f.top >= x.bottom - 2 * m.pad ? o.f.top - 1 - x.bottom : Infinity);
+        const border = { left: x.left - edge, right: w - edge - x.right, up: x.top, down: h - x.bottom }[dir];
+        const sideways = dir === 'left' || dir === 'right';
+        const room = Math.min(border, ...near.map(free));
         if (room <= 0) return 0;
-        if (!back.flat) return room;
-        const margin = dir === 'left' || dir === 'right' ? gap : 0.4 * gap;
-        const clear = freeSpace(img, x, back.color, dir, Math.ceil(room + margin));
-        return Math.max(0, clear >= room + margin ? room : clear - margin);
+        if (back.flat) {
+          const margin = sideways ? gap : 0.4 * gap;
+          const clear = freeSpace(img, x, back.color, dir, Math.ceil(room + margin));
+          if (clear < room + margin) return Math.max(0, clear - margin);
+        }
+        // Khối bên cạnh chưa đặt mà cũng thiếu chỗ: chia đôi khoảng trống ở giữa
+        return sideways ? Math.min(border, ...near.map((o) => (o.i > i && looks[o.i].tight ? free(o) / 2 : free(o)))) : room;
       };
-      const bold = b.lines <= 3 && (b.lineHeight >= 1.3 * usual || !back.flat);
       const LINE = 1.22;
       const room = () => Math.max(1, width(f) - 2 * m.pad);
-      // Khung của chữ nhỏ có phần đệm lớn hơn nên trừ thêm
-      let size = Math.min(m.maxText, Math.max(m.minText, Math.min(b.lineHeight / 1.2, b.lineHeight - 3.5 * m.unit)));
-      const wish = size;
+      let size = wish;
       let t = wrap(b.translated, size, room(), bold);
       const need = () => t.lines.length * size * (t.lines.length > 1 || b.lines > 1 ? LINE : 1);
       const fits = () => need() <= height(f) + 1 && t.width <= room() + 1;
@@ -459,16 +602,25 @@
       const left = fits() ? 0 : space('left', f);
       const right = fits() ? 0 : space('right', f);
       const centre = Math.abs((f.left + f.right) / 2 - w / 2) < 0.03 * w && f.left > 0.08 * w;
-      const centered = centre || (back.flat && !rtl && left > 1.5 * gap && Math.abs(left - right) < 0.25 * Math.min(left, right) && b.lines === 1 && left < 0.3 * w);
+      // Thẳng lề trái với dòng ngay trên hoặc dưới mà lệch tâm: là chữ căn trái, không phải căn giữa
+      const column = items.some((o) => o !== b && Math.abs(o.left - b.left) <= 0.35 * b.lineHeight && Math.abs(o.left + o.right - b.left - b.right) > b.lineHeight
+        && Math.max(o.top - b.bottom, b.top - o.bottom) <= 2 * b.lineHeight);
+      const centered = centre || (back.flat && !rtl && !column && left > 1.5 * gap && Math.abs(left - right) < 0.25 * Math.min(left, right) && b.lines === 1 && left < 0.3 * w);
+      let align = centered ? 'center' : rtl ? 'right' : 'left';
 
       // Bản dịch tiếng Việt thường dài hơn: lấy chỗ trống cạnh khối trước khi thu nhỏ chữ
       if (!fits()) {
-        const full = wrap(b.translated, size, 1e6, bold).width + 2 * m.pad + 1;
         const want = b.lines === 1 ? full : Math.min(full, Math.max(1.15 * width(f), full / b.lines * 1.08));
         const more = want - width(f);
         if (more > 0 && centered) { const d = Math.min(more / 2, left, right); f.left -= d; f.right += d; }
         else if (more > 0 && rtl) f.left -= Math.min(more, left);
-        else if (more > 0) f.right += Math.min(more, right);
+        else if (more > 0) {
+          const d = Math.min(more, right);
+          f.right += d;
+          // Chữ ở mép phải (giá trị trong trang cài đặt): bên phải hết chỗ thì nới sang trái
+          const rest = b.lines === 1 && !column && left > 2 * right + gap ? Math.min(more - d, left) : 0;
+          if (rest > 0) { f.left -= rest; align = 'right'; }
+        }
         t = wrap(b.translated, size, room(), bold);
       }
       shrinkTo(Math.max(m.minText, 0.84 * wish));
@@ -496,9 +648,10 @@
         }
       }
       const pitch = t.lines.length > 1 ? Math.min(1.5 * size, height(f) / t.lines.length) : height(f);
+      Object.assign(frames[i], f);
       return {
         left: f.left, top: f.top, right: f.right, bottom: f.bottom, size, bold, lines: t.lines, pitch,
-        align: centered ? 'center' : rtl ? 'right' : 'left', pad: m.pad, background: back.color, flat: back.flat, color: textColor(ink, back.color),
+        align, pad: m.pad, background: back.color, flat: back.flat, color: textColor(ink, back.color),
       };
     });
   }
@@ -510,5 +663,5 @@
     return luminance(background) > 0.55 ? [20, 20, 20] : [255, 255, 255];
   }
 
-  return { blocks, splitLine, restoreSpaces, findRuby, joinRows, paragraphs, joinLines, isNoise, regionStyle, inkColor, dominant, metrics, freeSpace, place, textColor, luminance };
+  return { split, blocks, splitLine, splitSizes, restoreSpaces, findRuby, joinRows, paragraphs, joinLines, isNoise, regionStyle, inkColor, dominant, metrics, freeSpace, place, textColor, luminance };
 });

@@ -109,6 +109,69 @@ test('các dòng của một đoạn được ghép lại, tiêu đề và đo�
   assert.equal(blocks[1].text, 'Researchers at a university laboratory have created a thin film that reflects almost all of the sunlight.');
 });
 
+const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+const item = (left, top, width, height, translated, more = {}) => ({ left, top, right: left + width, bottom: top + height, lines: 1, lineHeight: height, text: '字', script: 'base', translated, ...more });
+
+test('hai bản dịch cạnh nhau cùng cần chỗ thì chia nhau khoảng trống, không đè lên nhau', () => {
+  // Hàng thẻ lọc của trang bán hàng: 综合 销量 价格 筛选
+  const items = [item(26, 231, 72, 45, 'Toàn diện'), item(261, 233, 72, 43, 'Doanh số bán hàng'), item(495, 231, 71, 45, 'Giá'), item(729, 232, 73, 42, 'Lọc')];
+  const out = layout.place(items, picture(900), wrap);
+  out.forEach((f, i) => out.forEach((g, j) => assert.ok(i === j || !hit(f, g), `${items[i].translated} đè ${items[j].translated}`)));
+  out.forEach((f, i) => assert.ok(f.lines.length * f.size <= f.bottom - f.top + 1 && f.size >= 14, `${items[i].translated}: cỡ ${f.size}`));
+});
+
+test('chữ ở mép phải nới sang trái, chữ trong thẻ không tràn ra ngoài thẻ', () => {
+  const value = layout.place([item(700, 40, 80, 42, 'Nhà của một người')], picture(900, [[790, 0, 828, 120, [0, 0, 0, 255]]]), wrap)[0];
+  assert.equal(value.lines.length, 1);
+  assert.equal(value.align, 'right');
+  assert.ok(value.right <= 790);
+  // Thẻ trắng trên nền xám rất nhạt (#f4f4f4): mép thẻ vẫn là ranh giới
+  const grey = [244, 244, 244, 255];
+  const card = layout.place([item(30, 40, 180, 30, 'Giảm 30 khi mua trên 200 và miễn phí vận chuyển')], picture(900, [[385, 0, 828, 200, grey]]), wrap)[0];
+  assert.ok(card.right > 300 && card.right <= 385, `mép phải ${card.right}`);
+});
+
+test('giá in to và số lượt mua in nhỏ sát nhau được tách ra, số không dính vào nhau', () => {
+  // "¥59.90" cao 29, "1万+人付款" cao 20, cùng chân chữ
+  const glyphs = [...'59.90'].map((c, i) => [60 + 20 * i, c === '.' ? 33 : 9, 74 + 20 * i, 38, [255, 80, 0, 255]])
+    .concat([...'1万人付款'].map((c, i) => [172 + 24 * i, 18, 190 + 24 * i, 38, [150, 150, 150, 255]]));
+  const row = { ...line(50, 0, 250, 48, '59.901万人付款') };
+  const centres = [67, 87, 107, 127, 147, 181, 205, 229, 253, 277];
+  row.pos = centres.map((x) => (x - 50) / 250);
+  const img = picture(60, glyphs);
+  const parts = layout.split([row], img);
+  assert.deepEqual(parts.map((p) => p.chars.join('')), ['59.90', '1万人付款']);
+  assert.ok(parts[1].bottom - parts[1].top < 32 && parts[0].right < 172 && parts[1].left > 154);
+  assert.deepEqual(layout.blocks(parts, img).map((b) => b.text), ['1万人付款']);
+  // Cùng cỡ chữ thì giữ nguyên
+  const even = glyphs.map(([l, , r, b, c]) => [l, 9, r, b, c]);
+  assert.equal(layout.split([row], picture(60, even)).length, 1);
+});
+
+test('tên hàng hai dòng trong lưới và chữ căn giữa hai dòng được ghép thành một câu', () => {
+  const text = (l) => layout.blocks(l, picture(700)).map((b) => b.text);
+  assert.deepEqual(text([
+    line(30, 551, 335, 34, '夏季新款纯棉短袖男士宽松'), line(436, 551, 336, 34, '无线蓝牙耳机降噪超长续航'),
+    line(29, 586, 120, 41, '圆领上衣'), line(434, 586, 121, 41, '运动防水'),
+  ]), ['夏季新款纯棉短袖男士宽松圆领上衣', '无线蓝牙耳机降噪超长续航运动防水']);
+  assert.deepEqual(text([line(162, 270, 217, 52, '너 정말 나를'), line(114, 324, 315, 53, '기억 못 하는 거야?'), line(146, 500, 380, 50, '십 년 전에 같은 반이었')]).slice(0, 1), ['너 정말 나를 기억 못 하는 거야?']);
+  // Hai ô ngắn xếp chồng trong lưới vẫn là hai ô
+  assert.equal(text([line(30, 40, 90, 40, '设置'), line(436, 40, 90, 40, '消息'), line(30, 84, 90, 40, '钱包'), line(436, 84, 90, 40, '收藏')]).length, 4);
+});
+
+test('dòng bị biểu tượng cảm xúc cắt đôi được nối lại, hình đọc nhầm thành chữ trong đoạn bị bỏ', () => {
+  const halves = [line(60, 132, 290, 40, 'поставьте лайк,'), line(420, 132, 340, 40, 'если вы считаете, что')];
+  const body = [line(60, 40, 700, 40, 'где он потерял мать и стал последним'), line(60, 86, 690, 40, 'министром культуры большой страны и'), ...halves, line(60, 178, 640, 40, 'настоящую любовь стоит отстаивать.')];
+  const heart = picture(700, [[362, 136, 404, 168, [230, 40, 60, 255]]]);
+  const all = 'где он потерял мать и стал последним министром культуры большой страны и поставьте лайк, если вы считаете, что настоящую любовь стоит отстаивать.';
+  const text = (l, img) => layout.blocks(l, img).map((b) => b.text);
+  assert.deepEqual(text(body, heart), [all]);
+  assert.deepEqual(text([...body, { ...line(706, 62, 50, 36, 'Lru'), score: 0.79 }], heart), [all]);
+  // Giữa hai ô không có hình, hoặc không có dòng nào vắt ngang: vẫn là hai ô
+  assert.equal(text(halves, heart).length, 2);
+  assert.ok(text(body, picture(700)).length > 1);
+});
+
 test('bản dịch không tràn khung, không đè lên chữ khác, không ra khỏi ảnh', () => {
   // Danh sách cài đặt: nhãn ngắn bên trái, công tắc bên phải (vùng màu), đường kẻ giữa các hàng
   const paint = [];
@@ -122,7 +185,6 @@ test('bản dịch không tràn khung, không đè lên chữ khác, không ra k
   blockers.push({ left: 400, top: 260, right: 640, bottom: 302 });
   const img = picture(960, paint);
   const out = layout.place(items, img, wrap, blockers);
-  const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
   out.forEach((f, i) => {
     assert.ok(f.left >= 0 && f.top >= 0 && f.right <= W && f.bottom <= 960, `hàng ${i} ra ngoài ảnh`);
     assert.ok(f.left <= items[i].left && f.right >= items[i].right && f.top <= items[i].top && f.bottom >= items[i].bottom, `hàng ${i} không che hết chữ gốc`);
