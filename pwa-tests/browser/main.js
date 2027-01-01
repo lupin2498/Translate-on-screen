@@ -14,7 +14,7 @@ const t = require('./common');
   t.check('trang chính tải xong bộ nhận chữ', true);
   t.check('hướng dẫn iPhone mở sẵn trên iPhone, link đúng địa chỉ trang', await page.evaluate((b) => document.getElementById('iphone').open && document.getElementById('link').textContent === b + '#', site.base));
   const stores = await page.evaluate(async () => Object.fromEntries(await Promise.all((await caches.keys()).map(async (k) => [k, (await (await caches.open(k)).keys()).length]))));
-  t.check('tệp ứng dụng và mô hình đã lưu trên máy', stores['dms-shell-v3'] === 18 && stores['dms-models-v1'] === 4, stores);
+  t.check('tệp ứng dụng và mô hình đã lưu trên máy', stores[t.SHELL] === 18 && stores['dms-models-v1'] === 4, stores);
 
   // Phím tắt mở thẻ mới với ảnh sau dấu #
   site.hits.length = 0;

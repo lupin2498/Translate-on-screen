@@ -26,7 +26,7 @@ const repo = path.join(__dirname, '../..');
   let keys = [];
   for (let i = 0; i < 40; i++) {
     keys = await tab.evaluate(() => caches.keys());
-    if (keys.includes('dms-shell-v3') && !keys.includes('dms-shell-v2')) break;
+    if (keys.includes(t.SHELL) && !keys.includes('dms-shell-v2')) break;
     await tab.waitForTimeout(250);
   }
   t.check('dữ liệu của bản cũ đã dọn, mô hình mới được giữ', !keys.includes('dms-shell-v2') && !keys.includes('dms-lang-v1') && keys.includes('dms-models-v1'), keys);

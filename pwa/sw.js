@@ -1,7 +1,7 @@
 'use strict';
 
 // Đổi bất kỳ tệp nào của ứng dụng thì tăng số này, và tăng ?v= trong index.html cho khớp.
-const VERSION = '3';
+const VERSION = '4';
 const SHELL_CACHE = `dms-shell-v${VERSION}`;
 // Không theo VERSION: app.js đọc ảnh chia sẻ theo đúng tên này, còn lib/ocr.js tự cất mô hình nhận chữ.
 const SHARE_CACHE = 'dms-share-v1';

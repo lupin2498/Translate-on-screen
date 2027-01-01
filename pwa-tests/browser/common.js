@@ -9,6 +9,8 @@ const { chromium } = require('playwright');
 const SAMPLES = path.join(__dirname, '../samples');
 const TABLE = JSON.parse(fs.readFileSync(path.join(SAMPLES, 'translations.json')));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+/** Tên kho tệp của bản hiện tại, lấy theo VERSION trong sw.js. */
+exports.SHELL = 'dms-shell-v' + fs.readFileSync(path.join(__dirname, '../../pwa/sw.js'), 'utf8').match(/VERSION = '(\d+)'/)[1];
 exports.sample = (name) => path.join(SAMPLES, name + '.jpg');
 exports.base64 = (name) => fs.readFileSync(exports.sample(name)).toString('base64');
 
