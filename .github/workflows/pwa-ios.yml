@@ -1,0 +1,39 @@
+# Kiểm thử PWA với Safari trên iPhone Simulator (chạy tay). Kết quả ghi vào nhánh ci-reports.
+name: PWA trên iPhone
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "probe = khảo sát"
+        default: probe
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ios:
+    name: ${{ inputs.task }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    env:
+      REPORT: ${{ github.workspace }}/pwa-ios-report
+    steps:
+      - uses: actions/checkout@v5
+      - name: Chạy
+        run: |
+          mkdir -p "$REPORT"
+          pwa-tests/ios/${{ inputs.task }}.sh "$REPORT"
+      - name: Lưu báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/publish-report.sh "pwa-ios-${{ inputs.task }}-${{ matrix.os }}" "$REPORT"/*
