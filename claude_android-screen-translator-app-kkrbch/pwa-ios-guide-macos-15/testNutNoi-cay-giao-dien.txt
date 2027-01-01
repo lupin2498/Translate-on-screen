@@ -1,0 +1,92 @@
+== 01-tro-nang
+Attributes: Application, 0x101291680, pid: 17593, label: 'Cài đặt'
+→Application, 0x101291680, pid: 17593, label: 'Cài đặt'
+Button, 0x10133d3a0, {{0.0, 53.7}, {84.3, 44.0}}, label: 'Cài đặt'
+StaticText, 0x10133c530, {{161.7, 63.7}, {69.7, 24.3}}, label: 'Trợ năng'
+StaticText, 0x10133fa80, {{151.7, 222.5}, {89.7, 35.7}}, label: 'Trợ năng'
+StaticText, 0x10133fba0, {{36.0, 268.2}, {321.0, 86.0}}, label: 'Cá nhân hóa iPhone theo những cách phù hợp nhất cho bạn với các tính năng trợ năng cho thị giác, vận động, thính giác, lời nói và nhận thức. Tìm hiểu thêm…'
+Other, 0x10122d8f0, {{0.0, 408.7}, {393.0, 38.0}}, label: 'NHÌN'
+Cell, 0x101232140, {{16.0, 446.7}, {361.0, 48.0}}, label: 'Màn hình & Cỡ chữ'
+StaticText, 0x10122ac30, {{80.0, 458.7}, {144.7, 22.3}}, identifier: 'DISPLAY_AND_TEXT', label: 'Màn hình & Cỡ chữ'
+Button, 0x101218c10, {{346.7, 463.3}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x10120ec80, {{16.0, 494.7}, {361.0, 48.0}}, label: 'Chuyển động'
+StaticText, 0x10121cce0, {{80.0, 506.7}, {102.0, 22.3}}, identifier: 'MOTION_TITLE', label: 'Chuyển động'
+Button, 0x10122bd80, {{346.7, 511.3}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x10122c0f0, {{16.0, 542.7}, {361.0, 48.0}}, label: 'Nội dung được đọc'
+StaticText, 0x10122caf0, {{80.0, 554.7}, {145.7, 22.3}}, identifier: 'SPEECH_TITLE', label: 'Nội dung được đọc'
+Button, 0x101163a40, {{346.7, 559.3}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x10115e6c0, {{0.0, 608.0}, {393.0, 38.0}}, label: 'THỂ CHẤT VÀ VẬN ĐỘNG'
+Cell, 0x10115f320, {{16.0, 646.0}, {361.0, 48.0}}, label: 'Face ID & Sự chú ý'
+StaticText, 0x10115fb60, {{80.0, 658.0}, {143.0, 22.3}}, identifier: 'FACE_ID', label: 'Face ID & Sự chú ý'
+Button, 0x1011603a0, {{346.7, 662.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x1011607c0, {{16.0, 694.0}, {361.0, 48.0}}, label: 'Điều khiển thiết bị ở gần'
+StaticText, 0x101161420, {{80.0, 706.0}, {183.7, 22.3}}, identifier: 'CONTROL_NEARBY_DEVICES', label: 'Điều khiển thiết bị ở gần'
+Button, 0x101161840, {{346.7, 710.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x10115a7a0, {{0.0, 759.3}, {393.0, 38.0}}, label: 'NGHE'
+Cell, 0x101158e60, {{16.0, 797.3}, {361.0, 48.0}}, label: 'Phụ đề & Chú thích'
+StaticText, 0x101340750, {{80.0, 809.3}, {147.0, 22.3}}, identifier: 'SUBTITLES_CAPTIONING', label: 'Phụ đề & Chú thích'
+Button, 0x101340870, {{346.7, 814.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+StaticText, 0x101340bd0, {{0.0, 862.7}, {393.0, 38.0}}, label: 'Lời nói'
+Cell, 0x101340cf0, {{16.0, 900.7}, {361.0, 48.0}}, label: 'Lời nói trực tiếp', value: Tắt
+StaticText, 0x101340f30, {{80.0, 912.7}, {117.3, 22.3}}, identifier: 'LIVE_SPEECH_TITLE', label: 'Lời nói trực tiếp'
+StaticText, 0x101341170, {{314.7, 912.7}, {24.0, 22.3}}, label: 'Tắt'
+Button, 0x101341290, {{346.7, 917.3}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x1013413b0, {{16.0, 948.7}, {361.0, 47.0}}, label: 'Phím tắt giọng nói', value: Tắt
+Button, 0x1013414d0, {{0.0, 97.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+StaticText, 0x101341710, {{0.0, 97.7}, {24.0, 22.3}}, label: 'Tắt'
+StaticText, 0x10122ce70, {{0.0, 97.7}, {137.3, 22.3}}, identifier: 'ADAPTIVE_VOICE_SHORTCUTS_TITLE', label: 'Phím tắt giọng nói'
+StaticText, 0x1012324a0, {{0.0, 1013.0}, {393.0, 38.0}}, label: 'Phụ kiện'
+Cell, 0x101232820, {{16.0, 1051.0}, {361.0, 48.0}}, label: 'Bàn phím & Nhập liệu'
+Button, 0x101232dc0, {{0.0, 97.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+StaticText, 0x1012334e0, {{0.0, 97.7}, {163.0, 22.3}}, identifier: 'KEYBOARDS', label: 'Bàn phím & Nhập liệu'
+StaticText, 0x1012342b0, {{0.0, 1116.3}, {393.0, 38.0}}, label: 'Cài đặt chung'
+Other, 0x1012349d0, {{360.0, 97.7}, {30.0, 705.0}}, label: 'Thanh cuộn dọc, 2 trang', value: 0%
+Other, 0x101235680, {{49.3, 819.0}, {294.3, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
+→Application, 0x101291680, pid: 17593, label: 'Cài đặt'
+Application, 0x101237820, pid: 17593, label: 'Cài đặt'
+== 02-khong-co-cam-ung
+Attributes: Application, 0x101172e70, pid: 17593, label: 'Cài đặt'
+→Application, 0x101172e70, pid: 17593, label: 'Cài đặt'
+Button, 0x1011628c0, {{0.0, 53.7}, {84.3, 44.0}}, label: 'Cài đặt'
+StaticText, 0x10115f320, {{161.7, 63.7}, {69.7, 24.3}}, label: 'Trợ năng'
+StaticText, 0x10115f740, {{151.7, -151.2}, {89.7, 35.7}}, label: 'Trợ năng'
+StaticText, 0x10115e2a0, {{36.0, -105.5}, {321.0, 86.0}}, label: 'Cá nhân hóa iPhone theo những cách phù hợp nhất cho bạn với các tính năng trợ năng cho thị giác, vận động, thính giác, lời nói và nhận thức. Tìm hiểu thêm…'
+Other, 0x101163a40, {{0.0, 35.0}, {393.0, 38.0}}, label: 'NHÌN'
+Cell, 0x10115a7a0, {{16.0, 73.0}, {361.0, 48.0}}, label: 'Màn hình & Cỡ chữ'
+StaticText, 0x10116f370, {{80.0, 85.0}, {144.7, 22.3}}, identifier: 'DISPLAY_AND_TEXT', label: 'Màn hình & Cỡ chữ'
+Button, 0x101158e60, {{346.7, 89.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x10116b550, {{16.0, 121.0}, {361.0, 48.0}}, label: 'Chuyển động'
+StaticText, 0x10116b790, {{80.0, 133.0}, {102.0, 22.3}}, identifier: 'MOTION_TITLE', label: 'Chuyển động'
+Button, 0x101169920, {{346.7, 137.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x101169a40, {{16.0, 169.0}, {361.0, 48.0}}, label: 'Nội dung được đọc'
+StaticText, 0x101169da0, {{80.0, 181.0}, {145.7, 22.3}}, identifier: 'SPEECH_TITLE', label: 'Nội dung được đọc'
+Button, 0x101169ec0, {{346.7, 185.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x101168da0, {{0.0, 234.3}, {393.0, 38.0}}, label: 'THỂ CHẤT VÀ VẬN ĐỘNG'
+Cell, 0x101168ec0, {{16.0, 272.3}, {361.0, 48.0}}, label: 'Face ID & Sự chú ý'
+StaticText, 0x101167cc0, {{80.0, 284.3}, {143.0, 22.3}}, identifier: 'FACE_ID', label: 'Face ID & Sự chú ý'
+Button, 0x101167f00, {{346.7, 289.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x101168020, {{16.0, 320.3}, {361.0, 48.0}}, label: 'Điều khiển thiết bị ở gần'
+StaticText, 0x101167180, {{80.0, 332.3}, {183.7, 22.3}}, identifier: 'CONTROL_NEARBY_DEVICES', label: 'Điều khiển thiết bị ở gần'
+Button, 0x1011672a0, {{346.7, 337.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x101167600, {{0.0, 385.7}, {393.0, 38.0}}, label: 'NGHE'
+Cell, 0x101167720, {{16.0, 423.7}, {361.0, 48.0}}, label: 'Phụ đề & Chú thích'
+StaticText, 0x10116bb70, {{80.0, 435.7}, {147.0, 22.3}}, identifier: 'SUBTITLES_CAPTIONING', label: 'Phụ đề & Chú thích'
+Button, 0x10116bc90, {{346.7, 440.3}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x10116bff0, {{0.0, 489.0}, {393.0, 38.0}}, label: 'LỜI NÓI'
+Cell, 0x10116c110, {{16.0, 527.0}, {361.0, 48.0}}, label: 'Lời nói trực tiếp', value: Tắt
+StaticText, 0x10116c350, {{80.0, 539.0}, {117.3, 22.3}}, identifier: 'LIVE_SPEECH_TITLE', label: 'Lời nói trực tiếp'
+StaticText, 0x10116c590, {{314.7, 539.0}, {24.0, 22.3}}, label: 'Tắt'
+Button, 0x10116c6b0, {{346.7, 543.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+Cell, 0x10116c7d0, {{16.0, 575.0}, {361.0, 47.0}}, label: 'Phím tắt giọng nói', value: Tắt
+StaticText, 0x10116e120, {{36.0, 587.0}, {137.3, 22.3}}, identifier: 'ADAPTIVE_VOICE_SHORTCUTS_TITLE', label: 'Phím tắt giọng nói'
+StaticText, 0x10116e240, {{314.7, 587.0}, {24.0, 22.3}}, label: 'Tắt'
+Button, 0x10116e360, {{346.7, 591.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x10116e6c0, {{0.0, 639.3}, {393.0, 38.0}}, label: 'PHỤ KIỆN'
+Cell, 0x10116e7e0, {{16.0, 677.3}, {361.0, 48.0}}, label: 'Bàn phím & Nhập liệu'
+StaticText, 0x10116f9d0, {{80.0, 689.3}, {163.0, 22.3}}, identifier: 'KEYBOARDS', label: 'Bàn phím & Nhập liệu'
+Button, 0x10116faf0, {{346.7, 694.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+Other, 0x10116fe50, {{0.0, 742.7}, {393.0, 38.0}}, label: 'CÀI ĐẶT CHUNG'
+Other, 0x10133d3a0, {{360.0, 97.7}, {30.0, 705.0}}, label: 'Thanh cuộn dọc, 2 trang', value: 100%
+Other, 0x10134d320, {{49.3, 819.0}, {294.3, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
+→Application, 0x101172e70, pid: 17593, label: 'Cài đặt'
+Application, 0x1012356c0, pid: 17593, label: 'Cài đặt'
