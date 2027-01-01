@@ -1,224 +1,267 @@
+/* Dịch Màn Hình: nhận ảnh (sau dấu # của link, chia sẻ từ Android, hoặc chọn tệp) → nhận chữ → dịch → vẽ đè lên ảnh. */
 (() => {
   'use strict';
 
+  const VERSION = new URL(document.currentScript.src).searchParams.get('v') || '0';
+  const BASE = new URL('./', location.origin + location.pathname).href;
   const SHARE_CACHE = 'dms-share-v1';
-  const TRANSLATE_URL = 'https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&tl=vi';
-  const MIN_CONFIDENCE = 30;
-  const BATCH_LINES = 100;
-  const BATCH_CHARS = 4000;
-  // Đường dẫn tuyệt đối: Tesseract tải core bên trong Web Worker nên đường dẫn tương đối sẽ sai.
-  const VENDOR = new URL('vendor/tesseract/', location.href).href;
+  const LAST_SCRIPT = 'dms.lastScript';
+  const { link, ocr, recognize, layout, translate, overlay } = DMS;
 
   const $ = (id) => document.getElementById(id);
-  const ocrLang = $('ocrLang');
-  const pickBtn = $('pick');
-  const fileInput = $('file');
-  const statusEl = $('status');
-  const canvas = $('canvas');
-  const results = $('results');
-  const ctx = canvas.getContext('2d');
+  const ui = {
+    status: $('status'), bar: $('bar'), toggle: $('toggle'), retry: $('retry'), stage: $('stage'), photo: $('photo'), canvas: $('canvas'),
+    results: $('results'), text: $('text'), pick: $('pick'), file: $('file'),
+  };
 
+  const say = (message, kind = '') => {
+    ui.status.textContent = message;
+    ui.bar.dataset.kind = message ? kind : 'empty';
+  };
+  const remember = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* duyệt riêng tư */ } };
+  const recall = (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+  // ---- Bộ nhận chữ --------------------------------------------------------------------------------
+  let engine = null;
   let busy = false;
+  let picking = false;
 
-  function setStatus(message, isError = false) {
-    statusEl.textContent = message;
-    statusEl.classList.toggle('error', isError);
-  }
-
-  function linesOf(data) {
-    if (Array.isArray(data.lines)) return data.lines;
-    const out = [];
-    (data.blocks || []).forEach((b) => (b.paragraphs || []).forEach((p) => (p.lines || []).forEach((l) => out.push(l))));
-    return out;
-  }
-
-  async function recognize(image, lang) {
-    const worker = await Tesseract.createWorker(lang, 1, {
-      workerPath: VENDOR + 'worker.min.js',
-      corePath: VENDOR,
-      logger: (m) => {
-        if (!m.status) return;
-        const pct = typeof m.progress === 'number' ? ` ${Math.round(m.progress * 100)}%` : '';
-        setStatus(`${m.status}${pct}`);
+  function start() {
+    if (engine) return engine;
+    const eng = engine = ocr.create({
+      base: BASE,
+      version: VERSION,
+      // Chỉ lần đầu: sau đó các tệp này nằm sẵn trên máy
+      onDownload: (loaded, total) => {
+        if (loaded < total) say(`Đang tải bộ nhận chữ (chỉ lần đầu): ${Math.floor(100 * loaded / total)}%`, 'busy');
+        else if (busy) say('Đang nhận chữ…', 'busy');
       },
     });
+    const last = recall(LAST_SCRIPT);
+    const model = last && recognize.SCRIPTS.find((s) => s.id === last);
+    eng.ready = eng.warmUp();
+    eng.ready.then(() => {
+      eng.warm = true;
+      if (model) eng.prefetch(model.model);
+      if (document.hidden) rest();
+    }, () => {});
+    return eng;
+  }
+
+  /** Rời trang khi không có việc: trả bộ nhớ, lần sau nạp lại từ kho trên máy. Đang tải lần đầu thì để tải nốt. */
+  function rest() {
+    if (engine && engine.warm && !busy && !picking) { engine.close(); engine = null; }
+  }
+
+  function engineError(e) {
+    if (!e.download) return 'Không chạy được bộ nhận chữ trên máy này.';
+    return navigator.onLine === false ? 'Chưa có mạng để tải bộ nhận chữ lần đầu.' : 'Chưa tải được bộ nhận chữ. Kiểm tra mạng rồi thử lại.';
+  }
+
+  /** Trang chính: nạp sẵn để khi có ảnh là chạy ngay. */
+  function home() {
+    const eng = start();
+    eng.ready.then(
+      () => { if (!job) say('Sẵn sàng.'); },
+      (e) => { if (engine === eng && !job) { engine = null; eng.close(); say(engineError(e), 'error'); } },
+    );
+  }
+
+  // ---- Xử lý một ảnh ------------------------------------------------------------------------------
+  /** Cỡ ảnh để đọc chữ: ảnh điện thoại rộng 828 là đủ nét; máy tính bảng, máy tính chữ nhỏ hơn nên giữ lớn hơn. */
+  function workSize(w, h) {
+    const long = Math.max(w, h);
+    const short = Math.min(w, h);
+    const phone = short / long < 0.62;
+    const k = phone ? Math.min(1, 828 / short) : Math.min(1, 2000 / long);
+    return { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(h * k)), limit: phone ? Math.min(4096, Math.max(1280, 0.715 * long * k)) : 2000 };
+  }
+
+  function pixels(photo) {
+    const size = workSize(photo.naturalWidth, photo.naturalHeight);
+    const c = document.createElement('canvas');
+    c.width = size.width;
+    c.height = size.height;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(photo, 0, 0, c.width, c.height);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    c.width = c.height = 0;
+    return { img, limit: Math.round(size.limit) };
+  }
+
+  let job = 0;
+  let page = null;
+  let photoUrl = '';
+
+  /** Ảnh mới luôn được ưu tiên: ảnh đang làm dở thì bỏ. */
+  async function open(blob, note = '') {
+    const id = ++job;
+    busy = true;
+    page = null;
+    document.body.dataset.view = 'image';
+    ui.canvas.width = ui.canvas.height = 0;
+    ui.toggle.hidden = ui.retry.hidden = ui.text.hidden = true;
+    ui.results.replaceChildren();
+    showOriginal(false);
+    say('Đang mở ảnh…', 'busy');
+    start();
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = URL.createObjectURL(blob);
+    ui.photo.src = photoUrl;
     try {
-      const { data } = await worker.recognize(image, {}, { blocks: true });
-      return linesOf(data).filter((l) =>
-        l.text && l.text.trim() && l.confidence >= MIN_CONFIDENCE && l.bbox.x1 > l.bbox.x0 && l.bbox.y1 > l.bbox.y0
-      );
+      await ui.photo.decode();
+    } catch (e) {
+      if (id === job) { busy = false; say('Không mở được ảnh này.', 'error'); }
+      return;
+    }
+    if (id !== job) return;
+    ui.stage.style.setProperty('--ratio', ui.photo.naturalWidth / ui.photo.naturalHeight);
+    window.scrollTo(0, 0);
+    page = { ...pixels(ui.photo), note };
+    await work(id);
+  }
+
+  /** Nhận chữ rồi dịch. Lỗi thì giữ phần đã xong, nút Thử lại làm tiếp từ đó. */
+  async function work(id) {
+    busy = true;
+    ui.retry.hidden = true;
+    try {
+      if (!page.blocks) {
+        say('Đang nhận chữ…', 'busy');
+        await read(id, page);
+        if (id !== job) return;
+      }
+      if (!page.blocks.length) { say('Không tìm thấy chữ cần dịch trong ảnh.'); return; }
+      say('Đang dịch…', 'busy');
+      const items = await translate.translatePage(page.blocks);
+      if (id !== job) return;
+      if (!items.length) { say('Chữ trong ảnh đã là tiếng Việt, không có gì để dịch.'); return; }
+      page.items = items;
+      paint();
+      list(items);
+      ui.toggle.hidden = false;
+      say(page.note, page.note && 'error');
+    } catch (e) {
+      if (id !== job) return;
+      ui.retry.hidden = false;
+      say(e.message, 'error');
     } finally {
-      await worker.terminate();
+      if (id === job) { busy = false; if (document.hidden) rest(); }
     }
   }
 
-  function makeBatches(texts) {
-    const batches = [];
-    let current = [];
-    let chars = 0;
-    texts.forEach((t) => {
-      if (current.length && (current.length >= BATCH_LINES || chars + t.length > BATCH_CHARS)) {
-        batches.push(current);
-        current = [];
-        chars = 0;
-      }
-      current.push(t);
-      chars += t.length;
-    });
-    if (current.length) batches.push(current);
-    return batches;
-  }
-
-  async function translateBatch(batch) {
-    // POST dạng form là "simple request": trình duyệt không cần hỏi trước (preflight).
-    const body = new URLSearchParams();
-    batch.forEach((t) => body.append('q', t));
-    for (let attempt = 0; ; attempt++) {
-      let res;
-      try {
-        res = await fetch(TRANSLATE_URL, { method: 'POST', body });
-      } catch (err) {
-        // Khi tạm chặn, Google chuyển hướng sang trang xác minh không có CORS nên fetch cũng báo lỗi mạng.
-        throw new Error(navigator.onLine === false
-          ? 'không có mạng, chưa dịch được.'
-          : 'không kết nối được Google Dịch. Kiểm tra mạng; nếu vừa dịch nhiều, đợi vài phút rồi thử lại.');
-      }
-      if (res.ok) {
-        const json = await res.json().catch(() => null);
-        // Mỗi phần tử là [bản dịch, ngôn ngữ nhận ra].
-        const out = Array.isArray(json) ? json.map((item) => (Array.isArray(item) ? item[0] : item)) : [];
-        if (out.length !== batch.length || out.some((t) => typeof t !== 'string')) {
-          throw new Error('Google Dịch trả về dữ liệu không hợp lệ.');
-        }
-        return out;
-      }
-      if (attempt >= 2 || !(res.status === 429 || res.status >= 500)) {
-        throw new Error(res.status === 429
-          ? 'Google Dịch đang giới hạn lượt dịch. Đợi vài phút rồi thử lại.'
-          : `Google Dịch báo lỗi HTTP ${res.status}.`);
-      }
-      await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+  async function read(id, target) {
+    const eng = start();
+    try {
+      target.lines = await recognize.readPage(eng, target.img, {
+        baseModel: ocr.BASE,
+        limit: target.limit,
+        onScript: (script) => remember(LAST_SCRIPT, script),
+      });
+      target.blocks = layout.blocks(target.lines, target.img);
+    } catch (e) {
+      if (id === job && engine === eng) { engine = null; eng.close(); }
+      throw new Error(engineError(e));
     }
   }
 
-  async function translate(texts) {
-    const out = [];
-    for (const batch of makeBatches(texts)) out.push(...await translateBatch(batch));
-    return out;
+  function paint() {
+    const { img, lines, items } = page;
+    const css = ui.stage.clientWidth || img.width;
+    // Vẽ theo độ nét của màn hình; iPhone không cho canvas quá 16,7 triệu điểm ảnh
+    const scale = Math.min(3, Math.max(1, css * (window.devicePixelRatio || 1) / img.width), Math.sqrt(16e6 / (img.width * img.height)));
+    overlay.draw(ui.canvas, img, items, lines, scale);
   }
 
-  function drawOverlay(lines, translated) {
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#111';
-    lines.forEach((line, i) => {
-      const { x0, y0, x1, y1 } = line.bbox;
-      const w = x1 - x0;
-      const h = y1 - y0;
-      const text = translated[i];
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(x0, y0, w, h);
-      let size = Math.max(8, Math.floor(h * 0.85));
-      ctx.font = `${size}px sans-serif`;
-      while (size > 8 && ctx.measureText(text).width > w) {
-        size -= 1;
-        ctx.font = `${size}px sans-serif`;
-      }
-      ctx.fillStyle = '#111';
-      ctx.fillText(text, x0, y0 + h / 2, w);
-    });
-  }
-
-  function showResults(lines, translated) {
-    results.replaceChildren();
-    lines.forEach((line, i) => {
+  function list(items) {
+    ui.results.replaceChildren(...items.map((b) => {
       const li = document.createElement('li');
       const original = document.createElement('div');
       original.className = 'original';
-      original.textContent = line.text.trim();
-      const tr = document.createElement('div');
-      tr.className = 'translated';
-      tr.textContent = translated[i];
-      li.append(original, tr);
-      results.append(li);
-    });
+      original.textContent = b.text;
+      original.lang = b.lang;
+      const translated = document.createElement('div');
+      translated.className = 'translated';
+      translated.textContent = b.translated;
+      li.append(translated, original);
+      return li;
+    }));
+    ui.text.hidden = false;
   }
 
-  async function processImage(source) {
-    if (busy) return;
-    busy = true;
-    pickBtn.disabled = true;
-    results.replaceChildren();
-    canvas.hidden = true;
-    try {
-      const bitmap = await createImageBitmap(source);
-      canvas.width = bitmap.width;
-      canvas.height = bitmap.height;
-      ctx.drawImage(bitmap, 0, 0);
-      bitmap.close();
-
-      setStatus('Đang nhận dạng chữ…');
-      const lines = await recognize(canvas, ocrLang.value);
-      if (lines.length === 0) {
-        setStatus('Không tìm thấy chữ trong ảnh.');
-        return;
-      }
-
-      setStatus(`Đang dịch ${lines.length} dòng…`);
-      const translated = await translate(lines.map((l) => l.text.trim()));
-
-      drawOverlay(lines, translated);
-      canvas.hidden = false;
-      showResults(lines, translated);
-      setStatus(`Hoàn tất: ${lines.length} dòng.`);
-    } catch (err) {
-      setStatus(`Lỗi: ${err.message}`, true);
-    } finally {
-      busy = false;
-      pickBtn.disabled = false;
-    }
+  function showOriginal(on) {
+    ui.canvas.hidden = on;
+    ui.toggle.textContent = on ? 'Xem bản dịch' : 'Xem ảnh gốc';
+    ui.toggle.setAttribute('aria-pressed', on);
   }
 
-  async function takeSharedImage() {
-    const key = new URL('share-image', location.href).href;
+  // ---- Ảnh vào từ đâu -----------------------------------------------------------------------------
+  /** Ảnh nằm sau dấu # của link (Phím tắt trên iPhone). Xóa khỏi thanh địa chỉ ngay để tải lại trang không dịch lại. */
+  function fromLink() {
+    const found = link.parse(location.hash);
+    if (!found) return false;
+    history.replaceState(null, '', location.pathname);
+    if (found.error) say(link.MESSAGES[found.error], 'error');
+    else open(new Blob([found.bytes], { type: found.type }), found.truncated ? 'Ảnh trong link bị cắt mất phần cuối, chỉ dịch được phần nhận được.' : '');
+    return true;
+  }
+
+  async function fromShare() {
+    history.replaceState(null, '', location.pathname);
+    const key = BASE + 'share-image';
     const cache = await caches.open(SHARE_CACHE);
     const res = await cache.match(key);
-    if (!res) return null;
+    if (!res) { say('Không nhận được ảnh được chia sẻ.', 'error'); return; }
     const blob = await res.blob();
     await cache.delete(key);
-    return blob;
+    open(blob);
   }
 
-  // Lỗi không bắt được trong chuỗi xử lý (ví dụ tải dữ liệu ngôn ngữ thất bại) không được để trạng thái kẹt.
-  function onUnhandled(reason) {
-    setStatus(`Lỗi: ${(reason && reason.message) || reason}`, true);
-    busy = false;
-    pickBtn.disabled = false;
-  }
-  window.addEventListener('unhandledrejection', (e) => onUnhandled(e.reason));
-  window.addEventListener('error', (e) => onUnhandled(e.error || e.message));
-
-  pickBtn.addEventListener('click', () => fileInput.click());
-
-  fileInput.addEventListener('change', () => {
-    const file = fileInput.files && fileInput.files[0];
-    fileInput.value = '';
-    if (file) processImage(file);
+  ui.pick.addEventListener('click', () => { picking = true; ui.file.click(); });
+  ui.file.addEventListener('change', () => {
+    picking = false;
+    const file = ui.file.files && ui.file.files[0];
+    ui.file.value = '';
+    if (file) open(file);
+  });
+  ui.file.addEventListener('cancel', () => { picking = false; });
+  ui.toggle.addEventListener('click', () => showOriginal(!ui.canvas.hidden));
+  ui.retry.addEventListener('click', () => { if (page && !busy) work(job); });
+  window.addEventListener('hashchange', fromLink);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) rest();
+    else if (!job && !engine && ocr.supported()) home();
   });
 
-  // Bản đầu tiên có lưu khóa API; nay không dùng nữa nên xóa khỏi thiết bị.
-  localStorage.removeItem('dms.apiKey');
+  // ---- Hướng dẫn cho iPhone -----------------------------------------------------------------------
+  const guide = $('iphone');
+  if (ios) guide.open = true;
+  $('link').textContent = BASE + '#';
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(BASE + '#'); $('copy').textContent = 'Đã chép'; } catch (e) { getSelection().selectAllChildren($('link')); }
+  });
 
+  // Dấu vết của các bản trước
+  try { localStorage.removeItem('dms.apiKey'); } catch (e) { /* duyệt riêng tư */ }
   if ('serviceWorker' in navigator) {
+    const updating = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Có bản mới: đang ở trang chính thì mở lại luôn, đang xem ảnh thì để lần mở sau
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating && !job) location.reload(); });
   }
 
-  if (new URL(location.href).searchParams.has('shared')) {
-    history.replaceState(null, '', './');
-    takeSharedImage()
-      .then((blob) => {
-        if (blob) processImage(blob);
-        else setStatus('Không nhận được ảnh được chia sẻ.', true);
-      })
-      .catch((err) => setStatus(`Lỗi: ${err.message}`, true));
+  if (!ocr.supported()) {
+    ui.pick.disabled = true;
+    say(ios ? 'Cần iOS 16.4 trở lên để nhận chữ. Vào Cài đặt > Cài đặt chung > Cập nhật phần mềm.' : 'Trình duyệt này quá cũ để nhận chữ. Hãy cập nhật trình duyệt.', 'error');
+  } else if (fromLink()) {
+    // đang xử lý ảnh trong link
+  } else if (new URLSearchParams(location.search).has('shared')) {
+    fromShare().catch((e) => say(e.message, 'error'));
+  } else {
+    home();
   }
 })();

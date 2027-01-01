@@ -27,6 +27,9 @@
     pay: 'Thanh toán', balance: 'Số dư', wallet: 'Ví', stop: 'Dừng', mode: 'Chế độ', discover: 'Khám phá',
   };
 
+  /** Một từ La-tinh lẻ ra ngôn ngữ ngoài các tiếng này thì gần như chắc là chữ đọc sai ("Lưu" mờ thành "uru", tiếng Igbo). */
+  const COMMON = new Set('en fr de es pt it nl pl cs sk ro hu tr id ms tl sv da no nb fi hr sl et lv lt ca la'.split(' '));
+
   const letters = (t) => T.count(t, T.isLetter);
   const family = (t) => {
     const n = Math.max(1, letters(t));
@@ -36,6 +39,10 @@
   };
   /** Tên tài khoản, địa chỉ web, email: giữ nguyên. */
   const isHandle = (t) => /^(?:@\S+|\S+@\S+\.\w+|(?:https?:\/\/|www\.)\S+|[\w-]+(?:\.[\w-]+)+(?:\/\S*)?)$/i.test(t.trim());
+
+  const upperFirst = (t) => t.replace(/[^\s"'“”‘’«»(\[#@]/, (c) => c.toUpperCase());
+  /** Chữ gốc không phân biệt hoa thường (Hán, Hàn, Thái…): Google lúc trả "KHÔNG", lúc "sai"; đưa về kiểu viết câu. */
+  const asSentence = (t) => upperFirst(!T.count(t, T.isLower) && T.count(t, T.isUpper) > 1 && /[^\x00-\x7f]/.test(t) ? t.toLowerCase() : t);
 
   class TranslateError extends Error {}
 
@@ -142,9 +149,13 @@
     }
 
     const out = [];
+    const mainLang = new Map();
+    todo.forEach((t, k) => mainLang.set(got[k].lang, (mainLang.get(got[k].lang) || 0) + letters(t.text)));
     todo.forEach((t, k) => {
       const b = blocks[t.i];
       const lang = got[k].lang;
+      const lone = t.family === 'latin' && !/\s/.test(b.text.trim()) && letters(b.text) <= 6;
+      if (lone && !COMMON.has(baseLang(lang)) && mainLang.get(lang) <= 6) return;
       let text = got[k].text.trim();
       if (baseLang(lang) === 'vi') return;
       // Phiên âm La-tinh của chữ Hán/kana có sẵn trên màn hình: bản gốc đã được dịch rồi
@@ -152,6 +163,7 @@
       const label = b.lines === 1 && baseLang(lang) === 'en' && LABELS[b.text.trim().toLowerCase()];
       if (label) text = T.isUpper(b.text.trim()[1]) && b.text.trim().length > 2 ? label.toUpperCase() : label;
       else if (t.caps) text = text.toUpperCase();
+      else if (!T.count(b.text, (c) => c.toLowerCase() !== c.toUpperCase())) text = asSentence(text);
       // Nhãn viết hoa chữ đầu thì bản dịch cũng vậy ("Plans" thành "kế hoạch")
       else if (T.isUpper(b.text.trim()[0]) && T.isLower(text[0])) text = text[0].toUpperCase() + text.slice(1);
       if (!text || T.sameText(text, b.text)) return;

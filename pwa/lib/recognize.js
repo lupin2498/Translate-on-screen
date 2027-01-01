@@ -86,6 +86,31 @@
   }
 
   /**
+   * Chữ phiên âm nhỏ dính vào chữ Hán bên dưới thành một khung cao: chỗ cắt là hàng ít nét nhất giữa hai phần.
+   * @returns {[object, object] | null} khung trên (phiên âm) và khung dưới (chữ Hán)
+   */
+  function splitRuby(b, img) {
+    const x0 = Math.max(0, Math.floor(b.left)), x1 = Math.min(img.width, Math.ceil(b.right));
+    const y0 = Math.max(0, Math.floor(b.top)), y1 = Math.min(img.height, Math.ceil(b.bottom));
+    const at = (x, y, i) => img.data[4 * (y * img.width + x) + i];
+    const ink = [];
+    for (let y = y0; y < y1; y++) {
+      const edge = [0, 1, 2].map((i) => (at(x0, y, i) + at(x1 - 1, y, i)) / 2);
+      let n = 0;
+      for (let x = x0; x < x1; x++) if (Math.abs(at(x, y, 0) - edge[0]) + Math.abs(at(x, y, 1) - edge[1]) + Math.abs(at(x, y, 2) - edge[2]) > 150) n++;
+      ink.push(n);
+    }
+    const first = ink.findIndex((n) => n > 0);
+    const last = ink.length - 1 - ink.slice().reverse().findIndex((n) => n > 0);
+    const h = last - first;
+    if (first < 0 || h < 20) return null;
+    let cut = -1;
+    for (let y = first + Math.round(0.2 * h); y < first + 0.45 * h; y++) if (cut < 0 || ink[y] <= ink[cut]) cut = y;
+    if (ink[cut] > 0.12 * (x1 - x0)) return null;
+    return [{ ...b, top: y0 + first, bottom: y0 + cut }, { ...b, top: y0 + cut, bottom: y0 + last + 1 }];
+  }
+
+  /**
    * @param {{detect: Function, read: Function}} engine  lib/ocr.js
    * @param {ImageData} img
    * @param {{baseModel: string, limit?: number, onScript?: (id: string) => void}} opt
@@ -98,6 +123,17 @@
       left: b.left, top: b.top, right: b.right, bottom: b.bottom,
       chars: first[i].text, pos: first[i].pos, score: first[i].score, script: 'base', settled: false,
     }));
+    const usual = lines.map((l) => l.bottom - l.top).sort((a, b) => a - b)[lines.length >> 1];
+    const stuck = lines.filter((l) => l.score < 0.9 && l.bottom - l.top > 1.35 * usual && l.right - l.left < 3 * (l.bottom - l.top))
+      .map((line) => ({ line, parts: splitRuby(line, img) })).filter((x) => x.parts);
+    if (stuck.length) {
+      const got = await engine.read(img, opt.baseModel, stuck.flatMap((x) => x.parts));
+      stuck.forEach(({ line, parts }, i) => {
+        const low = got[2 * i + 1];
+        if (low.score < line.score + 0.1 || !/[\u3400-\u9fff]/.test(low.text.join(''))) return;
+        lines.splice(lines.indexOf(line), 1, ...parts.map((p, k) => ({ ...line, top: p.top, bottom: p.bottom, chars: got[2 * i + k].text, pos: got[2 * i + k].pos, score: got[2 * i + k].score })));
+      });
+    }
     const tried = new Set();
     while (tried.size < 3) {
       const votes = SCRIPTS.map(() => ({ weight: 0, lines: [] }));
@@ -135,5 +171,5 @@
     return lines;
   }
 
-  return { readPage, features, evidence, suspect, fromVisualOrder, SCRIPTS, ENOUGH };
+  return { readPage, splitRuby, features, evidence, suspect, fromVisualOrder, SCRIPTS, ENOUGH };
 });

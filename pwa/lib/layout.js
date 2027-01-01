@@ -57,14 +57,11 @@
     let color = [best[1] / best[0], best[2] / best[0], best[3] / best[0]];
     let n = best[0];
     for (let pass = 0; pass < 2; pass++) {
-      const s = [0, 0, 0, 0];
-      for (const c of list) {
-        const v = rgb(c);
-        if (far(v, color) <= tolerance) { s[0]++; s[1] += v[0]; s[2] += v[1]; s[3] += v[2]; }
-      }
-      if (!s[0]) break;
-      n = s[0];
-      color = [s[1] / n, s[2] / n, s[3] / n];
+      const near = list.map(rgb).filter((v) => far(v, color) <= tolerance);
+      if (!near.length) break;
+      n = near.length;
+      // Trung vị chứ không phải trung bình: nền trắng của ảnh JPEG vẫn ra đúng 255, không thành xám nhạt
+      color = [0, 1, 2].map((i) => near.map((v) => v[i]).sort((a, b) => a - b)[n >> 1]);
     }
     return { color: color.map(Math.round), share: n / list.length };
   }
@@ -81,6 +78,12 @@
       ...samples(img, x0 - 1 - m, y0 - 1 - m, x1 + 1 + m, y0 - 1, 96, m), ...samples(img, x0 - 1 - m, y1 + 1, x1 + 1 + m, y1 + 1 + m, 96, m),
       ...samples(img, x0 - 1 - m, y0, x0 - 1, y1, m, 40), ...samples(img, x1 + 1, y0, x1 + 1 + m, y1, m, 40)]);
     if (inner && inner.share >= 0.5) return { color: inner.color, flat: true };
+    // Chữ đậm, sát nhau che gần nửa khung: bỏ màu chữ ra rồi mới tính tỉ lệ nền
+    if (inner && inner.share >= 0.33) {
+      const rest = samples(img, x0, y0, x1, y1, 96, 40).filter((c) => far(rgb(c), inner.color) > 28);
+      const ink = dominant(rest, 60);
+      if (ink && inner.share / Math.max(0.01, 1 - ink.share * (1 - inner.share)) >= 0.5) return { color: inner.color, flat: true };
+    }
     if (ring && ring.share >= 0.5) return { color: ring.color, flat: true };
     const top = inner && (!ring || inner.share > ring.share) ? inner : ring;
     return top && { color: top.color, flat: false };
@@ -355,16 +358,48 @@
     return { unit, minText: 9 * unit, maxText: 30 * unit, pad: 2 * unit, radius: 3 * unit, step: 0.5 * unit };
   }
 
+  /** Khoảng trống một màu quanh khung `f`, dò trên ảnh từ mép khung ra tới `reach` điểm ảnh về hướng `dir`. */
+  function freeSpace(img, f, color, dir, reach) {
+    const sideways = dir === 'left' || dir === 'right';
+    const sign = dir === 'left' || dir === 'up' ? -1 : 1;
+    const from = Math.round(dir === 'left' ? f.left - 1 : dir === 'right' ? f.right : dir === 'up' ? f.top - 1 : f.bottom);
+    const lo = Math.max(0, Math.round(sideways ? f.top : f.left));
+    const hi = Math.min(sideways ? img.height : img.width, Math.round(sideways ? f.bottom : f.right));
+    const end = sideways ? img.width : img.height;
+    let clear = 0;
+    for (let k = 0; k < reach; k++) {
+      const at = from + sign * k;
+      if (at < 0 || at >= end) break;
+      // Sát mép chữ ảnh JPEG bị nhòe (khối 8 điểm ảnh) nên cho lệch màu nhiều hơn
+      const limit = k < 8 ? 110 : 36;
+      let odd = 0;
+      for (let j = lo; j < hi && odd < 2; j++) {
+        const o = 4 * (sideways ? at + j * img.width : j + at * img.width);
+        if (Math.abs(img.data[o] - color[0]) + Math.abs(img.data[o + 1] - color[1]) + Math.abs(img.data[o + 2] - color[2]) > limit) odd++;
+      }
+      if (odd >= 2) break;
+      clear = k + 1;
+    }
+    return clear;
+  }
+
   /**
-   * Khung nền và cỡ chữ của từng bản dịch.
-   * @param {{left, top, right, bottom, lines, text}[]} items  khung chữ gốc + bản dịch
-   * @param {(text: string, size: number, width: number) => {lines: string[], height: number}} wrap
+   * Khung nền, cỡ chữ và màu của từng bản dịch.
+   * @param {Array} items  khối chữ gốc kèm `translated`
+   * @param {{width, height, data}} img  điểm ảnh của ảnh gốc
+   * @param {(text: string, size: number, width: number, bold: boolean) => {lines: string[], width: number}} wrap
+   * @param {Array} blockers  khung các chữ không dịch: không được che
    */
-  function place(items, w, h, wrap, blockers = []) {
+  function place(items, img, wrap, blockers = []) {
+    const w = img.width;
+    const h = img.height;
     const m = metrics(w, h);
+    const heights = items.map((b) => b.lineHeight).sort((a, b) => a - b);
+    const usual = heights[heights.length >> 1] || 0;
     const frames = items.map((b) => {
-      const dx = Math.max(m.pad, 0.05 * b.lineHeight);
-      return { left: Math.max(0, b.left - dx), top: Math.max(0, b.top), right: Math.min(w, b.right + dx), bottom: Math.min(h, b.bottom) };
+      const dx = Math.max(m.pad, 0.06 * b.lineHeight);
+      const dy = 0.04 * b.lineHeight;
+      return { left: Math.max(0, b.left - dx), top: Math.max(0, b.top - dy), right: Math.min(w, b.right + dx), bottom: Math.min(h, b.bottom + dy) };
     });
     // Hai khối xếp trên dưới lấn vào nhau: cắt tại điểm giữa để khối dưới không che dòng cuối của khối trên
     for (let i = 0; i < frames.length; i++) {
@@ -377,55 +412,97 @@
         a.bottom = b.top = (a.bottom + b.top) / 2;
       }
     }
-    const others = [...frames.map((f, i) => ({ f, i })), ...blockers.map((f) => ({ f, i: -1 }))];
+    const inside = (o) => items.some((b) => Math.min(b.right, o.right) - Math.max(b.left, o.left) > 0.5 * width(o) && Math.min(b.bottom, o.bottom) - Math.max(b.top, o.top) > 0.5 * height(o));
+    const others = [...frames.map((f, i) => ({ f, i })), ...blockers.filter((o) => !inside(o)).map((f) => ({ f, i: -1 }))];
+
     return items.map((b, i) => {
       const f = { ...frames[i] };
+      const back = regionStyle(img, b) || { color: [255, 255, 255], flat: false };
+      const ink = inkColor(img, b, back.color);
       const rtl = b.script === 'arabic';
-      // Bản dịch tiếng Việt thường dài hơn: lấy thêm chỗ trống cạnh khối (không đụng chữ khác) trước khi thu nhỏ chữ
-      const sameBand = others.filter((o) => o.i !== i && Math.min(o.f.bottom, f.bottom) - Math.max(o.f.top, f.top) > 0.15 * b.lineHeight);
-      const limit = rtl
-        ? Math.max(4 * m.unit, ...sameBand.filter((o) => o.f.right <= f.left + m.pad * 2).map((o) => o.f.right + 4 * m.unit))
-        : Math.min(w - 4 * m.unit, ...sameBand.filter((o) => o.f.left >= f.right - m.pad * 2).map((o) => o.f.left - 4 * m.unit));
-      const centered = Math.abs((f.left + f.right) / 2 - w / 2) < 0.03 * w && f.left > 0.08 * w;
-      const room = (x) => Math.max(1, width(x) - 2 * m.pad);
-      let size = Math.min(m.maxText, Math.max(m.minText, (b.lineHeight / 1.32) * 0.98));
+      const gap = 0.35 * b.lineHeight;
+      const beside = others.filter((o) => o.i !== i && Math.min(o.f.bottom, f.bottom) - Math.max(o.f.top, f.top) > 0.15 * b.lineHeight);
+      const stacked = (x) => others.filter((o) => o.i !== i && Math.min(o.f.right, x.right) - Math.max(o.f.left, x.left) > 0);
+      // Chỗ trống mỗi bên: nền một màu thì dò tới khi gặp vật khác; ảnh, video thì chỉ tránh các chữ khác
+      const space = (dir, x) => {
+        const near = dir === 'left' || dir === 'right' ? beside : stacked(x);
+        const edge = 5 * m.unit;
+        let room;
+        if (dir === 'left') room = x.left - Math.max(edge, ...near.filter((o) => o.f.right <= x.left + 2 * m.pad).map((o) => o.f.right + gap));
+        if (dir === 'right') room = Math.min(w - edge, ...near.filter((o) => o.f.left >= x.right - 2 * m.pad).map((o) => o.f.left - gap)) - x.right;
+        if (dir === 'up') room = x.top - Math.max(0, ...near.filter((o) => o.f.bottom <= x.top + 2 * m.pad).map((o) => o.f.bottom + 1));
+        if (dir === 'down') room = Math.min(h, ...near.filter((o) => o.f.top >= x.bottom - 2 * m.pad).map((o) => o.f.top - 1)) - x.bottom;
+        if (room <= 0) return 0;
+        if (!back.flat) return room;
+        const margin = dir === 'left' || dir === 'right' ? gap : 0.4 * gap;
+        const clear = freeSpace(img, x, back.color, dir, Math.ceil(room + margin));
+        return Math.max(0, clear >= room + margin ? room : clear - margin);
+      };
+      const bold = b.lines <= 3 && (b.lineHeight >= 1.3 * usual || !back.flat);
+      const LINE = 1.22;
+      const room = () => Math.max(1, width(f) - 2 * m.pad);
+      // Khung của chữ nhỏ có phần đệm lớn hơn nên trừ thêm
+      let size = Math.min(m.maxText, Math.max(m.minText, Math.min(b.lineHeight / 1.2, b.lineHeight - 3.5 * m.unit)));
       const wish = size;
-      let t = wrap(b.text, size, room(f));
-      const fits = (x) => x.height <= height(f) + 0.5;
-      if (!fits(t)) {
-        const grow = wrap(b.text, size, 1e6).width + 2 * m.pad + 1;
-        const want = b.lines === 1 ? Math.min(grow, 2.2 * width(f)) : width(f) * 1.15;
-        if (centered) {
-          const half = Math.min((want - width(f)) / 2, f.left - 4 * m.unit, limit - f.right);
-          if (half > 0) { f.left -= half; f.right += half; }
-        } else if (rtl) f.left = Math.min(f.left, Math.max(limit, f.right - want));
-        else f.right = Math.max(f.right, Math.min(limit, f.left + want));
-        t = wrap(b.text, size, room(f));
+      let t = wrap(b.translated, size, room(), bold);
+      const need = () => t.lines.length * size * (t.lines.length > 1 || b.lines > 1 ? LINE : 1);
+      const fits = () => need() <= height(f) + 1 && t.width <= room() + 1;
+      const shrinkTo = (least) => {
+        while (!fits() && size > least) { size = Math.max(least, size - m.step); t = wrap(b.translated, size, room(), bold); }
+      };
+      const left = fits() ? 0 : space('left', f);
+      const right = fits() ? 0 : space('right', f);
+      const centre = Math.abs((f.left + f.right) / 2 - w / 2) < 0.03 * w && f.left > 0.08 * w;
+      const centered = centre || (back.flat && !rtl && left > 1.5 * gap && Math.abs(left - right) < 0.25 * Math.min(left, right) && b.lines === 1 && left < 0.3 * w);
+
+      // Bản dịch tiếng Việt thường dài hơn: lấy chỗ trống cạnh khối trước khi thu nhỏ chữ
+      if (!fits()) {
+        const full = wrap(b.translated, size, 1e6, bold).width + 2 * m.pad + 1;
+        const want = b.lines === 1 ? full : Math.min(full, Math.max(1.15 * width(f), full / b.lines * 1.08));
+        const more = want - width(f);
+        if (more > 0 && centered) { const d = Math.min(more / 2, left, right); f.left -= d; f.right += d; }
+        else if (more > 0 && rtl) f.left -= Math.min(more, left);
+        else if (more > 0) f.right += Math.min(more, right);
+        t = wrap(b.translated, size, room(), bold);
       }
-      while (!fits(t) && size > Math.max(m.minText, 0.62 * wish)) { size = Math.max(m.minText, size - m.step); t = wrap(b.text, size, room(f)); }
-      if (!fits(t)) {
-        // Vẫn thiếu: nới xuống phần trống bên dưới, rồi lên trên, cuối cùng mới thu chữ nhỏ hơn nữa
-        const col = others.filter((o) => o.i !== i && Math.min(o.f.right, f.right) - Math.max(o.f.left, f.left) > 0);
-        const floor = Math.min(h, ...col.filter((o) => o.f.top >= f.bottom - 1).map((o) => o.f.top));
-        const roof = Math.max(0, ...col.filter((o) => o.f.bottom <= f.top + 1).map((o) => o.f.bottom));
-        f.bottom = Math.min(floor, f.top + t.height);
-        if (!fits(t)) f.top = Math.max(roof, f.bottom - t.height);
-        while (!fits(t) && size > m.minText) { size = Math.max(m.minText, size - m.step); t = wrap(b.text, size, room(f)); }
-        if (!fits(t)) {
-          f.bottom = Math.min(h, f.top + t.height);
-          f.top = Math.max(0, f.bottom - Math.max(t.height, height(f)));
+      shrinkTo(Math.max(m.minText, 0.84 * wish));
+      // Vẫn thiếu: nới xuống (rồi lên) phần trống, sau đó mới thu chữ nhỏ hơn nữa
+      if (!fits()) f.bottom += Math.min(Math.max(0, need() - height(f)), space('down', f));
+      if (!fits()) f.top -= Math.min(Math.max(0, need() - height(f)), space('up', f));
+      shrinkTo(Math.max(m.minText, 0.6 * wish));
+      if (!fits()) f.bottom += Math.min(Math.max(0, need() - height(f)), space('down', f));
+      shrinkTo(0.75 * m.minText);
+      // Đoạn nhiều dòng còn dư chỗ (chữ gốc đậm, sát nhau): phóng lên cho dễ đọc
+      while (b.lines > 2 && size < Math.min(m.maxText, 1.2 * wish)) {
+        const bigger = wrap(b.translated, size + m.step, room(), bold);
+        if (bigger.lines.length * (size + m.step) * LINE > height(f) || bigger.width > room() + 1) break;
+        size += m.step;
+        t = bigger;
+      }
+      // Phụ đề căn giữa: chia đều chữ giữa các dòng, không để lẻ một từ ở dòng cuối
+      if (centered && t.lines.length > 1) {
+        let lo = t.width / 2;
+        let hi = room();
+        for (let k = 0; k < 7; k++) {
+          const mid = (lo + hi) / 2;
+          const x = wrap(b.translated, size, mid, bold);
+          if (x.lines.length <= t.lines.length && x.width <= mid + 1) { hi = mid; t = x; } else lo = mid;
         }
       }
-      return { ...f, size, text: t, align: centered ? 'center' : rtl ? 'right' : 'left' };
+      const pitch = t.lines.length > 1 ? Math.min(1.5 * size, height(f) / t.lines.length) : height(f);
+      return {
+        left: f.left, top: f.top, right: f.right, bottom: f.bottom, size, bold, lines: t.lines, pitch,
+        align: centered ? 'center' : rtl ? 'right' : 'left', pad: m.pad, background: back.color, flat: back.flat, color: textColor(ink, back.color),
+      };
     });
   }
 
   const luminance = (c) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
   /** Màu chữ dịch: giữ màu chữ gốc nếu đủ tương phản với nền, không thì đen hoặc trắng. */
   function textColor(ink, background) {
-    if (ink && Math.abs(luminance(ink) - luminance(background)) >= 0.4) return ink;
+    if (ink && Math.abs(luminance(ink) - luminance(background)) >= 0.3) return ink;
     return luminance(background) > 0.55 ? [20, 20, 20] : [255, 255, 255];
   }
 
-  return { blocks, splitLine, restoreSpaces, findRuby, joinRows, paragraphs, joinLines, isNoise, regionStyle, inkColor, dominant, metrics, place, textColor, luminance };
+  return { blocks, splitLine, restoreSpaces, findRuby, joinRows, paragraphs, joinLines, isNoise, regionStyle, inkColor, dominant, metrics, freeSpace, place, textColor, luminance };
 });

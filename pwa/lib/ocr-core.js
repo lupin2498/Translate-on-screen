@@ -8,7 +8,7 @@
   'use strict';
 
   // Thông số trong inference.yml của PP-OCRv6 (bộ tìm khung chữ)
-  const DET = { limit: 1600, thresh: 0.2, boxThresh: 0.45, unclip: 1.4, minSide: 3, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225] };
+  const DET = { limit: 1280, thresh: 0.2, boxThresh: 0.45, unclip: 1.4, minSide: 3, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225] };
   const REC = { height: 48, minWidth: 16, maxWidth: 2400, mean: [0.5, 0.5, 0.5], std: [0.5, 0.5, 0.5] };
 
   /** Kích thước ảnh vào của bộ tìm khung: cạnh dài ≤ limit, mỗi cạnh chia hết cho 32. */

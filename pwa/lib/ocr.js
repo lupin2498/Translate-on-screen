@@ -52,20 +52,24 @@
       await cache.delete(url);
     }
     onBytes(0, bytes);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
     const out = new Uint8Array(bytes);
-    let at = 0;
-    const reader = res.body.getReader();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (at + value.length > bytes) throw new Error('size');
-      out.set(value, at);
-      at += value.length;
-      onBytes(value.length, 0);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      let at = 0;
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (at + value.length > bytes) throw new Error('size');
+        out.set(value, at);
+        at += value.length;
+        onBytes(value.length, 0);
+      }
+      if (at !== bytes) throw new Error('size');
+    } catch (e) {
+      throw Object.assign(new Error(path + ': ' + e.message), { download: true });
     }
-    if (at !== bytes) throw new Error('size');
     if (cache) {
       const type = path.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream';
       await cache.put(url, new Response(out, { headers: { 'content-type': type } })).catch(() => {});
@@ -88,11 +92,12 @@
       for (const w of waiting.values()) w.reject(new Error(e.message || 'worker'));
       waiting.clear();
     };
-    return (op, args, transfer) => new Promise((resolve, reject) => {
+    const call = (op, args, transfer) => new Promise((resolve, reject) => {
       const id = ++last;
       waiting.set(id, { resolve, reject });
       worker.postMessage({ ...args, id, op }, transfer || []);
     });
+    return { call, stop: () => worker.terminate() };
   }
 
   /**
@@ -104,13 +109,14 @@
     const pool = [];
     const files = new Map();
     const need = { loaded: 0, total: 0 };
+    let closed = false;
 
     const file = (path) => {
       if (!files.has(path)) {
         const job = loadFile(opt.base, path, (loaded, total) => {
           need.loaded += loaded;
           need.total += total;
-          if (opt.onDownload) opt.onDownload(need.loaded, need.total);
+          if (opt.onDownload && !closed) opt.onDownload(need.loaded, need.total);
         });
         files.set(path, job);
         job.catch(() => files.delete(path));
@@ -120,10 +126,10 @@
 
     const worker = (i) => {
       if (!pool[i]) {
-        const call = connect(opt.base + 'lib/ocr-worker.js?v=' + opt.version);
+        const { call, stop } = connect(opt.base + 'lib/ocr-worker.js?v=' + opt.version);
         const ready = file(WASM).then((wasm) => call('start', { wasm }));
-        ready.catch(() => { pool[i] = null; });
-        pool[i] = { call: (op, args, transfer) => ready.then(() => call(op, args, transfer)), models: new Map(), image: null };
+        ready.catch(() => { stop(); pool[i] = null; });
+        pool[i] = { call: (op, args, transfer) => ready.then(() => call(op, args, transfer)), stop, models: new Map(), image: null };
       }
       return pool[i];
     };
@@ -177,8 +183,24 @@
       return out;
     }
 
+    /** Đọc sẵn từ kho tệp của một mô hình cho lần đọc sắp tới. Kho chưa có thì thôi, không tải. */
+    async function prefetch(name) {
+      try {
+        const cache = await caches.open(CACHE);
+        const paths = ['.onnx', '.txt'].map((x) => 'models/' + name + x);
+        const saved = await Promise.all(paths.map((path) => cache.match(opt.base + path)));
+        if (!closed && saved.every(Boolean)) await Promise.all(paths.map(file));
+      } catch (e) { /* chỉ là làm sớm, lúc cần sẽ tải lại */ }
+    }
+
+    /** Tắt các Worker để trả bộ nhớ. Tệp đang tải dở vẫn tải nốt vào kho. */
+    function close() {
+      closed = true;
+      pool.forEach((w) => w && w.stop());
+    }
+
     const width = (b) => (b.right - b.left) / Math.max(1, b.bottom - b.top);
-    return { warmUp, detect, read, size };
+    return { warmUp, detect, read, prefetch, close, size };
   }
 
   return { create, supported, FILES, CACHE, BASE };

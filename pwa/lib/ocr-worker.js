@@ -22,7 +22,7 @@ const OPS = {
 
   async load({ name, onnx, chars }) {
     if (models.has(name)) return;
-    const session = await ort.InferenceSession.create(onnx, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+    const session = await ort.InferenceSession.create(onnx, { executionProviders: ['wasm'], graphOptimizationLevel: 'all', logSeverityLevel: 3 });
     models.set(name, { session, chars: chars && core.charTable(new TextDecoder().decode(chars)) });
   },
 
