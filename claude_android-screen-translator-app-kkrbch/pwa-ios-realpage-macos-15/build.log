@@ -34,8 +34,8 @@ ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: ea2c8d5a652cd9a77b5405e8fcabfc42
-Build description path: /Users/runner/work/_temp/dd/Build/Intermediates.noindex/XCBuildData/ea2c8d5a652cd9a77b5405e8fcabfc42.xcbuilddata
+Build description signature: 393d1e14ba584a3a586af7a45f46d3e4
+Build description path: /Users/runner/work/_temp/dd/Build/Intermediates.noindex/XCBuildData/393d1e14ba584a3a586af7a45f46d3e4.xcbuilddata
 ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/_temp/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/_temp/dd/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
@@ -48,25 +48,25 @@ CreateBuildDirectory /Users/runner/work/_temp/dd/Build/Intermediates.noindex
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj
     builtin-create-build-directory /Users/runner/work/_temp/dd/Build/Intermediates.noindex
 
-CreateBuildDirectory /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator
-    cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj
-    builtin-create-build-directory /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator
-
 WriteAuxiliaryFile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTat-c12a76a5871f311367009f9c45272975-VFS-iphonesimulator/all-product-headers.yaml
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj
     write-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTat-c12a76a5871f311367009f9c45272975-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj
+    builtin-create-build-directory /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator
 
 CreateBuildDirectory /Users/runner/work/_temp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj
     builtin-create-build-directory /Users/runner/work/_temp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
 
-WriteAuxiliaryFile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'PhimTatUITests' from project 'PhimTat')
-    cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
-    write-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/ProductTypeInfoPlistAdditions.plist
-
 WriteAuxiliaryFile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/empty-PhimTatUITests.plist (in target 'PhimTatUITests' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     write-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/empty-PhimTatUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'PhimTatUITests' from project 'PhimTat')
+    cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
+    write-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/ProductTypeInfoPlistAdditions.plist
 
 WriteAuxiliaryFile /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/PhimTatUITests.hmap (in target 'PhimTatUITests' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
@@ -188,14 +188,14 @@ MkDir /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.ap
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     /bin/mkdir -p /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app
 
-Ld /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/__preview.dylib normal (in target 'Opener' from project 'PhimTat')
-    cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
-    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/Opener.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Objects-normal/arm64/Opener_dependency_info.dat -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/__preview.dylib
-
 ProcessInfoPlistFile /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/Info.plist /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/opener/Info.plist (in target 'Opener' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     builtin-infoPlistUtility /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/opener/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/Info.plist
 warning: User supplied UIDeviceFamily key in the Info.plist will be overwritten. Please use the build setting TARGETED_DEVICE_FAMILY and remove UIDeviceFamily from your Info.plist. (in target 'Opener' from project 'PhimTat')
+
+Ld /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/__preview.dylib normal (in target 'Opener' from project 'PhimTat')
+    cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/Opener.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Objects-normal/arm64/Opener_dependency_info.dat -o /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/__preview.dylib
 
 SwiftDriver Opener normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Opener' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
@@ -274,8 +274,8 @@ Ld /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/O
 ExtractAppIntentsMetadata (in target 'Opener' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Opener --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.dichmanhinh.opener --output /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/Opener --dependency-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Objects-normal/arm64/Opener_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Objects-normal/arm64/Opener.SwiftFileList --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Opener.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Opener.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Objects-normal/arm64/Opener.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2027-01-01 20:06:13.766 appintentsmetadataprocessor[6082:24605] Starting appintentsmetadataprocessor export
-2027-01-01 20:06:13.781 appintentsmetadataprocessor[6082:24605] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-01 20:35:41.505 appintentsmetadataprocessor[5430:21749] Starting appintentsmetadataprocessor export
+2027-01-01 20:35:41.550 appintentsmetadataprocessor[5430:21749] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app (in target 'Opener' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
@@ -285,8 +285,8 @@ Ignoring --strip-bitcode because --sign was not passed
 AppIntentsSSUTraining (in target 'Opener' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/Info.plist --temp-dir-path /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/ssu --bundle-id com.dichmanhinh.opener --product-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app --extracted-metadata-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/Opener.build/Opener.DependencyMetadataFileList --archive-ssu-assets
-2027-01-01 20:06:14.025 appintentsnltrainingprocessor[6101:24664] Parsing options for appintentsnltrainingprocessor
-2027-01-01 20:06:14.029 appintentsnltrainingprocessor[6101:24664] No AppShortcuts found - Skipping.
+2027-01-01 20:35:41.659 appintentsnltrainingprocessor[5432:21757] Parsing options for appintentsnltrainingprocessor
+2027-01-01 20:35:41.662 appintentsnltrainingprocessor[5432:21757] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/Opener.app (in target 'Opener' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
@@ -343,8 +343,8 @@ Ld /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITes
 ExtractAppIntentsMetadata (in target 'PhimTatUITests' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name PhimTatUITests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.dichmanhinh.phimtat.uitests --output /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app/PlugIns/PhimTatUITests.xctest --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app/PlugIns/PhimTatUITests.xctest/PhimTatUITests --dependency-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/Objects-normal/arm64/PhimTatUITests_dependency_info.dat --stringsdata-file /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/Objects-normal/arm64/PhimTatUITests.SwiftFileList --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/PhimTatUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/PhimTatUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/Objects-normal/arm64/PhimTatUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2027-01-01 20:06:19.797 appintentsmetadataprocessor[6467:25568] Starting appintentsmetadataprocessor export
-2027-01-01 20:06:19.801 appintentsmetadataprocessor[6467:25568] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-01 20:35:46.290 appintentsmetadataprocessor[5451:21867] Starting appintentsmetadataprocessor export
+2027-01-01 20:35:46.298 appintentsmetadataprocessor[5451:21867] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 CopySwiftLibs /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app/PlugIns/PhimTatUITests.xctest (in target 'PhimTatUITests' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
@@ -354,8 +354,8 @@ Ignoring --strip-bitcode because --sign was not passed
 AppIntentsSSUTraining (in target 'PhimTatUITests' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui
     /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app/PlugIns/PhimTatUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/ssu --bundle-id com.dichmanhinh.phimtat.uitests --product-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app/PlugIns/PhimTatUITests.xctest --extracted-metadata-path /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app/PlugIns/PhimTatUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd/Build/Intermediates.noindex/PhimTat.build/Debug-iphonesimulator/PhimTatUITests.build/PhimTatUITests.DependencyMetadataFileList --archive-ssu-assets
-2027-01-01 20:06:19.825 appintentsnltrainingprocessor[6474:25581] Parsing options for appintentsnltrainingprocessor
-2027-01-01 20:06:19.825 appintentsnltrainingprocessor[6474:25581] No AppShortcuts found - Skipping.
+2027-01-01 20:35:46.320 appintentsnltrainingprocessor[5452:21868] Parsing options for appintentsnltrainingprocessor
+2027-01-01 20:35:46.321 appintentsnltrainingprocessor[5452:21868] No AppShortcuts found - Skipping.
 
 MkDir /Users/runner/work/_temp/dd/Build/Products/Debug-iphonesimulator/PhimTatUITests-Runner.app (in target 'PhimTatUITests' from project 'PhimTat')
     cd /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui

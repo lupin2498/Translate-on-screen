@@ -4,73 +4,142 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
 { platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
-2027-01-01 20:18:05.625162+0000 PhimTatUITests-Runner[30049:88212] [Default] Running tests...
+2027-01-01 20:47:19.920398+0000 PhimTatUITests-Runner[35951:99146] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-01 20:18:06.922.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:18:06.922.
-Test Suite 'ShortcutUITests' started at 2027-01-01 20:18:06.922.
+Test Suite 'Selected tests' started at 2027-01-01 20:47:22.211.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:47:22.212.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:47:22.212.
 Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
-    t =     0.00s Start Test at 2027-01-01 20:18:06.923
-    t =     0.24s Set Up
-    t =     0.25s Opening default application for URL shortcuts://run-shortcut?name=Truc%20tiep
-    t =     1.62s     Wait for com.apple.ShortcutsUI to idle
-    t =     2.02s     Wait for com.apple.shortcuts to idle
-    t =     2.10s     Wait for com.apple.springboard to idle
-    t =     2.25s Checking existence of `"Always Allow" Button`
-    t =     3.46s Tap "Always Allow" Button
-    t =     3.47s     Wait for com.apple.springboard to idle
-    t =     3.47s     Find the "Always Allow" Button
-    t =     3.64s     Check for interrupting elements affecting "Always Allow" Button
-    t =     3.67s         Wait for com.apple.shortcuts to idle
-    t =     3.81s         Wait for com.apple.ShortcutsUI to idle
-    t =     3.92s     Synthesize event
-    t =     4.27s     Wait for com.apple.springboard to idle
-    t =     5.12s Checking existence of `"Luôn cho phép" Button`
-    t =     7.09s Checking existence of `"Allow" Button`
-    t =     7.79s Checking existence of `"Cho phép" Button`
-    t =     8.16s Checking existence of `"Always Allow" Button`
-    t =     8.56s Checking existence of `"Luôn cho phép" Button`
-    t =     8.83s Checking existence of `"Allow" Button`
-    t =     9.10s Checking existence of `"Cho phép" Button`
-    t =     9.49s Checking existence of `"Always Allow" Button`
-    t =     9.99s Tap "Always Allow" Button
-    t =     9.99s     Wait for com.apple.ShortcutsUI to idle
-    t =    10.19s     Find the "Always Allow" Button
-    t =    10.27s     Check for interrupting elements affecting "Always Allow" Button
-    t =    10.33s         Wait for com.apple.mobilesafari to idle
-    t =    10.68s         Wait for com.apple.springboard to idle
-    t =    10.84s     Synthesize event
-    t =    11.24s     Wait for com.apple.ShortcutsUI to idle
-    t =    11.51s Checking existence of `"Luôn cho phép" Button`
-    t =    11.55s Checking existence of `"Allow" Button`
-    t =    11.63s Checking existence of `"Cho phép" Button`
-    t =    37.60s Opening default application for URL shortcuts://run-shortcut?name=Bang%20dich
-    t =    38.13s     Wait for com.apple.mobilesafari to idle
-    t =    38.14s     Wait for com.apple.ShortcutsUI to idle
-    t =    38.15s     Wait for com.apple.shortcuts to idle
-    t =    38.15s     Wait for com.apple.springboard to idle
-    t =    38.20s Checking existence of `"Always Allow" Button`
-    t =    39.80s Tap "Always Allow" Button
-    t =    39.80s     Wait for com.apple.springboard to idle
-    t =    39.81s     Find the "Always Allow" Button
-    t =    39.94s     Check for interrupting elements affecting "Always Allow" Button
-    t =    39.95s         Wait for com.apple.ShortcutsUI to idle
-    t =    39.97s         Wait for com.apple.shortcuts to idle
-    t =    40.07s     Synthesize event
-    t =    40.38s     Wait for com.apple.springboard to idle
-    t =    40.86s Checking existence of `"Luôn cho phép" Button`
-    t =    42.60s Ignoring failure to get hierarchy for remote element in process 15002 (Error getting main window kAXErrorInvalidUIElement)
-    t =    42.62s Checking existence of `"Allow" Button`
-    t =    42.89s Checking existence of `"Cho phép" Button`
-    t =    43.16s Checking existence of `"Always Allow" Button`
-    t =    74.20s Checking existence of `"Always Allow" Button` (retry 1)
-    t =   105.22s Checking existence of `"Always Allow" Button` (retry 2)
-/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:119: error: -[PhimTatUITests.ShortcutUITests testChayPhimTat] : Failed to get matching snapshots: Timed out while evaluating UI query.
-    t =   135.85s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' failed (136.044 seconds).
-Test Suite 'ShortcutUITests' failed at 2027-01-01 20:20:22.969.
-	 Executed 1 test, with 1 failure (0 unexpected) in 136.044 (136.047) seconds
-Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 20:20:22.971.
-	 Executed 1 test, with 1 failure (0 unexpected) in 136.044 (136.049) seconds
-Test Suite 'Selected tests' failed at 2027-01-01 20:20:22.973.
-	 Executed 1 test, with 1 failure (0 unexpected) in 136.044 (136.051) seconds
+    t =     0.00s Start Test at 2027-01-01 20:47:22.212
+    t =     0.14s Set Up
+    t =     0.16s Opening default application for URL shortcuts://run-shortcut?name=Truc%20tiep
+    t =     1.04s     Wait for com.apple.mobilesafari to idle
+    t =     2.38s     Wait for com.apple.shortcuts to idle
+    t =     2.42s Checking existence of `Button (First Match)`
+    t =     2.59s Checking existence of `Button (First Match)`
+    t =     2.67s Checking existence of `Button (First Match)`
+    t =     2.83s Checking existence of `Button (First Match)`
+    t =     3.62s Checking existence of `Button (First Match)`
+    t =     3.73s Checking existence of `Button (First Match)`
+    t =     3.88s Checking existence of `Button (First Match)`
+    t =     4.08s Checking existence of `Button (First Match)`
+    t =     4.86s Checking existence of `Button (First Match)`
+    t =     5.02s Checking existence of `Button (First Match)`
+    t =     5.13s Checking existence of `Button (First Match)`
+    t =     5.40s Checking existence of `Button (First Match)`
+    t =     6.30s Checking existence of `Button (First Match)`
+    t =     6.57s Checking existence of `Button (First Match)`
+    t =     6.91s Find the Button (First Match)
+    t =     7.62s Tap "Always Allow" Button
+    t =     7.62s     Wait for com.apple.springboard to idle
+    t =     7.64s     Find the "Always Allow" Button
+    t =     7.80s     Check for interrupting elements affecting "Always Allow" Button
+    t =     7.82s         Wait for com.apple.ShortcutsUI to idle
+    t =     7.84s         Wait for com.apple.shortcuts to idle
+    t =     7.93s     Synthesize event
+    t =     8.46s     Wait for com.apple.springboard to idle
+    t =    10.88s Checking existence of `Button (First Match)`
+    t =    11.13s Checking existence of `Button (First Match)`
+    t =    11.43s Find the Button (First Match)
+    t =    12.69s Tap "Always Allow" Button
+    t =    12.69s     Wait for com.apple.springboard to idle
+    t =    12.70s     Find the "Always Allow" Button
+    t =    13.17s     Check for interrupting elements affecting "Always Allow" Button
+    t =    13.31s         Wait for com.apple.ShortcutsUI to idle
+    t =    13.42s     Synthesize event
+    t =    13.74s     Wait for com.apple.springboard to idle
+    t =    15.47s Checking existence of `Button (First Match)`
+    t =    15.56s Checking existence of `Button (First Match)`
+    t =    15.67s Checking existence of `Button (First Match)`
+    t =    15.69s Checking existence of `Button (First Match)`
+    t =    15.70s Checking existence of `Button (First Match)`
+    t =    21.92s Checking existence of `Button (First Match)`
+    t =    22.96s Checking existence of `Button (First Match)`
+    t =    23.03s Checking existence of `Button (First Match)`
+    t =    23.08s Checking existence of `Button (First Match)`
+    t =    23.08s Checking existence of `Button (First Match)`
+    t =    47.62s Opening default application for URL shortcuts://run-shortcut?name=Bang%20dich
+    t =    48.18s     Wait for com.apple.mobilesafari to idle
+    t =    48.19s     Wait for com.apple.shortcuts to idle
+    t =    48.20s Checking existence of `Button (First Match)`
+    t =    48.88s Checking existence of `Button (First Match)`
+    t =    49.91s Checking existence of `Button (First Match)`
+    t =    49.97s Checking existence of `Button (First Match)`
+    t =    50.75s Checking existence of `Button (First Match)`
+    t =    50.91s Checking existence of `Button (First Match)`
+    t =    51.06s Checking existence of `Button (First Match)`
+    t =    51.17s Checking existence of `Button (First Match)`
+    t =    51.99s Checking existence of `Button (First Match)`
+    t =    52.27s Checking existence of `Button (First Match)`
+    t =    52.43s Find the Button (First Match)
+    t =    52.73s Tap "Allow" Button
+    t =    52.73s     Wait for com.apple.springboard to idle
+    t =    52.73s     Find the "Allow" Button
+    t =    52.86s     Check for interrupting elements affecting "Allow" Button
+    t =    52.87s         Wait for com.apple.shortcuts to idle
+    t =    52.96s     Synthesize event
+    t =    53.26s     Wait for com.apple.springboard to idle
+    t =    54.98s Checking existence of `Button (First Match)`
+    t =    55.12s Checking existence of `Button (First Match)`
+    t =    55.26s Checking existence of `Button (First Match)`
+    t =    55.43s Checking existence of `Button (First Match)`
+    t =    56.23s Checking existence of `Button (First Match)`
+    t =    56.32s Checking existence of `Button (First Match)`
+    t =    56.42s Checking existence of `Button (First Match)`
+    t =    56.42s Checking existence of `Button (First Match)`
+    t =    56.42s Checking existence of `Button (First Match)`
+    t =    56.53s Checking existence of `Button (First Match)`
+    t =    57.31s Checking existence of `Button (First Match)`
+    t =    57.39s Checking existence of `Button (First Match)`
+    t =    57.46s Checking existence of `Button (First Match)`
+    t =    57.46s Checking existence of `Button (First Match)`
+    t =    57.47s Checking existence of `Button (First Match)`
+    t =    57.55s Checking existence of `Button (First Match)`
+    t =    58.36s Checking existence of `Button (First Match)`
+    t =    58.46s Checking existence of `Button (First Match)`
+    t =    58.52s Checking existence of `Button (First Match)`
+    t =    58.52s Checking existence of `Button (First Match)`
+    t =    58.52s Checking existence of `Button (First Match)`
+    t =    58.59s Checking existence of `Button (First Match)`
+    t =    59.38s Checking existence of `Button (First Match)`
+    t =    59.43s Checking existence of `Button (First Match)`
+    t =    59.50s Checking existence of `Button (First Match)`
+    t =    59.50s Checking existence of `Button (First Match)`
+    t =    59.51s Checking existence of `Button (First Match)`
+    t =    59.61s Checking existence of `Button (First Match)`
+    t =    60.37s Checking existence of `Button (First Match)`
+    t =    60.44s Checking existence of `Button (First Match)`
+    t =    60.51s Checking existence of `Button (First Match)`
+    t =    60.52s Checking existence of `Button (First Match)`
+    t =    60.52s Checking existence of `Button (First Match)`
+    t =    60.58s Checking existence of `Button (First Match)`
+    t =    61.34s Checking existence of `Button (First Match)`
+    t =    61.40s Checking existence of `Button (First Match)`
+    t =    61.49s Checking existence of `Button (First Match)`
+    t =    61.50s Checking existence of `Button (First Match)`
+    t =    61.50s Checking existence of `Button (First Match)`
+    t =    61.57s Checking existence of `Button (First Match)`
+    t =    62.37s Checking existence of `Button (First Match)`
+    t =    62.44s Checking existence of `Button (First Match)`
+    t =    62.53s Checking existence of `Button (First Match)`
+    t =    62.54s Checking existence of `Button (First Match)`
+    t =    62.54s Checking existence of `Button (First Match)`
+    t =    62.60s Checking existence of `Button (First Match)`
+    t =    93.54s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (93.601 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 20:48:55.814.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.601 (93.602) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:48:55.815.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.601 (93.603) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 20:48:55.816.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.601 (93.605) seconds
+2027-01-01 20:48:56.759 xcodebuild[35370:97680] [MT] IDETestOperationsObserverDebug: 104.604 elapsed -- Testing started completed.
+2027-01-01 20:48:56.760 xcodebuild[35370:97680] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:48:56.760 xcodebuild[35370:97680] [MT] IDETestOperationsObserverDebug: 104.604 sec, +104.604 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-47-11-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

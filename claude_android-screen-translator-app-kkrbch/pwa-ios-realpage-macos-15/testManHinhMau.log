@@ -4,87 +4,487 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
 { platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
-2027-01-01 20:12:08.339399+0000 PhimTatUITests-Runner[17247:54144] [Default] Running tests...
-2027-01-01 20:12:08.401112+0000 PhimTatUITests-Runner[17247:54237] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2027-01-01 20:12:08.481620+0000 PhimTatUITests-Runner[17247:54243] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2027-01-01 20:41:44.485961+0000 PhimTatUITests-Runner[21060:62478] [Default] Running tests...
+2027-01-01 20:41:44.575823+0000 PhimTatUITests-Runner[21060:62675] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 20:41:44.711260+0000 PhimTatUITests-Runner[21060:62675] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-01 20:12:09.949.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:12:09.951.
-Test Suite 'ShortcutUITests' started at 2027-01-01 20:12:09.951.
+Test Suite 'Selected tests' started at 2027-01-01 20:41:46.528.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:41:46.530.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:41:46.530.
 Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' started.
-    t =     0.00s Start Test at 2027-01-01 20:12:09.953
-    t =     0.11s Set Up
-    t =     0.13s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
-    t =     0.41s     Wait for com.apple.shortcuts to idle
-    t =     0.45s     Wait for com.apple.ShortcutsUI to idle
-    t =     0.46s     Wait for com.apple.springboard to idle
-    t =     2.50s Opening default application for URL http://localhost:8123/screens.html?ru_chat
-    t =     6.71s     Wait for com.apple.mobilesafari to idle
-    t =     6.93s     Wait for com.apple.ShortcutsUI to idle
-    t =     6.94s     Wait for com.apple.springboard to idle
-    t =    39.11s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
-    t =    40.28s     Wait for com.apple.mobilesafari to idle
-    t =    40.81s     Wait for com.apple.shortcuts to idle
-    t =    40.81s     Wait for com.apple.ShortcutsUI to idle
-    t =    41.28s     Wait for com.apple.springboard to idle
-    t =    43.32s Opening default application for URL http://localhost:8123/screens.html?zh_chat
-    t =    43.91s     Wait for com.apple.mobilesafari to idle
-    t =    44.25s     Wait for com.apple.shortcuts to idle
-    t =    44.25s     Wait for com.apple.ShortcutsUI to idle
-    t =    44.73s     Wait for com.apple.springboard to idle
-    t =   102.41s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
-    t =   103.58s     Wait for com.apple.mobilesafari to idle
-    t =   103.84s     Wait for com.apple.shortcuts to idle
-    t =   103.89s     Wait for com.apple.ShortcutsUI to idle
-    t =   104.05s     Wait for com.apple.springboard to idle
-    t =   106.07s Opening default application for URL http://localhost:8123/screens.html?ja_app
-    t =   106.67s     Wait for com.apple.mobilesafari to idle
-    t =   106.68s     Wait for com.apple.shortcuts to idle
-    t =   106.68s     Wait for com.apple.ShortcutsUI to idle
-    t =   106.69s     Wait for com.apple.springboard to idle
-    t =   138.54s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
-    t =   139.21s     Wait for com.apple.mobilesafari to idle
-    t =   139.23s     Wait for com.apple.shortcuts to idle
-    t =   139.23s     Wait for com.apple.ShortcutsUI to idle
-    t =   139.24s     Wait for com.apple.springboard to idle
-    t =   141.25s Opening default application for URL http://localhost:8123/screens.html?en_article
-    t =   141.81s     Wait for com.apple.mobilesafari to idle
-    t =   141.82s     Wait for com.apple.shortcuts to idle
-    t =   142.07s     Wait for com.apple.ShortcutsUI to idle
-    t =   142.11s     Wait for com.apple.springboard to idle
-    t =   173.73s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
-    t =   174.76s     Wait for com.apple.mobilesafari to idle
-    t =   174.78s     Wait for com.apple.shortcuts to idle
-    t =   174.79s     Wait for com.apple.ShortcutsUI to idle
-    t =   175.95s     Wait for com.apple.springboard to idle
-    t =   178.01s Opening default application for URL http://localhost:8123/screens.html?ko_news
-    t =   179.84s     Wait for com.apple.mobilesafari to idle
-    t =   180.12s     Wait for com.apple.ShortcutsUI to idle
-    t =   180.28s     Wait for com.apple.springboard to idle
-    t =   212.15s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
-    t =   213.11s     Wait for com.apple.mobilesafari to idle
-    t =   213.17s     Wait for com.apple.shortcuts to idle
-    t =   213.17s     Wait for com.apple.ShortcutsUI to idle
-    t =   213.19s     Wait for com.apple.springboard to idle
-    t =   215.34s Opening default application for URL http://localhost:8123/screens.html?ar_news
-    t =   216.00s     Wait for com.apple.mobilesafari to idle
-    t =   216.23s     Wait for com.apple.shortcuts to idle
-    t =   216.23s     Wait for com.apple.ShortcutsUI to idle
-    t =   216.46s     Wait for com.apple.springboard to idle
-    t =   248.16s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' passed (248.281 seconds).
-Test Suite 'ShortcutUITests' passed at 2027-01-01 20:16:18.242.
-	 Executed 1 test, with 0 failures (0 unexpected) in 248.281 (248.291) seconds
-Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:16:18.243.
-	 Executed 1 test, with 0 failures (0 unexpected) in 248.281 (248.292) seconds
-Test Suite 'Selected tests' passed at 2027-01-01 20:16:18.243.
-	 Executed 1 test, with 0 failures (0 unexpected) in 248.281 (248.294) seconds
-2027-01-01 20:16:20.564 xcodebuild[16411:52090] [MT] IDETestOperationsObserverDebug: 269.293 elapsed -- Testing started completed.
-2027-01-01 20:16:20.565 xcodebuild[16411:52090] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-01 20:16:20.565 xcodebuild[16411:52090] [MT] IDETestOperationsObserverDebug: 269.293 sec, +269.293 sec -- end
+    t =     0.00s Start Test at 2027-01-01 20:41:46.531
+    t =     0.21s Set Up
+    t =     0.21s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =     1.21s     Wait for com.apple.mobilesafari to idle
+    t =     1.51s     Wait for com.apple.shortcuts to idle
+    t =     3.53s Opening default application for URL http://localhost:8123/screens.html?ru_chat
+    t =     3.94s     Wait for com.apple.mobilesafari to idle
+    t =     3.95s     Wait for com.apple.shortcuts to idle
+    t =     7.79s Checking existence of `Button (First Match)`
+    t =     8.14s Checking existence of `Button (First Match)`
+    t =     8.37s Checking existence of `Button (First Match)`
+    t =    18.96s Checking existence of `Button (First Match)`
+    t =    20.76s Checking existence of `Button (First Match)`
+    t =    20.91s Checking existence of `Button (First Match)`
+    t =    21.72s Checking existence of `Button (First Match)`
+    t =    21.81s Checking existence of `Button (First Match)`
+    t =    22.59s Checking existence of `Button (First Match)`
+    t =    22.74s Checking existence of `Button (First Match)`
+    t =    23.57s Checking existence of `Button (First Match)`
+    t =    23.67s Checking existence of `Button (First Match)`
+    t =    24.47s Checking existence of `Button (First Match)`
+    t =    24.58s Checking existence of `Button (First Match)`
+    t =    25.38s Checking existence of `Button (First Match)`
+    t =    25.44s Checking existence of `Button (First Match)`
+    t =    26.23s Checking existence of `Button (First Match)`
+    t =    26.36s Checking existence of `Button (First Match)`
+    t =    27.16s Checking existence of `Button (First Match)`
+    t =    27.23s Checking existence of `Button (First Match)`
+    t =    53.05s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =    54.31s     Wait for com.apple.ShortcutsUI to idle
+    t =    54.51s     Wait for com.apple.mobilesafari to idle
+    t =    54.73s     Wait for com.apple.shortcuts to idle
+    t =    54.73s     Wait for com.apple.springboard to idle
+    t =    56.75s Opening default application for URL http://localhost:8123/screens.html?zh_chat
+    t =    57.22s     Wait for com.apple.mobilesafari to idle
+    t =    57.22s     Wait for com.apple.ShortcutsUI to idle
+    t =    57.27s     Wait for com.apple.shortcuts to idle
+    t =    60.40s Checking existence of `Button (First Match)`
+    t =    60.50s Checking existence of `Button (First Match)`
+    t =    60.59s Checking existence of `Button (First Match)`
+    t =    60.60s Checking existence of `Button (First Match)`
+    t =    61.31s Checking existence of `Button (First Match)`
+    t =    61.42s Checking existence of `Button (First Match)`
+    t =    61.48s Checking existence of `Button (First Match)`
+    t =    61.49s Checking existence of `Button (First Match)`
+    t =    62.20s Checking existence of `Button (First Match)`
+    t =    62.31s Checking existence of `Button (First Match)`
+    t =    62.37s Checking existence of `Button (First Match)`
+    t =    62.38s Checking existence of `Button (First Match)`
+    t =    63.09s Checking existence of `Button (First Match)`
+    t =    63.17s Checking existence of `Button (First Match)`
+    t =    63.30s Checking existence of `Button (First Match)`
+    t =    63.31s Checking existence of `Button (First Match)`
+    t =    64.04s Checking existence of `Button (First Match)`
+    t =    64.16s Checking existence of `Button (First Match)`
+    t =    64.28s Checking existence of `Button (First Match)`
+    t =    64.29s Checking existence of `Button (First Match)`
+    t =    65.01s Checking existence of `Button (First Match)`
+    t =    65.15s Checking existence of `Button (First Match)`
+    t =    65.26s Checking existence of `Button (First Match)`
+    t =    65.27s Checking existence of `Button (First Match)`
+    t =    65.99s Checking existence of `Button (First Match)`
+    t =    66.10s Checking existence of `Button (First Match)`
+    t =    66.20s Checking existence of `Button (First Match)`
+    t =    66.23s Checking existence of `Button (First Match)`
+    t =    66.96s Checking existence of `Button (First Match)`
+    t =    67.07s Checking existence of `Button (First Match)`
+    t =    67.19s Checking existence of `Button (First Match)`
+    t =    67.21s Checking existence of `Button (First Match)`
+    t =    67.93s Checking existence of `Button (First Match)`
+    t =    68.04s Checking existence of `Button (First Match)`
+    t =    68.16s Checking existence of `Button (First Match)`
+    t =    68.17s Checking existence of `Button (First Match)`
+    t =    68.90s Checking existence of `Button (First Match)`
+    t =    69.00s Checking existence of `Button (First Match)`
+    t =    69.09s Checking existence of `Button (First Match)`
+    t =    69.10s Checking existence of `Button (First Match)`
+    t =    69.82s Checking existence of `Button (First Match)`
+    t =    69.93s Checking existence of `Button (First Match)`
+    t =    70.01s Checking existence of `Button (First Match)`
+    t =    70.01s Checking existence of `Button (First Match)`
+    t =    70.73s Checking existence of `Button (First Match)`
+    t =    71.17s Checking existence of `Button (First Match)`
+    t =    71.32s Find the Button (First Match)
+    t =    71.77s Tap "Always Allow" Button
+    t =    71.77s     Wait for com.apple.springboard to idle
+    t =    71.77s     Find the "Always Allow" Button
+    t =    71.88s     Check for interrupting elements affecting "Always Allow" Button
+    t =    71.90s         Wait for com.apple.mobilesafari to idle
+    t =    72.04s         Wait for com.apple.ShortcutsUI to idle
+    t =    72.15s     Synthesize event
+    t =    72.51s     Wait for com.apple.springboard to idle
+    t =    74.24s Checking existence of `Button (First Match)`
+    t =    74.39s Checking existence of `Button (First Match)`
+    t =    74.46s Checking existence of `Button (First Match)`
+    t =    74.47s Checking existence of `Button (First Match)`
+    t =    75.21s Checking existence of `Button (First Match)`
+    t =    75.53s Checking existence of `Button (First Match)`
+    t =    75.74s Checking existence of `Button (First Match)`
+    t =    75.77s Checking existence of `Button (First Match)`
+    t =    76.48s Checking existence of `Button (First Match)`
+    t =    76.73s Checking existence of `Button (First Match)`
+    t =    76.97s Checking existence of `Button (First Match)`
+    t =    76.98s Checking existence of `Button (First Match)`
+    t =    77.69s Checking existence of `Button (First Match)`
+    t =    77.83s Checking existence of `Button (First Match)`
+    t =    77.97s Checking existence of `Button (First Match)`
+    t =    77.98s Checking existence of `Button (First Match)`
+    t =    78.70s Checking existence of `Button (First Match)`
+    t =    78.88s Checking existence of `Button (First Match)`
+    t =    79.36s Checking existence of `Button (First Match)`
+    t =    79.44s Checking existence of `Button (First Match)`
+    t =    79.51s Find the Button (First Match)
+    t =    79.88s Tap "Always Allow" Button
+    t =    79.88s     Wait for com.apple.ShortcutsUI to idle
+    t =    79.90s     Find the "Always Allow" Button
+    t =    80.00s     Check for interrupting elements affecting "Always Allow" Button
+    t =    80.05s         Wait for com.apple.mobilesafari to idle
+    t =    80.27s         Wait for com.apple.springboard to idle
+    t =    80.36s     Synthesize event
+    t =    80.68s     Wait for com.apple.ShortcutsUI to idle
+    t =    82.52s Checking existence of `Button (First Match)`
+    t =    82.65s Checking existence of `Button (First Match)`
+    t =    82.76s Checking existence of `Button (First Match)`
+    t =    82.77s Checking existence of `Button (First Match)`
+    t =    83.49s Checking existence of `Button (First Match)`
+    t =    83.68s Checking existence of `Button (First Match)`
+    t =    83.82s Checking existence of `Button (First Match)`
+    t =    83.83s Checking existence of `Button (First Match)`
+    t =    84.55s Checking existence of `Button (First Match)`
+    t =    84.70s Checking existence of `Button (First Match)`
+    t =    84.78s Checking existence of `Button (First Match)`
+    t =    84.79s Checking existence of `Button (First Match)`
+    t =    85.52s Checking existence of `Button (First Match)`
+    t =    85.58s Checking existence of `Button (First Match)`
+    t =    85.67s Checking existence of `Button (First Match)`
+    t =    85.69s Checking existence of `Button (First Match)`
+    t =    86.41s Checking existence of `Button (First Match)`
+    t =    86.47s Checking existence of `Button (First Match)`
+    t =    86.54s Checking existence of `Button (First Match)`
+    t =    86.55s Checking existence of `Button (First Match)`
+    t =    87.27s Checking existence of `Button (First Match)`
+    t =    87.34s Checking existence of `Button (First Match)`
+    t =    87.43s Checking existence of `Button (First Match)`
+    t =    87.43s Checking existence of `Button (First Match)`
+    t =    88.15s Checking existence of `Button (First Match)`
+    t =    88.24s Checking existence of `Button (First Match)`
+    t =    88.37s Checking existence of `Button (First Match)`
+    t =    88.38s Checking existence of `Button (First Match)`
+    t =    89.09s Checking existence of `Button (First Match)`
+    t =    89.20s Checking existence of `Button (First Match)`
+    t =    89.31s Checking existence of `Button (First Match)`
+    t =    89.32s Checking existence of `Button (First Match)`
+    t =    90.03s Checking existence of `Button (First Match)`
+    t =    90.07s Checking existence of `Button (First Match)`
+    t =    90.13s Checking existence of `Button (First Match)`
+    t =    90.13s Checking existence of `Button (First Match)`
+    t =   105.70s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   106.19s     Wait for com.apple.mobilesafari to idle
+    t =   106.27s     Wait for com.apple.shortcuts to idle
+    t =   108.29s Opening default application for URL http://localhost:8123/screens.html?ja_app
+    t =   108.85s     Wait for com.apple.mobilesafari to idle
+    t =   108.85s     Wait for com.apple.shortcuts to idle
+    t =   112.19s Checking existence of `Button (First Match)`
+    t =   112.32s Checking existence of `Button (First Match)`
+    t =   113.12s Checking existence of `Button (First Match)`
+    t =   113.22s Checking existence of `Button (First Match)`
+    t =   114.02s Checking existence of `Button (First Match)`
+    t =   114.14s Checking existence of `Button (First Match)`
+    t =   114.99s Checking existence of `Button (First Match)`
+    t =   115.10s Checking existence of `Button (First Match)`
+    t =   115.90s Checking existence of `Button (First Match)`
+    t =   116.03s Checking existence of `Button (First Match)`
+    t =   116.83s Checking existence of `Button (First Match)`
+    t =   116.96s Checking existence of `Button (First Match)`
+    t =   117.81s Checking existence of `Button (First Match)`
+    t =   117.98s Checking existence of `Button (First Match)`
+    t =   118.83s Checking existence of `Button (First Match)`
+    t =   118.95s Checking existence of `Button (First Match)`
+    t =   119.77s Checking existence of `Button (First Match)`
+    t =   119.91s Checking existence of `Button (First Match)`
+    t =   120.74s Checking existence of `Button (First Match)`
+    t =   120.88s Checking existence of `Button (First Match)`
+    t =   121.70s Checking existence of `Button (First Match)`
+    t =   121.85s Checking existence of `Button (First Match)`
+    t =   122.72s Checking existence of `Button (First Match)`
+    t =   122.82s Checking existence of `Button (First Match)`
+    t =   123.62s Checking existence of `Button (First Match)`
+    t =   123.73s Checking existence of `Button (First Match)`
+    t =   124.57s Checking existence of `Button (First Match)`
+    t =   124.68s Checking existence of `Button (First Match)`
+    t =   125.50s Checking existence of `Button (First Match)`
+    t =   125.60s Checking existence of `Button (First Match)`
+    t =   126.39s Checking existence of `Button (First Match)`
+    t =   126.51s Checking existence of `Button (First Match)`
+    t =   127.32s Checking existence of `Button (First Match)`
+    t =   127.43s Checking existence of `Button (First Match)`
+    t =   128.22s Checking existence of `Button (First Match)`
+    t =   128.35s Checking existence of `Button (First Match)`
+    t =   129.21s Checking existence of `Button (First Match)`
+    t =   129.30s Checking existence of `Button (First Match)`
+    t =   130.09s Checking existence of `Button (First Match)`
+    t =   130.47s Checking existence of `Button (First Match)`
+    t =   131.41s Checking existence of `Button (First Match)`
+    t =   131.65s Checking existence of `Button (First Match)`
+    t =   131.84s Checking existence of `Button (First Match)`
+    t =   131.87s Checking existence of `Button (First Match)`
+    t =   157.52s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   157.83s     Wait for com.apple.mobilesafari to idle
+    t =   157.88s     Wait for com.apple.shortcuts to idle
+    t =   159.90s Opening default application for URL http://localhost:8123/screens.html?en_article
+    t =   160.54s     Wait for com.apple.mobilesafari to idle
+    t =   160.55s     Wait for com.apple.shortcuts to idle
+    t =   163.90s Checking existence of `Button (First Match)`
+    t =   164.01s Checking existence of `Button (First Match)`
+    t =   164.09s Checking existence of `Button (First Match)`
+    t =   164.09s Checking existence of `Button (First Match)`
+    t =   164.81s Checking existence of `Button (First Match)`
+    t =   164.86s Checking existence of `Button (First Match)`
+    t =   164.94s Checking existence of `Button (First Match)`
+    t =   164.95s Checking existence of `Button (First Match)`
+    t =   165.66s Checking existence of `Button (First Match)`
+    t =   165.73s Checking existence of `Button (First Match)`
+    t =   165.79s Checking existence of `Button (First Match)`
+    t =   165.79s Checking existence of `Button (First Match)`
+    t =   166.51s Checking existence of `Button (First Match)`
+    t =   166.57s Checking existence of `Button (First Match)`
+    t =   166.62s Checking existence of `Button (First Match)`
+    t =   166.63s Checking existence of `Button (First Match)`
+    t =   167.35s Checking existence of `Button (First Match)`
+    t =   167.41s Checking existence of `Button (First Match)`
+    t =   167.48s Checking existence of `Button (First Match)`
+    t =   167.49s Checking existence of `Button (First Match)`
+    t =   168.21s Checking existence of `Button (First Match)`
+    t =   168.52s Checking existence of `Button (First Match)`
+    t =   168.65s Checking existence of `Button (First Match)`
+    t =   168.66s Checking existence of `Button (First Match)`
+    t =   169.41s Checking existence of `Button (First Match)`
+    t =   169.50s Checking existence of `Button (First Match)`
+    t =   169.63s Checking existence of `Button (First Match)`
+    t =   169.64s Checking existence of `Button (First Match)`
+    t =   170.36s Checking existence of `Button (First Match)`
+    t =   170.43s Checking existence of `Button (First Match)`
+    t =   170.50s Checking existence of `Button (First Match)`
+    t =   170.51s Checking existence of `Button (First Match)`
+    t =   171.22s Checking existence of `Button (First Match)`
+    t =   171.33s Checking existence of `Button (First Match)`
+    t =   171.44s Checking existence of `Button (First Match)`
+    t =   171.45s Checking existence of `Button (First Match)`
+    t =   172.16s Checking existence of `Button (First Match)`
+    t =   172.26s Checking existence of `Button (First Match)`
+    t =   172.34s Checking existence of `Button (First Match)`
+    t =   172.35s Checking existence of `Button (First Match)`
+    t =   173.06s Checking existence of `Button (First Match)`
+    t =   173.15s Checking existence of `Button (First Match)`
+    t =   173.19s Checking existence of `Button (First Match)`
+    t =   173.20s Checking existence of `Button (First Match)`
+    t =   173.90s Checking existence of `Button (First Match)`
+    t =   173.96s Checking existence of `Button (First Match)`
+    t =   174.01s Checking existence of `Button (First Match)`
+    t =   174.01s Checking existence of `Button (First Match)`
+    t =   174.72s Checking existence of `Button (First Match)`
+    t =   174.80s Checking existence of `Button (First Match)`
+    t =   174.86s Checking existence of `Button (First Match)`
+    t =   174.87s Checking existence of `Button (First Match)`
+    t =   175.58s Checking existence of `Button (First Match)`
+    t =   175.64s Checking existence of `Button (First Match)`
+    t =   175.70s Checking existence of `Button (First Match)`
+    t =   175.71s Checking existence of `Button (First Match)`
+    t =   176.42s Checking existence of `Button (First Match)`
+    t =   176.53s Checking existence of `Button (First Match)`
+    t =   176.60s Checking existence of `Button (First Match)`
+    t =   176.61s Checking existence of `Button (First Match)`
+    t =   177.32s Checking existence of `Button (First Match)`
+    t =   177.38s Checking existence of `Button (First Match)`
+    t =   177.47s Checking existence of `Button (First Match)`
+    t =   177.50s Checking existence of `Button (First Match)`
+    t =   178.21s Checking existence of `Button (First Match)`
+    t =   178.26s Checking existence of `Button (First Match)`
+    t =   179.02s Checking existence of `Button (First Match)`
+    t =   179.08s Checking existence of `Button (First Match)`
+    t =   179.83s Checking existence of `Button (First Match)`
+    t =   179.88s Checking existence of `Button (First Match)`
+    t =   180.64s Checking existence of `Button (First Match)`
+    t =   180.68s Checking existence of `Button (First Match)`
+    t =   181.43s Checking existence of `Button (First Match)`
+    t =   181.49s Checking existence of `Button (First Match)`
+    t =   182.24s Checking existence of `Button (First Match)`
+    t =   182.32s Checking existence of `Button (First Match)`
+    t =   183.11s Checking existence of `Button (First Match)`
+    t =   183.18s Checking existence of `Button (First Match)`
+    t =   209.09s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   209.71s     Wait for com.apple.mobilesafari to idle
+    t =   209.93s     Wait for com.apple.shortcuts to idle
+    t =   211.96s Opening default application for URL http://localhost:8123/screens.html?ko_news
+    t =   212.58s     Wait for com.apple.ShortcutsUI to idle
+    t =   212.63s     Wait for com.apple.mobilesafari to idle
+    t =   212.86s     Wait for com.apple.shortcuts to idle
+    t =   216.84s Checking existence of `Button (First Match)`
+    t =   216.98s Checking existence of `Button (First Match)`
+    t =   217.08s Checking existence of `Button (First Match)`
+    t =   217.09s Checking existence of `Button (First Match)`
+    t =   217.81s Checking existence of `Button (First Match)`
+    t =   217.92s Checking existence of `Button (First Match)`
+    t =   218.02s Checking existence of `Button (First Match)`
+    t =   218.03s Checking existence of `Button (First Match)`
+    t =   218.75s Checking existence of `Button (First Match)`
+    t =   218.87s Checking existence of `Button (First Match)`
+    t =   218.98s Checking existence of `Button (First Match)`
+    t =   218.99s Checking existence of `Button (First Match)`
+    t =   219.71s Checking existence of `Button (First Match)`
+    t =   219.86s Checking existence of `Button (First Match)`
+    t =   220.00s Checking existence of `Button (First Match)`
+    t =   220.02s Checking existence of `Button (First Match)`
+    t =   220.74s Checking existence of `Button (First Match)`
+    t =   220.84s Checking existence of `Button (First Match)`
+    t =   220.94s Checking existence of `Button (First Match)`
+    t =   220.96s Checking existence of `Button (First Match)`
+    t =   221.68s Checking existence of `Button (First Match)`
+    t =   221.79s Checking existence of `Button (First Match)`
+    t =   221.89s Checking existence of `Button (First Match)`
+    t =   221.91s Checking existence of `Button (First Match)`
+    t =   222.62s Checking existence of `Button (First Match)`
+    t =   222.73s Checking existence of `Button (First Match)`
+    t =   222.84s Checking existence of `Button (First Match)`
+    t =   222.85s Checking existence of `Button (First Match)`
+    t =   223.58s Checking existence of `Button (First Match)`
+    t =   223.69s Checking existence of `Button (First Match)`
+    t =   223.80s Checking existence of `Button (First Match)`
+    t =   223.82s Checking existence of `Button (First Match)`
+    t =   224.54s Checking existence of `Button (First Match)`
+    t =   224.69s Checking existence of `Button (First Match)`
+    t =   224.81s Checking existence of `Button (First Match)`
+    t =   224.82s Checking existence of `Button (First Match)`
+    t =   225.55s Checking existence of `Button (First Match)`
+    t =   225.66s Checking existence of `Button (First Match)`
+    t =   225.77s Checking existence of `Button (First Match)`
+    t =   225.79s Checking existence of `Button (First Match)`
+    t =   226.51s Checking existence of `Button (First Match)`
+    t =   226.62s Checking existence of `Button (First Match)`
+    t =   226.71s Checking existence of `Button (First Match)`
+    t =   226.72s Checking existence of `Button (First Match)`
+    t =   227.44s Checking existence of `Button (First Match)`
+    t =   227.54s Checking existence of `Button (First Match)`
+    t =   227.65s Checking existence of `Button (First Match)`
+    t =   227.67s Checking existence of `Button (First Match)`
+    t =   228.38s Checking existence of `Button (First Match)`
+    t =   228.50s Checking existence of `Button (First Match)`
+    t =   228.59s Checking existence of `Button (First Match)`
+    t =   228.61s Checking existence of `Button (First Match)`
+    t =   229.32s Checking existence of `Button (First Match)`
+    t =   229.42s Checking existence of `Button (First Match)`
+    t =   229.53s Checking existence of `Button (First Match)`
+    t =   229.54s Checking existence of `Button (First Match)`
+    t =   230.26s Checking existence of `Button (First Match)`
+    t =   230.37s Checking existence of `Button (First Match)`
+    t =   230.46s Checking existence of `Button (First Match)`
+    t =   230.47s Checking existence of `Button (First Match)`
+    t =   231.19s Checking existence of `Button (First Match)`
+    t =   231.30s Checking existence of `Button (First Match)`
+    t =   231.42s Checking existence of `Button (First Match)`
+    t =   231.43s Checking existence of `Button (First Match)`
+    t =   232.15s Checking existence of `Button (First Match)`
+    t =   232.25s Checking existence of `Button (First Match)`
+    t =   232.36s Checking existence of `Button (First Match)`
+    t =   232.36s Checking existence of `Button (First Match)`
+    t =   233.08s Checking existence of `Button (First Match)`
+    t =   233.19s Checking existence of `Button (First Match)`
+    t =   233.31s Checking existence of `Button (First Match)`
+    t =   233.33s Checking existence of `Button (First Match)`
+    t =   234.05s Checking existence of `Button (First Match)`
+    t =   234.15s Checking existence of `Button (First Match)`
+    t =   234.25s Checking existence of `Button (First Match)`
+    t =   234.26s Checking existence of `Button (First Match)`
+    t =   234.98s Checking existence of `Button (First Match)`
+    t =   235.07s Checking existence of `Button (First Match)`
+    t =   235.17s Checking existence of `Button (First Match)`
+    t =   235.19s Checking existence of `Button (First Match)`
+    t =   235.90s Checking existence of `Button (First Match)`
+    t =   236.01s Checking existence of `Button (First Match)`
+    t =   236.14s Checking existence of `Button (First Match)`
+    t =   236.15s Checking existence of `Button (First Match)`
+    t =   262.05s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   262.83s     Wait for com.apple.ShortcutsUI to idle
+    t =   262.91s     Wait for com.apple.mobilesafari to idle
+    t =   263.03s     Wait for com.apple.shortcuts to idle
+    t =   265.23s Opening default application for URL http://localhost:8123/screens.html?ar_news
+    t =   265.89s     Wait for com.apple.mobilesafari to idle
+    t =   265.89s     Wait for com.apple.shortcuts to idle
+    t =   269.28s Checking existence of `Button (First Match)`
+    t =   269.38s Checking existence of `Button (First Match)`
+    t =   270.17s Checking existence of `Button (First Match)`
+    t =   270.27s Checking existence of `Button (First Match)`
+    t =   271.06s Checking existence of `Button (First Match)`
+    t =   271.13s Checking existence of `Button (First Match)`
+    t =   271.92s Checking existence of `Button (First Match)`
+    t =   272.01s Checking existence of `Button (First Match)`
+    t =   272.81s Checking existence of `Button (First Match)`
+    t =   272.89s Checking existence of `Button (First Match)`
+    t =   273.68s Checking existence of `Button (First Match)`
+    t =   273.80s Checking existence of `Button (First Match)`
+    t =   273.92s Checking existence of `Button (First Match)`
+    t =   273.93s Checking existence of `Button (First Match)`
+    t =   274.66s Checking existence of `Button (First Match)`
+    t =   274.77s Checking existence of `Button (First Match)`
+    t =   274.87s Checking existence of `Button (First Match)`
+    t =   274.89s Checking existence of `Button (First Match)`
+    t =   275.61s Checking existence of `Button (First Match)`
+    t =   275.72s Checking existence of `Button (First Match)`
+    t =   275.85s Checking existence of `Button (First Match)`
+    t =   275.86s Checking existence of `Button (First Match)`
+    t =   276.58s Checking existence of `Button (First Match)`
+    t =   276.73s Checking existence of `Button (First Match)`
+    t =   276.84s Checking existence of `Button (First Match)`
+    t =   276.86s Checking existence of `Button (First Match)`
+    t =   277.58s Checking existence of `Button (First Match)`
+    t =   277.71s Checking existence of `Button (First Match)`
+    t =   277.86s Checking existence of `Button (First Match)`
+    t =   277.88s Checking existence of `Button (First Match)`
+    t =   278.61s Checking existence of `Button (First Match)`
+    t =   278.75s Checking existence of `Button (First Match)`
+    t =   278.91s Checking existence of `Button (First Match)`
+    t =   278.91s Checking existence of `Button (First Match)`
+    t =   279.63s Checking existence of `Button (First Match)`
+    t =   279.82s Checking existence of `Button (First Match)`
+    t =   279.96s Checking existence of `Button (First Match)`
+    t =   279.98s Checking existence of `Button (First Match)`
+    t =   280.70s Checking existence of `Button (First Match)`
+    t =   280.81s Checking existence of `Button (First Match)`
+    t =   280.95s Checking existence of `Button (First Match)`
+    t =   280.97s Checking existence of `Button (First Match)`
+    t =   281.69s Checking existence of `Button (First Match)`
+    t =   282.03s Checking existence of `Button (First Match)`
+    t =   282.33s Checking existence of `Button (First Match)`
+    t =   282.45s Checking existence of `Button (First Match)`
+    t =   283.21s Checking existence of `Button (First Match)`
+    t =   283.40s Checking existence of `Button (First Match)`
+    t =   283.67s Checking existence of `Button (First Match)`
+    t =   283.68s Checking existence of `Button (First Match)`
+    t =   284.42s Checking existence of `Button (First Match)`
+    t =   284.67s Checking existence of `Button (First Match)`
+    t =   284.86s Checking existence of `Button (First Match)`
+    t =   284.87s Checking existence of `Button (First Match)`
+    t =   285.64s Checking existence of `Button (First Match)`
+    t =   285.76s Checking existence of `Button (First Match)`
+    t =   285.88s Checking existence of `Button (First Match)`
+    t =   285.89s Checking existence of `Button (First Match)`
+    t =   286.61s Checking existence of `Button (First Match)`
+    t =   286.73s Checking existence of `Button (First Match)`
+    t =   286.86s Checking existence of `Button (First Match)`
+    t =   286.88s Checking existence of `Button (First Match)`
+    t =   287.59s Checking existence of `Button (First Match)`
+    t =   287.70s Checking existence of `Button (First Match)`
+    t =   287.81s Checking existence of `Button (First Match)`
+    t =   287.83s Checking existence of `Button (First Match)`
+    t =   288.54s Checking existence of `Button (First Match)`
+    t =   288.65s Checking existence of `Button (First Match)`
+    t =   288.76s Checking existence of `Button (First Match)`
+    t =   288.77s Checking existence of `Button (First Match)`
+    t =   314.65s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' passed (314.769 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 20:47:01.300.
+	 Executed 1 test, with 0 failures (0 unexpected) in 314.769 (314.770) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:47:01.302.
+	 Executed 1 test, with 0 failures (0 unexpected) in 314.769 (314.771) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 20:47:01.302.
+	 Executed 1 test, with 0 failures (0 unexpected) in 314.769 (314.774) seconds
+2027-01-01 20:47:03.365 xcodebuild[20440:60895] [MT] IDETestOperationsObserverDebug: 331.849 elapsed -- Testing started completed.
+2027-01-01 20:47:03.365 xcodebuild[20440:60895] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:47:03.365 xcodebuild[20440:60895] [MT] IDETestOperationsObserverDebug: 331.849 sec, +331.849 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-11-50-+0000.xcresult
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-41-31-+0000.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 

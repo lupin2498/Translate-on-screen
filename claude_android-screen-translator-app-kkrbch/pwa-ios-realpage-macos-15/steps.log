@@ -1,38 +1,40 @@
 == 1
-== chạy Dich man hinh 2027-01-01 20:10:21 +0000
+== chạy Dich man hinh 2027-01-01 20:39:14 +0000
 [01-hoi-quyen-Dich man hinh-1]
-bấm “Always Allow” 2027-01-01 20:10:39 +0000
-[02-sau-khi-chay-Dich man hinh]
-== chạy Cho roi dich 2027-01-01 20:10:57 +0000
-[03-hoi-quyen-Cho roi dich-1]
-bấm “Always Allow” 2027-01-01 20:11:02 +0000
-[04-sau-khi-chay-Cho roi dich]
+bấm “Always Allow” 2027-01-01 20:39:34 +0000
+[02-hoi-quyen-Dich man hinh-2]
+bấm “Always Allow” 2027-01-01 20:39:39 +0000
 == testChayPhimTat
-== chạy Truc tiep 2027-01-01 20:18:07 +0000
+== chạy Truc tiep 2027-01-01 20:47:22 +0000
 [01-hoi-quyen-Truc tiep-1]
-bấm “Always Allow” 2027-01-01 20:18:11 +0000
+bấm “Always Allow” 2027-01-01 20:47:31 +0000
 [02-hoi-quyen-Truc tiep-2]
-bấm “Always Allow” 2027-01-01 20:18:18 +0000
+bấm “Always Allow” 2027-01-01 20:47:35 +0000
 [03-sau-khi-chay-Truc tiep]
-== chạy Bang dich 2027-01-01 20:18:44 +0000
+== chạy Bang dich 2027-01-01 20:48:09 +0000
 [04-hoi-quyen-Bang dich-1]
-bấm “Always Allow” 2027-01-01 20:18:47 +0000
+bấm “Allow” 2027-01-01 20:48:15 +0000
+[05-sau-khi-chay-Bang dich]
 == testManHinhMau
-== chạy Cho roi dich 2027-01-01 20:12:10 +0000
+== chạy Cho roi dich 2027-01-01 20:41:46 +0000
 [01-man-hinh-ru_chat]
 [02-da-dich-ru_chat]
-== chạy Cho roi dich 2027-01-01 20:12:49 +0000
+== chạy Cho roi dich 2027-01-01 20:42:39 +0000
 [03-man-hinh-zh_chat]
-[04-da-dich-zh_chat]
-== chạy Cho roi dich 2027-01-01 20:13:52 +0000
-[05-man-hinh-ja_app]
-[06-da-dich-ja_app]
-== chạy Cho roi dich 2027-01-01 20:14:28 +0000
-[07-man-hinh-en_article]
-[08-da-dich-en_article]
-== chạy Cho roi dich 2027-01-01 20:15:03 +0000
-[09-man-hinh-ko_news]
-[10-da-dich-ko_news]
-== chạy Cho roi dich 2027-01-01 20:15:42 +0000
-[11-man-hinh-ar_news]
-[12-da-dich-ar_news]
+[04-hoi-quyen-zh_chat-1]
+bấm “Always Allow” 2027-01-01 20:42:59 +0000
+[05-hoi-quyen-zh_chat-2]
+bấm “Always Allow” 2027-01-01 20:43:07 +0000
+[06-da-dich-zh_chat]
+== chạy Cho roi dich 2027-01-01 20:43:32 +0000
+[07-man-hinh-ja_app]
+[08-da-dich-ja_app]
+== chạy Cho roi dich 2027-01-01 20:44:24 +0000
+[09-man-hinh-en_article]
+[10-da-dich-en_article]
+== chạy Cho roi dich 2027-01-01 20:45:15 +0000
+[11-man-hinh-ko_news]
+[12-da-dich-ko_news]
+== chạy Cho roi dich 2027-01-01 20:46:08 +0000
+[13-man-hinh-ar_news]
+[14-da-dich-ar_news]
