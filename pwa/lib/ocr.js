@@ -100,6 +100,9 @@
     return { call, stop: () => worker.terminate() };
   }
 
+  /** Mã WebAssembly đã biên dịch, giữ lại khi tắt Worker: lần dịch sau trong cùng trang khỏi biên dịch lại. */
+  let code = null;
+
   /**
    * @param {{base: string, version: string, workers?: number, onDownload?: (loaded: number, total: number) => void}} opt
    */
@@ -124,7 +127,6 @@
       return files.get(path);
     };
 
-    let code = null;
     const compile = () => {
       if (!code) {
         code = file(WASM).then((wasm) => WebAssembly.compile(wasm));
@@ -154,7 +156,12 @@
       return w.models.get(name);
     };
 
+    /** Ảnh đang làm. Có ảnh mới thì lượt đọc của ảnh cũ dừng lại. */
+    let current = null;
+
+    /** Gửi ảnh cho Worker nếu nó đang giữ ảnh khác. Phải gọi ngay trước lệnh đọc, không chờ gì ở giữa. */
     const show = (i, img) => {
+      if (img !== current) throw new Error('đã có ảnh khác');
       const w = worker(i);
       if (w.image !== img) {
         w.image = img;
@@ -170,8 +177,9 @@
 
     /** Khung của các dòng chữ trong ảnh. */
     async function detect(img, limit) {
-      show(0, img);
+      current = img;
       await load(0, DET);
+      show(0, img);
       return worker(0).call('detect', { name: DET, limit });
     }
 
@@ -182,10 +190,10 @@
       const order = boxes.map((_, i) => i).sort((a, b) => width(boxes[b]) - width(boxes[a]));
       const lanes = Math.max(1, Math.min(size, Math.ceil(boxes.length / 3)));
       await Promise.all(Array.from({ length: lanes }, async (_, i) => {
-        show(i, img);
         await load(i, name);
         while (order.length) {
           const k = order.shift();
+          show(i, img);
           out[k] = (await worker(i).call('read', { name, boxes: [boxes[k]] }))[0];
         }
       }));

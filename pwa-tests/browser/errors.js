@@ -26,6 +26,10 @@ const t = require('./common');
   t.check('dữ liệu không phải ảnh: báo lỗi', /không phải là ảnh/.test(await status()), await status());
   let v = await go(t.base64('en_article').slice(0, 90000));
   t.check('ảnh bị cắt phần cuối: vẫn dịch phần nhận được và báo rõ', v.rows.length >= 3 && /bị cắt/.test(v.status) && v.toggle, v);
+  for (const chars of [2000, 12000]) {
+    v = await go(t.base64('en_article').slice(0, chars));
+    t.check(`link chỉ còn ${chars} ký tự: nói rõ ảnh bị cắt, không nói là ảnh không có chữ`, /bị cắt/.test(v.status) && v.kind === 'error', v);
+  }
   v = await go(encodeURIComponent(t.base64('en_video')));
   t.check('link bị mã hóa %: vẫn đọc được ảnh', v.rows.length === 3, v);
 

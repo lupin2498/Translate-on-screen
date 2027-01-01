@@ -93,6 +93,12 @@
     return { img, limit: Math.round(size.limit) };
   }
 
+  /** Không có gì để dịch. Ảnh bị cắt thì đó mới là lý do, phải nói ra. */
+  function nothing(message, note, kind) {
+    if (note) say('Ảnh trong link bị cắt mất phần lớn nên không đọc được chữ. Kiểm tra lại các bước trong Phím tắt.', 'error');
+    else say(message, kind);
+  }
+
   let job = 0;
   let page = null;
   let photoUrl = '';
@@ -115,7 +121,7 @@
     try {
       await ui.photo.decode();
     } catch (e) {
-      if (id === job) { busy = false; say('Không mở được ảnh này.', 'error'); }
+      if (id === job) { busy = false; nothing('Không mở được ảnh này.', note, 'error'); }
       return;
     }
     if (id !== job) return;
@@ -135,11 +141,11 @@
         await read(id, page);
         if (id !== job) return;
       }
-      if (!page.blocks.length) { say('Không tìm thấy chữ cần dịch trong ảnh.'); return; }
+      if (!page.blocks.length) { nothing('Không tìm thấy chữ cần dịch trong ảnh.', page.note); return; }
       say('Đang dịch…', 'busy');
       const items = await translate.translatePage(page.blocks);
       if (id !== job) return;
-      if (!items.length) { say('Chữ trong ảnh đã là tiếng Việt, không có gì để dịch.'); return; }
+      if (!items.length) { nothing('Chữ trong ảnh đã là tiếng Việt, không có gì để dịch.', page.note); return; }
       page.items = items;
       paint();
       list(items);

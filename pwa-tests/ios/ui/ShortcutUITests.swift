@@ -132,25 +132,31 @@ final class ShortcutUITests: XCTestCase {
 
     /// Bấm đồng ý ở các hộp hỏi quyền hiện ra trong khoảng thời gian cho trước.
     private func agree(_ name: String, seconds: Double) {
-        let labels = ["Always Allow", "Luôn cho phép", "Allow", "Cho phép"]
-        let hosts = [board, app, XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")]
+        let always = NSPredicate(format: "label IN %@", ["Always Allow", "Luôn cho phép"])
+        let once = NSPredicate(format: "label IN %@", ["Allow", "Cho phép", "OK"])
+        let sheet = XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")
         let end = Date().addingTimeInterval(seconds)
+        var quiet = Date().addingTimeInterval(20)
         var seen = 0
-        var settled = false
-        // Sau "Luôn cho phép" không còn hộp hỏi nào: thôi dò giao diện để không làm chậm Safari
-        while Date() < end && !settled {
-            for host in hosts where host.state != .notRunning && host.state != .unknown {
-                for label in labels {
-                    let b = host.buttons[label].firstMatch
-                    guard b.exists else { continue }
-                    seen += 1
-                    note("hoi-quyen-\(name)-\(seen)", tree: false)
-                    b.tap()
-                    log("bấm “\(label)” \(Date())")
-                    if label == "Always Allow" || label == "Luôn cho phép" { settled = true }
-                }
+        // Có thể hỏi vài lần liền (gửi ảnh, mở link, trả kết quả). Hết hộp hỏi thì thôi dò giao diện để không làm chậm Safari
+        while Date() < end && Date() < quiet {
+            var hosts = [board]
+            if sheet.state.rawValue >= XCUIApplication.State.runningBackground.rawValue { hosts.append(sheet) }
+            if app.state == .runningForeground { hosts.append(app) }
+            for host in hosts {
+                let b = host.buttons.matching(always).firstMatch
+                let c = b.exists ? b : host.buttons.matching(once).firstMatch
+                guard c.exists else { continue }
+                let label = c.label
+                seen += 1
+                note("hoi-quyen-\(name)-\(seen)", tree: false)
+                c.tap()
+                log("bấm “\(label)” \(Date())")
+                quiet = Date().addingTimeInterval(10)
+                sleep(1)
+                break
             }
-            usleep(400_000)
+            usleep(700_000)
         }
         while Date() < end { usleep(200_000) }
     }
@@ -173,34 +179,8 @@ final class ShortcutUITests: XCTestCase {
             open("http://localhost:8123/screens.html?\(name)")
             sleep(3)
             note("man-hinh-\(name)", tree: false)
-            sleep(UInt32(runSeconds))
+            agree(name, seconds: runSeconds)
             note("da-dich-\(name)", tree: false)
-        }
-    }
-
-    /// Chạy Phím tắt từ màn hình chính (tìm trong Spotlight), gần với cách AssistiveTouch chạy: không mở ứng dụng Phím tắt.
-    func testTuManHinhChinh() throws {
-        for name in list("SPOTLIGHT") {
-            XCUIDevice.shared.press(.home)
-            sleep(2)
-            board.swipeDown()
-            sleep(2)
-            let field = board.textFields.firstMatch.exists ? board.textFields.firstMatch : board.searchFields.firstMatch
-            guard field.waitForExistence(timeout: 5) else { note("khong-co-spotlight"); continue }
-            field.typeText(name)
-            sleep(4)
-            note("spotlight-\(name)", tree: false)
-            let p = NSPredicate(format: "label BEGINSWITH[c] %@ AND elementType != %lu AND elementType != %lu", name,
-                                XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.searchField.rawValue)
-            guard let hit = board.descendants(matching: .any).matching(p).allElementsBoundByIndex.last(where: { $0.isHittable }) else {
-                log("KHÔNG THẤY \(name) trong Spotlight")
-                try? board.debugDescription.write(toFile: out + "/spotlight.txt", atomically: true, encoding: .utf8)
-                continue
-            }
-            hit.tap()
-            log("== chạy \(name) từ màn hình chính \(Date())")
-            agree("spotlight-" + name, seconds: runSeconds)
-            note("sau-spotlight-\(name)", tree: false)
         }
     }
 

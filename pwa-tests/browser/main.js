@@ -14,7 +14,7 @@ const t = require('./common');
   t.check('trang chính tải xong bộ nhận chữ', true);
   t.check('hướng dẫn iPhone mở sẵn trên iPhone, link đúng địa chỉ trang', await page.evaluate((b) => document.getElementById('iphone').open && document.getElementById('link').textContent === b + '#', site.base));
   const stores = await page.evaluate(async () => Object.fromEntries(await Promise.all((await caches.keys()).map(async (k) => [k, (await (await caches.open(k)).keys()).length]))));
-  t.check('tệp ứng dụng và mô hình đã lưu trên máy', stores['dms-shell-v3'] === 17 && stores['dms-models-v1'] === 4, stores);
+  t.check('tệp ứng dụng và mô hình đã lưu trên máy', stores['dms-shell-v3'] === 18 && stores['dms-models-v1'] === 4, stores);
 
   // Phím tắt mở thẻ mới với ảnh sau dấu #
   site.hits.length = 0;
@@ -40,12 +40,22 @@ const t = require('./common');
   v = await t.done(tab);
   t.check('mở link mới trong cùng thẻ: thay bằng ảnh mới (tiếng Nga)', v.rows.length === 10 && v.rows[0][0] === 'Семья' && v.rows[0][1] === 'Gia đình' && v.hash === 0, v);
 
-  // Hai link liên tiếp: chỉ giữ ảnh sau
-  await tab.evaluate(async ([a, b]) => { location.hash = a; await new Promise((r) => setTimeout(r, 400)); location.hash = b; await new Promise((r) => setTimeout(r, 50)); }, [t.base64('en_article'), t.base64('zh_chat')]);
+  // Hai link liên tiếp: chỉ giữ ảnh sau. Ảnh sau tới ở nhiều thời điểm khác nhau của ảnh trước (đang dò khung, đang đọc, đang đọc lại)
+  await tab.evaluate((b) => { location.hash = b; }, t.base64('zh_chat'));
+  await tab.waitForFunction(() => document.getElementById('bar').dataset.kind === 'busy');
   v = await t.done(tab);
-  t.check('hai ảnh liên tiếp: chỉ hiện ảnh sau cùng (tiếng Trung)', v.rows.length === 11 && v.rows[0][1] === 'Nhóm làm việc', v.rows.slice(0, 2));
+  t.check('ảnh tiếng Trung: đủ 11 đoạn', v.rows.length === 11 && v.rows[0][1] === 'Nhóm làm việc', v.rows.slice(0, 2));
+  const chat = JSON.stringify(v.rows.map((r) => r[0]));
+  const mixed = [];
+  for (const wait of [60, 250, 450, 700, 1000]) {
+    await tab.evaluate(async ([a, b, w]) => { location.hash = a; await new Promise((r) => setTimeout(r, w)); location.hash = b; await new Promise((r) => setTimeout(r, 50)); }, [t.base64('ru_chat'), t.base64('zh_chat'), wait]);
+    v = await t.done(tab);
+    const seen = JSON.stringify(v.rows.map((r) => r[0]));
+    if (seen !== chat) mixed.push([wait, seen]);
+  }
+  t.check('hai ảnh liên tiếp: chỉ hiện ảnh sau cùng, không lẫn dòng của ảnh trước', !mixed.length, mixed);
   await tab.waitForTimeout(1500);
-  t.check('kết quả của ảnh trước không chen vào', (await t.view(tab)).rows.length === 11);
+  t.check('kết quả của ảnh trước không chen vào', JSON.stringify((await t.view(tab)).rows.map((r) => r[0])) === chat);
 
   // Rời trang rồi quay lại: bộ nhớ được trả, ảnh sau vẫn chạy
   await tab.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden; });

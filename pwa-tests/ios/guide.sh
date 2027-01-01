@@ -3,8 +3,8 @@
 set -u
 REPORT="$1"; UI="$RUNNER_TEMP/ui"; WWW="$RUNNER_TEMP/www"; mkdir -p "$REPORT/shots" "$UI" "$WWW"
 HERE="$(cd "$(dirname "$0")" && pwd)"; MAC=$(sw_vers -productVersion | cut -d. -f1)
-rsync -a --exclude '*.zip' pwa/ "$WWW/"; cp "$HERE/report.js" "$HERE/screens.html" "$WWW/"
-perl -pi -e 's#<head>#<head><script src="report.js"></script>#' "$WWW/index.html"
+rsync -a --exclude '*.zip' pwa/ "$WWW/"; cp "$HERE/report.js" "$HERE/hook.js" "$HERE/screens.html" "$WWW/"
+perl -pi -e 's#<head>#<head><script src="report.js"></script>#; s#<script src="app.js#<script src="hook.js"></script><script src="app.js#' "$WWW/index.html"
 command -v xcodegen >/dev/null || brew install xcodegen >/dev/null 2>&1
 UDID=$(python3 ios/ci/pick_simulator.py); xcrun simctl list devices | grep "$UDID" | tee "$REPORT/environment.txt"
 DB="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Shortcuts/Shortcuts.sqlite"
