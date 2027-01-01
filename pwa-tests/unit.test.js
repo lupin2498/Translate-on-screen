@@ -34,7 +34,7 @@ test('link: không có ảnh, ảnh cắt cụt, dữ liệu lạ', () => {
   assert.equal(link.parse('#' + b64.slice(0, 20000)).truncated, true);
   assert.deepEqual(link.parse('#' + 'abcd'.repeat(200)), { error: 'format' });
   assert.deepEqual(link.parse('#' + 'xin chào '.repeat(60)), { error: 'format' });
-  for (const k of ['cut', 'format']) assert.ok(link.MESSAGES[k].length > 20);
+  for (const k of ['empty', 'cut', 'format']) assert.ok(link.MESSAGES[k].length > 20);
 });
 
 // ---- Quy tắc chữ ----------------------------------------------------------------------------------

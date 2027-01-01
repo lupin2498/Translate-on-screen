@@ -204,10 +204,11 @@
   // ---- Ảnh vào từ đâu -----------------------------------------------------------------------------
   /** Ảnh nằm sau dấu # của link (Phím tắt trên iPhone). Xóa khỏi thanh địa chỉ ngay để tải lại trang không dịch lại. */
   function fromLink() {
+    const empty = location.href.endsWith('#');
     const found = link.parse(location.hash);
-    if (!found) return false;
+    if (!found && !empty) return false;
     history.replaceState(null, '', location.pathname);
-    if (found.error) say(link.MESSAGES[found.error], 'error');
+    if (empty || found.error) say(link.MESSAGES[empty ? 'empty' : found.error], 'error');
     else open(new Blob([found.bytes], { type: found.type }), found.truncated ? 'Ảnh trong link bị cắt mất phần cuối, chỉ dịch được phần nhận được.' : '');
     return true;
   }

@@ -25,6 +25,8 @@ xcodebuild build-for-testing -project "$HERE/ui/PhimTat.xcodeproj" -scheme PhimT
 grep -E "error:" "$REPORT/build.log" | head
 wait $BOOT
 python3 "$HERE/server.py" 8123 "$WWW" "$REPORT/received.jsonl" 2> "$REPORT/server.log" & SERVER=$!
+# Bộ nhớ thật (phys_footprint, thứ iOS dùng để quyết định tắt trang) của các tiến trình trang web Safari trong máy mô phỏng
+( while :; do top -l 1 -stats pid,command,mem 2>/dev/null | awk -v t="$(date -u +%T)" '/WebContent|com.apple.WebKi/ {print t, $0}'; sleep 1; done ) > "$REPORT/memory.txt" 2>/dev/null & MEMORY=$!
 shot() { xcrun simctl io "$UDID" screenshot "$UI/$1.png" >/dev/null 2>&1; }
 # Lần đầu: mở trang chính để tải bộ nhận chữ, như hướng dẫn
 xcrun simctl openurl "$UDID" "http://localhost:8123/"
@@ -42,7 +44,7 @@ ui testChayPhimTat 200 RUN="Dich man hinh|Cho roi dich" RUN_SECONDS=35
 ui testManHinhMau 330 SCREENS="ru_chat|zh_chat|ja_app|en_article|ko_news|ar_news" RUN_SECONDS=28
 ui testTuManHinhChinh 150 SPOTLIGHT="Dich man hinh" RUN_SECONDS=30
 mv "$UI/testChayPhimTat" "$UI/1"; ui testChayPhimTat 200 RUN="Truc tiep|Bang dich" RUN_SECONDS=35
-kill $SERVER
+kill $SERVER $MEMORY
 cut -c1-500 "$REPORT/received.jsonl"
 for d in "$UI"/*/; do n=$(basename "$d"); [ -f "$d/steps.log" ] && { echo "== $n"; cat "$d/steps.log"; } | tee -a "$REPORT/steps.log"
   for f in "$d"*.png; do [ -f "$f" ] && cp "$f" "$UI/$n-$(basename "$f" | tr ' ' '-')"; done; done
