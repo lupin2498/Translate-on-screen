@@ -171,3 +171,4 @@ details ol { padding-left: 22px; }
 details li { margin: 6px 0; }
 .copy { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 code { flex: 1 1 220px; padding: 8px 10px; border-radius: 8px; background: var(--page); font-size: 13px; overflow-wrap: anywhere; }
+.shot { display: block; width: min(100%, 300px); height: auto; margin: 8px auto 12px; border: 1px solid var(--line); border-radius: 14px; }
