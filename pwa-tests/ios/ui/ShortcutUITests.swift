@@ -102,13 +102,16 @@ final class ShortcutUITests: XCTestCase {
     private var actionCount: Int { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Xóa tác vụ")).count }
 
     /// Bước "tìm và thêm" trong hướng dẫn: gõ tên tác vụ vào ô tìm kiếm rồi chạm vào kết quả.
-    private func addAction(_ name: String) {
-        for _ in 0..<3 {
-            let before = actionCount
-            if search(name), actionCount > before { log("thêm “\(name)”"); note("da-them-\(name)", tree: false); return }
+    /// Máy mô phỏng mới khởi động có khi vài phút sau mới liệt kê tác vụ.
+    private func addAction(_ name: String) -> Bool {
+        let before = actionCount
+        let end = Date().addingTimeInterval(before == 0 ? 420 : 90)
+        repeat {
+            if search(name), actionCount > before { log("thêm “\(name)”"); note("da-them-\(name)", tree: false); return true }
             log("CHƯA THÊM ĐƯỢC “\(name)”")
-            note("chua-them-\(name)")
-        }
+        } while Date() < end
+        note("chua-them-\(name)")
+        return false
     }
 
     private func search(_ name: String) -> Bool {
@@ -125,8 +128,7 @@ final class ShortcutUITests: XCTestCase {
         guard enter(name) else { return false }
         // Kết quả là mọi thứ mang đúng tên đó, trừ chính ô tìm kiếm
         let p = NSPredicate(format: "label ==[c] %@ AND elementType != %lu", name, XCUIElement.ElementType.searchField.rawValue)
-        let end = Date().addingTimeInterval(firstSearch ? 90 : 12)
-        firstSearch = false
+        let end = Date().addingTimeInterval(12)
         var at: CGRect?
         repeat {
             sleep(1)
@@ -138,7 +140,6 @@ final class ShortcutUITests: XCTestCase {
         sleep(3)
         return true
     }
-    private var firstSearch = true
 
     /// Khung của một tác vụ trong trình sửa, nhận theo phần đầu câu mô tả ("Mã hóa, …").
     private func action(_ start: String) -> CGRect? {
@@ -178,12 +179,17 @@ final class ShortcutUITests: XCTestCase {
     }
 
     private func dragToMiddle(_ slider: XCUIElement) {
-        let f = slider.frame
-        let now = (Double("\(slider.value ?? "")".filter { $0.isNumber }) ?? 75) / 100
-        let root = app.coordinate(withNormalizedOffset: .zero)
-        root.withOffset(CGVector(dx: f.minX + CGFloat(now) * f.width, dy: f.midY))
-            .press(forDuration: 0.5, thenDragTo: root.withOffset(CGVector(dx: f.midX, dy: f.midY)), withVelocity: .slow, thenHoldForDuration: 0.5)
+        let before = "\(slider.value ?? "")"
+        slider.adjust(toNormalizedSliderPosition: 0.5)
         sleep(1)
+        if "\(slider.value ?? "")" == before {
+            let f = slider.frame
+            let now = (Double(before.filter { $0.isNumber }) ?? 75) / 100
+            let root = app.coordinate(withNormalizedOffset: .zero)
+            root.withOffset(CGVector(dx: f.minX + CGFloat(now) * f.width - 5, dy: f.midY))
+                .press(forDuration: 0.05, thenDragTo: root.withOffset(CGVector(dx: f.midX, dy: f.midY)), withVelocity: .slow, thenHoldForDuration: 0.1)
+            sleep(1)
+        }
         log("kéo về giữa: \(slider.value ?? "")")
     }
 
@@ -199,10 +205,22 @@ final class ShortcutUITests: XCTestCase {
         open("shortcuts://run-shortcut?name=" + name.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!)
     }
 
+    /// Các nút đang hiện của một ứng dụng. Ứng dụng vừa bị tạm dừng thì trả về rỗng, không làm hỏng bài thử.
+    private func buttons(in host: XCUIApplication) -> [(label: String, x: CGFloat, y: CGFloat)] {
+        guard let root = try? host.snapshot() else { return [] }
+        var queue: [XCUIElementSnapshot] = [root]
+        var found: [(label: String, x: CGFloat, y: CGFloat)] = []
+        while !queue.isEmpty {
+            let e = queue.removeFirst()
+            if e.elementType == .button && e.frame.width > 10 { found.append((label: e.label, x: e.frame.midX, y: e.frame.midY)) }
+            queue.append(contentsOf: e.children)
+        }
+        return found
+    }
+
     /// Bấm đồng ý ở các hộp hỏi quyền hiện ra trong khoảng thời gian cho trước.
     private func agree(_ name: String, seconds: Double) {
-        let always = NSPredicate(format: "label IN %@", ["Always Allow", "Luôn cho phép"])
-        let once = NSPredicate(format: "label IN %@", ["Allow", "Cho phép", "OK"])
+        let always = ["Always Allow", "Luôn cho phép"], once = ["Allow", "Cho phép", "OK"]
         let sheet = XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")
         let end = Date().addingTimeInterval(seconds)
         var quiet = Date().addingTimeInterval(20)
@@ -213,14 +231,12 @@ final class ShortcutUITests: XCTestCase {
             if sheet.state.rawValue >= XCUIApplication.State.runningBackground.rawValue { hosts.append(sheet) }
             if app.state == .runningForeground { hosts.append(app) }
             for host in hosts {
-                let b = host.buttons.matching(always).firstMatch
-                let c = b.exists ? b : host.buttons.matching(once).firstMatch
-                guard c.exists else { continue }
-                let label = c.label
+                let all = buttons(in: host)
+                guard let b = all.first(where: { always.contains($0.label) }) ?? all.first(where: { once.contains($0.label) }) else { continue }
                 seen += 1
                 note("hoi-quyen-\(name)-\(seen)", tree: false)
-                c.tap()
-                log("bấm “\(label)” \(Date())")
+                tapPoint(b.x, b.y, in: board)
+                log("bấm “\(b.label)” \(Date())")
                 quiet = Date().addingTimeInterval(10)
                 sleep(1)
                 break
@@ -265,21 +281,25 @@ final class ShortcutUITests: XCTestCase {
         app.swipeDown()
         sleep(1)
         expandOptions()
-        if let u = find("Translate-on-screen", contains: true, timeout: 4) { tapCentre(u); sleep(3); note("sua-link") } else { log("KHÔNG THẤY link") }
+        if let f = reveal("https://") { tapPoint(f.minX + 0.5 * f.width, f.minY + 0.2 * f.height); sleep(3); note("sua-link") } else { log("KHÔNG THẤY link") }
     }
 
-    /// Làm đúng hướng dẫn từ đầu tới cuối rồi chạy Phím tắt vừa tạo.
+    /// Làm đúng hướng dẫn từ đầu tới cuối.
     func testTaoPhimTat() throws {
         try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
         // launch() tắt ứng dụng rồi mở lại, máy mô phỏng đang bận thì quá giờ; guide.sh đã mở sẵn
         app.activate()
         _ = app.wait(for: .runningForeground, timeout: 60)
         sleep(5)
+        // Lượt trước dừng giữa chừng thì trình sửa còn mở
+        if app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Menu Tác vụ")).count > 0 { tap(["Quay lại"], timeout: 3); sleep(2) }
         note("mo-ung-dung")
         tap(["Tạo phím tắt", "Phím tắt mới", "Thêm"], timeout: 5)
         sleep(3)
         note("trinh-sua-trong")
-        for name in ["Chụp ảnh màn hình", "Định cỡ lại hình ảnh", "Chuyển đổi hình ảnh", "Mã hóa Base64", "URL", "Mở URL"] { addAction(name) }
+        for name in ["Chụp ảnh màn hình", "Định cỡ lại hình ảnh", "Chuyển đổi hình ảnh", "Mã hóa Base64", "URL", "Mở URL"] {
+            if !addAction(name) { return XCTFail("không thêm được \(name)") }
+        }
         note("du-tac-vu")
 
         // Chiều rộng: chạm 640, xoá, gõ 828
@@ -329,25 +349,21 @@ final class ShortcutUITests: XCTestCase {
                 note("da-doi-ten")
             }
         } else { log("KHÔNG THẤY tên phím tắt") }
-        let name = find("Dịch màn hình", contains: true, timeout: 3) == nil ? "Mở URL" : "Dịch màn hình"
-
-        // Chạy thử ngay trong trình sửa
-        tap(["Chạy phím tắt", "phát", "Chạy"], timeout: 4)
-        agree("tu-tao", seconds: 45)
-        note("chay-phim-tat-tu-tao", tree: false)
-        app.activate()
-        sleep(2)
         tap(["Xong", "Quay lại"], timeout: 4)
         sleep(2)
         note("thu-vien")
+    }
 
-        // Chạy lại khi ứng dụng Phím tắt hiện chữ tiếng Anh: màn hình chụp được có chữ cần dịch
-        app.terminate()
+    /// Chạy Phím tắt vừa tạo. Ứng dụng Phím tắt hiện chữ tiếng Anh để màn hình chụp được có chữ cần dịch.
+    func testDungPhimTat() throws {
+        try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        sleep(6)
-        startShortcut(name)
-        agree("tieng-anh", seconds: 60)
+        sleep(5)
+        note("thu-vien-tieng-anh")
+        if let b = buttons(in: app).first(where: { $0.label == "Dịch màn hình" }) { tapPoint(b.x, b.y); log("bấm “\(b.label)” trong thư viện \(Date())") }
+        else { startShortcut("Dịch màn hình") }
+        agree("dung", seconds: 75)
         note("ban-dich", tree: false)
     }
 }
