@@ -19,7 +19,7 @@ python3 "$HERE/server.py" 8123 "$RUNNER_TEMP/www" "$REPORT/received.jsonl" 2> "$
 xcrun simctl openurl "$UDID" "http://localhost:8123/?mo=1#first"; sleep 8
 TEST_RUNNER_OUT_DIR="$RUNNER_TEMP/ui" TEST_RUNNER_PAGE_URL="http://localhost:8123/#" perl -e 'alarm 900; exec @ARGV' \
   xcodebuild test-without-building -project "$HERE/ui/PhimTat.xcodeproj" -scheme PhimTat -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" \
-  -parallel-testing-enabled NO > "$REPORT/test.log" 2>&1; echo "chạy: $?" | tee -a "$REPORT/environment.txt"
+  -only-testing:PhimTatUITests/ShortcutUITests/testTaoPhimTat -parallel-testing-enabled NO > "$REPORT/test.log" 2>&1; echo "chạy: $?" | tee -a "$REPORT/environment.txt"
 kill $SERVER
 cat "$RUNNER_TEMP/ui/steps.log"; cut -c1-300 "$REPORT/received.jsonl"
 cp "$RUNNER_TEMP/ui"/*.txt "$RUNNER_TEMP/ui"/*.log "$REPORT/" 2>/dev/null

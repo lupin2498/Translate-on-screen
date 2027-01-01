@@ -64,6 +64,34 @@ final class ShortcutUITests: XCTestCase {
         note("da-them-\(step)")
     }
 
+    /// Chạy các Phím tắt có sẵn (RUN="tên|tên"), bấm đồng ý ở hộp hỏi quyền lần đầu.
+    func testChayPhimTat() throws {
+        try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
+        let agree = ["Always Allow", "Luôn cho phép", "Allow", "Cho phép"]
+        let hosts = [board, app, XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")]
+        for name in (env["RUN"] ?? "").split(separator: "|").map(String.init) {
+            guard #available(iOS 16.4, *) else { return }
+            let query = name.addingPercentEncoding(withAllowedCharacters: .alphanumerics)!
+            log("== chạy \(name) \(Date())")
+            XCUIDevice.shared.system.open(URL(string: "shortcuts://run-shortcut?name=\(query)")!)
+            let end = Date().addingTimeInterval(22)
+            var seen = false
+            while Date() < end {
+                for host in hosts where host.state != .notRunning && host.state != .unknown {
+                    for label in agree {
+                        let b = host.buttons[label].firstMatch
+                        guard b.exists else { continue }
+                        if !seen { note("hoi-quyen-\(name)", tree: false); seen = true }
+                        b.tap()
+                        log("bấm “\(label)” \(Date())")
+                    }
+                }
+                usleep(400_000)
+            }
+            note("sau-khi-chay-\(name)", tree: false)
+        }
+    }
+
     func testTaoPhimTat() throws {
         try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
         app.launch()
