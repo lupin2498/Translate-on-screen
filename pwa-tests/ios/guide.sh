@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Hướng dẫn trên trang có đúng với iPhone tiếng Việt không: tự tạo Phím tắt từng bước, chạy, gắn vào nút nổi AssistiveTouch rồi bấm nút nổi.
+# Hướng dẫn trên trang có đúng với iPhone tiếng Việt không: tự tạo Phím tắt từng bước rồi chạy.
+# Bước gắn vào nút nổi phải thử trên máy thật: Cài đặt của máy mô phỏng không có mục Cảm ứng.
 set -u
 REPORT="$1"; UI="$RUNNER_TEMP/ui"; WWW="$RUNNER_TEMP/www"; mkdir -p "$REPORT/shots" "$UI" "$WWW"
 HERE="$(cd "$(dirname "$0")" && pwd)"; MAC=$(sw_vers -productVersion | cut -d. -f1)
@@ -39,8 +40,10 @@ ui() {
     -only-testing:"PhimTatUITests/ShortcutUITests/$name" -parallel-testing-enabled NO > "$REPORT/$name.log" 2>&1
   echo "$name $*: $?" | tee -a "$REPORT/environment.txt"
 }
-if [ "$MAC" -lt 26 ]; then ui testXemPhimTat 260 OPEN="Trang thật"; else ui testTaoPhimTat 700 PAGE_URL="http://localhost:8123/#"; fi
-ui testNutNoi 300 NAME="Dịch màn hình" SCREEN=ru_chat RUN_SECONDS=45
+if [ "$MAC" -lt 26 ]; then ui testXemPhimTat 260 OPEN="Trang thật"; else
+  # Máy mô phỏng mới khởi động có khi quá bận ở lượt đầu
+  for _ in 1 2; do ui testTaoPhimTat 760 PAGE_URL="http://localhost:8123/#"; grep -q "du-tac-vu" "$UI/testTaoPhimTat/steps.log" && break; done
+fi
 kill $SERVER
 cut -c1-500 "$REPORT/received.jsonl"
 for d in "$UI"/*/; do n=$(basename "$d"); [ -f "$d/steps.log" ] && { echo "== $n"; cat "$d/steps.log"; } | tee -a "$REPORT/steps.log"

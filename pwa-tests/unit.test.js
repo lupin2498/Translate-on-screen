@@ -137,6 +137,13 @@ test('chữ gốc căn giữa thì bản dịch căn giữa, chữ gốc thẳng
   assert.deepEqual(align(line(170, 40, 210, 38, 'Do you really not'), line(120, 88, 310, 38, 'remember who I am after all')), ['center']);
   assert.deepEqual(align(line(76, 40, 640, 38, 'The old wizard needs three red mushrooms from'), line(76, 88, 420, 38, 'the forest before sunset')), ['left']);
   assert.deepEqual(align(line(90, 40, 640, 38, 'The old wizard needs three red mushrooms from'), line(92, 88, 638, 38, 'the forest before sunset and a broken old sword')), [null]);
+  // Chữ Ả Rập thẳng lề phải, dù cả đoạn nằm gần giữa màn hình
+  const arabic = (...at) => ({ ...line(...at), script: 'arabic' });
+  const news = [arabic(76, 40, 710, 38, 'قال الباحثون إن المادة الجديدة تعكس ضوء الشمس'), arabic(262, 88, 524, 38, 'وتقلل من استهلاك الكهرباء في الصيف')];
+  assert.deepEqual(align(...news), ['right']);
+  assert.deepEqual(align(arabic(170, 40, 460, 38, 'قال الباحثون إن المادة'), arabic(250, 88, 300, 38, 'تعكس ضوء الشمس')), ['center']);
+  const [said, when] = layout.place([item(76, 40, 710, 86, 'Các nhà nghiên cứu cho biết', { lines: 2, script: 'arabic', align: 'right' }), item(90, 140, 696, 38, 'Ba giờ trước', { script: 'arabic' })], picture(900), wrap);
+  assert.deepEqual([said.align, when.align], ['right', 'right']);
   // Bình luận tình cờ nằm gần giữa màn hình nhưng thẳng lề với dòng trên; nút bấm nằm đúng giữa màn hình
   const comment = layout.place([item(154, 637, 389, 33, 'Đây là đâu?'), item(151, 678, 480, 37, 'Công viên Tương Sơn, vé vào cửa chỉ có mười tệ thôi')], picture(900), wrap)[1];
   assert.equal(comment.align, 'left');

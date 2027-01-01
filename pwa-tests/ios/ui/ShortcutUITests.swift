@@ -64,18 +64,44 @@ final class ShortcutUITests: XCTestCase {
 
     private func tapCentre(_ e: XCUIElement) { let f = e.frame; tapPoint(f.midX, f.midY) }
 
+    /// Gõ chữ. Chưa có con trỏ nhập thì chỉ ghi lại: gõ hụt làm dừng cả bài thử.
+    @discardableResult
+    private func enter(_ text: String) -> Bool {
+        let focus = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == 1"))
+        let end = Date().addingTimeInterval(8)
+        while focus.count == 0 {
+            if Date() > end { log("KHÔNG CÓ con trỏ để gõ “\(text.suffix(24))”"); return false }
+            usleep(400_000)
+        }
+        app.typeText(text)
+        return true
+    }
+
+    /// Số tác vụ trong trình sửa: mỗi tác vụ có một nút xoá.
+    private var actionCount: Int { app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Xóa tác vụ")).count }
+
     /// Bước "tìm và thêm" trong hướng dẫn: gõ tên tác vụ vào ô tìm kiếm rồi chạm vào kết quả.
     private func addAction(_ name: String) {
+        for _ in 0..<3 {
+            let before = actionCount
+            if search(name), actionCount > before { log("thêm “\(name)”"); note("da-them-\(name)", tree: false); return }
+            log("CHƯA THÊM ĐƯỢC “\(name)”")
+            note("chua-them-\(name)")
+        }
+    }
+
+    private func search(_ name: String) -> Bool {
+        // Ô link của tác vụ URL tự bật bàn phím, che mất ô tìm kiếm
+        closeKeyboard()
         // Ô tìm đang thu nhỏ là một hình có nhãn "Tìm kiếm"; iOS 26 là ô tìm thật
-        let glass = app.images.matching(identifier: "magnifyingglass").allElementsBoundByIndex.last
-        guard let g = glass, g.exists else { log("KHÔNG THẤY ô tìm kiếm"); note("khong-co-o-tim-\(name)"); return }
+        guard let g = app.images.matching(identifier: "magnifyingglass").allElementsBoundByIndex.last, g.exists else { log("KHÔNG THẤY ô tìm kiếm"); return false }
         tapPoint(g.frame.maxX + 60, g.frame.midY)
         sleep(2)
         for label in ["Tiếp tục", "Xóa văn bản"] {
             let b = app.buttons[label].firstMatch
             if b.exists && b.isHittable { b.tap(); sleep(1) }
         }
-        app.typeText(name)
+        guard enter(name) else { return false }
         // Kết quả là mọi thứ mang đúng tên đó, trừ chính ô tìm kiếm
         let p = NSPredicate(format: "label ==[c] %@ AND elementType != %lu", name, XCUIElement.ElementType.searchField.rawValue)
         let end = Date().addingTimeInterval(firstSearch ? 90 : 12)
@@ -86,17 +112,29 @@ final class ShortcutUITests: XCTestCase {
             at = app.descendants(matching: .any).matching(p).allElementsBoundByIndex.map { $0.frame }.first { $0.minY > 110 && $0.maxY < 520 && $0.width > 10 }
         } while at == nil && Date() < end
         note("tim-\(name)", tree: false)
-        guard let f = at else { log("KHÔNG THẤY tác vụ \(name)"); return }
+        guard let f = at else { return false }
         tapPoint(f.midX, f.midY)
-        log("thêm “\(name)”")
-        sleep(2)
-        note("da-them-\(name)", tree: false)
+        sleep(3)
+        return true
     }
     private var firstSearch = true
 
     /// Khung của một tác vụ trong trình sửa, nhận theo phần đầu câu mô tả ("Mã hóa, …").
     private func action(_ start: String) -> CGRect? {
         app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", start)).allElementsBoundByIndex.map { $0.frame }.first { $0.height > 20 }
+    }
+
+    /// Cuộn tới khi cả tác vụ nằm trong vùng nhìn thấy, không bị ô tìm kiếm che.
+    private func reveal(_ start: String) -> CGRect? {
+        for _ in 0..<8 {
+            guard let f = action(start) else { app.swipeDown(); sleep(1); continue }
+            if f.minY >= 110 && f.maxY <= 660 { return f }
+            let (from, to): (CGFloat, CGFloat) = f.minY < 110 ? (0.35, 0.55) : (0.55, 0.35)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to)))
+            sleep(1)
+        }
+        log("KHÔNG CUỘN TỚI “\(start)”")
+        return action(start)
     }
 
     /// Nút Xong trên bàn phím (không phải nút Xong ở góc trên, nút đó đóng trình sửa).
@@ -107,10 +145,10 @@ final class ShortcutUITests: XCTestCase {
 
     /// Mở rộng hai tác vụ có mũi tên: Chất lượng của JPEG và Dấu xuống dòng của Base64.
     private func expandOptions() {
-        if let f = action("Chuyển đổi ,") { tapPoint(f.minX + 0.277 * f.width, f.minY + 0.83 * f.height); sleep(2); note("mo-rong-jpeg") } else { log("KHÔNG THẤY tác vụ Chuyển đổi") }
+        if let f = reveal("Chuyển đổi ,") { tapPoint(f.minX + 0.277 * f.width, f.minY + 0.83 * f.height); sleep(2); note("mo-rong-jpeg") } else { log("KHÔNG THẤY tác vụ Chuyển đổi") }
         let slider = app.sliders.firstMatch
         if slider.exists { log("thanh trượt: \(slider.label) = \(slider.value ?? "")"); slider.adjust(toNormalizedSliderPosition: 0.5); sleep(1); note("chat-luong-giua", tree: false) } else { log("KHÔNG THẤY thanh Chất lượng") }
-        if let f = action("Mã hóa,") { tapPoint(f.minX + 0.288 * f.width, f.minY + 0.83 * f.height); sleep(2); note("mo-rong-base64") } else { log("KHÔNG THẤY tác vụ Mã hóa") }
+        if let f = reveal("Mã hóa,") { tapPoint(f.minX + 0.288 * f.width, f.minY + 0.83 * f.height); sleep(2); note("mo-rong-base64") } else { log("KHÔNG THẤY tác vụ Mã hóa") }
         if let b = find("Mỗi 76 ký tự", contains: true, timeout: 3) {
             tapCentre(b); sleep(2); note("chon-dau-xuong-dong")
             if let none = find("Không có", timeout: 4, last: true) { tapCentre(none); sleep(1); log("chọn Không có") } else { log("KHÔNG THẤY “Không có”") }
@@ -202,7 +240,9 @@ final class ShortcutUITests: XCTestCase {
     /// Làm đúng hướng dẫn từ đầu tới cuối rồi chạy Phím tắt vừa tạo.
     func testTaoPhimTat() throws {
         try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
-        app.launch()
+        // launch() tắt ứng dụng rồi mở lại, máy mô phỏng đang bận thì quá giờ; guide.sh đã mở sẵn
+        app.activate()
+        _ = app.wait(for: .runningForeground, timeout: 60)
         sleep(5)
         note("mo-ung-dung")
         tap(["Tạo phím tắt", "Phím tắt mới", "Thêm"], timeout: 5)
@@ -212,11 +252,11 @@ final class ShortcutUITests: XCTestCase {
         note("du-tac-vu")
 
         // Chiều rộng: chạm 640, xoá, gõ 828
-        if let f = action("Định cỡ lại ,") {
+        if let f = reveal("Định cỡ lại ,") {
             tapPoint(f.minX + 0.11 * f.width, f.minY + 0.83 * f.height)
             sleep(2)
             note("sua-chieu-rong")
-            app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "828")
+            enter(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "828")
             sleep(1)
             closeKeyboard()
             note("da-sua-chieu-rong", tree: false)
@@ -233,12 +273,16 @@ final class ShortcutUITests: XCTestCase {
         else { log("KHÔNG THẤY ô link") }
         sleep(2)
         note("o-link")
-        app.typeText(page)
+        enter(page)
         sleep(1)
+        log(find(page, contains: true, timeout: 3) == nil ? "LINK GÕ VÀO KHÔNG ĐÚNG" : "link đã vào ô")
         note("da-go-link")
-        if let v = find("Chọn biến", contains: true, timeout: 4) { tapCentre(v); log("chạm “\(v.label)”") } else { log("KHÔNG THẤY Chọn biến") }
-        sleep(3)
-        note("chon-bien")
+        // Thanh trên bàn phím có khi gợi ý sẵn biến; không thì qua "Chọn biến"
+        if find("Đã mã hóa Base64", timeout: 2, last: true) == nil {
+            if let v = find("Chọn biến", contains: true, timeout: 4) { tapCentre(v); log("chạm “\(v.label)”") } else { log("KHÔNG THẤY Chọn biến") }
+            sleep(3)
+            note("chon-bien")
+        }
         if let v = find("Đã mã hóa Base64", timeout: 4, last: true) { tapCentre(v); log("chọn biến “\(v.label)”") } else { log("KHÔNG THẤY biến") }
         sleep(2)
         closeKeyboard()
@@ -251,7 +295,7 @@ final class ShortcutUITests: XCTestCase {
             note("menu-ten")
             if tap(["Đổi tên"], timeout: 4) {
                 sleep(2)
-                app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30) + "Dịch màn hình\n")
+                enter(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30) + "Dịch màn hình\n")
                 sleep(1)
                 closeKeyboard()
                 note("da-doi-ten")
@@ -267,54 +311,14 @@ final class ShortcutUITests: XCTestCase {
         tap(["Xong", "Quay lại"], timeout: 4)
         sleep(2)
         note("thu-vien")
-    }
 
-    /// Cài đặt > Trợ năng > Cảm ứng > AssistiveTouch: bật nút nổi, gắn "Chạm một lần" vào Phím tắt, rồi bấm nút nổi thật.
-    func testNutNoi() throws {
-        try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
-        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        settings.launch()
-        sleep(4)
-        func go(_ labels: [String]) -> Bool {
-            for k in 0..<8 {
-                let p = NSPredicate(format: "label IN %@", labels)
-                if let e = settings.descendants(matching: .any).matching(p).allElementsBoundByIndex.first(where: { $0.isHittable }) { e.tap(); log("vào “\(labels[0])”"); sleep(2); return true }
-                if k < 7 { settings.swipeUp(); sleep(1) }
-            }
-            log("KHÔNG THẤY \(labels)")
-            return false
-        }
-        func look(_ name: String) {
-            step += 1
-            let tag = String(format: "%02d-%@", step, name)
-            try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(out)/\(tag).png"))
-            let lines = settings.debugDescription.components(separatedBy: "\n").filter { $0.contains("label: ") }
-            try? ("== \(tag)\n" + lines.map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: "\n") + "\n").write(toFile: "\(out)/\(tag).txt", atomically: true, encoding: .utf8)
-            log("[\(tag)]")
-        }
-        guard go(["Trợ năng", "Accessibility"]) else { look("cai-dat"); return }
-        look("tro-nang")
-        guard go(["Cảm ứng", "Touch"]) else { look("khong-co-cam-ung"); return }
-        look("cam-ung")
-        guard go(["AssistiveTouch"]) else { look("khong-co-assistivetouch"); return }
-        look("assistivetouch")
-        let toggle = settings.switches.firstMatch
-        if toggle.exists && (toggle.value as? String) != "1" { toggle.tap(); sleep(2); look("da-bat") }
-        guard go(["Chạm một lần", "Single-Tap"]) else { look("khong-co-cham-mot-lan"); return }
-        look("cham-mot-lan")
-        guard go([env["NAME"] ?? "Dịch màn hình"]) else { look("khong-co-phim-tat"); return }
-        look("da-chon")
-        // Mở một màn hình tiếng nước ngoài trong Safari rồi bấm nút nổi
-        open("http://localhost:8123/screens.html?" + (env["SCREEN"] ?? "ru_chat"))
-        sleep(5)
-        note("truoc-khi-bam-nut-noi", tree: false)
-        try? board.debugDescription.write(toFile: out + "/nut-noi.txt", atomically: true, encoding: .utf8)
-        if let b = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@ OR identifier CONTAINS[c] %@", "AssistiveTouch", "AssistiveTouch")).allElementsBoundByIndex.first {
-            let f = b.frame
-            log("nút nổi ở \(f)")
-            board.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
-        } else { log("KHÔNG THẤY nút nổi") }
-        agree("nut-noi", seconds: runSeconds)
-        note("sau-khi-bam-nut-noi", tree: false)
+        // Chạy lại khi ứng dụng Phím tắt hiện chữ tiếng Anh: màn hình chụp được có chữ cần dịch
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        sleep(6)
+        startShortcut("Dịch màn hình")
+        agree("tieng-anh", seconds: 60)
+        note("ban-dich", tree: false)
     }
 }

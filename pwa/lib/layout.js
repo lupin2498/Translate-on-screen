@@ -402,7 +402,10 @@
     return paras.filter((q) => q.lines.length > 1 || !paras.some((p) => p !== q && p.lines.length > 1 && shared(q, p) >= 0.8 * width(q) * height(q)));
   }
 
-  /** Đoạn nhiều dòng tự cho biết nó căn trái hay căn giữa; không rõ thì null. */
+  /** Lề mà các dòng cùng bắt đầu: chữ Ả Rập viết từ phải sang trái. */
+  const startEdge = (l) => (l.script === 'arabic' ? 'right' : 'left');
+
+  /** Đoạn nhiều dòng tự cho biết nó thẳng lề hay căn giữa; không rõ thì null. */
   function alignment(lines) {
     if (lines.length < 2) return null;
     const near = 0.5 * lines.reduce((s, l) => s + height(l), 0) / lines.length;
@@ -410,9 +413,10 @@
       const v = lines.map(f).sort((a, b) => a - b);
       return v.filter((x) => Math.abs(x - v[v.length >> 1]) <= near).length >= 0.8 * v.length;
     };
-    const left = agree((l) => l.left);
+    const start = startEdge(lines[0]);
+    const straight = agree((l) => l[start]);
     // Các dòng dài bằng nhau thì thẳng cả lề lẫn tâm: chưa kết luận được
-    return left === agree((l) => (l.left + l.right) / 2) ? null : left ? 'left' : 'center';
+    return straight === agree((l) => (l.left + l.right) / 2) ? null : straight ? start : 'center';
   }
 
   function paragraphs(lines, sameBackground, sameInk = () => true) {
@@ -614,9 +618,10 @@
       };
       const left = fits() ? 0 : space('left', f);
       const right = fits() ? 0 : space('right', f);
-      const off = f.left > 0.08 * w ? Math.abs((f.left + f.right) / 2 - w / 2) : Infinity;
-      // Thẳng lề trái với dòng ngay trên hoặc dưới mà lệch tâm: là chữ căn trái, không phải căn giữa
-      const column = items.some((o) => o !== b && Math.abs(o.left - b.left) <= 0.35 * b.lineHeight && Math.abs(o.left + o.right - b.left - b.right) > b.lineHeight
+      const off = (rtl ? w - f.right : f.left) > 0.08 * w ? Math.abs((f.left + f.right) / 2 - w / 2) : Infinity;
+      // Thẳng lề với dòng ngay trên hoặc dưới mà lệch tâm: không phải chữ căn giữa
+      const start = startEdge(b);
+      const column = items.some((o) => o !== b && Math.abs(o[start] - b[start]) <= 0.35 * b.lineHeight && Math.abs(o.left + o.right - b.left - b.right) > b.lineHeight
         && Math.max(o.top - b.bottom, b.top - o.bottom) <= 2 * b.lineHeight);
       const between = back.flat && !rtl && left > 1.5 * gap && Math.abs(left - right) < 0.25 * Math.min(left, right) && b.lines === 1 && left < 0.3 * w;
       const centered = b.align ? b.align === 'center' : off < 0.006 * w || (!column && (off < 0.03 * w || between));

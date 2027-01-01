@@ -26,7 +26,6 @@ Phần sau dấu `#` không được trình duyệt gửi lên máy chủ. Trang
 
 - Lần đầu cần mạng để tải bộ nhận chữ (khoảng 14 MB; thêm 4–11 MB khi gặp chữ Nga, Hàn, Nhật, Thái, Ả Rập hoặc Hindi lần đầu). Sau đó trang mở được cả khi mất mạng, nhưng dịch thì luôn cần mạng.
 - Dịch bằng địa chỉ Google Dịch miễn phí, cùng nguồn với bản Android. Đây không phải API chính thức: Google có thể tạm chặn khi gọi quá nhiều hoặc thay đổi mà không báo trước.
-- Trên iPhone, mỗi lần bấm mở một thẻ Safari mới.
 - Chữ viết dọc, chữ viết tay và chữ cách điệu có thể đọc sai.
 
 ## Cấu trúc
