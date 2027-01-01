@@ -1,0 +1,8 @@
+19:11:25 "GET /?mo=1 HTTP/1.1" 200 -
+19:11:27 "POST /__report HTTP/1.1" 204 -
+19:11:31 code 404, message File not found
+19:11:31 "GET /favicon.ico HTTP/1.1" 404 -
+19:12:29 "GET /?phimtat=50000 HTTP/1.1" 200 -
+19:12:34 "POST /__report HTTP/1.1" 204 -
+19:12:36 "GET /?phimtat=200000 HTTP/1.1" 200 -
+19:12:42 "POST /__report HTTP/1.1" 204 -

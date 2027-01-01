@@ -1,0 +1,217 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=124A5207-8557-4449-A3CD-D20DDB70528D -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testChayPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+2027-01-01 19:11:28.443999+0000 PhimTatUITests-Runner[15666:49067] [Default] Running tests...
+2027-01-01 19:11:28.505667+0000 PhimTatUITests-Runner[15666:49982] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 19:11:28.542579+0000 PhimTatUITests-Runner[15666:49978] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 19:11:58.217.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 19:11:58.224.
+Test Suite 'ShortcutUITests' started at 2027-01-01 19:11:58.224.
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 19:11:58.224
+    t =     1.00s Set Up
+    t =     1.02s Opening default application for URL shortcuts://run-shortcut?name=Link%2050000
+    t =     2.24s     Wait for com.apple.mobilesafari to idle
+    t =     2.65s     Wait for com.apple.shortcuts to idle
+    t =     6.17s Checking existence of `"Always Allow" Button`
+    t =     7.25s Checking existence of `"Luôn cho phép" Button`
+    t =     7.40s Checking existence of `"Allow" Button`
+    t =     7.52s Checking existence of `"Cho phép" Button`
+    t =     7.61s Checking existence of `"Always Allow" Button`
+    t =     8.21s Checking existence of `"Luôn cho phép" Button`
+    t =     8.45s Checking existence of `"Allow" Button`
+    t =     8.58s Checking existence of `"Cho phép" Button`
+    t =     9.14s Checking existence of `"Always Allow" Button`
+    t =     9.30s Checking existence of `"Luôn cho phép" Button`
+    t =     9.64s Checking existence of `"Allow" Button`
+    t =     9.92s Checking existence of `"Cho phép" Button`
+    t =    10.15s Checking existence of `"Always Allow" Button`
+    t =    10.40s Checking existence of `"Luôn cho phép" Button`
+    t =    10.61s Checking existence of `"Allow" Button`
+    t =    10.83s Checking existence of `"Cho phép" Button`
+    t =    11.41s Checking existence of `"Always Allow" Button`
+    t =    11.57s Checking existence of `"Luôn cho phép" Button`
+    t =    11.71s Checking existence of `"Allow" Button`
+    t =    11.86s Checking existence of `"Cho phép" Button`
+    t =    11.99s Checking existence of `"Always Allow" Button`
+    t =    12.16s Checking existence of `"Luôn cho phép" Button`
+    t =    12.34s Checking existence of `"Allow" Button`
+    t =    12.66s Checking existence of `"Cho phép" Button`
+    t =    13.37s Checking existence of `"Always Allow" Button`
+    t =    13.49s Checking existence of `"Luôn cho phép" Button`
+    t =    13.66s Checking existence of `"Allow" Button`
+    t =    13.92s Checking existence of `"Cho phép" Button`
+    t =    14.19s Checking existence of `"Always Allow" Button`
+    t =    14.40s Checking existence of `"Luôn cho phép" Button`
+    t =    14.59s Checking existence of `"Allow" Button`
+    t =    14.74s Checking existence of `"Cho phép" Button`
+    t =    15.34s Checking existence of `"Always Allow" Button`
+    t =    15.45s Checking existence of `"Luôn cho phép" Button`
+    t =    15.61s Checking existence of `"Allow" Button`
+    t =    15.89s Checking existence of `"Cho phép" Button`
+    t =    16.28s Checking existence of `"Always Allow" Button`
+    t =    16.87s Checking existence of `"Luôn cho phép" Button`
+    t =    17.18s Checking existence of `"Allow" Button`
+    t =    17.44s Checking existence of `"Cho phép" Button`
+    t =    18.01s Checking existence of `"Always Allow" Button`
+    t =    18.18s Checking existence of `"Luôn cho phép" Button`
+    t =    18.28s Checking existence of `"Allow" Button`
+    t =    18.61s Tap "Allow" Button
+    t =    18.61s     Wait for com.apple.springboard to idle
+    t =    18.64s     Find the "Allow" Button
+    t =    18.75s     Check for interrupting elements affecting "Allow" Button
+    t =    18.77s         Wait for com.apple.shortcuts to idle
+    t =    18.97s     Synthesize event
+    t =    19.49s     Wait for com.apple.springboard to idle
+    t =    20.24s Checking existence of `"Cho phép" Button`
+    t =    22.61s Checking existence of `"Always Allow" Button`
+    t =    22.98s Checking existence of `"Luôn cho phép" Button`
+    t =    23.23s Checking existence of `"Allow" Button`
+    t =    23.44s Checking existence of `"Cho phép" Button`
+    t =    24.05s Checking existence of `"Always Allow" Button`
+    t =    24.37s Tap "Always Allow" Button
+    t =    24.37s     Wait for com.apple.springboard to idle
+    t =    24.38s     Find the "Always Allow" Button
+    t =    24.57s     Check for interrupting elements affecting "Always Allow" Button
+    t =    24.60s         Wait for com.apple.mobilesafari to idle
+    t =    25.03s     Synthesize event
+    t =    25.40s     Wait for com.apple.springboard to idle
+    t =    25.54s Checking existence of `"Luôn cho phép" Button`
+    t =    25.90s Checking existence of `"Allow" Button`
+    t =    26.09s Checking existence of `"Cho phép" Button`
+    t =    26.32s Checking existence of `"Always Allow" Button`
+    t =    26.64s Checking existence of `"Luôn cho phép" Button`
+    t =    26.84s Checking existence of `"Allow" Button`
+    t =    26.98s Checking existence of `"Cho phép" Button`
+    t =    27.48s Checking existence of `"Always Allow" Button`
+    t =    27.63s Checking existence of `"Luôn cho phép" Button`
+    t =    27.75s Checking existence of `"Allow" Button`
+    t =    27.96s Ignoring failure to get hierarchy for remote element in process 16301 (Error getting main window kAXErrorInvalidUIElement)
+    t =    27.98s Checking existence of `"Cho phép" Button`
+    t =    28.06s Checking existence of `"Always Allow" Button`
+    t =    28.16s Checking existence of `"Luôn cho phép" Button`
+    t =    28.29s Checking existence of `"Allow" Button`
+    t =    28.38s Checking existence of `"Cho phép" Button`
+    t =    29.01s Opening default application for URL shortcuts://run-shortcut?name=Link%20200000
+    t =    29.26s     Wait for com.apple.mobilesafari to idle
+    t =    29.28s     Wait for com.apple.shortcuts to idle
+    t =    29.28s Checking existence of `"Always Allow" Button`
+    t =    29.53s Checking existence of `"Luôn cho phép" Button`
+    t =    29.74s Checking existence of `"Allow" Button`
+    t =    29.97s Checking existence of `"Cho phép" Button`
+    t =    30.35s Checking existence of `"Always Allow" Button`
+    t =    30.71s Checking existence of `"Luôn cho phép" Button`
+    t =    30.90s Checking existence of `"Allow" Button`
+    t =    31.06s Checking existence of `"Cho phép" Button`
+    t =    31.61s Checking existence of `"Always Allow" Button`
+    t =    32.01s Checking existence of `"Luôn cho phép" Button`
+    t =    32.30s Checking existence of `"Allow" Button`
+    t =    32.44s Checking existence of `"Cho phép" Button`
+    t =    32.52s Checking existence of `"Always Allow" Button`
+    t =    32.66s Checking existence of `"Luôn cho phép" Button`
+    t =    32.87s Checking existence of `"Allow" Button`
+    t =    33.09s Checking existence of `"Cho phép" Button`
+    t =    33.61s Checking existence of `"Always Allow" Button`
+    t =    33.89s Checking existence of `"Luôn cho phép" Button`
+    t =    34.04s Checking existence of `"Allow" Button`
+    t =    34.15s Checking existence of `"Cho phép" Button`
+    t =    34.26s Checking existence of `"Always Allow" Button`
+    t =    34.38s Checking existence of `"Luôn cho phép" Button`
+    t =    34.56s Checking existence of `"Allow" Button`
+    t =    34.75s Checking existence of `"Cho phép" Button`
+    t =    35.43s Checking existence of `"Always Allow" Button`
+    t =    35.73s Checking existence of `"Luôn cho phép" Button`
+    t =    35.99s Checking existence of `"Allow" Button`
+    t =    36.42s Tap "Allow" Button
+    t =    36.42s     Wait for com.apple.springboard to idle
+    t =    36.42s     Find the "Allow" Button
+    t =    36.51s     Check for interrupting elements affecting "Allow" Button
+    t =    36.53s         Wait for com.apple.shortcuts to idle
+    t =    36.65s     Synthesize event
+    t =    36.96s     Wait for com.apple.springboard to idle
+    t =    37.32s Checking existence of `"Cho phép" Button`
+    t =    40.08s Ignoring failure to get hierarchy for remote element in process 16301 (Error getting main window kAXErrorInvalidUIElement)
+    t =    40.22s Checking existence of `"Always Allow" Button`
+    t =    40.52s Checking existence of `"Luôn cho phép" Button`
+    t =    40.76s Checking existence of `"Allow" Button`
+    t =    40.87s Checking existence of `"Cho phép" Button`
+    t =    41.48s Checking existence of `"Always Allow" Button`
+    t =    41.70s Tap "Always Allow" Button
+    t =    41.70s     Wait for com.apple.springboard to idle
+    t =    41.72s     Find the "Always Allow" Button
+    t =    41.94s     Check for interrupting elements affecting "Always Allow" Button
+    t =    41.97s         Wait for com.apple.mobilesafari to idle
+    t =    42.13s     Synthesize event
+    t =    42.46s     Wait for com.apple.springboard to idle
+    t =    42.47s Checking existence of `"Luôn cho phép" Button`
+    t =    42.74s Checking existence of `"Allow" Button`
+    t =    43.06s Checking existence of `"Cho phép" Button`
+    t =    43.23s Checking existence of `"Always Allow" Button`
+    t =    43.49s Checking existence of `"Luôn cho phép" Button`
+    t =    43.71s Checking existence of `"Allow" Button`
+    t =    43.95s Checking existence of `"Cho phép" Button`
+    t =    44.61s Checking existence of `"Always Allow" Button`
+    t =    44.74s Checking existence of `"Luôn cho phép" Button`
+    t =    44.87s Checking existence of `"Allow" Button`
+    t =    45.02s Checking existence of `"Cho phép" Button`
+    t =    45.15s Checking existence of `"Always Allow" Button`
+    t =    45.26s Checking existence of `"Luôn cho phép" Button`
+    t =    45.38s Checking existence of `"Allow" Button`
+    t =    45.49s Checking existence of `"Cho phép" Button`
+    t =    46.01s Checking existence of `"Always Allow" Button`
+    t =    46.07s Checking existence of `"Luôn cho phép" Button`
+    t =    46.14s Checking existence of `"Allow" Button`
+    t =    46.19s Checking existence of `"Cho phép" Button`
+    t =    46.24s Checking existence of `"Always Allow" Button`
+    t =    46.36s Checking existence of `"Luôn cho phép" Button`
+    t =    46.46s Checking existence of `"Allow" Button`
+    t =    46.57s Checking existence of `"Cho phép" Button`
+    t =    47.08s Checking existence of `"Always Allow" Button`
+    t =    47.13s Checking existence of `"Luôn cho phép" Button`
+    t =    47.19s Checking existence of `"Allow" Button`
+    t =    47.24s Checking existence of `"Cho phép" Button`
+    t =    47.29s Checking existence of `"Always Allow" Button`
+    t =    47.38s Checking existence of `"Luôn cho phép" Button`
+    t =    47.46s Checking existence of `"Allow" Button`
+    t =    47.57s Checking existence of `"Cho phép" Button`
+    t =    48.11s Checking existence of `"Always Allow" Button`
+    t =    48.20s Checking existence of `"Luôn cho phép" Button`
+    t =    48.28s Checking existence of `"Allow" Button`
+    t =    48.36s Checking existence of `"Cho phép" Button`
+    t =    48.41s Checking existence of `"Always Allow" Button`
+    t =    48.52s Checking existence of `"Luôn cho phép" Button`
+    t =    48.62s Checking existence of `"Allow" Button`
+    t =    48.71s Checking existence of `"Cho phép" Button`
+    t =    49.19s Checking existence of `"Always Allow" Button`
+    t =    49.25s Checking existence of `"Luôn cho phép" Button`
+    t =    49.30s Checking existence of `"Allow" Button`
+    t =    49.36s Checking existence of `"Cho phép" Button`
+    t =    49.43s Checking existence of `"Always Allow" Button`
+    t =    80.47s Checking existence of `"Always Allow" Button` (retry 1)
+    t =   111.51s Checking existence of `"Always Allow" Button` (retry 2)
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:83: error: -[PhimTatUITests.ShortcutUITests testChayPhimTat] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   142.70s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' failed (142.955 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-01 19:14:21.181.
+	 Executed 1 test, with 1 failure (0 unexpected) in 142.955 (142.957) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 19:14:21.183.
+	 Executed 1 test, with 1 failure (0 unexpected) in 142.955 (142.959) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 19:14:21.184.
+	 Executed 1 test, with 1 failure (0 unexpected) in 142.955 (142.967) seconds
+2027-01-01 19:15:15.757 xcodebuild[6824:26470] [MT] IDETestOperationsObserverDebug: 465.655 elapsed -- Testing started completed.
+2027-01-01 19:15:15.772 xcodebuild[6824:26470] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 19:15:15.778 xcodebuild[6824:26470] [MT] IDETestOperationsObserverDebug: 465.655 sec, +465.655 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_19-07-29-+0000.xcresult
+
+Failing tests:
+	ShortcutUITests.testChayPhimTat()
+
+** TEST EXECUTE FAILED **
+
+Testing started
