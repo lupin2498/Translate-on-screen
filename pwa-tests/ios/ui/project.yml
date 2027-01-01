@@ -1,0 +1,37 @@
+# Kiểm thử giao diện: tự tạo Phím tắt trong ứng dụng Phím tắt (tiếng Việt) đúng như hướng dẫn rồi chạy thử.
+name: PhimTat
+options:
+  bundleIdPrefix: com.dichmanhinh
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Opener:
+    type: application
+    platform: iOS
+    sources: [../opener/Opener.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dichmanhinh.opener
+        INFOPLIST_FILE: ../opener/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        SWIFT_VERSION: "5.0"
+  PhimTatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ShortcutUITests.swift]
+    dependencies:
+      - target: Opener
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dichmanhinh.phimtat.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Opener
+schemes:
+  PhimTat:
+    build:
+      targets:
+        Opener: all
+        PhimTatUITests: [test]
+    test:
+      targets: [PhimTatUITests]

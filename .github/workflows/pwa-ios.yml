@@ -6,7 +6,10 @@ on:
     inputs:
       task:
         description: "Tên kịch bản trong pwa-tests/ios (không gồm .sh)"
-        default: shortcut
+        default: openlong
+      os:
+        description: "Danh sách máy (JSON)"
+        default: '["macos-15", "macos-26"]'
 
 permissions:
   contents: write
@@ -23,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
+        os: ${{ fromJSON(inputs.os) }}
     env:
       REPORT: ${{ github.workspace }}/pwa-ios-report
     steps:

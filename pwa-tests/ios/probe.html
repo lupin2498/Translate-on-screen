@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><h1 id="o">...</h1><img id="i" style="width:100%">
+<script>
+// Trang thử: báo về máy chủ độ dài phần sau dấu # và ảnh giải mã được.
+const doc=Math.random().toString(36).slice(2,8);
+async function run(event){
+  const h=location.hash.slice(1); let s=0; for(let i=0;i<h.length;i++) s=(s*31+h.charCodeAt(i))>>>0;
+  o.textContent=event+' '+h.length+' / '+s;
+  const r={test:'link',event,doc,q:location.search,n:h.length,sum:s,head:h.slice(0,24),tail:h.slice(-12),ua:navigator.userAgent};
+  if(/^(%2F|\/)9j/.test(h)){ await new Promise(k=>{i.onload=i.onerror=k;i.src='data:image/jpeg;base64,'+decodeURIComponent(h)}); r.image=i.naturalWidth+'x'+i.naturalHeight; }
+  fetch('/__report',{method:'POST',body:JSON.stringify(r)});
+}
+addEventListener('hashchange',()=>run('hashchange')); run('load');
+</script>

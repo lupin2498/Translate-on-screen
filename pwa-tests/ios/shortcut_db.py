@@ -1,29 +1,50 @@
 #!/usr/bin/env python3
-"""Cài một Phím tắt thẳng vào cơ sở dữ liệu của ứng dụng Phím tắt trên iPhone Simulator (chỉ để kiểm thử).
+"""Sửa cơ sở dữ liệu của ứng dụng Phím tắt trên iPhone Simulator để có sẵn các Phím tắt thử (chỉ để kiểm thử).
 
 iPhone thật chỉ nhận tệp .shortcut đã ký bằng tài khoản iCloud nên người dùng tự tạo theo hướng dẫn;
-bản cài ở đây gồm đúng những tác vụ đó.
+bản cài ở đây gồm đúng những tác vụ đó. Dòng dữ liệu được nhân từ một Phím tắt do chính ứng dụng tạo ra.
 
-Dùng: shortcut_db.py <Shortcuts.sqlite> <tên> <địa chỉ trang> [--image <link ảnh>] [--width N] [--quality 0…1] [--long <link văn bản>]
-  --image: lấy ảnh từ link thay cho "Chụp ảnh màn hình" (khi Simulator không chụp được)
-  --long:  chỉ thử "Mở URL" với một link dài đọc từ máy chủ
+Dùng: shortcut_db.py <Shortcuts.sqlite> dump
+      shortcut_db.py <Shortcuts.sqlite> add <tên> <địa chỉ trang> [--image tệp] [--chars N]
 """
 import argparse
+import base64
 import plistlib
 import re
 import sqlite3
-import time
 import uuid
 
 p = argparse.ArgumentParser()
 p.add_argument("db")
-p.add_argument("name")
-p.add_argument("page")
-p.add_argument("--image")
-p.add_argument("--long")
+p.add_argument("op")
+p.add_argument("name", nargs="?")
+p.add_argument("page", nargs="?")
+p.add_argument("--image", help="dùng ảnh này thay cho Chụp ảnh màn hình")
+p.add_argument("--chars", type=int, help="chỉ thử Mở URL với link dài N ký tự")
 p.add_argument("--width", type=int, default=828)
 p.add_argument("--quality", type=float, default=0.5)
 args = p.parse_args()
+con = sqlite3.connect(args.db)
+con.row_factory = sqlite3.Row
+for fn in set(re.findall(r"NSCoreData\w+", " ".join(r[0] or "" for r in con.execute("select sql from sqlite_master")))):
+    con.create_function(fn, -1, lambda *_: None)
+
+if args.op == "dump":
+    for table in ("Z_PRIMARYKEY", "ZSHORTCUT", "ZSHORTCUTACTIONS", "ZSHORTCUTICON", "ZLIBRARY", "ZCOLLECTION"):
+        print("==", table)
+        for r in con.execute(f"select * from {table}"):
+            out = {}
+            for k in r.keys():
+                v = r[k]
+                if isinstance(v, bytes):
+                    try:
+                        v = "plist:" + repr(plistlib.loads(v))[:300]
+                    except Exception:  # noqa: BLE001
+                        v = f"{len(v)} byte {v[:24].hex()}"
+                if v is not None:
+                    out[k] = v
+            print("  ", out)
+    raise SystemExit
 
 
 def new_id():
@@ -44,54 +65,41 @@ def action(kind, **params):
     return {"WFWorkflowActionIdentifier": "is.workflow.actions." + kind, "WFWorkflowActionParameters": params}
 
 
-shot, small, jpeg, b64 = new_id(), new_id(), new_id(), new_id()
-if args.long:
-    actions = [action("downloadurl", UUID=shot, WFURL=args.long),
-               action("openurl", WFInput=text("", shot, "Contents of URL"))]
+a, b, c, d, e = (new_id() for _ in range(5))
+if args.chars:
+    actions = [action("gettext", UUID=a, WFTextActionText=f"{args.page}?phimtat={args.chars}#" + "C" * args.chars),
+               action("openurl", WFInput=output(a, "Text"))]
 else:
-    first = (action("downloadurl", UUID=shot, WFURL=args.image), "Contents of URL") if args.image \
-        else (action("takescreenshot", UUID=shot), "Screenshot")
-    actions = [
-        first[0],
-        action("image.resize", UUID=small, WFImage=output(shot, first[1]), WFImageResizeKey="Size", WFImageResizeWidth=str(args.width)),
-        action("image.convert", UUID=jpeg, WFInput=output(small, "Resized Image"), WFImageFormat="JPEG",
+    if args.image:
+        actions = [action("gettext", UUID=e, WFTextActionText=base64.b64encode(open(args.image, "rb").read()).decode()),
+                   action("base64encode", UUID=a, WFInput=output(e, "Text"), WFEncodeMode="Decode")]
+        source = output(a, "Base64 Encoded")
+    else:
+        actions = [action("takescreenshot", UUID=a)]
+        source = output(a, "Screenshot")
+    actions += [
+        action("image.resize", UUID=b, WFImage=source, WFImageResizeKey="Size", WFImageResizeWidth=str(args.width)),
+        action("image.convert", UUID=c, WFInput=output(b, "Resized Image"), WFImageFormat="JPEG",
                WFImageCompressionQuality=args.quality, WFImagePreserveMetadata=False),
-        action("base64encode", UUID=b64, WFInput=output(jpeg, "Converted Image"), WFEncodeMode="Encode", WFBase64LineBreakMode="None"),
-        action("openurl", WFInput=text(args.page + "#", b64, "Base64 Encoded")),
+        action("base64encode", UUID=d, WFInput=output(c, "Converted Image"), WFEncodeMode="Encode", WFBase64LineBreakMode="None"),
+        action("openurl", WFInput=text(args.page + "#", d, "Base64 Encoded")),
     ]
 
-con = sqlite3.connect(args.db)
-# Các trigger của Core Data gọi hàm riêng, sqlite3 thường không có
-for name in set(re.findall(r"NSCoreData\w+", " ".join(r[0] or "" for r in con.execute("select sql from sqlite_master")))):
-    con.create_function(name, -1, lambda *_: None)
-ent = {n: (e, m) for e, n, m in con.execute("select Z_ENT, Z_NAME, Z_MAX from Z_PRIMARYKEY")}
-print({k: v for k, v in ent.items() if "hortcut" in k})
 
-
-def insert(entity, **cols):
-    e = ent[entity][0]
-    pk = con.execute("select Z_MAX from Z_PRIMARYKEY where Z_ENT=?", (e,)).fetchone()[0] + 1
-    table = "Z" + entity.upper()
-    have = {r[1] for r in con.execute(f"pragma table_info({table})")}
-    row = {"Z_PK": pk, "Z_ENT": e, "Z_OPT": 1, **{k: v for k, v in cols.items() if k in have}}
-    con.execute(f"insert into {table} ({','.join(row)}) values ({','.join('?' * len(row))})", list(row.values()))
-    con.execute("update Z_PRIMARYKEY set Z_MAX=? where Z_ENT=?", (pk, e))
+def clone(table, **change):
+    """Nhân dòng mới nhất của bảng, chỉ đổi các cột được nêu."""
+    row = con.execute(f"select * from {table} order by Z_PK desc limit 1").fetchone()
+    cols = {k: row[k] for k in row.keys()}
+    pk = con.execute("select Z_MAX from Z_PRIMARYKEY where Z_ENT=?", (cols["Z_ENT"],)).fetchone()[0] + 1
+    cols.update(change, Z_PK=pk, Z_OPT=1)
+    con.execute(f"insert into {table} ({','.join(cols)}) values ({','.join('?' * len(cols))})", list(cols.values()))
+    con.execute("update Z_PRIMARYKEY set Z_MAX=? where Z_ENT=?", (pk, cols["Z_ENT"]))
     return pk
 
 
-now = time.time() - 978307200
-s = insert("Shortcut", ZACTIONCOUNT=len(actions), ZNAME=args.name, ZWORKFLOWID=new_id(), ZCREATIONDATE=now, ZMODIFICATIONDATE=now,
-           ZTOMBSTONED=0, ZHIDDENFROMLIBRARYANDSYNC=0, ZHIDDENFROMWIDGET=0, ZDISABLEDONLOCKSCREEN=0, ZHASSHORTCUTINPUTVARIABLES=0,
-           ZHASOUTPUTFALLBACK=0, ZRECEIVESONSCREENCONTENT=0, ZREMOTEQUARANTINESTATUSVALUE=0, ZRUNEVENTSCOUNT=0, ZTRIGGERCOUNT=0,
-           ZLASTSYNCEDHASH=0, ZSYNCHASH=0, ZLASTSYNCEDENCRYPTEDSCHEMAVERSION=0, ZWANTEDENCRYPTEDSCHEMAVERSION=0,
-           ZSHOULDAUTOUPDATEASSOCIATEDAPPBUNDLEIDENTIFIER=0, ZLASTMIGRATEDCLIENTVERSION="2605.0.5", ZMINIMUMCLIENTVERSION="900",
-           ZLASTSAVEDONDEVICENAME="iPhone", ZACTIONSDESCRIPTION="",
-           ZINPUTCLASSESDATA=plistlib.dumps([], fmt=plistlib.FMT_BINARY), ZOUTPUTCLASSESDATA=plistlib.dumps([], fmt=plistlib.FMT_BINARY),
-           ZIMPORTQUESTIONSDATA=plistlib.dumps([], fmt=plistlib.FMT_BINARY))
-a = insert("ShortcutActions", ZSHORTCUT=s, ZDATA=plistlib.dumps(actions, fmt=plistlib.FMT_BINARY))
-i = insert("ShortcutIcon", ZWORKFLOW=s, ZBACKGROUNDCOLORVALUE=463140863, ZGLYPHNUMBER=59511)
-con.execute("update ZSHORTCUT set ZACTIONS=?, ZICON=? where Z_PK=?", (a, i, s))
+s = clone("ZSHORTCUT", ZNAME=args.name, ZWORKFLOWID=new_id(), ZACTIONCOUNT=len(actions))
+x = clone("ZSHORTCUTACTIONS", ZSHORTCUT=s, ZDATA=plistlib.dumps(actions, fmt=plistlib.FMT_BINARY))
+i = clone("ZSHORTCUTICON", ZWORKFLOW=s)
+con.execute("update ZSHORTCUT set ZACTIONS=?, ZICON=? where Z_PK=?", (x, i, s))
 con.commit()
-print("đã cài", args.name, "gồm", len(actions), "tác vụ")
-con.execute("pragma wal_checkpoint(truncate)")
-con.close()
+print("đã thêm", args.name, "gồm", len(actions), "tác vụ, dòng", s)
