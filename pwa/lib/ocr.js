@@ -124,10 +124,19 @@
       return files.get(path);
     };
 
+    let code = null;
+    const compile = () => {
+      if (!code) {
+        code = file(WASM).then((wasm) => WebAssembly.compile(wasm));
+        code.catch(() => { code = null; });
+      }
+      return code;
+    };
+
     const worker = (i) => {
       if (!pool[i]) {
         const { call, stop } = connect(opt.base + 'lib/ocr-worker.js?v=' + opt.version);
-        const ready = file(WASM).then((wasm) => call('start', { wasm }));
+        const ready = compile().then((module) => call('start', { module }));
         ready.catch(() => { stop(); pool[i] = null; });
         pool[i] = { call: (op, args, transfer) => ready.then(() => call(op, args, transfer)), stop, models: new Map(), image: null };
       }

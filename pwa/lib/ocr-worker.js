@@ -14,10 +14,12 @@ async function run(session, data, dims) {
 }
 
 const OPS = {
-  start({ wasm }) {
+  /** Mã WebAssembly đã biên dịch sẵn, dùng chung cho mọi Worker: mở nhanh hơn và đỡ tốn bộ nhớ hơn là mỗi Worker tự biên dịch. */
+  start({ module }) {
     ort.env.logLevel = 'error';
     ort.env.wasm.numThreads = 1;
-    ort.env.wasm.wasmPaths = { 'ort-wasm-simd.wasm': URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' })) };
+    ort.env.wasm.wasmPaths = { 'ort-wasm-simd.wasm': URL.createObjectURL(new Blob([])) };
+    WebAssembly.instantiateStreaming = async (response, imports) => ({ module, instance: await WebAssembly.instantiate(module, imports) });
   },
 
   async load({ name, onnx, chars }) {
