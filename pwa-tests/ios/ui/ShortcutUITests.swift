@@ -113,8 +113,8 @@ final class ShortcutUITests: XCTestCase {
         if let f = action("Mã hóa,") { tapPoint(f.minX + 0.288 * f.width, f.minY + 0.83 * f.height); sleep(2); note("mo-rong-base64") } else { log("KHÔNG THẤY tác vụ Mã hóa") }
         if let b = find("Mỗi 76 ký tự", contains: true, timeout: 3) {
             tapCentre(b); sleep(2); note("chon-dau-xuong-dong")
-            if let none = find("Không", timeout: 4, last: true) { tapCentre(none); sleep(1); log("chọn Không") } else { log("KHÔNG THẤY “Không”") }
-            note("da-chon-khong")
+            if let none = find("Không có", timeout: 4, last: true) { tapCentre(none); sleep(1); log("chọn Không có") } else { log("KHÔNG THẤY “Không có”") }
+            note("da-chon-khong-co")
         } else { log("KHÔNG THẤY Mỗi 76 ký tự") }
     }
 
