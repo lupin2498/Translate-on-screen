@@ -1,0 +1,6 @@
+    iPhone 16 (124A5207-8557-4449-A3CD-D20DDB70528D) (Shutdown) 
+dựng: 0
+testChayPhimTat RUN=Dich man hinh|Cho roi dich RUN_SECONDS=35: 0
+testManHinhMau SCREENS=ru_chat|zh_chat|ja_app|en_article|ko_news|ar_news RUN_SECONDS=28: 0
+testTuManHinhChinh SPOTLIGHT=Dich man hinh RUN_SECONDS=30: 65
+testChayPhimTat RUN=Truc tiep|Bang dich RUN_SECONDS=35: 142

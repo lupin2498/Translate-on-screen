@@ -1,0 +1,91 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=124A5207-8557-4449-A3CD-D20DDB70528D -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testManHinhMau" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+2027-01-01 20:12:08.339399+0000 PhimTatUITests-Runner[17247:54144] [Default] Running tests...
+2027-01-01 20:12:08.401112+0000 PhimTatUITests-Runner[17247:54237] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 20:12:08.481620+0000 PhimTatUITests-Runner[17247:54243] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 20:12:09.949.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:12:09.951.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:12:09.951.
+Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' started.
+    t =     0.00s Start Test at 2027-01-01 20:12:09.953
+    t =     0.11s Set Up
+    t =     0.13s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =     0.41s     Wait for com.apple.shortcuts to idle
+    t =     0.45s     Wait for com.apple.ShortcutsUI to idle
+    t =     0.46s     Wait for com.apple.springboard to idle
+    t =     2.50s Opening default application for URL http://localhost:8123/screens.html?ru_chat
+    t =     6.71s     Wait for com.apple.mobilesafari to idle
+    t =     6.93s     Wait for com.apple.ShortcutsUI to idle
+    t =     6.94s     Wait for com.apple.springboard to idle
+    t =    39.11s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =    40.28s     Wait for com.apple.mobilesafari to idle
+    t =    40.81s     Wait for com.apple.shortcuts to idle
+    t =    40.81s     Wait for com.apple.ShortcutsUI to idle
+    t =    41.28s     Wait for com.apple.springboard to idle
+    t =    43.32s Opening default application for URL http://localhost:8123/screens.html?zh_chat
+    t =    43.91s     Wait for com.apple.mobilesafari to idle
+    t =    44.25s     Wait for com.apple.shortcuts to idle
+    t =    44.25s     Wait for com.apple.ShortcutsUI to idle
+    t =    44.73s     Wait for com.apple.springboard to idle
+    t =   102.41s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   103.58s     Wait for com.apple.mobilesafari to idle
+    t =   103.84s     Wait for com.apple.shortcuts to idle
+    t =   103.89s     Wait for com.apple.ShortcutsUI to idle
+    t =   104.05s     Wait for com.apple.springboard to idle
+    t =   106.07s Opening default application for URL http://localhost:8123/screens.html?ja_app
+    t =   106.67s     Wait for com.apple.mobilesafari to idle
+    t =   106.68s     Wait for com.apple.shortcuts to idle
+    t =   106.68s     Wait for com.apple.ShortcutsUI to idle
+    t =   106.69s     Wait for com.apple.springboard to idle
+    t =   138.54s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   139.21s     Wait for com.apple.mobilesafari to idle
+    t =   139.23s     Wait for com.apple.shortcuts to idle
+    t =   139.23s     Wait for com.apple.ShortcutsUI to idle
+    t =   139.24s     Wait for com.apple.springboard to idle
+    t =   141.25s Opening default application for URL http://localhost:8123/screens.html?en_article
+    t =   141.81s     Wait for com.apple.mobilesafari to idle
+    t =   141.82s     Wait for com.apple.shortcuts to idle
+    t =   142.07s     Wait for com.apple.ShortcutsUI to idle
+    t =   142.11s     Wait for com.apple.springboard to idle
+    t =   173.73s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   174.76s     Wait for com.apple.mobilesafari to idle
+    t =   174.78s     Wait for com.apple.shortcuts to idle
+    t =   174.79s     Wait for com.apple.ShortcutsUI to idle
+    t =   175.95s     Wait for com.apple.springboard to idle
+    t =   178.01s Opening default application for URL http://localhost:8123/screens.html?ko_news
+    t =   179.84s     Wait for com.apple.mobilesafari to idle
+    t =   180.12s     Wait for com.apple.ShortcutsUI to idle
+    t =   180.28s     Wait for com.apple.springboard to idle
+    t =   212.15s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   213.11s     Wait for com.apple.mobilesafari to idle
+    t =   213.17s     Wait for com.apple.shortcuts to idle
+    t =   213.17s     Wait for com.apple.ShortcutsUI to idle
+    t =   213.19s     Wait for com.apple.springboard to idle
+    t =   215.34s Opening default application for URL http://localhost:8123/screens.html?ar_news
+    t =   216.00s     Wait for com.apple.mobilesafari to idle
+    t =   216.23s     Wait for com.apple.shortcuts to idle
+    t =   216.23s     Wait for com.apple.ShortcutsUI to idle
+    t =   216.46s     Wait for com.apple.springboard to idle
+    t =   248.16s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' passed (248.281 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 20:16:18.242.
+	 Executed 1 test, with 0 failures (0 unexpected) in 248.281 (248.291) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:16:18.243.
+	 Executed 1 test, with 0 failures (0 unexpected) in 248.281 (248.292) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 20:16:18.243.
+	 Executed 1 test, with 0 failures (0 unexpected) in 248.281 (248.294) seconds
+2027-01-01 20:16:20.564 xcodebuild[16411:52090] [MT] IDETestOperationsObserverDebug: 269.293 elapsed -- Testing started completed.
+2027-01-01 20:16:20.565 xcodebuild[16411:52090] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:16:20.565 xcodebuild[16411:52090] [MT] IDETestOperationsObserverDebug: 269.293 sec, +269.293 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-11-50-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,76 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=124A5207-8557-4449-A3CD-D20DDB70528D -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testChayPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+2027-01-01 20:18:05.625162+0000 PhimTatUITests-Runner[30049:88212] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 20:18:06.922.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:18:06.922.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:18:06.922.
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 20:18:06.923
+    t =     0.24s Set Up
+    t =     0.25s Opening default application for URL shortcuts://run-shortcut?name=Truc%20tiep
+    t =     1.62s     Wait for com.apple.ShortcutsUI to idle
+    t =     2.02s     Wait for com.apple.shortcuts to idle
+    t =     2.10s     Wait for com.apple.springboard to idle
+    t =     2.25s Checking existence of `"Always Allow" Button`
+    t =     3.46s Tap "Always Allow" Button
+    t =     3.47s     Wait for com.apple.springboard to idle
+    t =     3.47s     Find the "Always Allow" Button
+    t =     3.64s     Check for interrupting elements affecting "Always Allow" Button
+    t =     3.67s         Wait for com.apple.shortcuts to idle
+    t =     3.81s         Wait for com.apple.ShortcutsUI to idle
+    t =     3.92s     Synthesize event
+    t =     4.27s     Wait for com.apple.springboard to idle
+    t =     5.12s Checking existence of `"Luôn cho phép" Button`
+    t =     7.09s Checking existence of `"Allow" Button`
+    t =     7.79s Checking existence of `"Cho phép" Button`
+    t =     8.16s Checking existence of `"Always Allow" Button`
+    t =     8.56s Checking existence of `"Luôn cho phép" Button`
+    t =     8.83s Checking existence of `"Allow" Button`
+    t =     9.10s Checking existence of `"Cho phép" Button`
+    t =     9.49s Checking existence of `"Always Allow" Button`
+    t =     9.99s Tap "Always Allow" Button
+    t =     9.99s     Wait for com.apple.ShortcutsUI to idle
+    t =    10.19s     Find the "Always Allow" Button
+    t =    10.27s     Check for interrupting elements affecting "Always Allow" Button
+    t =    10.33s         Wait for com.apple.mobilesafari to idle
+    t =    10.68s         Wait for com.apple.springboard to idle
+    t =    10.84s     Synthesize event
+    t =    11.24s     Wait for com.apple.ShortcutsUI to idle
+    t =    11.51s Checking existence of `"Luôn cho phép" Button`
+    t =    11.55s Checking existence of `"Allow" Button`
+    t =    11.63s Checking existence of `"Cho phép" Button`
+    t =    37.60s Opening default application for URL shortcuts://run-shortcut?name=Bang%20dich
+    t =    38.13s     Wait for com.apple.mobilesafari to idle
+    t =    38.14s     Wait for com.apple.ShortcutsUI to idle
+    t =    38.15s     Wait for com.apple.shortcuts to idle
+    t =    38.15s     Wait for com.apple.springboard to idle
+    t =    38.20s Checking existence of `"Always Allow" Button`
+    t =    39.80s Tap "Always Allow" Button
+    t =    39.80s     Wait for com.apple.springboard to idle
+    t =    39.81s     Find the "Always Allow" Button
+    t =    39.94s     Check for interrupting elements affecting "Always Allow" Button
+    t =    39.95s         Wait for com.apple.ShortcutsUI to idle
+    t =    39.97s         Wait for com.apple.shortcuts to idle
+    t =    40.07s     Synthesize event
+    t =    40.38s     Wait for com.apple.springboard to idle
+    t =    40.86s Checking existence of `"Luôn cho phép" Button`
+    t =    42.60s Ignoring failure to get hierarchy for remote element in process 15002 (Error getting main window kAXErrorInvalidUIElement)
+    t =    42.62s Checking existence of `"Allow" Button`
+    t =    42.89s Checking existence of `"Cho phép" Button`
+    t =    43.16s Checking existence of `"Always Allow" Button`
+    t =    74.20s Checking existence of `"Always Allow" Button` (retry 1)
+    t =   105.22s Checking existence of `"Always Allow" Button` (retry 2)
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:119: error: -[PhimTatUITests.ShortcutUITests testChayPhimTat] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   135.85s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' failed (136.044 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-01 20:20:22.969.
+	 Executed 1 test, with 1 failure (0 unexpected) in 136.044 (136.047) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 20:20:22.971.
+	 Executed 1 test, with 1 failure (0 unexpected) in 136.044 (136.049) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 20:20:22.973.
+	 Executed 1 test, with 1 failure (0 unexpected) in 136.044 (136.051) seconds

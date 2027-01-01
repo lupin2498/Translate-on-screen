@@ -1,0 +1,232 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=124A5207-8557-4449-A3CD-D20DDB70528D -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testTuManHinhChinh" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+2027-01-01 20:16:46.428099+0000 PhimTatUITests-Runner[26377:78052] [Default] Running tests...
+2027-01-01 20:16:46.493342+0000 PhimTatUITests-Runner[26377:78334] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+    t =      nans Interface orientation changed to Portrait
+2027-01-01 20:16:48.542670+0000 PhimTatUITests-Runner[26377:78334] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2027-01-01 20:16:48.679.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:16:48.681.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:16:48.682.
+Test Case '-[PhimTatUITests.ShortcutUITests testTuManHinhChinh]' started.
+    t =     0.01s Start Test at 2027-01-01 20:16:48.692
+    t =     0.15s Set Up
+    t =     0.16s Pressing Home button
+    t =     3.26s Swipe down Application 'com.apple.springboard'
+    t =     3.26s     Wait for com.apple.springboard to idle
+    t =     3.29s     Find the Application 'com.apple.springboard'
+    t =     3.58s     Check for interrupting elements affecting " " Application
+    t =     3.64s         Wait for com.apple.ShortcutsUI to idle
+    t =     3.77s     Synthesize event
+    t =     4.23s     Wait for com.apple.springboard to idle
+    t =     6.24s Checking existence of `TextField (First Match)`
+    t =     6.50s Waiting 5.0s for SearchField (First Match) to exist
+    t =     7.57s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =     7.57s         Checking existence of `SearchField (First Match)`
+    t =     7.76s Type 'Dich man hinh' into SearchField (First Match)
+    t =     7.76s     Wait for com.apple.springboard to idle
+    t =     7.78s     Find the SearchField (First Match)
+    t =     7.95s     Check for interrupting elements affecting "dewey-search-field" SearchField
+    t =     7.97s         Wait for com.apple.ShortcutsUI to idle
+    t =     8.08s     Synthesize event
+    t =     8.09s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =     8.23s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     8.55s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     8.70s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     8.82s         Find: Descendants matching type SearchField
+    t =     8.83s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     8.98s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     9.20s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     9.36s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     9.52s         Find: Descendants matching type SearchField
+    t =     9.53s         Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =     9.82s         Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element debug description:
+Attributes: SearchField, 0x10563e8a0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element subtree:
+ →SearchField, 0x10563e8a0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    Image, 0x10563c4f0, {{521.7, 93.0}, {22.0, 22.0}}, identifier: 'magnifyingglass', label: 'Search'
+Path to element:
+ →Application, 0x105641800, pid: 5180, label: ' '
+  ↳Window, 0x10563f360, {{0.0, 0.0}, {393.0, 852.0}}
+   ↳Other, 0x10563a2b0, {{0.0, 0.0}, {393.0, 852.0}}
+    ↳Other, 0x10563a6d0, {{0.0, 0.0}, {393.0, 852.0}}, identifier: 'Home screen icons'
+     ↳Other, 0x10563aaf0, {{0.0, 0.0}, {393.0, 852.0}}
+      ↳Other, 0x10563c8f0, {{0.0, 0.0}, {393.0, 852.0}}
+       ↳Other, 0x1056413e0, {{393.0, 0.0}, {393.0, 852.0}}
+        ↳Other, 0x105640920, {{393.0, 0.0}, {393.0, 852.0}}
+         ↳Other, 0x10563fb10, {{393.0, 0.0}, {393.0, 852.0}}
+          ↳Other, 0x10563e340, {{393.0, 0.0}, {393.0, 152.0}}, identifier: 'dewey-search-bar'
+           ↳SearchField, 0x10563e8a0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x1054965d0, pid: 5180, label: ' '
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x1054926e0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    }
+    ↪︎Find: First Match
+      Output: {
+        SearchField, 0x105452d90, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+      }
+
+    t =     9.83s     Wait for com.apple.springboard to idle
+    t =    10.83s     Retrying `Type 'Dich man hinh' into SearchField (First Match)` (attempt #2)
+    t =    10.83s         Wait for com.apple.springboard to idle
+    t =    10.83s         Find the "dewey-search-field" SearchField
+    t =    10.99s         Check for interrupting elements affecting "dewey-search-field" SearchField
+    t =    11.00s             Wait for com.apple.ShortcutsUI to idle
+    t =    11.08s         Synthesize event
+    t =    11.09s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    11.23s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    11.79s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    12.01s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    12.16s             Find: Descendants matching type SearchField
+    t =    12.17s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    12.36s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    12.58s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    12.87s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    13.01s             Find: Descendants matching type SearchField
+    t =    13.02s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    13.23s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element debug description:
+Attributes: SearchField, 0x10544b320, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element subtree:
+ →SearchField, 0x10544b320, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    Image, 0x10544b6a0, {{521.7, 93.0}, {22.0, 22.0}}, identifier: 'magnifyingglass', label: 'Search'
+Path to element:
+ →Application, 0x1054428f0, pid: 5180, label: ' '
+  ↳Window, 0x105441b40, {{0.0, 0.0}, {393.0, 852.0}}
+   ↳Other, 0x105448560, {{0.0, 0.0}, {393.0, 852.0}}
+    ↳Other, 0x1054481e0, {{0.0, 0.0}, {393.0, 852.0}}, identifier: 'Home screen icons'
+     ↳Other, 0x105449010, {{0.0, 0.0}, {393.0, 852.0}}
+      ↳Other, 0x105449380, {{0.0, 0.0}, {393.0, 852.0}}
+       ↳Other, 0x1054496f0, {{393.0, 0.0}, {393.0, 852.0}}
+        ↳Other, 0x10544a130, {{393.0, 0.0}, {393.0, 852.0}}
+         ↳Other, 0x10544a4d0, {{393.0, 0.0}, {393.0, 852.0}}
+          ↳Other, 0x10544a830, {{393.0, 0.0}, {393.0, 152.0}}, identifier: 'dewey-search-bar'
+           ↳SearchField, 0x10544b320, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x105495d60, pid: 5180, label: ' '
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x1054a1c20, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    }
+    ↪︎Find: First Match
+      Output: {
+        SearchField, 0x105675770, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+      }
+
+    t =    13.23s         Wait for com.apple.springboard to idle
+    t =    14.24s     Retrying `Type 'Dich man hinh' into SearchField (First Match)` (attempt #3)
+    t =    14.25s         Wait for com.apple.springboard to idle
+    t =    14.26s         Find the "dewey-search-field" SearchField
+    t =    14.47s         Check for interrupting elements affecting "dewey-search-field" SearchField
+    t =    14.49s             Wait for com.apple.ShortcutsUI to idle
+    t =    14.61s         Synthesize event
+    t =    14.62s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    14.75s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    14.95s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    15.22s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    15.47s             Find: Descendants matching type SearchField
+    t =    15.48s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    15.70s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    16.02s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    16.22s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    16.46s             Find: Descendants matching type SearchField
+    t =    16.47s             Requesting snapshot of accessibility hierarchy for app with pid 5180
+    t =    16.67s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element debug description:
+Attributes: SearchField, 0x10554eee0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element subtree:
+ →SearchField, 0x10554eee0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    Image, 0x105557880, {{521.7, 93.0}, {22.0, 22.0}}, identifier: 'magnifyingglass', label: 'Search'
+Path to element:
+ →Application, 0x1055c0ad0, pid: 5180, label: ' '
+  ↳Window, 0x1055555f0, {{0.0, 0.0}, {393.0, 852.0}}
+   ↳Other, 0x10555cde0, {{0.0, 0.0}, {393.0, 852.0}}
+    ↳Other, 0x1055503a0, {{0.0, 0.0}, {393.0, 852.0}}, identifier: 'Home screen icons'
+     ↳Other, 0x105550db0, {{0.0, 0.0}, {393.0, 852.0}}
+      ↳Other, 0x105551b50, {{0.0, 0.0}, {393.0, 852.0}}
+       ↳Other, 0x10555a4a0, {{393.0, 0.0}, {393.0, 852.0}}
+        ↳Other, 0x1055596c0, {{393.0, 0.0}, {393.0, 852.0}}
+         ↳Other, 0x105560840, {{393.0, 0.0}, {393.0, 852.0}}
+          ↳Other, 0x10555e960, {{393.0, 0.0}, {393.0, 152.0}}, identifier: 'dewey-search-bar'
+           ↳SearchField, 0x10554eee0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x1055b12f0, pid: 5180, label: ' '
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x105495b30, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    }
+    ↪︎Find: First Match
+      Output: {
+        SearchField, 0x105660ce0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+      }
+
+    t =    16.68s         Wait for com.apple.springboard to idle
+    t =    16.69s     Requesting snapshot of accessibility hierarchy for app with pid 5180
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:164: error: -[PhimTatUITests.ShortcutUITests testTuManHinhChinh] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element debug description:
+Attributes: SearchField, 0x10554eee0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Element subtree:
+ →SearchField, 0x10554eee0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    Image, 0x105557880, {{521.7, 93.0}, {22.0, 22.0}}, identifier: 'magnifyingglass', label: 'Search'
+Path to element:
+ →Application, 0x1055c0ad0, pid: 5180, label: ' '
+  ↳Window, 0x1055555f0, {{0.0, 0.0}, {393.0, 852.0}}
+   ↳Other, 0x10555cde0, {{0.0, 0.0}, {393.0, 852.0}}
+    ↳Other, 0x1055503a0, {{0.0, 0.0}, {393.0, 852.0}}, identifier: 'Home screen icons'
+     ↳Other, 0x105550db0, {{0.0, 0.0}, {393.0, 852.0}}
+      ↳Other, 0x105551b50, {{0.0, 0.0}, {393.0, 852.0}}
+       ↳Other, 0x10555a4a0, {{393.0, 0.0}, {393.0, 852.0}}
+        ↳Other, 0x1055596c0, {{393.0, 0.0}, {393.0, 852.0}}
+         ↳Other, 0x105560840, {{393.0, 0.0}, {393.0, 852.0}}
+          ↳Other, 0x10555e960, {{393.0, 0.0}, {393.0, 152.0}}, identifier: 'dewey-search-bar'
+           ↳SearchField, 0x10554eee0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x1055b12f0, pid: 5180, label: ' '
+  }
+  ↪︎Find: Descendants matching type SearchField
+    Output: {
+      SearchField, 0x105495b30, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+    }
+    ↪︎Find: First Match
+      Output: {
+        SearchField, 0x105660ce0, {{420.0, 80.0}, {339.0, 48.0}}, identifier: 'dewey-search-field', placeholderValue: 'App Library', value: App Library
+      }
+
+    t =    17.74s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testTuManHinhChinh]' failed (17.797 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-01 20:17:06.482.
+	 Executed 1 test, with 1 failure (0 unexpected) in 17.797 (17.801) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 20:17:06.484.
+	 Executed 1 test, with 1 failure (0 unexpected) in 17.797 (17.802) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 20:17:06.486.
+	 Executed 1 test, with 1 failure (0 unexpected) in 17.797 (17.806) seconds
+2027-01-01 20:17:45.000 xcodebuild[25700:76244] [MT] IDETestOperationsObserverDebug: 72.785 elapsed -- Testing started completed.
+2027-01-01 20:17:45.001 xcodebuild[25700:76244] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:17:45.001 xcodebuild[25700:76244] [MT] IDETestOperationsObserverDebug: 72.785 sec, +72.785 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-16-31-+0000.xcresult
+
+Failing tests:
+	ShortcutUITests.testTuManHinhChinh()
+
+** TEST EXECUTE FAILED **
+
+Testing started
