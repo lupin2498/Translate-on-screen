@@ -12,8 +12,10 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 exports.sample = (name) => path.join(SAMPLES, name + '.jpg');
 exports.base64 = (name) => fs.readFileSync(exports.sample(name)).toString('base64');
 
-/** Máy chủ tĩnh giống GitHub Pages: trang nằm trong thư mục con. Trả về {base, hits, root, close}. */
+/** Máy chủ tĩnh giống GitHub Pages: trang nằm trong thư mục con. Trả về {base, hits, root, close}.
+ * SITE=<địa chỉ> để thử trang đã đưa lên mạng thay cho mã trong kho. */
 exports.serve = (root) => new Promise((resolve) => {
+  if (process.env.SITE) { resolve({ base: process.env.SITE, hits: [], close() {} }); return; }
   const site = { root, hits: [] };
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://x');

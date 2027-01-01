@@ -47,5 +47,5 @@ Bản đóng gói để đưa lên máy chủ HTTPS khác được tạo mỗi l
 Nằm trong `pwa-tests/` của kho mã:
 
 - `node --test pwa-tests/unit.test.js` – link, quy tắc chữ, ghép dòng, chỗ đặt bản dịch, dịch.
-- `node pwa-tests/browser/main.js`, `errors.js`, `upgrade.js` – trang thật trên Chromium (cần Playwright), với bảng bản dịch ghi sẵn từ Google.
+- `node pwa-tests/browser/main.js`, `errors.js`, `upgrade.js` – trang thật trên Chromium (cần Playwright), với bảng bản dịch ghi sẵn từ Google. Thử trang đã đưa lên mạng với Google thật: `SITE=https://lupin2498.github.io/Translate-on-screen/ LIVE=1 node pwa-tests/browser/main.js`.
 - `pwa-tests/ios/` – Safari và ứng dụng Phím tắt trên iPhone Simulator, chạy bằng workflow **PWA trên iPhone**.
