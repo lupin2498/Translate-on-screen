@@ -1,4 +1,4 @@
     iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
 dựng: 0
 testTaoPhimTat PAGE_URL=http://localhost:8123/#: 65
-testNutNoi NAME=Dịch màn hình SCREEN=ru_chat RUN_SECONDS=45: 0
+testTaoPhimTat PAGE_URL=http://localhost:8123/#: 0
