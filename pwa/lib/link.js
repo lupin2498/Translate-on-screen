@@ -79,7 +79,7 @@
 
   const MESSAGES = {
     empty: 'Link chưa kèm ảnh. Trong Phím tắt, mở tác vụ URL rồi chèn biến “Đã mã hóa Base64” ngay sau dấu #.',
-    cut: 'Ảnh trong link bị cắt mất. Trong Phím tắt, mở tác vụ “Mã hóa Base64” rồi chọn Dấu xuống dòng: Không.',
+    cut: 'Ảnh trong link bị cắt mất. Trong Phím tắt, mở tác vụ “Mã hóa Base64” rồi chọn Dấu xuống dòng: Không có.',
     format: 'Dữ liệu sau dấu # không phải là ảnh. Kiểm tra lại các bước trong Phím tắt.',
   };
 

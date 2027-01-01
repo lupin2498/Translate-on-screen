@@ -20,7 +20,7 @@ Phần sau dấu `#` không được trình duyệt gửi lên máy chủ. Trang
 
 - Nhận cả Base64 thường, Base64 cho URL (`-` `_`), dạng mã hóa `%2B`, và `data:image/jpeg;base64,…`.
 - Nên thu ảnh về rộng 828 điểm ảnh, JPEG chất lượng 0,5: khoảng 75–200 nghìn ký tự mỗi màn hình, chữ vẫn đọc tốt.
-- Base64 phải liền một dòng. Trong Phím tắt: **Dấu xuống dòng** chọn **Không**.
+- Base64 phải liền một dòng. Trong Phím tắt: **Dấu xuống dòng** chọn **Không có**.
 
 ## Giới hạn
 
