@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "probe = khảo sát"
-        default: probe
+        description: "Tên kịch bản trong pwa-tests/ios (không gồm .sh)"
+        default: shortcut
 
 permissions:
   contents: write
