@@ -1,0 +1,23 @@
+== 1
+== chạy Dich man hinh 2027-01-01 20:41:53 +0000
+[01-hoi-quyen-Dich man hinh-1]
+bấm “OK” 2027-01-01 20:42:05 +0000
+[02-sau-khi-chay-Dich man hinh]
+== testChayPhimTat
+== chạy Truc tiep 2027-01-01 20:49:25 +0000
+[01-hoi-quyen-Truc tiep-1]
+bấm “OK” 2027-01-01 20:49:39 +0000
+[02-sau-khi-chay-Truc tiep]
+== chạy Bang dich 2027-01-01 20:50:11 +0000
+[03-hoi-quyen-Bang dich-1]
+bấm “OK” 2027-01-01 20:50:13 +0000
+[04-sau-khi-chay-Bang dich]
+== testManHinhMau
+== chạy Cho roi dich 2027-01-01 20:43:53 +0000
+[01-man-hinh-ru_chat]
+[02-da-dich-ru_chat]
+== chạy Cho roi dich 2027-01-01 20:45:06 +0000
+[03-man-hinh-zh_chat]
+[04-da-dich-zh_chat]
+== chạy Cho roi dich 2027-01-01 20:45:59 +0000
+[05-man-hinh-ja_app]

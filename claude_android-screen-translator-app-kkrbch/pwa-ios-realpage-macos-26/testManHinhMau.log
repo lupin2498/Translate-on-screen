@@ -1,0 +1,148 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testManHinhMau" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 20:43:52.161041+0000 PhimTatUITests-Runner[12240:43922] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 20:43:53.756.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:43:53.757.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:43:53.757.
+Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' started.
+    t =     0.00s Start Test at 2027-01-01 20:43:53.758
+    t =     0.14s Set Up
+    t =     0.15s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =     0.37s     Wait for com.apple.shortcuts to idle
+objc[12240]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108a24310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1081c8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.97s Opening default application for URL http://localhost:8123/screens.html?ru_chat
+    t =     3.92s     Wait for com.apple.shortcuts to idle
+    t =     3.93s     Wait for com.apple.mobilesafari to idle
+    t =    27.72s Checking existence of `Button (First Match)`
+    t =    28.12s Checking existence of `Button (First Match)`
+    t =    29.08s Checking existence of `Button (First Match)`
+    t =    29.24s Checking existence of `Button (First Match)`
+    t =    30.07s Checking existence of `Button (First Match)`
+    t =    30.23s Checking existence of `Button (First Match)`
+    t =    31.03s Checking existence of `Button (First Match)`
+    t =    31.13s Checking existence of `Button (First Match)`
+    t =    31.92s Checking existence of `Button (First Match)`
+    t =    32.02s Checking existence of `Button (First Match)`
+    t =    32.82s Checking existence of `Button (First Match)`
+    t =    32.98s Checking existence of `Button (First Match)`
+    t =    33.90s Checking existence of `Button (First Match)`
+    t =    34.03s Checking existence of `Button (First Match)`
+    t =    34.85s Checking existence of `Button (First Match)`
+    t =    34.93s Checking existence of `Button (First Match)`
+    t =    35.70s Checking existence of `Button (First Match)`
+    t =    35.82s Checking existence of `Button (First Match)`
+    t =    36.62s Checking existence of `Button (First Match)`
+    t =    36.73s Checking existence of `Button (First Match)`
+    t =    37.55s Checking existence of `Button (First Match)`
+    t =    37.62s Checking existence of `Button (First Match)`
+    t =    38.49s Checking existence of `Button (First Match)`
+    t =    38.56s Checking existence of `Button (First Match)`
+    t =    39.34s Checking existence of `Button (First Match)`
+    t =    39.41s Checking existence of `Button (First Match)`
+    t =    40.19s Checking existence of `Button (First Match)`
+    t =    40.26s Checking existence of `Button (First Match)`
+    t =    41.06s Checking existence of `Button (First Match)`
+    t =    41.14s Checking existence of `Button (First Match)`
+    t =    41.93s Checking existence of `Button (First Match)`
+    t =    41.99s Checking existence of `Button (First Match)`
+    t =    42.79s Checking existence of `Button (First Match)`
+    t =    42.86s Checking existence of `Button (First Match)`
+    t =    43.64s Checking existence of `Button (First Match)`
+    t =    43.73s Checking existence of `Button (First Match)`
+    t =    44.53s Checking existence of `Button (First Match)`
+    t =    44.60s Checking existence of `Button (First Match)`
+    t =    45.36s Checking existence of `Button (First Match)`
+    t =    45.43s Checking existence of `Button (First Match)`
+    t =    46.21s Checking existence of `Button (First Match)`
+    t =    46.31s Checking existence of `Button (First Match)`
+    t =    47.07s Checking existence of `Button (First Match)`
+    t =    47.14s Checking existence of `Button (First Match)`
+    t =    73.08s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =    73.94s     Wait for com.apple.shortcuts to idle
+    t =    73.94s     Wait for com.apple.mobilesafari to idle
+    t =    76.02s Opening default application for URL http://localhost:8123/screens.html?zh_chat
+    t =    76.30s     Wait for com.apple.shortcuts to idle
+    t =    76.61s     Wait for com.apple.mobilesafari to idle
+    t =    80.70s Checking existence of `Button (First Match)`
+    t =    80.89s Checking existence of `Button (First Match)`
+    t =    81.77s Checking existence of `Button (First Match)`
+    t =    81.89s Checking existence of `Button (First Match)`
+    t =    82.69s Checking existence of `Button (First Match)`
+    t =    82.78s Checking existence of `Button (First Match)`
+    t =    83.55s Checking existence of `Button (First Match)`
+    t =    83.62s Checking existence of `Button (First Match)`
+    t =    84.41s Checking existence of `Button (First Match)`
+    t =    84.50s Checking existence of `Button (First Match)`
+    t =    85.30s Checking existence of `Button (First Match)`
+    t =    85.39s Checking existence of `Button (First Match)`
+    t =    86.18s Checking existence of `Button (First Match)`
+    t =    86.25s Checking existence of `Button (First Match)`
+    t =    87.05s Checking existence of `Button (First Match)`
+    t =    87.13s Checking existence of `Button (First Match)`
+    t =    87.90s Checking existence of `Button (First Match)`
+    t =    87.98s Checking existence of `Button (First Match)`
+    t =    88.78s Checking existence of `Button (First Match)`
+    t =    88.88s Checking existence of `Button (First Match)`
+    t =    89.73s Checking existence of `Button (First Match)`
+    t =    89.85s Checking existence of `Button (First Match)`
+    t =    90.66s Checking existence of `Button (First Match)`
+    t =    90.78s Checking existence of `Button (First Match)`
+    t =    91.60s Checking existence of `Button (First Match)`
+    t =    91.68s Checking existence of `Button (First Match)`
+    t =    92.47s Checking existence of `Button (First Match)`
+    t =    92.52s Checking existence of `Button (First Match)`
+    t =    93.33s Checking existence of `Button (First Match)`
+    t =    93.39s Checking existence of `Button (First Match)`
+    t =    94.18s Checking existence of `Button (First Match)`
+    t =    94.28s Checking existence of `Button (First Match)`
+    t =    95.08s Checking existence of `Button (First Match)`
+    t =    95.17s Checking existence of `Button (First Match)`
+    t =    95.97s Checking existence of `Button (First Match)`
+    t =    96.02s Checking existence of `Button (First Match)`
+    t =    96.79s Checking existence of `Button (First Match)`
+    t =    96.88s Checking existence of `Button (First Match)`
+    t =    97.64s Checking existence of `Button (First Match)`
+    t =    97.76s Checking existence of `Button (First Match)`
+    t =    98.55s Checking existence of `Button (First Match)`
+    t =    98.64s Checking existence of `Button (First Match)`
+    t =    99.43s Checking existence of `Button (First Match)`
+    t =    99.52s Checking existence of `Button (First Match)`
+    t =   100.30s Checking existence of `Button (First Match)`
+    t =   100.38s Checking existence of `Button (First Match)`
+    t =   126.06s Opening default application for URL shortcuts://run-shortcut?name=Cho%20roi%20dich
+    t =   127.23s     Wait for com.apple.shortcuts to idle
+    t =   129.24s Opening default application for URL http://localhost:8123/screens.html?ja_app
+    t =   129.50s     Wait for com.apple.shortcuts to idle
+    t =   129.68s     Wait for com.apple.mobilesafari to idle
+    t =   132.94s Checking existence of `Button (First Match)`
+    t =   133.05s Checking existence of `Button (First Match)`
+    t =   133.14s Checking existence of `Button (First Match)`
+    t =   164.16s Checking existence of `Button (First Match)` (retry 1)
+    t =   195.19s Checking existence of `Button (First Match)` (retry 2)
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:148: error: -[PhimTatUITests.ShortcutUITests testManHinhMau] : Failed to get matching snapshots: Timed out while evaluating UI query.
+    t =   228.48s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testManHinhMau]' failed (228.691 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-01 20:47:42.451.
+	 Executed 1 test, with 1 failure (0 unexpected) in 228.691 (228.694) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-01 20:47:42.453.
+	 Executed 1 test, with 1 failure (0 unexpected) in 228.691 (228.696) seconds
+Test Suite 'Selected tests' failed at 2027-01-01 20:47:42.454.
+	 Executed 1 test, with 1 failure (0 unexpected) in 228.691 (228.698) seconds
+2027-01-01 20:48:48.584 xcodebuild[10931:40588] [MT] IDETestOperationsObserverDebug: 304.589 elapsed -- Testing started completed.
+2027-01-01 20:48:48.585 xcodebuild[10931:40588] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:48:48.585 xcodebuild[10931:40588] [MT] IDETestOperationsObserverDebug: 304.589 sec, +304.589 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-43-38-+0000.xcresult
+
+Failing tests:
+	ShortcutUITests.testManHinhMau()
+
+** TEST EXECUTE FAILED **
+
+Testing started

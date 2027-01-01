@@ -1,0 +1,5 @@
+    iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
+dựng: 0
+testChayPhimTat RUN=Dich man hinh RUN_SECONDS=60: 142
+testManHinhMau SCREENS=ru_chat|zh_chat|ja_app|en_article|ko_news|ar_news RUN_SECONDS=45: 65
+testChayPhimTat RUN=Truc tiep|Bang dich RUN_SECONDS=45: 0

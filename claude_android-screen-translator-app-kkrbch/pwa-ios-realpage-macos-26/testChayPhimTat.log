@@ -1,0 +1,173 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testChayPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-01 20:49:22.218832+0000 PhimTatUITests-Runner[24245:75565] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 20:49:24.777.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 20:49:24.780.
+Test Suite 'ShortcutUITests' started at 2027-01-01 20:49:24.783.
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 20:49:24.785
+    t =     0.22s Set Up
+    t =     0.25s Opening default application for URL shortcuts://run-shortcut?name=Truc%20tiep
+    t =     1.03s     Wait for com.apple.shortcuts to idle
+    t =     1.03s     Wait for com.apple.mobilesafari to idle
+    t =     1.18s Checking existence of `Button (First Match)`
+    t =     1.58s Checking existence of `Button (First Match)`
+objc[24245]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109218310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108628398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.48s Checking existence of `Button (First Match)`
+    t =     3.84s Checking existence of `Button (First Match)`
+    t =     3.98s Checking existence of `Button (First Match)`
+    t =     4.28s Checking existence of `Button (First Match)`
+    t =     4.42s Find the Button (First Match)
+    t =     4.92s Tap "OK" Button
+    t =     4.92s     Wait for com.apple.shortcuts to idle
+    t =     4.94s     Find the "OK" Button
+    t =     5.08s     Check for interrupting elements affecting "OK" Button
+    t =     5.29s     Found 1 interrupting element:
+    t =     5.29s         Find the "The file doesn’t exist." Alert
+    t =     5.41s "The file doesn’t exist." Alert from Application 'com.apple.shortcuts'
+    t =     5.41s     Invoking UI interruption monitors for "The file doesn’t exist." Alert from Application 'com.apple.shortcuts'
+    t =     5.41s         Find the "The file doesn’t exist." Alert
+    t =     5.51s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =     5.62s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =     5.76s         Checking existence of `"OK" Button`
+    t =     5.91s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
+    t =     5.91s         Tap "OK" Button
+    t =     5.91s             Wait for com.apple.shortcuts to idle
+    t =     5.91s             Find the "OK" Button
+    t =     6.05s             Check for interrupting elements affecting "OK" Button
+    t =     6.23s             Synthesize event
+    t =     6.56s             Wait for com.apple.shortcuts to idle
+    t =     6.83s         Waiting 1.0s for Alert to not exist
+    t =     7.84s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =     7.85s                 Checking existence of `Alert`
+    t =     7.94s             Checking existence of `Alert`
+    t =     8.03s         Verifying handling...
+    t =     8.27s Confirmed successful handling of interrupting element
+    t =     8.27s     Find the "The file doesn’t exist." Alert
+    t =     8.36s     Invoking UI interruption monitors for "The file doesn’t exist." Alert from Application 'com.apple.shortcuts'
+    t =     8.36s         Find the "The file doesn’t exist." Alert
+    t =     8.45s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =     8.65s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =     8.87s         Checking existence of `"OK" Button`
+    t =     8.96s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
+    t =     8.96s         Tap "OK" Button
+    t =     8.96s             Wait for com.apple.shortcuts to idle
+    t =     8.97s             Find the "OK" Button
+    t =     9.13s             Check for interrupting elements affecting "OK" Button
+    t =     9.28s             Synthesize event
+    t =     9.58s             Wait for com.apple.shortcuts to idle
+    t =     9.89s         Waiting 1.0s for Alert to not exist
+    t =    10.89s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    10.90s                 Checking existence of `Alert`
+    t =    11.01s             Checking existence of `Alert`
+    t =    11.10s         Verifying handling...
+    t =    11.30s Confirmed successful handling of interrupting element
+    t =    11.30s     Find the "The file doesn’t exist." Alert
+    t =    11.38s     Invoking UI interruption monitors for "The file doesn’t exist." Alert from Application 'com.apple.shortcuts'
+    t =    11.38s         Find the "The file doesn’t exist." Alert
+    t =    11.46s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    11.65s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    11.78s         Checking existence of `"OK" Button`
+    t =    11.89s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
+    t =    11.89s         Tap "OK" Button
+    t =    11.89s             Wait for com.apple.shortcuts to idle
+    t =    11.89s             Find the "OK" Button
+    t =    11.99s             Check for interrupting elements affecting "OK" Button
+    t =    12.10s             Synthesize event
+    t =    12.40s             Wait for com.apple.shortcuts to idle
+    t =    12.67s         Waiting 1.0s for Alert to not exist
+    t =    13.67s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    13.67s                 Checking existence of `Alert`
+    t =    13.73s             Checking existence of `Alert`
+    t =    13.79s         Verifying handling...
+    t =    13.86s Confirmed successful handling of interrupting element
+    t =    13.86s     Synthesize event
+    t =    14.16s     Wait for com.apple.shortcuts to idle
+    t =    16.20s Checking existence of `Button (First Match)`
+    t =    16.30s Checking existence of `Button (First Match)`
+    t =    16.38s Checking existence of `Button (First Match)`
+    t =    16.47s Checking existence of `Button (First Match)`
+    t =    17.29s Checking existence of `Button (First Match)`
+    t =    17.39s Checking existence of `Button (First Match)`
+    t =    17.48s Checking existence of `Button (First Match)`
+    t =    20.42s Checking existence of `Button (First Match)`
+    t =    21.22s Checking existence of `Button (First Match)`
+    t =    21.33s Checking existence of `Button (First Match)`
+    t =    21.43s Checking existence of `Button (First Match)`
+    t =    21.58s Checking existence of `Button (First Match)`
+    t =    22.41s Checking existence of `Button (First Match)`
+    t =    22.56s Checking existence of `Button (First Match)`
+    t =    22.63s Checking existence of `Button (First Match)`
+    t =    22.75s Checking existence of `Button (First Match)`
+    t =    23.55s Checking existence of `Button (First Match)`
+    t =    23.66s Checking existence of `Button (First Match)`
+    t =    23.76s Checking existence of `Button (First Match)`
+    t =    23.87s Checking existence of `Button (First Match)`
+    t =    46.54s Opening default application for URL shortcuts://run-shortcut?name=Bang%20dich
+    t =    46.79s     Wait for com.apple.shortcuts to idle
+    t =    47.02s Checking existence of `Button (First Match)`
+    t =    47.46s Checking existence of `Button (First Match)`
+    t =    47.52s Checking existence of `Button (First Match)`
+    t =    47.62s Checking existence of `Button (First Match)`
+    t =    47.66s Find the Button (First Match)
+    t =    47.92s Tap "OK" Button
+    t =    47.92s     Wait for com.apple.shortcuts to idle
+    t =    47.92s     Find the "OK" Button
+    t =    47.98s     Check for interrupting elements affecting "OK" Button
+    t =    48.06s     Synthesize event
+    t =    48.36s     Wait for com.apple.shortcuts to idle
+    t =    50.41s Checking existence of `Button (First Match)`
+    t =    50.48s Checking existence of `Button (First Match)`
+    t =    50.52s Checking existence of `Button (First Match)`
+    t =    50.63s Checking existence of `Button (First Match)`
+    t =    51.46s Checking existence of `Button (First Match)`
+    t =    51.55s Checking existence of `Button (First Match)`
+    t =    51.63s Checking existence of `Button (First Match)`
+    t =    51.71s Checking existence of `Button (First Match)`
+    t =    52.49s Checking existence of `Button (First Match)`
+    t =    52.56s Checking existence of `Button (First Match)`
+    t =    52.66s Checking existence of `Button (First Match)`
+    t =    52.77s Checking existence of `Button (First Match)`
+    t =    53.58s Checking existence of `Button (First Match)`
+    t =    53.62s Checking existence of `Button (First Match)`
+    t =    53.69s Checking existence of `Button (First Match)`
+    t =    53.82s Checking existence of `Button (First Match)`
+    t =    54.64s Checking existence of `Button (First Match)`
+    t =    54.82s Checking existence of `Button (First Match)`
+    t =    54.98s Checking existence of `Button (First Match)`
+    t =    55.21s Checking existence of `Button (First Match)`
+    t =    56.11s Checking existence of `Button (First Match)`
+    t =    56.21s Checking existence of `Button (First Match)`
+    t =    56.35s Checking existence of `Button (First Match)`
+    t =    56.55s Checking existence of `Button (First Match)`
+    t =    57.36s Checking existence of `Button (First Match)`
+    t =    57.50s Checking existence of `Button (First Match)`
+    t =    57.56s Checking existence of `Button (First Match)`
+    t =    57.65s Checking existence of `Button (First Match)`
+    t =    58.50s Checking existence of `Button (First Match)`
+    t =    58.61s Checking existence of `Button (First Match)`
+    t =    58.70s Checking existence of `Button (First Match)`
+    t =    58.83s Checking existence of `Button (First Match)`
+    t =    92.42s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (92.693 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 20:50:57.480.
+	 Executed 1 test, with 0 failures (0 unexpected) in 92.693 (92.697) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 20:50:57.481.
+	 Executed 1 test, with 0 failures (0 unexpected) in 92.693 (92.701) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 20:50:57.483.
+	 Executed 1 test, with 0 failures (0 unexpected) in 92.693 (92.706) seconds
+2027-01-01 20:50:58.583 xcodebuild[23511:73727] [MT] IDETestOperationsObserverDebug: 111.986 elapsed -- Testing started completed.
+2027-01-01 20:50:58.583 xcodebuild[23511:73727] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 20:50:58.583 xcodebuild[23511:73727] [MT] IDETestOperationsObserverDebug: 111.986 sec, +111.986 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_20-48-58-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
