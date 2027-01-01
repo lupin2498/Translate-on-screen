@@ -1,0 +1,49 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=124A5207-8557-4449-A3CD-D20DDB70528D -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testXemPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+{ platform:iOS Simulator, arch:x86_64, id:124A5207-8557-4449-A3CD-D20DDB70528D, OS:18.5, name:iPhone 16 }
+2027-01-01 19:56:32.244959+0000 PhimTatUITests-Runner[16469:53391] [Default] Running tests...
+2027-01-01 19:56:32.284385+0000 PhimTatUITests-Runner[16469:53582] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 19:56:32.329859+0000 PhimTatUITests-Runner[16469:53582] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-01 19:56:39.281.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-01 19:56:39.283.
+Test Suite 'ShortcutUITests' started at 2027-01-01 19:56:39.283.
+Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-01 19:56:39.285
+    t =     0.71s Set Up
+    t =     0.72s Opening default application for URL shortcuts://open-shortcut?name=Dich%20man%20hinh
+    t =     1.03s     Wait for com.apple.shortcuts to idle
+    t =    12.23s Requesting snapshot of accessibility hierarchy for app with pid 13995
+    t =    12.87s Requesting snapshot of accessibility hierarchy for app with pid 13995
+    t =    12.93s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Hiển thị thêm"'
+    t =    13.16s Requesting snapshot of accessibility hierarchy for app with pid 13995
+    t =    13.50s Requesting snapshot of accessibility hierarchy for app with pid 13995
+    t =    13.61s Swipe up Application 'com.apple.shortcuts'
+    t =    13.61s     Wait for com.apple.shortcuts to idle
+    t =    13.61s     Find the Application 'com.apple.shortcuts'
+    t =    13.66s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    13.75s     Synthesize event
+    t =    14.34s     Wait for com.apple.shortcuts to idle
+    t =    16.02s Requesting snapshot of accessibility hierarchy for app with pid 13995
+    t =    16.33s Requesting snapshot of accessibility hierarchy for app with pid 13995
+    t =    16.41s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' passed (16.517 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-01 19:56:55.802.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.517 (16.519) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-01 19:56:55.802.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.517 (16.520) seconds
+Test Suite 'Selected tests' passed at 2027-01-01 19:56:55.803.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.517 (16.522) seconds
+2027-01-01 19:56:56.485 xcodebuild[14387:48060] [MT] IDETestOperationsObserverDebug: 52.944 elapsed -- Testing started completed.
+2027-01-01 19:56:56.486 xcodebuild[14387:48060] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 19:56:56.486 xcodebuild[14387:48060] [MT] IDETestOperationsObserverDebug: 52.944 sec, +52.944 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.01_19-56-03-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,28 @@
+== testTaoPhimTat
+KHÔNG THẤY ["Tiếp tục"]
+[01-mo-ung-dung]
+chạm “Tạo phím tắt”
+[02-trinh-sua-trong]
+KHÔNG THẤY ô tìm kiếm
+[03-khong-co-o-tim-Chụp ảnh màn hình]
+KHÔNG THẤY ô tìm kiếm
+[04-khong-co-o-tim-Định cỡ lại hình ảnh]
+KHÔNG THẤY ô tìm kiếm
+[05-khong-co-o-tim-Chuyển đổi hình ảnh]
+KHÔNG THẤY ô tìm kiếm
+[06-khong-co-o-tim-Mã hóa Base64]
+KHÔNG THẤY ô tìm kiếm
+[07-khong-co-o-tim-URL]
+KHÔNG THẤY ô tìm kiếm
+[08-khong-co-o-tim-Mở URL]
+KHÔNG THẤY 640
+KHÔNG THẤY Mỗi 76 ký tự
+KHÔNG THẤY ô URL
+[09-xong-phim-tat]
+[10-xong-phim-tat-cuoi]
+KHÔNG THẤY ["Chạy phím tắt", "Chạy", "Phát"]
+[11-chay-phim-tat-tu-tao]
+== testXemPhimTat
+[01-trinh-sua]
+[02-mo-rong]
+[03-cuon-xuong]
