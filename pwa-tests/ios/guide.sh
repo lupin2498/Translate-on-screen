@@ -41,6 +41,7 @@ ui() {
   echo "$name $*: $?" | tee -a "$REPORT/environment.txt"
 }
 if [ "$MAC" -lt 26 ]; then ui testXemPhimTat 260 OPEN="Trang thật"; else
+  printf 'http://localhost:8123/#' | xcrun simctl pbcopy "$UDID"; echo "đã chép: $(xcrun simctl pbpaste "$UDID")" | tee -a "$REPORT/environment.txt"
   # Máy mô phỏng mới khởi động có khi quá bận ở lượt đầu
   for _ in 1 2; do ui testTaoPhimTat 760 PAGE_URL="http://localhost:8123/#"; grep -q "du-tac-vu" "$UI/testTaoPhimTat/steps.log" && break; done
 fi
@@ -51,5 +52,5 @@ for d in "$UI"/*/; do n=$(basename "$d"); [ -f "$d/steps.log" ] && { echo "== $n
   cat "$d"*.txt > "$REPORT/$n-cay-giao-dien.txt" 2>/dev/null; done
 for f in "$UI"/*.png; do sips -Z 1400 "$f" --setProperty format jpeg --setProperty formatOptions 60 --out "$REPORT/shots/$(basename "${f%.png}").jpg" >/dev/null 2>&1; done
 # Ảnh cho hướng dẫn: giữ nguyên độ nét
-for f in "$UI"/testXemPhimTat-0[12]*.png "$UI"/testTaoPhimTat-*xong*.png "$UI"/testTaoPhimTat-*da-doi-ten.png; do [ -f "$f" ] && sips "$f" --setProperty format jpeg --setProperty formatOptions 75 --out "$REPORT/shots/net-$(basename "${f%.png}").jpg" >/dev/null 2>&1; done
+for f in "$UI"/testXemPhimTat-0[12]*.png "$UI"/testTaoPhimTat-*da-chen-bien.png "$UI"/testTaoPhimTat-*da-doi-ten.png; do [ -f "$f" ] && sips "$f" --setProperty format jpeg --setProperty formatOptions 75 --out "$REPORT/shots/net-$(basename "${f%.png}").jpg" >/dev/null 2>&1; done
 exit 0
