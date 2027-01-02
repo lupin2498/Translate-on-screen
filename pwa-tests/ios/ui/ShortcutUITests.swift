@@ -297,7 +297,7 @@ final class ShortcutUITests: XCTestCase {
         tap(["Tạo phím tắt", "Phím tắt mới", "Thêm"], timeout: 5)
         sleep(3)
         note("trinh-sua-trong")
-        for name in ["Chụp ảnh màn hình", "Định cỡ lại hình ảnh", "Chuyển đổi hình ảnh", "Mã hóa Base64", "URL", "Mở URL"] {
+        for name in ["Chụp ảnh màn hình", "Định cỡ lại hình ảnh", "Chuyển đổi hình ảnh", "Mã hóa Base64", "URL", env["LAST"] ?? "Mở URL"] {
             if !addAction(name) { return XCTFail("không thêm được \(name)") }
         }
         note("du-tac-vu")

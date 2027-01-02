@@ -43,8 +43,8 @@ ui() {
 if [ "$MAC" -lt 26 ]; then ui testXemPhimTat 260 OPEN="Trang thật"; else
   printf 'http://localhost:8123/#' | xcrun simctl pbcopy "$UDID"; echo "đã chép: $(xcrun simctl pbpaste "$UDID")" | tee -a "$REPORT/environment.txt"
   # Máy mô phỏng mới khởi động có khi quá bận ở lượt đầu
-  for _ in 1 2; do ui testTaoPhimTat 960 PAGE_URL="http://localhost:8123/#"; grep -q "da-doi-ten" "$UI/testTaoPhimTat/steps.log" && break; done
-  for _ in 1 2 3; do ui testDungPhimTat 240; grep -q '"rows": \[\[' "$REPORT/received.jsonl" && break; done
+  for _ in 1 2; do ui testTaoPhimTat 960 PAGE_URL="http://localhost:8123/#" ${LAST:+"LAST=$LAST"}; grep -q "da-doi-ten" "$UI/testTaoPhimTat/steps.log" && break; done
+  for _ in 1 2 3; do ui testDungPhimTat 240; [ -n "${LAST:-}" ] && break; grep -q '"rows": \[\[' "$REPORT/received.jsonl" && break; done
 fi
 kill $SERVER
 cut -c1-500 "$REPORT/received.jsonl"
