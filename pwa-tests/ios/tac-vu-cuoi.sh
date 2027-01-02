@@ -12,7 +12,7 @@ sim() { local n=$1; shift; lim "$n" xcrun simctl "$@"; }
 rsync -a --exclude '*.zip' pwa/ "$WWW/"; cp "$HERE/report.js" "$HERE/hook.js" "$HERE/screens.html" "$WWW/"
 perl -pi -e 's#<head>#<head><script src="report.js"></script>#; s#<script src="app.js#<script src="hook.js"></script><script src="app.js#' "$WWW/index.html"
 command -v xcodegen >/dev/null || brew install xcodegen >/dev/null 2>&1
-UDID=$(python3 ios/ci/pick_simulator.py); xcrun simctl list devices | grep "$UDID" | tee "$REPORT/environment.txt"
+UDID=$(python3 ios/ci/pick_simulator.py ${SIM_IOS:+--ios "$SIM_IOS"}); xcrun simctl list devices | grep "$UDID" | tee "$REPORT/environment.txt"
 say "máy: $(sw_vers -productVersion), $(sysctl -n hw.ncpu) nhân, $(($(sysctl -n hw.memsize) / 1073741824)) GB"
 DATA="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data"; DB="$DATA/Library/Shortcuts/Shortcuts.sqlite"
 (cd "$HERE/ui" && xcodegen generate --quiet)

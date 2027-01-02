@@ -5,8 +5,10 @@ Lấy runtime iOS mới nhất mà Xcode đang chọn chạy được (không m�
 ưu tiên máy iPhone "thường" (ví dụ "iPhone 16"). In UDID ra stdout, mô tả ra stderr.
 
 Tuỳ chọn: `--ios 26` chỉ lấy runtime có phiên bản bắt đầu bằng 26 (bỏ giới hạn theo SDK).
+Biến môi trường SIM_NAME="iPhone Duo": chỉ lấy máy mang đúng tên đó.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -39,8 +41,10 @@ def main():
             continue
         for d in devices:
             name = d.get("name", "")
-            # iPhone Duo dùng runtime riêng, thiếu ứng dụng Phím tắt
-            if not d.get("isAvailable", True) or not name.startswith("iPhone") or "Duo" in name:
+            if not d.get("isAvailable", True) or not name.startswith("iPhone"):
+                continue
+            # iPhone Duo dùng runtime riêng, thiếu ứng dụng Phím tắt: chỉ lấy khi được gọi đích danh
+            if name != os.environ.get("SIM_NAME", name) or ("Duo" in name and "SIM_NAME" not in os.environ):
                 continue
             if re.fullmatch(r"iPhone \d+", name):
                 pref = 3

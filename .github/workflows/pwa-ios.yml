@@ -33,9 +33,13 @@ jobs:
       - uses: actions/checkout@v5
       - name: Chạy
         timeout-minutes: 50
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$REPORT"
-          pwa-tests/ios/${{ inputs.task }}.sh "$REPORT"
+          # Máy treo thì bước lưu báo cáo cũng treo theo: lưu dần trong lúc chạy
+          ( while sleep 200; do bash .github/scripts/publish-report.sh "pwa-ios-${{ inputs.task }}-${{ matrix.os }}" "$REPORT"/*; done ) >/dev/null 2>&1 & SAVING=$!
+          pwa-tests/ios/${{ inputs.task }}.sh "$REPORT"; kill $SAVING
       - name: Lưu báo cáo
         if: always()
         env:
