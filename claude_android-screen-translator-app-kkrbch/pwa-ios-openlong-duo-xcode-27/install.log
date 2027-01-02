@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/shortcut_db.py", line 169, in <module>
+    old = con.execute("select max(Z_PK) from ZSHORTCUT").fetchone()[0]
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: ZSHORTCUT
+Traceback (most recent call last):
+  File "/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/shortcut_db.py", line 169, in <module>
+    old = con.execute("select max(Z_PK) from ZSHORTCUT").fetchone()[0]
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: ZSHORTCUT
+Traceback (most recent call last):
+  File "/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/shortcut_db.py", line 169, in <module>
+    old = con.execute("select max(Z_PK) from ZSHORTCUT").fetchone()[0]
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: ZSHORTCUT
+Traceback (most recent call last):
+  File "/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/shortcut_db.py", line 169, in <module>
+    old = con.execute("select max(Z_PK) from ZSHORTCUT").fetchone()[0]
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: ZSHORTCUT

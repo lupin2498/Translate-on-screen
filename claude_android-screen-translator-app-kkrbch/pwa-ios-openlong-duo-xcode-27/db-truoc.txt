@@ -1,0 +1,12 @@
+== Z_PRIMARYKEY
+   no such table: Z_PRIMARYKEY
+== ZSHORTCUT
+   no such table: ZSHORTCUT
+== ZSHORTCUTACTIONS
+   no such table: ZSHORTCUTACTIONS
+== ZSHORTCUTICON
+   no such table: ZSHORTCUTICON
+== ZLIBRARY
+   no such table: ZLIBRARY
+== ZCOLLECTION
+   no such table: ZCOLLECTION
