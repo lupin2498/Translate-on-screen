@@ -1,0 +1,618 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testTaoPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-02 12:06:15.810944+0000 PhimTatUITests-Runner[15320:50771] [Default] Running tests...
+2027-01-02 12:06:16.043049+0000 PhimTatUITests-Runner[15320:51426] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-02 12:06:16.089307+0000 PhimTatUITests-Runner[15320:51427] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[15320]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b96c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a50c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 12:06:24.909.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:06:24.912.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:06:24.912.
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-02 12:06:24.922
+    t =     1.10s Set Up
+    t =     1.10s Open com.apple.shortcuts
+    t =     1.10s     Activate com.apple.shortcuts
+    t =     6.61s         Wait for com.apple.shortcuts to idle
+    t =     7.12s Wait for com.apple.shortcuts to become Running Foreground
+    t =    12.14s Get number of matches for: Elements matching predicate 'label CONTAINS "Menu Tác vụ"'
+    t =    13.20s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =    13.72s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =    13.87s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Tạo phím tắt" OR placeholderValue ==[c] "Tạo phím tắt" OR value ==[c] "Tạo phím tắt"'
+    t =    13.99s Checking existence of `Any (Element at index 0)`
+    t =    14.10s Find the Any (Element at index 0)
+    t =    14.32s Tap "Tạo phím tắt" Button
+    t =    14.32s     Wait for com.apple.shortcuts to idle
+    t =    14.32s     Find the "Tạo phím tắt" Button
+    t =    14.48s     Check for interrupting elements affecting "Tạo phím tắt" Button
+    t =    14.69s     Synthesize event
+    t =    15.19s     Wait for com.apple.shortcuts to idle
+    t =    30.37s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =    31.50s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =    31.74s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    31.97s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =    32.15s Get all elements bound by index for: Elements matching predicate '"magnifyingglass" IN identifiers'
+    t =    32.31s Checking existence of `"magnifyingglass" Image`
+    t =    32.45s Find the "magnifyingglass" Image
+    t =    32.62s Find the "magnifyingglass" Image
+    t =    32.71s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (118.7, 470.7)
+    t =    32.71s     Wait for com.apple.shortcuts to idle
+    t =    32.72s     Find the Application 'com.apple.shortcuts'
+    t =    32.80s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    32.88s     Synthesize event
+    t =    32.89s         Find the Application 'com.apple.shortcuts'
+    t =    32.96s         Find the Application 'com.apple.shortcuts'
+    t =    33.04s         Find the Application 'com.apple.shortcuts'
+    t =    33.45s     Wait for com.apple.shortcuts to idle
+    t =    37.61s Checking existence of `"Tiếp tục" Button`
+    t =    39.07s Checking existence of `"Xóa văn bản" Button`
+    t =    40.37s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =    40.45s Type 'Chụp ảnh màn hình' into Application 'com.apple.shortcuts'
+    t =    40.45s     Wait for com.apple.shortcuts to idle
+    t =    40.46s     Find the Application 'com.apple.shortcuts'
+    t =    40.54s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    40.67s     Synthesize event
+    t =    40.68s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    41.46s     Wait for com.apple.shortcuts to idle
+    t =    43.17s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chụp ảnh màn hình" AND elementType != 45'
+    t =    43.41s Find the Any (Element at index 0)
+    t =    43.54s Find the Any (Element at index 1)
+    t =    43.92s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 226.3)
+    t =    43.92s     Wait for com.apple.shortcuts to idle
+    t =    43.93s     Find the Application 'com.apple.shortcuts'
+    t =    44.02s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    44.11s     Synthesize event
+    t =    44.12s         Find the Application 'com.apple.shortcuts'
+    t =    44.20s         Find the Application 'com.apple.shortcuts'
+    t =    44.30s         Find the Application 'com.apple.shortcuts'
+    t =    44.67s     Wait for com.apple.shortcuts to idle
+    t =    48.01s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    48.40s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    48.50s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =    48.60s Get all elements bound by index for: Elements matching predicate '"magnifyingglass" IN identifiers'
+    t =    48.69s Checking existence of `"magnifyingglass" Image`
+    t =    48.77s Find the "magnifyingglass" Image
+    t =    48.88s Find the "magnifyingglass" Image
+    t =    49.00s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (132.7, 768.7)
+    t =    49.00s     Wait for com.apple.shortcuts to idle
+    t =    49.01s     Find the Application 'com.apple.shortcuts'
+    t =    49.09s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    49.17s     Synthesize event
+    t =    49.18s         Find the Application 'com.apple.shortcuts'
+    t =    49.23s         Find the Application 'com.apple.shortcuts'
+    t =    49.32s         Find the Application 'com.apple.shortcuts'
+    t =    49.69s     Wait for com.apple.shortcuts to idle
+    t =    53.13s Checking existence of `"Tiếp tục" Button`
+    t =    55.05s Checking existence of `"Xóa văn bản" Button`
+    t =    56.81s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =    56.97s Type 'Định cỡ lại hình ả...' into Application 'com.apple.shortcuts'
+    t =    56.97s     Wait for com.apple.shortcuts to idle
+    t =    56.98s     Find the Application 'com.apple.shortcuts'
+    t =    57.08s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    57.21s     Synthesize event
+    t =    57.22s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    57.87s     Wait for com.apple.shortcuts to idle
+    t =    59.72s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Định cỡ lại hình ảnh" AND elementType != 45'
+    t =    59.94s Find the Any (Element at index 0)
+    t =    60.04s Find the Any (Element at index 1)
+    t =    60.49s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 226.3)
+    t =    60.49s     Wait for com.apple.shortcuts to idle
+    t =    60.50s     Find the Application 'com.apple.shortcuts'
+    t =    60.63s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    60.77s     Synthesize event
+    t =    60.77s         Find the Application 'com.apple.shortcuts'
+    t =    60.85s         Find the Application 'com.apple.shortcuts'
+    t =    60.97s         Find the Application 'com.apple.shortcuts'
+    t =    61.39s     Wait for com.apple.shortcuts to idle
+    t =    64.71s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    65.19s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    65.26s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =    65.32s Get all elements bound by index for: Elements matching predicate '"magnifyingglass" IN identifiers'
+    t =    65.38s Checking existence of `"magnifyingglass" Image`
+    t =    65.43s Find the "magnifyingglass" Image
+    t =    65.51s Find the "magnifyingglass" Image
+    t =    65.57s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (132.7, 768.7)
+    t =    65.57s     Wait for com.apple.shortcuts to idle
+    t =    65.58s     Find the Application 'com.apple.shortcuts'
+    t =    65.63s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    65.68s     Synthesize event
+    t =    65.69s         Find the Application 'com.apple.shortcuts'
+    t =    65.74s         Find the Application 'com.apple.shortcuts'
+    t =    65.79s         Find the Application 'com.apple.shortcuts'
+    t =    66.32s     Wait for com.apple.shortcuts to idle
+    t =    69.23s Checking existence of `"Tiếp tục" Button`
+    t =    70.92s Checking existence of `"Xóa văn bản" Button`
+    t =    72.44s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =    72.65s Type 'Chuyển đổi hình ảnh' into Application 'com.apple.shortcuts'
+    t =    72.65s     Wait for com.apple.shortcuts to idle
+    t =    72.66s     Find the Application 'com.apple.shortcuts'
+    t =    72.78s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    72.90s     Synthesize event
+    t =    72.91s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    73.57s     Wait for com.apple.shortcuts to idle
+    t =    74.75s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Chuyển đổi hình ảnh" AND elementType != 45'
+    t =    75.33s Find the Any (Element at index 0)
+    t =    75.55s Find the Any (Element at index 1)
+    t =    75.99s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 226.3)
+    t =    75.99s     Wait for com.apple.shortcuts to idle
+    t =    76.00s     Find the Application 'com.apple.shortcuts'
+    t =    76.15s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    76.26s     Synthesize event
+    t =    76.27s         Find the Application 'com.apple.shortcuts'
+    t =    76.36s         Find the Application 'com.apple.shortcuts'
+    t =    76.49s         Find the Application 'com.apple.shortcuts'
+    t =    76.93s     Wait for com.apple.shortcuts to idle
+    t =    81.72s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    81.95s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    82.01s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =    82.06s Get all elements bound by index for: Elements matching predicate '"magnifyingglass" IN identifiers'
+    t =    82.13s Checking existence of `"magnifyingglass" Image`
+    t =    82.19s Find the "magnifyingglass" Image
+    t =    82.28s Find the "magnifyingglass" Image
+    t =    82.35s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (132.7, 768.7)
+    t =    82.35s     Wait for com.apple.shortcuts to idle
+    t =    82.36s     Find the Application 'com.apple.shortcuts'
+    t =    82.41s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    82.47s     Synthesize event
+    t =    82.48s         Find the Application 'com.apple.shortcuts'
+    t =    82.53s         Find the Application 'com.apple.shortcuts'
+    t =    82.59s         Find the Application 'com.apple.shortcuts'
+    t =    83.12s     Wait for com.apple.shortcuts to idle
+    t =    85.97s Checking existence of `"Tiếp tục" Button`
+    t =    87.93s Checking existence of `"Xóa văn bản" Button`
+    t =    89.56s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =    89.71s Type 'Mã hóa Base64' into Application 'com.apple.shortcuts'
+    t =    89.71s     Wait for com.apple.shortcuts to idle
+    t =    89.71s     Find the Application 'com.apple.shortcuts'
+    t =    89.86s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    90.00s     Synthesize event
+    t =    90.01s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    90.53s     Wait for com.apple.shortcuts to idle
+    t =    92.21s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Mã hóa Base64" AND elementType != 45'
+    t =    92.95s Find the Any (Element at index 0)
+    t =    93.11s Find the Any (Element at index 1)
+    t =    93.60s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 226.3)
+    t =    93.60s     Wait for com.apple.shortcuts to idle
+    t =    93.60s     Find the Application 'com.apple.shortcuts'
+    t =    93.76s     Check for interrupting elements affecting "Phím tắt" Application
+    t =    93.91s     Synthesize event
+    t =    93.92s         Find the Application 'com.apple.shortcuts'
+    t =    94.01s         Find the Application 'com.apple.shortcuts'
+    t =    94.13s         Find the Application 'com.apple.shortcuts'
+    t =    94.56s     Wait for com.apple.shortcuts to idle
+    t =    99.29s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    99.67s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =    99.76s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =    99.87s Get all elements bound by index for: Elements matching predicate '"magnifyingglass" IN identifiers'
+    t =    99.94s Checking existence of `"magnifyingglass" Image`
+    t =   100.01s Find the "magnifyingglass" Image
+    t =   100.13s Find the "magnifyingglass" Image
+    t =   100.20s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (132.7, 768.7)
+    t =   100.20s     Wait for com.apple.shortcuts to idle
+    t =   100.21s     Find the Application 'com.apple.shortcuts'
+    t =   100.26s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   100.33s     Synthesize event
+    t =   100.34s         Find the Application 'com.apple.shortcuts'
+    t =   100.40s         Find the Application 'com.apple.shortcuts'
+    t =   100.50s         Find the Application 'com.apple.shortcuts'
+    t =   100.87s     Wait for com.apple.shortcuts to idle
+    t =   103.81s Checking existence of `"Tiếp tục" Button`
+    t =   105.75s Checking existence of `"Xóa văn bản" Button`
+    t =   107.47s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =   107.60s Type 'URL' into Application 'com.apple.shortcuts'
+    t =   107.60s     Wait for com.apple.shortcuts to idle
+    t =   107.61s     Find the Application 'com.apple.shortcuts'
+    t =   107.74s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   107.86s     Synthesize event
+    t =   107.87s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   108.25s     Wait for com.apple.shortcuts to idle
+    t =   109.42s Get all elements bound by index for: Elements matching predicate 'label ==[c] "URL" AND elementType != 45'
+    t =   109.76s Find the Any (Element at index 0)
+    t =   110.00s Find the Any (Element at index 1)
+    t =   110.57s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 226.3)
+    t =   110.57s     Wait for com.apple.shortcuts to idle
+    t =   110.58s     Find the Application 'com.apple.shortcuts'
+    t =   110.73s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   110.86s     Synthesize event
+    t =   110.87s         Find the Application 'com.apple.shortcuts'
+    t =   111.01s         Find the Application 'com.apple.shortcuts'
+    t =   111.17s         Find the Application 'com.apple.shortcuts'
+    t =   111.64s     Wait for com.apple.shortcuts to idle
+    t =   114.92s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =   115.27s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =   115.35s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =   115.44s Get all elements bound by index for: Elements matching predicate '"magnifyingglass" IN identifiers'
+    t =   115.52s Checking existence of `"magnifyingglass" Image`
+    t =   115.60s Find the "magnifyingglass" Image
+    t =   115.71s Find the "magnifyingglass" Image
+    t =   115.78s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (132.7, 768.7)
+    t =   115.78s     Wait for com.apple.shortcuts to idle
+    t =   115.79s     Find the Application 'com.apple.shortcuts'
+    t =   115.86s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   115.93s     Synthesize event
+    t =   115.93s         Find the Application 'com.apple.shortcuts'
+    t =   116.00s         Find the Application 'com.apple.shortcuts'
+    t =   116.07s         Find the Application 'com.apple.shortcuts'
+    t =   116.46s     Wait for com.apple.shortcuts to idle
+    t =   119.50s Checking existence of `"Tiếp tục" Button`
+    t =   121.44s Checking existence of `"Xóa văn bản" Button`
+    t =   123.20s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =   123.36s Type 'Hiển thị nội dung' into Application 'com.apple.shortcuts'
+    t =   123.36s     Wait for com.apple.shortcuts to idle
+    t =   123.37s     Find the Application 'com.apple.shortcuts'
+    t =   123.49s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   123.64s     Synthesize event
+    t =   123.64s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   124.28s     Wait for com.apple.shortcuts to idle
+    t =   126.24s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Hiển thị nội dung" AND elementType != 45'
+    t =   126.42s Find the Any (Element at index 0)
+    t =   126.57s Find the Any (Element at index 1)
+    t =   127.01s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 226.3)
+    t =   127.01s     Wait for com.apple.shortcuts to idle
+    t =   127.02s     Find the Application 'com.apple.shortcuts'
+    t =   127.15s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   127.28s     Synthesize event
+    t =   127.28s         Find the Application 'com.apple.shortcuts'
+    t =   127.38s         Find the Application 'com.apple.shortcuts'
+    t =   127.52s         Find the Application 'com.apple.shortcuts'
+    t =   127.94s     Wait for com.apple.shortcuts to idle
+    t =   131.12s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Xóa tác vụ"'
+    t =   132.06s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   132.62s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   132.75s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Định cỡ lại ,"'
+    t =   132.85s Find the Other (Element at index 0)
+    t =   132.98s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (56.7, 246.8)
+    t =   132.98s     Wait for com.apple.shortcuts to idle
+    t =   132.99s     Find the Application 'com.apple.shortcuts'
+    t =   133.10s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   133.20s     Synthesize event
+    t =   133.21s         Find the Application 'com.apple.shortcuts'
+    t =   133.29s         Find the Application 'com.apple.shortcuts'
+    t =   133.40s         Find the Application 'com.apple.shortcuts'
+    t =   133.75s     Wait for com.apple.shortcuts to idle
+    t =   137.38s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   138.32s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   138.43s Waiting 4.0s for "Xóa" Key to exist
+    t =   139.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Xóa" Key`
+    t =   139.48s         Checking existence of `"Xóa" Key`
+    t =   139.88s Find the "Xóa" Key
+    t =   140.26s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (335.8, 779.0)
+    t =   140.26s     Wait for com.apple.shortcuts to idle
+    t =   140.26s     Find the Application 'com.apple.shortcuts'
+    t =   140.34s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   140.44s     Synthesize event
+    t =   140.45s         Find the Application 'com.apple.shortcuts'
+    t =   140.54s         Find the Application 'com.apple.shortcuts'
+    t =   140.64s         Find the Application 'com.apple.shortcuts'
+    t =   141.00s     Wait for com.apple.shortcuts to idle
+    t =   141.27s Waiting 4.0s for "Xóa" Key to exist
+    t =   142.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Xóa" Key`
+    t =   142.28s         Checking existence of `"Xóa" Key`
+    t =   142.64s Find the "Xóa" Key
+    t =   142.97s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (335.8, 779.0)
+    t =   142.97s     Wait for com.apple.shortcuts to idle
+    t =   142.98s     Find the Application 'com.apple.shortcuts'
+    t =   143.07s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   143.16s     Synthesize event
+    t =   143.17s         Find the Application 'com.apple.shortcuts'
+    t =   143.26s         Find the Application 'com.apple.shortcuts'
+    t =   143.33s         Find the Application 'com.apple.shortcuts'
+    t =   143.71s     Wait for com.apple.shortcuts to idle
+    t =   143.97s Waiting 4.0s for "Xóa" Key to exist
+    t =   145.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Xóa" Key`
+    t =   145.03s         Checking existence of `"Xóa" Key`
+    t =   145.38s Find the "Xóa" Key
+    t =   145.72s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (335.8, 779.0)
+    t =   145.72s     Wait for com.apple.shortcuts to idle
+    t =   145.73s     Find the Application 'com.apple.shortcuts'
+    t =   145.82s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   145.92s     Synthesize event
+    t =   145.93s         Find the Application 'com.apple.shortcuts'
+    t =   146.00s         Find the Application 'com.apple.shortcuts'
+    t =   146.09s         Find the Application 'com.apple.shortcuts'
+    t =   146.49s     Wait for com.apple.shortcuts to idle
+    t =   146.77s Waiting 4.0s for "Xóa" Key to exist
+    t =   147.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Xóa" Key`
+    t =   147.81s         Checking existence of `"Xóa" Key`
+    t =   148.26s Find the "Xóa" Key
+    t =   148.67s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (335.8, 779.0)
+    t =   148.67s     Wait for com.apple.shortcuts to idle
+    t =   148.67s     Find the Application 'com.apple.shortcuts'
+    t =   148.76s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   148.89s     Synthesize event
+    t =   148.90s         Find the Application 'com.apple.shortcuts'
+    t =   148.99s         Find the Application 'com.apple.shortcuts'
+    t =   149.11s         Find the Application 'com.apple.shortcuts'
+    t =   149.48s     Wait for com.apple.shortcuts to idle
+    t =   149.75s Waiting 4.0s for "8" Key to exist
+    t =   150.81s     Checking `Expect predicate `existsNoRetry == 1` for object "8" Key`
+    t =   150.81s         Checking existence of `"8" Key`
+    t =   151.15s Find the "8" Key
+    t =   151.50s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (203.3, 725.0)
+    t =   151.50s     Wait for com.apple.shortcuts to idle
+    t =   151.50s     Find the Application 'com.apple.shortcuts'
+    t =   151.59s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   151.69s     Synthesize event
+    t =   151.70s         Find the Application 'com.apple.shortcuts'
+    t =   151.77s         Find the Application 'com.apple.shortcuts'
+    t =   151.89s         Find the Application 'com.apple.shortcuts'
+    t =   152.28s     Wait for com.apple.shortcuts to idle
+    t =   152.62s Waiting 4.0s for "2" Key to exist
+    t =   153.67s     Checking `Expect predicate `existsNoRetry == 1` for object "2" Key`
+    t =   153.67s         Checking existence of `"2" Key`
+    t =   153.98s Find the "2" Key
+    t =   154.27s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (203.3, 617.0)
+    t =   154.27s     Wait for com.apple.shortcuts to idle
+    t =   154.28s     Find the Application 'com.apple.shortcuts'
+    t =   154.40s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   154.51s     Synthesize event
+    t =   154.52s         Find the Application 'com.apple.shortcuts'
+    t =   154.62s         Find the Application 'com.apple.shortcuts'
+    t =   154.71s         Find the Application 'com.apple.shortcuts'
+    t =   155.18s     Wait for com.apple.shortcuts to idle
+    t =   155.45s Waiting 4.0s for "8" Key to exist
+    t =   156.53s     Checking `Expect predicate `existsNoRetry == 1` for object "8" Key`
+    t =   156.53s         Checking existence of `"8" Key`
+    t =   156.96s Find the "8" Key
+    t =   157.31s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (203.3, 725.0)
+    t =   157.31s     Wait for com.apple.shortcuts to idle
+    t =   157.32s     Find the Application 'com.apple.shortcuts'
+    t =   157.45s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   157.56s     Synthesize event
+    t =   157.57s         Find the Application 'com.apple.shortcuts'
+    t =   157.66s         Find the Application 'com.apple.shortcuts'
+    t =   157.74s         Find the Application 'com.apple.shortcuts'
+    t =   158.10s     Wait for com.apple.shortcuts to idle
+    t =   159.37s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =   159.53s Find the Button (Element at index 0)
+    t =   159.67s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (364.0, 528.2)
+    t =   159.67s     Wait for com.apple.shortcuts to idle
+    t =   159.67s     Find the Application 'com.apple.shortcuts'
+    t =   159.77s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   159.88s     Synthesize event
+    t =   159.89s         Find the Application 'com.apple.shortcuts'
+    t =   159.98s         Find the Application 'com.apple.shortcuts'
+    t =   160.09s         Find the Application 'com.apple.shortcuts'
+    t =   160.62s     Wait for com.apple.shortcuts to idle
+    t =   163.03s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Chuyển đổi ,"'
+    t =   163.14s Find the Other (Element at index 0)
+    t =   163.22s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (118.5, 376.5)
+    t =   163.22s     Wait for com.apple.shortcuts to idle
+    t =   163.23s     Find the Application 'com.apple.shortcuts'
+    t =   163.31s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   163.39s     Synthesize event
+    t =   163.40s         Find the Application 'com.apple.shortcuts'
+    t =   163.46s         Find the Application 'com.apple.shortcuts'
+    t =   163.54s         Find the Application 'com.apple.shortcuts'
+    t =   163.89s     Wait for com.apple.shortcuts to idle
+    t =   166.47s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   167.01s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   167.14s Checking existence of `Slider (First Match)`
+    t =   167.70s Find the Slider (First Match)
+    t =   168.28s Find the "75%" Slider
+    t =   168.90s Find the "75%" Slider
+    t =   169.52s Set normalized position of "75%" Slider to 0.50
+    t =   169.52s     Wait for com.apple.shortcuts to idle
+    t =   169.52s     Find the "75%" Slider
+    t =   170.12s     Check for interrupting elements affecting "75%" Slider
+    t =   170.24s     Synthesize event
+    t =   170.84s     Wait for com.apple.shortcuts to idle
+    t =   171.95s Find the "75%" Slider
+    t =   172.95s Find the "75%" Slider
+    t =   173.59s Press Application 'com.apple.shortcuts'[0.00, 0.00] -> (323.8, 428.2) for 0.1 seconds, then drag to Application 'com.apple.shortcuts'[0.00, 0.00] -> (287.5, 428.2) with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =   173.59s     Wait for com.apple.shortcuts to idle
+    t =   173.59s     Find the Application 'com.apple.shortcuts'
+    t =   173.68s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   173.78s     Synthesize event
+    t =   173.79s         Find the Application 'com.apple.shortcuts'
+    t =   173.86s         Find the Application 'com.apple.shortcuts'
+    t =   173.94s         Find the Application 'com.apple.shortcuts'
+    t =   174.02s         Find the Application 'com.apple.shortcuts'
+    t =   174.11s         Find the Application 'com.apple.shortcuts'
+    t =   174.74s     Wait for com.apple.shortcuts to idle
+    t =   176.83s Find the "51%" Slider
+    t =   177.79s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "Mã hóa,"'
+    t =   177.88s Find the Other (Element at index 0)
+    t =   177.96s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (122.6, 600.9)
+    t =   177.96s     Wait for com.apple.shortcuts to idle
+    t =   177.96s     Find the Application 'com.apple.shortcuts'
+    t =   178.05s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   178.13s     Synthesize event
+    t =   178.14s         Find the Application 'com.apple.shortcuts'
+    t =   178.21s         Find the Application 'com.apple.shortcuts'
+    t =   178.30s         Find the Application 'com.apple.shortcuts'
+    t =   178.72s     Wait for com.apple.shortcuts to idle
+    t =   181.49s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   182.22s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   182.37s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "Mỗi 76 ký tự" OR placeholderValue CONTAINS[c] "Mỗi 76 ký tự" OR value CONTAINS[c] "Mỗi 76 ký tự"'
+    t =   182.51s Checking existence of `Any (Element at index 0)`
+    t =   182.61s Find the Any (Element at index 0)
+    t =   182.79s Checking existence of `Any (Element at index 1)`
+    t =   182.92s Find the Any (Element at index 1)
+    t =   183.06s Find the "Mỗi 76 ký tự" Button
+    t =   183.19s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (323.2, 653.0)
+    t =   183.19s     Wait for com.apple.shortcuts to idle
+    t =   183.20s     Find the Application 'com.apple.shortcuts'
+    t =   183.30s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   183.40s     Synthesize event
+    t =   183.41s         Find the Application 'com.apple.shortcuts'
+    t =   183.49s         Find the Application 'com.apple.shortcuts'
+    t =   183.58s         Find the Application 'com.apple.shortcuts'
+    t =   183.95s     Wait for com.apple.shortcuts to idle
+    t =   187.46s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   188.20s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   188.36s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Không có" OR placeholderValue ==[c] "Không có" OR value ==[c] "Không có"'
+    t =   188.58s Checking existence of `Any (Element at index 0)`
+    t =   188.79s Find the Any (Element at index 0)
+    t =   189.05s Find the "Không có" Button
+    t =   189.27s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (245.0, 127.0)
+    t =   189.27s     Wait for com.apple.shortcuts to idle
+    t =   189.28s     Find the Application 'com.apple.shortcuts'
+    t =   189.40s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   189.55s     Synthesize event
+    t =   189.55s         Find the Application 'com.apple.shortcuts'
+    t =   189.66s         Find the Application 'com.apple.shortcuts'
+    t =   189.78s         Find the Application 'com.apple.shortcuts'
+    t =   190.19s     Wait for com.apple.shortcuts to idle
+    t =   193.04s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   193.46s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   193.57s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "URL"'
+    t =   193.67s Find the Other (Element at index 0)
+    t =   193.75s Press Application 'com.apple.shortcuts'[0.50, 0.55] for 0.1 seconds, then drag to Application 'com.apple.shortcuts'[0.50, 0.35] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   193.75s     Wait for com.apple.shortcuts to idle
+    t =   193.76s     Find the Application 'com.apple.shortcuts'
+    t =   193.83s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   193.90s     Synthesize event
+    t =   193.90s         Find the Application 'com.apple.shortcuts'
+    t =   193.97s         Find the Application 'com.apple.shortcuts'
+    t =   194.04s         Find the Application 'com.apple.shortcuts'
+    t =   194.10s         Find the Application 'com.apple.shortcuts'
+    t =   194.17s         Find the Application 'com.apple.shortcuts'
+    t =   194.86s     Wait for com.apple.shortcuts to idle
+    t =   196.61s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "URL"'
+    t =   196.72s Find the Other (Element at index 0)
+    t =   197.07s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   197.40s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   197.54s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (127.0, 584.7)
+    t =   197.54s     Wait for com.apple.shortcuts to idle
+    t =   197.54s     Find the Application 'com.apple.shortcuts'
+    t =   197.64s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   197.76s     Synthesize event
+    t =   197.78s         Find the Application 'com.apple.shortcuts'
+    t =   197.87s         Find the Application 'com.apple.shortcuts'
+    t =   197.97s         Find the Application 'com.apple.shortcuts'
+    t =   198.36s     Wait for com.apple.shortcuts to idle
+    t =   201.26s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   202.11s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   202.31s Get all elements bound by index for: Elements matching predicate 'label BEGINSWITH "URL"'
+    t =   202.49s Find the Other (Element at index 0)
+    t =   202.68s Press Application 'com.apple.shortcuts'[0.00, 0.00] -> (127.0, 432.3) for 0.1 seconds
+    t =   202.68s     Wait for com.apple.shortcuts to idle
+    t =   202.69s     Find the Application 'com.apple.shortcuts'
+    t =   202.80s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   202.93s     Synthesize event
+    t =   202.94s         Find the Application 'com.apple.shortcuts'
+    t =   203.02s         Find the Application 'com.apple.shortcuts'
+    t =   203.12s         Find the Application 'com.apple.shortcuts'
+    t =   203.52s     Wait for com.apple.shortcuts to idle
+    t =   203.54s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Dán" OR placeholderValue ==[c] "Dán" OR value ==[c] "Dán"'
+    t =   204.00s Checking existence of `Any (Element at index 0)`
+    t =   204.23s Find the Any (Element at index 0)
+    t =   204.49s Checking existence of `Any (Element at index 1)`
+    t =   204.67s Find the Any (Element at index 1)
+    t =   205.14s Find the "Dán" MenuItem
+    t =   205.34s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (49.7, 381.7)
+    t =   205.34s     Wait for com.apple.shortcuts to idle
+    t =   205.35s     Find the Application 'com.apple.shortcuts'
+    t =   205.44s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   205.54s     Synthesize event
+    t =   205.55s         Find the Application 'com.apple.shortcuts'
+    t =   205.65s         Find the Application 'com.apple.shortcuts'
+    t =   205.77s         Find the Application 'com.apple.shortcuts'
+    t =   206.15s     Wait for com.apple.shortcuts to idle
+    t =   208.89s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   209.64s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   209.85s Get all elements bound by index for: Elements matching predicate 'label CONTAINS[c] "http://localhost:8123/#" OR placeholderValue CONTAINS[c] "http://localhost:8123/#" OR value CONTAINS[c] "http://localhost:8123/#"'
+    t =   210.02s Checking existence of `Any (Element at index 0)`
+    t =   210.19s Find the Any (Element at index 0)
+    t =   210.42s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Đã mã hóa Base64" OR placeholderValue ==[c] "Đã mã hóa Base64" OR value ==[c] "Đã mã hóa Base64"'
+    t =   210.60s Checking existence of `Any (Element at index 0)`
+    t =   210.78s Find the Any (Element at index 0)
+    t =   210.95s Checking existence of `Any (Element at index 1)`
+    t =   211.13s Find the Any (Element at index 1)
+    t =   211.33s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Đã mã hóa Base64" OR placeholderValue ==[c] "Đã mã hóa Base64" OR value ==[c] "Đã mã hóa Base64"'
+    t =   211.49s Checking existence of `Any (Element at index 0)`
+    t =   211.66s Find the Any (Element at index 0)
+    t =   211.90s Checking existence of `Any (Element at index 1)`
+    t =   212.07s Find the Any (Element at index 1)
+    t =   212.29s Find the "Đã mã hóa Base64" StaticText
+    t =   212.49s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (243.5, 528.0)
+    t =   212.49s     Wait for com.apple.shortcuts to idle
+    t =   212.49s     Find the Application 'com.apple.shortcuts'
+    t =   212.59s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   212.73s     Synthesize event
+    t =   212.74s         Find the Application 'com.apple.shortcuts'
+    t =   212.84s         Find the Application 'com.apple.shortcuts'
+    t =   212.93s         Find the Application 'com.apple.shortcuts'
+    t =   213.34s     Wait for com.apple.shortcuts to idle
+    t =   214.28s Find the "Đã mã hóa Base64" StaticText
+    t =   216.57s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR identifier == "xmark"'
+    t =   216.78s Find the Button (Element at index 0)
+    t =   216.97s Find the Button (Element at index 1)
+    t =   217.16s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (350.2, 779.0)
+    t =   217.16s     Wait for com.apple.shortcuts to idle
+    t =   217.17s     Find the Application 'com.apple.shortcuts'
+    t =   217.28s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   217.40s     Synthesize event
+    t =   217.41s         Find the Application 'com.apple.shortcuts'
+    t =   217.51s         Find the Application 'com.apple.shortcuts'
+    t =   217.62s         Find the Application 'com.apple.shortcuts'
+    t =   218.06s     Wait for com.apple.shortcuts to idle
+    t =   219.42s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   219.90s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   220.08s Get all elements bound by index for: Elements matching predicate 'label CONTAINS "Menu Tác vụ"'
+    t =   220.16s Find the Button (Element at index 0)
+    t =   220.24s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (188.0, 84.0)
+    t =   220.24s     Wait for com.apple.shortcuts to idle
+    t =   220.24s     Find the Application 'com.apple.shortcuts'
+    t =   220.33s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   220.43s     Synthesize event
+    t =   220.44s         Find the Application 'com.apple.shortcuts'
+    t =   220.51s         Find the Application 'com.apple.shortcuts'
+    t =   220.59s         Find the Application 'com.apple.shortcuts'
+    t =   221.00s     Wait for com.apple.shortcuts to idle
+    t =   224.29s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   225.06s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   225.26s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Đổi tên" OR placeholderValue ==[c] "Đổi tên" OR value ==[c] "Đổi tên"'
+    t =   225.44s Checking existence of `Any (Element at index 0)`
+    t =   225.63s Find the Any (Element at index 0)
+    t =   225.85s Tap "Đổi tên" Button
+    t =   225.85s     Wait for com.apple.shortcuts to idle
+    t =   225.86s     Find the "Đổi tên" Button
+    t =   226.07s     Check for interrupting elements affecting "Đổi tên" Button
+    t =   226.21s     Synthesize event
+    t =   226.55s     Wait for com.apple.shortcuts to idle
+    t =   230.58s Get number of matches for: Elements matching predicate 'hasKeyboardFocus == 1'
+    t =   230.72s Type '...' into Application 'com.apple.shortcuts'
+    t =   230.72s     Wait for com.apple.shortcuts to idle
+    t =   230.73s     Find the Application 'com.apple.shortcuts'
+    t =   230.81s     Check for interrupting elements affecting "Phím tắt" Application
+    t =   230.92s     Synthesize event
+    t =   230.93s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   231.98s     Wait for com.apple.shortcuts to idle
+    t =   234.32s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   234.75s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   234.95s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Xong" OR placeholderValue ==[c] "Xong" OR value ==[c] "Xong"'
+    t =   235.38s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Quay lại" OR placeholderValue ==[c] "Quay lại" OR value ==[c] "Quay lại"'
+    t =   235.49s Checking existence of `Any (Element at index 0)`
+    t =   235.60s Find the Any (Element at index 0)
+    t =   235.78s Tap "BackButton" Button
+    t =   235.78s     Wait for com.apple.shortcuts to idle
+    t =   235.79s     Find the "BackButton" Button
+    t =   235.91s     Check for interrupting elements affecting "BackButton" Button
+    t =   236.01s     Synthesize event
+    t =   236.38s     Wait for com.apple.shortcuts to idle
+    t =   240.00s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   240.50s Requesting snapshot of accessibility hierarchy for app with pid 7181
+    t =   240.70s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' passed (241.310 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:10:26.235.
+	 Executed 1 test, with 0 failures (0 unexpected) in 241.310 (241.323) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:10:26.238.
+	 Executed 1 test, with 0 failures (0 unexpected) in 241.310 (241.327) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:10:26.240.
+	 Executed 1 test, with 0 failures (0 unexpected) in 241.310 (241.332) seconds
+2027-01-02 12:10:27.365 xcodebuild[11995:42113] [MT] IDETestOperationsObserverDebug: 325.146 elapsed -- Testing started completed.
+2027-01-02 12:10:27.365 xcodebuild[11995:42113] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:10:27.365 xcodebuild[11995:42113] [MT] IDETestOperationsObserverDebug: 325.146 sec, +325.146 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-04-58-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,80 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testDungPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-02 12:11:06.314163+0000 PhimTatUITests-Runner[25715:77680] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 12:11:09.106.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:11:09.109.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:11:09.109.
+Test Case '-[PhimTatUITests.ShortcutUITests testDungPhimTat]' started.
+    t =     0.00s Start Test at 2027-01-02 12:11:09.110
+    t =     0.17s Set Up
+    t =     0.17s Open com.apple.shortcuts
+    t =     0.17s     Launch com.apple.shortcuts
+    t =     0.17s         Terminate com.apple.shortcuts:7181
+objc[25715]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107d84310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106910398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     3.01s         Setting up automation session
+    t =     4.69s         Wait for com.apple.shortcuts to idle
+    t =    15.33s Requesting snapshot of accessibility hierarchy for app with pid 26866
+    t =    16.50s Requesting snapshot of accessibility hierarchy for app with pid 26866
+    t =    16.68s Find the Application 'com.apple.shortcuts'
+    t =    16.85s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (106.0, 284.0)
+    t =    16.85s     Wait for com.apple.shortcuts to idle
+    t =    16.86s     Find the Application 'com.apple.shortcuts'
+    t =    16.92s     Check for interrupting elements affecting "Shortcuts" Application
+    t =    17.41s     Synthesize event
+    t =    17.41s         Find the Application 'com.apple.shortcuts'
+    t =    17.46s         Find the Application 'com.apple.shortcuts'
+    t =    17.52s         Find the Application 'com.apple.shortcuts'
+    t =    18.53s     Wait for com.apple.shortcuts to idle
+    t =    18.77s Find the Application 'com.apple.springboard'
+    t =    19.29s Find the Application 'com.apple.shortcuts'
+    t =    20.17s Find the Application 'com.apple.springboard'
+    t =    20.25s Find the Application 'com.apple.shortcuts'
+    t =    21.08s Find the Application 'com.apple.springboard'
+    t =    21.16s Find the Application 'com.apple.shortcuts'
+    t =    21.96s Find the Application 'com.apple.springboard'
+    t =    22.05s Find the Application 'com.apple.shortcuts'
+    t =    22.87s Find the Application 'com.apple.springboard'
+    t =    22.94s Find the Application 'com.apple.shortcuts'
+    t =    24.41s Find the Application 'com.apple.springboard'
+    t =    24.61s Find the Application 'com.apple.shortcuts'
+    t =    25.55s Find the Application 'com.apple.springboard'
+    t =    25.67s Find the Application 'com.apple.ShortcutsUI'
+    t =    28.81s Find the Application 'com.apple.shortcuts'
+    t =    29.71s Find the Application 'com.apple.springboard'
+    t =    31.58s Find the Application 'com.apple.ShortcutsUI'
+    t =    31.94s Find the Application 'com.apple.shortcuts'
+    t =    32.91s Find the Application 'com.apple.springboard'
+    t =    33.41s Find the Application 'com.apple.ShortcutsUI'
+    t =    33.68s Find the Application 'com.apple.shortcuts'
+    t =    34.64s Find the Application 'com.apple.springboard'
+    t =    35.14s Find the Application 'com.apple.ShortcutsUI'
+    t =    35.46s Find the Application 'com.apple.shortcuts'
+    t =    36.41s Find the Application 'com.apple.springboard'
+    t =    36.80s Find the Application 'com.apple.ShortcutsUI'
+    t =    37.05s Find the Application 'com.apple.shortcuts'
+    t =    37.95s Find the Application 'com.apple.springboard'
+    t =    38.48s Find the Application 'com.apple.ShortcutsUI'
+    t =    38.76s Find the Application 'com.apple.shortcuts'
+    t =    94.46s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testDungPhimTat]' passed (95.839 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:12:44.953.
+	 Executed 1 test, with 0 failures (0 unexpected) in 95.839 (95.844) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:12:44.958.
+	 Executed 1 test, with 0 failures (0 unexpected) in 95.839 (95.849) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:12:44.963.
+	 Executed 1 test, with 0 failures (0 unexpected) in 95.839 (95.857) seconds
+2027-01-02 12:12:47.284 xcodebuild[24918:75545] [MT] IDETestOperationsObserverDebug: 123.874 elapsed -- Testing started completed.
+2027-01-02 12:12:47.286 xcodebuild[24918:75545] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:12:47.286 xcodebuild[24918:75545] [MT] IDETestOperationsObserverDebug: 123.874 sec, +123.874 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-10-37-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

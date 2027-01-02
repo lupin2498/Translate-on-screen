@@ -1,0 +1,53 @@
+== testDungPhimTat
+[01-thu-vien-tieng-anh]
+bấm “Dịch màn hình” trong thư viện 2027-01-02 12:11:27 +0000
+[02-ban-dich]
+== testTaoPhimTat
+[01-mo-ung-dung]
+chạm “Tạo phím tắt”
+[02-trinh-sua-trong]
+[03-tim-Chụp ảnh màn hình]
+thêm “Chụp ảnh màn hình”
+[04-da-them-Chụp ảnh màn hình]
+[05-tim-Định cỡ lại hình ảnh]
+thêm “Định cỡ lại hình ảnh”
+[06-da-them-Định cỡ lại hình ảnh]
+[07-tim-Chuyển đổi hình ảnh]
+thêm “Chuyển đổi hình ảnh”
+[08-da-them-Chuyển đổi hình ảnh]
+[09-tim-Mã hóa Base64]
+thêm “Mã hóa Base64”
+[10-da-them-Mã hóa Base64]
+[11-tim-URL]
+thêm “URL”
+[12-da-them-URL]
+[13-tim-Hiển thị nội dung]
+thêm “Hiển thị nội dung”
+[14-da-them-Hiển thị nội dung]
+[15-du-tac-vu]
+[16-sua-chieu-rong]
+gõ 828
+đóng bàn phím
+[17-da-sua-chieu-rong]
+[18-mo-rong-jpeg]
+thanh trượt:  = 75%
+kéo về giữa: 51%
+[19-chat-luong-giua]
+[20-mo-rong-base64]
+[21-chon-dau-xuong-dong]
+chọn Không có
+[22-da-chon-khong-co]
+[23-truoc-khi-dan-link]
+[24-o-link]
+[25-bang-dan]
+bấm Dán
+[26-da-dan-link]
+link đã vào ô
+chọn biến “Đã mã hóa Base64”
+đóng bàn phím
+[27-da-chen-bien]
+[28-menu-ten]
+chạm “Đổi tên”
+[29-da-doi-ten]
+chạm “Quay lại”
+[30-thu-vien]
