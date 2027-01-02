@@ -30,6 +30,7 @@ xcodebuild build-for-testing -project "$HERE/ui/PhimTat.xcodeproj" -scheme PhimT
   CODE_SIGNING_ALLOWED=NO > "$REPORT/build.log" 2>&1; echo "dựng: $?" | tee -a "$REPORT/environment.txt"
 grep -E "error:" "$REPORT/build.log" | sort -u | tee -a "$REPORT/environment.txt"
 wait $BOOT
+echo "iOS $(xcrun simctl getenv "$UDID" SIMULATOR_RUNTIME_VERSION), ứng dụng Phím tắt: $(xcrun simctl listapps "$UDID" | grep -c '"com.apple.shortcuts"')" | tee -a "$REPORT/environment.txt"
 python3 "$HERE/server.py" 8123 "$WWW" "$REPORT/received.jsonl" 2> "$REPORT/server.log" & SERVER=$!
 xcrun simctl openurl "$UDID" "http://localhost:8123/"
 for _ in $(seq 60); do sleep 2; grep -q "Sẵn sàng" "$REPORT/received.jsonl" 2>/dev/null && break; done

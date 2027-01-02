@@ -39,7 +39,8 @@ def main():
             continue
         for d in devices:
             name = d.get("name", "")
-            if not d.get("isAvailable", True) or not name.startswith("iPhone"):
+            # iPhone Duo dùng runtime riêng, thiếu ứng dụng Phím tắt
+            if not d.get("isAvailable", True) or not name.startswith("iPhone") or "Duo" in name:
                 continue
             if re.fullmatch(r"iPhone \d+", name):
                 pref = 3
