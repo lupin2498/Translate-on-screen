@@ -3,3 +3,11 @@
 12:52:36 dựng: 0
 12:55:17 khởi động lần 1: 0
 12:55:17 tải: { 281.67 139.51 61.90 }, System-wide memory free percentage: 62%
+12:55:50 mở Phím tắt: 0
+12:58:04 phím tắt trống: 4
+đã điền Dung gồm 6 tác vụ, dòng 1
+đã điền Hien thi noi dung gồm 6 tác vụ, dòng 2
+đã điền Dong 76 gồm 6 tác vụ, dòng 3
+đã điền Hien thi dong 76 gồm 6 tác vụ, dòng 4
+13:00:51 khởi động lần 2: 0
+13:00:52 tải: { 507.32 320.04 170.60 }, System-wide memory free percentage: 58%
