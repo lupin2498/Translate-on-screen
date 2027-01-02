@@ -1,0 +1,43 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=02705C03-0C87-48E3-9E18-DA670F27CAE9 -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testTaoPhimTat" -parallel-testing-enabled NO
+
+2027-01-02 10:42:32.342 xcodebuild[10769:44084] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 10:42:32.343 xcodebuild[10769:44084] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2027-01-02 10:42:38.357413+0000 PhimTatUITests-Runner[10941:44779] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 10:42:49.676.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 10:42:49.677.
+Test Suite 'ShortcutUITests' started at 2027-01-02 10:42:49.677.
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' started.
+    t =     0.03s Start Test at 2027-01-02 10:42:49.709
+    t =     0.13s Set Up
+    t =     0.14s Open com.apple.shortcuts
+    t =     0.14s     Launch com.apple.shortcuts
+/Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/ShortcutUITests.swift:291: error: -[PhimTatUITests.ShortcutUITests testTaoPhimTat] : Failed to launch com.apple.shortcuts: The request to open "com.apple.shortcuts" failed. (Underlying Error: Không thể hoàn tất tác vụ. Application info provider (FBSApplicationLibrary) returned nil for "com.apple.shortcuts")
+    t =     0.40s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testTaoPhimTat]' failed (0.560 seconds).
+Test Suite 'ShortcutUITests' failed at 2027-01-02 10:42:50.268.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.560 (0.591) seconds
+Test Suite 'PhimTatUITests.xctest' failed at 2027-01-02 10:42:50.268.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.560 (0.591) seconds
+Test Suite 'Selected tests' failed at 2027-01-02 10:42:50.269.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.560 (0.593) seconds
+2027-01-02 10:42:50.589 xcodebuild[10769:44084] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 10:42:50.590 xcodebuild[10769:44084] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2027-01-02 10:42:50.591 xcodebuild[10769:44084] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 10:42:50.591 xcodebuild[10769:44084] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2027-01-02 10:42:50.601 xcodebuild[10769:44084] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 10:42:50.602 xcodebuild[10769:44084] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.1 (24A94425), error = invalidDigitCount(94425).
+2027-01-02 10:43:25.103 xcodebuild[10769:44084] [MT] IDETestOperationsObserverDebug: 52.966 elapsed -- Testing started completed.
+2027-01-02 10:43:25.104 xcodebuild[10769:44084] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 10:43:25.104 xcodebuild[10769:44084] [MT] IDETestOperationsObserverDebug: 52.966 sec, +52.966 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_10-42-31-+0000.xcresult
+
+Failing tests:
+	ShortcutUITests.testTaoPhimTat()
+
+** TEST EXECUTE FAILED **
+
+Testing started

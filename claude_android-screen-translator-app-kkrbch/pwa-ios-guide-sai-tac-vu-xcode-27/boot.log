@@ -1,0 +1,10 @@
+Monitoring boot status for iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9).
+Device already booted, nothing to do.
+
+Monitoring boot status for iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9).
+Device already booted, nothing to do.
+
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.apple.shortcuts.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.apple.shortcuts" failed.

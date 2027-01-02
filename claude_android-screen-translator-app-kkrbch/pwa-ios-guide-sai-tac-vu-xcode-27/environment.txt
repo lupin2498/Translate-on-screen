@@ -1,0 +1,6 @@
+    iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9) (Shutdown) 
+dựng: 0
+đã chép: http://localhost:8123/#
+testTaoPhimTat PAGE_URL=http://localhost:8123/# LAST=Hiển thị nội dung: 65
+testTaoPhimTat PAGE_URL=http://localhost:8123/# LAST=Hiển thị nội dung: 65
+testDungPhimTat : 65
