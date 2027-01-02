@@ -26,6 +26,7 @@ p.add_argument("--via", default="url", choices=["text", "url", "direct", "web", 
                help="cách đưa link vào: Văn bản, tác vụ URL, gõ thẳng vào Mở URL; hoặc tác vụ cuối chọn nhầm: Hiển thị trang web, Hiển thị nội dung, Xem nhanh")
 p.add_argument("--line-breaks", action="store_true", help="để nguyên Dấu xuống dòng mặc định (mỗi 76 ký tự)")
 p.add_argument("--wait", type=int, default=0, help="chờ vài giây rồi mới chụp, để kịp mở màn hình mẫu")
+p.add_argument("--row", type=int, help="điền vào phím tắt trống thứ N có sẵn thay vì thêm dòng mới: từ iOS 26, thư viện giữ danh sách riêng nên dòng thêm vào không hiện ra")
 p.add_argument("--width", type=int, default=828)
 p.add_argument("--quality", type=float, default=0.5)
 args = p.parse_args()
@@ -153,6 +154,17 @@ def join_like(old, new):
                 con.execute(f"insert or ignore into {t} ({','.join(names)}) values ({','.join('?' * len(names))})", vals)
                 print("  nối", t, dict(zip(names, vals)))
 
+
+if args.row:
+    rows = [r[0] for r in con.execute("select Z_PK from ZSHORTCUT order by Z_PK")]
+    if len(rows) < args.row:
+        raise SystemExit(f"không có phím tắt thứ {args.row} để điền {args.name}")
+    s = rows[args.row - 1]
+    con.execute("update ZSHORTCUT set ZNAME=?, ZACTIONCOUNT=? where Z_PK=?", (args.name, len(actions), s))
+    con.execute("update ZSHORTCUTACTIONS set ZDATA=? where ZSHORTCUT=?", (plistlib.dumps(actions, fmt=plistlib.FMT_BINARY), s))
+    con.commit()
+    print("đã điền", args.name, "gồm", len(actions), "tác vụ, dòng", s)
+    raise SystemExit
 
 old = con.execute("select max(Z_PK) from ZSHORTCUT").fetchone()[0]
 s = clone("ZSHORTCUT", ZNAME=args.name, ZWORKFLOWID=new_id(), ZACTIONCOUNT=len(actions))

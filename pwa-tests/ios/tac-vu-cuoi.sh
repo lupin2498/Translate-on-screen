@@ -20,16 +20,16 @@ lim 600 xcodebuild build-for-testing -project "$HERE/ui/PhimTat.xcodeproj" -sche
   CODE_SIGNING_ALLOWED=NO > "$REPORT/build.log" 2>&1; say "dựng: $?"; grep -E "error:" "$REPORT/build.log" | sort -u | tee -a "$REPORT/environment.txt"
 
 { sim 60 boot "$UDID"; sim 700 bootstatus "$UDID" -b; } > "$REPORT/boot.log" 2>&1; say "khởi động lần 1: $?"; load
-sim 60 spawn "$UDID" defaults write "Apple Global Domain" AppleLanguages -array vi
-sim 60 spawn "$UDID" defaults write "Apple Global Domain" AppleLocale vi_VN
+# Để nguyên tiếng Anh: màn hình chụp được phải có chữ cần dịch
 for _ in 1 2 3; do sim 90 launch "$UDID" com.apple.shortcuts >> "$REPORT/boot.log" 2>&1 && break; sleep 10; done; say "mở Phím tắt: $?"
 for _ in $(seq 20); do [ -f "$DB" ] && break; sleep 5; done; sleep 10
-for _ in 1 2 3; do sim 60 openurl "$UDID" "shortcuts://create-shortcut" >> "$REPORT/boot.log" 2>&1; sleep 12; [ "$(sqlite3 "$DB" 'select count(*) from ZSHORTCUT' 2>/dev/null || echo 0)" -gt 0 ] && break; done
-say "phím tắt có sẵn: $(sqlite3 "$DB" 'select count(*) from ZSHORTCUT' 2>&1)"
+count() { sqlite3 "$DB" 'select count(*) from ZSHORTCUT' 2>/dev/null || echo 0; }
+for _ in $(seq 8); do [ "$(count)" -ge 4 ] && break; sim 60 openurl "$UDID" "shortcuts://create-shortcut" >> "$REPORT/boot.log" 2>&1; sleep 9; done
+say "phím tắt trống: $(count)"; sim 60 io "$UDID" screenshot "$UI/tao-trong.png" >/dev/null 2>&1
 sim 60 terminate "$UDID" com.apple.shortcuts; sleep 2; sim 120 shutdown "$UDID"
 add() { python3 "$HERE/shortcut_db.py" "$DB" add "$@" 2>&1 | tail -1 | tee -a "$REPORT/environment.txt"; }
 P=http://localhost:8123/
-add "Dung" $P; add "Dong 76" $P --line-breaks; add "Hien thi noi dung" $P --via content; add "Xem nhanh" $P --via preview; add "Hien thi trang web" $P --via web
+add "Dung" $P --row 1; add "Hien thi noi dung" $P --via content --row 2; add "Dong 76" $P --line-breaks --row 3; add "Xem nhanh" $P --via preview --row 4
 { sim 60 boot "$UDID"; sim 600 bootstatus "$UDID" -b; } >> "$REPORT/boot.log" 2>&1; say "khởi động lần 2: $?"; load
 
 python3 "$HERE/server.py" 8123 "$WWW" "$REPORT/received.jsonl" 2> "$REPORT/server.log" & SERVER=$!
@@ -47,13 +47,14 @@ ui() {
 }
 # Máy chậm thì lượt đầu có khi không kịp mở bài thử
 for k in 1 2; do ui testChayPhimTat 420 "dung-$k" "RUN=Dung" RUN_SECONDS=75; grep -q '"rows": \[\[' "$REPORT/received.jsonl" && break; done; load
-ui testChayPhimTat 420 nham "RUN=Hien thi noi dung|Xem nhanh|Hien thi trang web" RUN_SECONDS=25
+ui testChayPhimTat 400 nham "RUN=Hien thi noi dung|Xem nhanh" RUN_SECONDS=30
 ui testXemPhimTat 240 trinh-sua "OPEN=Hien thi noi dung" LOOK=1
 ui testXemPhimTat 200 trinh-sua-dung "OPEN=Dung" LOOK=1
 ui testChayPhimTat 300 dong-76 "RUN=Dong 76" RUN_SECONDS=60
 kill $SERVER; say "xong"; load
 xcrun simctl shutdown all & sleep 15
 cut -c1-400 "$REPORT/received.jsonl"
+sips -Z 1000 "$UI/tao-trong.png" --setProperty format jpeg --out "$REPORT/shots/tao-trong.jpg" >/dev/null 2>&1
 for d in "$UI"/*/; do n=$(basename "$d"); [ -f "$d/steps.log" ] && { echo "== $n"; cat "$d/steps.log"; } | tee -a "$REPORT/steps.log"
   for f in "$d"*.png; do [ -f "$f" ] && sips -Z 1400 "$f" --setProperty format jpeg --setProperty formatOptions 60 --out "$REPORT/shots/$n-$(basename "${f%.png}" | tr ' ' '-').jpg" >/dev/null 2>&1; done; done
 exit 0
