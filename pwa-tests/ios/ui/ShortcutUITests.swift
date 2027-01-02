@@ -344,8 +344,7 @@ final class ShortcutUITests: XCTestCase {
             if tap(["Đổi tên"], timeout: 4) {
                 sleep(2)
                 enter(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 30) + "Dịch màn hình\n")
-                sleep(1)
-                closeKeyboard()
+                sleep(2)
                 note("da-doi-ten")
             }
         } else { log("KHÔNG THẤY tên phím tắt") }
