@@ -4,117 +4,119 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
 { platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
-2027-01-02 12:31:35.849455+0000 PhimTatUITests-Runner[17347:56595] [Default] Running tests...
+2027-01-02 12:50:28.761357+0000 PhimTatUITests-Runner[13909:49374] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-02 12:31:41.060.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:31:41.060.
-Test Suite 'ShortcutUITests' started at 2027-01-02 12:31:41.061.
+Test Suite 'Selected tests' started at 2027-01-02 12:50:31.076.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:50:31.077.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:50:31.078.
 Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
-    t =     0.00s Start Test at 2027-01-02 12:31:41.061
-    t =     0.09s Set Up
-    t =     0.10s Opening default application for URL shortcuts://run-shortcut?name=Hien%20thi%20noi%20dung
-    t =     1.26s     Wait for com.apple.mobilesafari to idle
-    t =     1.46s     Wait for com.apple.shortcuts to idle
-    t =     1.62s Find the Application 'com.apple.springboard'
-    t =     2.42s Find the Application 'com.apple.shortcuts'
-    t =     3.60s Find the Application 'com.apple.springboard'
-    t =     3.67s Find the Application 'com.apple.shortcuts'
-objc[17347]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10896c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1088d0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =     4.49s Find the Application 'com.apple.springboard'
-    t =     5.97s Find the Application 'com.apple.shortcuts'
-    t =     7.17s Find the Application 'com.apple.springboard'
-    t =     7.41s Find the Application 'com.apple.shortcuts'
-    t =     8.39s Find the Application 'com.apple.springboard'
-    t =     8.63s Find the Application 'com.apple.ShortcutsUI'
-    t =    12.31s Find the Application 'com.apple.shortcuts'
-    t =    13.32s Find the Application 'com.apple.springboard'
-    t =    14.00s Find the Application 'com.apple.shortcuts'
-    t =    14.90s Find the Application 'com.apple.springboard'
-    t =    15.46s Find the Application 'com.apple.shortcuts'
-    t =    16.38s Find the Application 'com.apple.springboard'
-    t =    17.03s Find the Application 'com.apple.ShortcutsUI'
-    t =    17.49s Find the Application 'com.apple.shortcuts'
-    t =    18.35s Find the Application 'com.apple.springboard'
-    t =    19.06s Find the Application 'com.apple.ShortcutsUI'
-    t =    19.57s Find the Application 'com.apple.shortcuts'
-    t =    20.60s Find the Application 'com.apple.springboard'
-    t =    21.27s Find the Application 'com.apple.ShortcutsUI'
-    t =    21.76s Find the Application 'com.apple.shortcuts'
-    t =    32.01s Find the Application 'com.apple.springboard'
-    t =    32.44s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (293.0, 674.0)
-    t =    32.44s     Wait for com.apple.springboard to idle
-    t =    32.44s     Find the Application 'com.apple.springboard'
-    t =    32.49s     Check for interrupting elements affecting " " Application
-    t =    32.50s         Wait for com.apple.shortcuts to idle
-    t =    32.64s     Synthesize event
-    t =    32.65s         Find the Application 'com.apple.springboard'
-    t =    32.70s         Find the Application 'com.apple.springboard'
-    t =    32.79s         Find the Application 'com.apple.springboard'
-    t =    33.33s     Wait for com.apple.springboard to idle
-    t =    35.35s Opening default application for URL shortcuts://run-shortcut?name=Xem%20nhanh
-    t =    36.48s     Wait for com.apple.shortcuts to idle
-    t =    36.48s     Wait for com.apple.springboard to idle
-    t =    36.50s Find the Application 'com.apple.springboard'
-    t =    37.49s Find the Application 'com.apple.ShortcutsUI'
-    t =    37.50s Find the Application 'com.apple.shortcuts'
-    t =    38.40s Find the Application 'com.apple.springboard'
-    t =    38.52s Find the Application 'com.apple.ShortcutsUI'
-    t =    38.53s Find the Application 'com.apple.shortcuts'
-    t =    39.44s Find the Application 'com.apple.springboard'
-    t =    39.68s Find the Application 'com.apple.ShortcutsUI'
-    t =    39.71s Find the Application 'com.apple.shortcuts'
-    t =    40.78s Find the Application 'com.apple.springboard'
-    t =    41.36s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (293.0, 252.7)
-    t =    41.36s     Wait for com.apple.springboard to idle
-    t =    41.37s     Find the Application 'com.apple.springboard'
-    t =    41.49s     Check for interrupting elements affecting " " Application
-    t =    41.51s         Wait for com.apple.shortcuts to idle
-    t =    41.94s     Synthesize event
-    t =    41.96s         Find the Application 'com.apple.springboard'
-    t =    42.02s         Find the Application 'com.apple.springboard'
-    t =    42.08s         Find the Application 'com.apple.springboard'
-    t =    42.41s     Wait for com.apple.springboard to idle
-    t =    44.14s Find the Application 'com.apple.springboard'
-    t =    44.62s Find the Application 'com.apple.ShortcutsUI'
-    t =    44.86s Find the Application 'com.apple.shortcuts'
-    t =    45.91s Find the Application 'com.apple.springboard'
-    t =    46.02s Find the Application 'com.apple.ShortcutsUI'
-    t =    46.08s Find the Application 'com.apple.shortcuts'
-    t =    46.91s Find the Application 'com.apple.springboard'
-    t =    47.00s Find the Application 'com.apple.ShortcutsUI'
-    t =    47.06s Find the Application 'com.apple.shortcuts'
-    t =    47.92s Find the Application 'com.apple.springboard'
-    t =    47.98s Find the Application 'com.apple.ShortcutsUI'
-    t =    48.04s Find the Application 'com.apple.shortcuts'
-    t =    48.87s Find the Application 'com.apple.springboard'
-    t =    48.96s Find the Application 'com.apple.ShortcutsUI'
-    t =    49.02s Find the Application 'com.apple.shortcuts'
-    t =    49.85s Find the Application 'com.apple.springboard'
-    t =    49.95s Find the Application 'com.apple.ShortcutsUI'
-    t =    50.01s Find the Application 'com.apple.shortcuts'
-    t =    50.85s Find the Application 'com.apple.springboard'
-    t =    50.95s Find the Application 'com.apple.ShortcutsUI'
-    t =    51.00s Find the Application 'com.apple.shortcuts'
-    t =    51.84s Find the Application 'com.apple.springboard'
-    t =    51.93s Find the Application 'com.apple.ShortcutsUI'
-    t =    51.98s Find the Application 'com.apple.shortcuts'
-    t =    66.82s Find the Application 'com.apple.springboard'
-    t =    66.97s Find the Application 'com.apple.ShortcutsUI'
-    t =    67.02s Find the Application 'com.apple.shortcuts'
-    t =    67.74s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (67.904 seconds).
-Test Suite 'ShortcutUITests' passed at 2027-01-02 12:32:48.970.
-	 Executed 1 test, with 0 failures (0 unexpected) in 67.904 (67.910) seconds
-Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:32:48.971.
-	 Executed 1 test, with 0 failures (0 unexpected) in 67.904 (67.911) seconds
-Test Suite 'Selected tests' passed at 2027-01-02 12:32:48.972.
-	 Executed 1 test, with 0 failures (0 unexpected) in 67.904 (67.912) seconds
-2027-01-02 12:32:49.583 xcodebuild[16260:53933] [MT] IDETestOperationsObserverDebug: 89.896 elapsed -- Testing started completed.
-2027-01-02 12:32:49.583 xcodebuild[16260:53933] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 12:32:49.583 xcodebuild[16260:53933] [MT] IDETestOperationsObserverDebug: 89.896 sec, +89.896 sec -- end
+    t =     0.00s Start Test at 2027-01-02 12:50:31.079
+    t =     0.14s Set Up
+    t =     0.15s Opening default application for URL shortcuts://run-shortcut?name=Hien%20thi%20noi%20dung
+    t =     1.71s     Wait for com.apple.shortcuts to idle
+    t =     1.72s     Wait for com.apple.mobilesafari to idle
+    t =     2.37s Find the Application 'com.apple.springboard'
+    t =     3.74s Find the Application 'com.apple.springboard'
+    t =     4.57s Find the Application 'com.apple.springboard'
+objc[13909]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106a6c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106af4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     5.42s Find the Application 'com.apple.springboard'
+    t =     6.41s Find the Application 'com.apple.springboard'
+    t =     6.53s Find the Application 'com.apple.shortcuts'
+    t =     7.47s Find the Application 'com.apple.springboard'
+    t =     7.60s Find the Application 'com.apple.shortcuts'
+    t =     8.51s Find the Application 'com.apple.springboard'
+    t =     8.60s Find the Application 'com.apple.shortcuts'
+    t =     9.46s Find the Application 'com.apple.springboard'
+    t =     9.85s Find the Application 'com.apple.shortcuts'
+    t =    11.59s Find the Application 'com.apple.springboard'
+    t =    12.92s Find the Application 'com.apple.ShortcutsUI'
+    t =    13.22s Find the Application 'com.apple.shortcuts'
+    t =    14.11s Find the Application 'com.apple.springboard'
+    t =    14.54s Find the Application 'com.apple.ShortcutsUI'
+    t =    14.82s Find the Application 'com.apple.shortcuts'
+    t =    15.67s Find the Application 'com.apple.springboard'
+    t =    16.04s Find the Application 'com.apple.ShortcutsUI'
+    t =    16.29s Find the Application 'com.apple.shortcuts'
+    t =    17.14s Find the Application 'com.apple.springboard'
+    t =    17.51s Find the Application 'com.apple.ShortcutsUI'
+    t =    17.82s Find the Application 'com.apple.shortcuts'
+    t =    18.67s Find the Application 'com.apple.springboard'
+    t =    19.07s Find the Application 'com.apple.ShortcutsUI'
+    t =    19.38s Find the Application 'com.apple.shortcuts'
+    t =    20.22s Find the Application 'com.apple.springboard'
+    t =    20.58s Find the Application 'com.apple.ShortcutsUI'
+    t =    20.87s Find the Application 'com.apple.shortcuts'
+    t =    21.72s Find the Application 'com.apple.springboard'
+    t =    22.10s Find the Application 'com.apple.ShortcutsUI'
+    t =    22.34s Find the Application 'com.apple.shortcuts'
+    t =    42.94s Find the Application 'com.apple.springboard'
+    t =    43.42s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (293.0, 674.0)
+    t =    43.42s     Wait for com.apple.springboard to idle
+    t =    43.43s     Find the Application 'com.apple.springboard'
+    t =    43.49s     Check for interrupting elements affecting " " Application
+    t =    43.53s         Wait for com.apple.shortcuts to idle
+    t =    43.67s     Synthesize event
+    t =    43.68s         Find the Application 'com.apple.springboard'
+    t =    43.72s         Find the Application 'com.apple.springboard'
+    t =    43.77s         Find the Application 'com.apple.springboard'
+    t =    44.24s     Wait for com.apple.springboard to idle
+    t =    46.26s Opening default application for URL shortcuts://run-shortcut?name=Hien%20thi%20dong%2076
+    t =    46.49s     Wait for com.apple.shortcuts to idle
+    t =    46.53s     Wait for com.apple.springboard to idle
+    t =    46.58s Find the Application 'com.apple.springboard'
+    t =    47.21s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 689.0)
+    t =    47.21s     Wait for com.apple.springboard to idle
+    t =    47.21s     Find the Application 'com.apple.springboard'
+    t =    47.26s     Check for interrupting elements affecting " " Application
+    t =    47.27s         Wait for com.apple.shortcuts to idle
+    t =    47.37s     Synthesize event
+    t =    47.38s         Find the Application 'com.apple.springboard'
+    t =    47.42s         Find the Application 'com.apple.springboard'
+    t =    47.47s         Find the Application 'com.apple.springboard'
+    t =    47.80s     Wait for com.apple.springboard to idle
+    t =    49.53s Find the Application 'com.apple.springboard'
+    t =    49.62s Find the Application 'com.apple.ShortcutsUI'
+    t =    49.63s Find the Application 'com.apple.shortcuts'
+    t =    50.56s Find the Application 'com.apple.springboard'
+    t =    50.69s Find the Application 'com.apple.ShortcutsUI'
+    t =    51.13s Find the Application 'com.apple.shortcuts'
+    t =    51.96s Find the Application 'com.apple.springboard'
+    t =    52.92s Find the Application 'com.apple.ShortcutsUI'
+    t =    53.29s Find the Application 'com.apple.shortcuts'
+    t =    54.15s Find the Application 'com.apple.springboard'
+    t =    54.54s Find the Application 'com.apple.ShortcutsUI'
+    t =    54.82s Find the Application 'com.apple.shortcuts'
+    t =    55.68s Find the Application 'com.apple.springboard'
+    t =    56.05s Find the Application 'com.apple.ShortcutsUI'
+    t =    56.33s Find the Application 'com.apple.shortcuts'
+    t =    57.18s Find the Application 'com.apple.springboard'
+    t =    57.53s Find the Application 'com.apple.ShortcutsUI'
+    t =    57.82s Find the Application 'com.apple.shortcuts'
+    t =    87.13s Find the Application 'com.apple.springboard'
+    t =    87.60s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (293.0, 674.0)
+    t =    87.60s     Wait for com.apple.springboard to idle
+    t =    87.60s     Find the Application 'com.apple.springboard'
+    t =    87.64s     Check for interrupting elements affecting " " Application
+    t =    87.65s         Wait for com.apple.shortcuts to idle
+    t =    87.82s     Synthesize event
+    t =    87.82s         Find the Application 'com.apple.springboard'
+    t =    87.87s         Find the Application 'com.apple.springboard'
+    t =    87.92s         Find the Application 'com.apple.springboard'
+    t =    88.31s     Wait for com.apple.springboard to idle
+    t =    90.41s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (90.585 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:52:01.666.
+	 Executed 1 test, with 0 failures (0 unexpected) in 90.585 (90.589) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:52:01.671.
+	 Executed 1 test, with 0 failures (0 unexpected) in 90.585 (90.593) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:52:01.672.
+	 Executed 1 test, with 0 failures (0 unexpected) in 90.585 (90.595) seconds
+2027-01-02 12:52:03.003 xcodebuild[13331:47789] [MT] IDETestOperationsObserverDebug: 107.951 elapsed -- Testing started completed.
+2027-01-02 12:52:03.004 xcodebuild[13331:47789] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:52:03.004 xcodebuild[13331:47789] [MT] IDETestOperationsObserverDebug: 107.951 sec, +107.951 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-31-15-+0000.xcresult
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-50-08-+0000.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 

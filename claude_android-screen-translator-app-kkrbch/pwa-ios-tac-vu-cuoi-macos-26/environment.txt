@@ -1,24 +1,23 @@
     iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
-12:19:27 máy: 26.7.3, 3 nhân, 7 GB
-12:19:43 dựng: 0
-12:21:50 khởi động lần 1: 0
-12:21:56 tải: { 301.14 123.35 51.59 }, System-wide memory free percentage: 59%
-12:22:36 mở Phím tắt: 0
-12:23:34 phím tắt trống: 4
+12:38:19 máy: 26.7.3, 3 nhân, 7 GB
+12:38:46 dựng: 0
+12:41:06 khởi động lần 1: 0
+12:41:10 tải: { 286.75 119.67 51.10 }, System-wide memory free percentage: 48%
+12:41:57 mở Phím tắt: 0
+12:43:04 phím tắt trống: 4
 đã điền Dung gồm 6 tác vụ, dòng 1
 đã điền Hien thi noi dung gồm 6 tác vụ, dòng 2
 đã điền Dong 76 gồm 6 tác vụ, dòng 3
-đã điền Xem nhanh gồm 6 tác vụ, dòng 4
-12:24:33 khởi động lần 2: 0
-12:24:33 tải: { 311.45 219.03 104.40 }, System-wide memory free percentage: 60%
-12:25:33 trang đã sẵn sàng: 1
-12:25:33 tải: { 274.96 228.06 116.32 }, System-wide memory free percentage: 49%
-12:28:56 dung-1 RUN=Dung RUN_SECONDS=75: 0
-12:31:02 dung-2 RUN=Dung RUN_SECONDS=75: 0
-12:31:03 tải: { 191.53 236.52 159.01 }, System-wide memory free percentage: 35%
-12:32:49 nham RUN=Hien thi noi dung|Xem nhanh RUN_SECONDS=30: 0
-12:34:16 trinh-sua OPEN=Hien thi noi dung LOOK=1: 0
-12:35:08 trinh-sua-dung OPEN=Dung LOOK=1: 0
-12:36:30 dong-76 RUN=Dong 76 RUN_SECONDS=60: 0
-12:36:30 xong
-12:36:30 tải: { 148.74 178.13 156.49 }, System-wide memory free percentage: 35%
+đã điền Hien thi dong 76 gồm 6 tác vụ, dòng 4
+12:44:20 khởi động lần 2: 0
+12:44:20 tải: { 310.35 242.47 119.36 }, System-wide memory free percentage: 57%
+12:46:24 trang đã sẵn sàng: 2
+12:46:24 tải: { 482.18 307.89 160.49 }, System-wide memory free percentage: 33%
+12:49:56 dung-1 RUN=Dung RUN_SECONDS=75: 0
+12:49:56 tải: { 220.54 285.98 185.16 }, System-wide memory free percentage: 35%
+12:52:03 nham RUN=Hien thi noi dung|Hien thi dong 76 RUN_SECONDS=40: 0
+12:52:55 trinh-sua OPEN=Hien thi noi dung LOOK=1: 0
+12:53:33 trinh-sua-dung OPEN=Dung LOOK=1: 0
+12:56:32 dong-76 RUN=Dong 76 RUN_SECONDS=150: 0
+12:56:32 xong
+12:56:32 tải: { 135.67 208.99 185.75 }, System-wide memory free percentage: 31%

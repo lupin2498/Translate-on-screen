@@ -4,84 +4,69 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
 { platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
-2027-01-02 12:35:26.401798+0000 PhimTatUITests-Runner[26577:80543] [Default] Running tests...
-2027-01-02 12:35:26.578662+0000 PhimTatUITests-Runner[26577:80647] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-02 12:53:55.086465+0000 PhimTatUITests-Runner[22309:70947] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-2027-01-02 12:35:27.854085+0000 PhimTatUITests-Runner[26577:80660] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-Test Suite 'Selected tests' started at 2027-01-02 12:35:27.945.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:35:27.947.
-Test Suite 'ShortcutUITests' started at 2027-01-02 12:35:27.948.
+Test Suite 'Selected tests' started at 2027-01-02 12:53:56.727.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:53:56.727.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:53:56.728.
 Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
-    t =     0.01s Start Test at 2027-01-02 12:35:27.955
-    t =     0.07s Set Up
-    t =     0.08s Opening default application for URL shortcuts://run-shortcut?name=Dong%2076
-    t =     0.21s     Wait for com.apple.shortcuts to idle
-    t =     0.63s Find the Application 'com.apple.springboard'
-    t =     3.33s Find the Application 'com.apple.ShortcutsUI'
-    t =     3.52s Find the Application 'com.apple.shortcuts'
-objc[26577]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10ac04310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ab68398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =     4.57s Find the Application 'com.apple.springboard'
-    t =     5.09s Find the Application 'com.apple.ShortcutsUI'
-    t =     5.13s Find the Application 'com.apple.shortcuts'
-    t =     6.07s Find the Application 'com.apple.springboard'
-    t =     6.19s Find the Application 'com.apple.ShortcutsUI'
-    t =     6.20s Find the Application 'com.apple.shortcuts'
-    t =     7.35s Find the Application 'com.apple.springboard'
-    t =     7.73s Find the Application 'com.apple.ShortcutsUI'
-    t =     7.79s Find the Application 'com.apple.shortcuts'
-    t =     8.89s Find the Application 'com.apple.springboard'
-    t =     9.00s Find the Application 'com.apple.ShortcutsUI'
-    t =     9.03s Find the Application 'com.apple.shortcuts'
-    t =     9.92s Find the Application 'com.apple.springboard'
-    t =    10.03s Find the Application 'com.apple.ShortcutsUI'
-    t =    10.05s Find the Application 'com.apple.shortcuts'
-    t =    10.93s Find the Application 'com.apple.springboard'
-    t =    11.00s Find the Application 'com.apple.ShortcutsUI'
-    t =    11.03s Find the Application 'com.apple.shortcuts'
-    t =    11.98s Find the Application 'com.apple.springboard'
-    t =    12.04s Find the Application 'com.apple.ShortcutsUI'
-    t =    12.07s Find the Application 'com.apple.shortcuts'
-    t =    12.97s Find the Application 'com.apple.springboard'
-    t =    13.10s Find the Application 'com.apple.ShortcutsUI'
-    t =    13.13s Find the Application 'com.apple.shortcuts'
-    t =    14.09s Find the Application 'com.apple.springboard'
-    t =    14.24s Find the Application 'com.apple.ShortcutsUI'
-    t =    14.26s Find the Application 'com.apple.shortcuts'
-    t =    15.18s Find the Application 'com.apple.springboard'
-    t =    15.33s Find the Application 'com.apple.ShortcutsUI'
-    t =    15.36s Find the Application 'com.apple.shortcuts'
-    t =    16.27s Find the Application 'com.apple.springboard'
-    t =    16.36s Find the Application 'com.apple.ShortcutsUI'
-    t =    16.41s Find the Application 'com.apple.shortcuts'
-    t =    17.31s Find the Application 'com.apple.springboard'
-    t =    17.40s Find the Application 'com.apple.ShortcutsUI'
-    t =    17.41s Find the Application 'com.apple.shortcuts'
-    t =    18.28s Find the Application 'com.apple.springboard'
-    t =    18.40s Find the Application 'com.apple.ShortcutsUI'
-    t =    18.42s Find the Application 'com.apple.shortcuts'
-    t =    19.25s Find the Application 'com.apple.springboard'
-    t =    19.40s Find the Application 'com.apple.ShortcutsUI'
-    t =    19.42s Find the Application 'com.apple.shortcuts'
-    t =    20.29s Find the Application 'com.apple.springboard'
-    t =    20.38s Find the Application 'com.apple.ShortcutsUI'
-    t =    20.40s Find the Application 'com.apple.shortcuts'
-    t =    61.02s Find the Application 'com.apple.springboard'
-    t =    61.20s Find the Application 'com.apple.ShortcutsUI'
-    t =    61.23s Find the Application 'com.apple.shortcuts'
-    t =    61.41s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (61.541 seconds).
-Test Suite 'ShortcutUITests' passed at 2027-01-02 12:36:29.496.
-	 Executed 1 test, with 0 failures (0 unexpected) in 61.541 (61.547) seconds
-Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:36:29.497.
-	 Executed 1 test, with 0 failures (0 unexpected) in 61.541 (61.549) seconds
-Test Suite 'Selected tests' passed at 2027-01-02 12:36:29.497.
-	 Executed 1 test, with 0 failures (0 unexpected) in 61.541 (61.552) seconds
-2027-01-02 12:36:30.122 xcodebuild[25924:78892] [MT] IDETestOperationsObserverDebug: 71.160 elapsed -- Testing started completed.
-2027-01-02 12:36:30.122 xcodebuild[25924:78892] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 12:36:30.122 xcodebuild[25924:78892] [MT] IDETestOperationsObserverDebug: 71.160 sec, +71.160 sec -- end
+    t =     0.01s Start Test at 2027-01-02 12:53:56.734
+    t =     0.13s Set Up
+    t =     0.14s Opening default application for URL shortcuts://run-shortcut?name=Dong%2076
+    t =     0.74s     Wait for com.apple.shortcuts to idle
+    t =     0.78s Find the Application 'com.apple.springboard'
+    t =     0.93s Find the Application 'com.apple.shortcuts'
+objc[22309]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106cb4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106550398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.92s Find the Application 'com.apple.springboard'
+    t =     2.05s Find the Application 'com.apple.shortcuts'
+    t =     2.91s Find the Application 'com.apple.springboard'
+    t =     3.09s Find the Application 'com.apple.shortcuts'
+    t =     3.96s Find the Application 'com.apple.springboard'
+    t =     4.30s Find the Application 'com.apple.shortcuts'
+    t =     5.28s Find the Application 'com.apple.springboard'
+    t =     5.53s Find the Application 'com.apple.ShortcutsUI'
+    t =     5.61s Find the Application 'com.apple.shortcuts'
+    t =     6.53s Find the Application 'com.apple.springboard'
+    t =     7.38s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 689.0)
+    t =     7.38s     Wait for com.apple.springboard to idle
+    t =     7.40s     Find the Application 'com.apple.springboard'
+    t =     7.47s     Check for interrupting elements affecting " " Application
+    t =     7.49s         Wait for com.apple.shortcuts to idle
+    t =     7.69s     Synthesize event
+    t =     7.70s         Find the Application 'com.apple.springboard'
+    t =     7.79s         Find the Application 'com.apple.springboard'
+    t =     7.90s         Find the Application 'com.apple.springboard'
+    t =     8.37s     Wait for com.apple.springboard to idle
+    t =    10.30s Find the Application 'com.apple.springboard'
+    t =    12.44s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 556.7)
+    t =    12.44s     Wait for com.apple.springboard to idle
+    t =    12.48s     Find the Application 'com.apple.springboard'
+    t =    12.64s     Check for interrupting elements affecting " " Application
+    t =    12.69s         Wait for com.apple.shortcuts to idle
+    t =    12.81s         Wait for com.apple.mobilesafari to idle
+    t =    16.15s     Synthesize event
+    t =    16.18s         Find the Application 'com.apple.springboard'
+    t =    16.40s         Find the Application 'com.apple.springboard'
+    t =    16.58s         Find the Application 'com.apple.springboard'
+    t =    17.45s     Wait for com.apple.springboard to idle
+    t =    19.19s Find the Application 'com.apple.springboard'
+    t =    19.37s Find the Application 'com.apple.ShortcutsUI'
+    t =    19.41s Find the Application 'com.apple.shortcuts'
+    t =   151.18s Find the Application 'com.apple.springboard'
+    t =   152.80s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (153.635 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:56:30.373.
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.635 (153.645) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:56:30.375.
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.635 (153.647) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:56:30.376.
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.635 (153.649) seconds
+2027-01-02 12:56:32.355 xcodebuild[21331:68628] [MT] IDETestOperationsObserverDebug: 167.014 elapsed -- Testing started completed.
+2027-01-02 12:56:32.355 xcodebuild[21331:68628] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:56:32.355 xcodebuild[21331:68628] [MT] IDETestOperationsObserverDebug: 167.014 sec, +167.014 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-35-15-+0000.xcresult
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-53-38-+0000.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 
