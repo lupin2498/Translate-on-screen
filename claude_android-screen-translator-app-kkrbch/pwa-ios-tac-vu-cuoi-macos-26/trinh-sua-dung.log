@@ -4,39 +4,39 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
 { platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
-2027-01-02 12:15:01.543911+0000 PhimTatUITests-Runner[29178:87654] [Default] Running tests...
+2027-01-02 12:34:49.867263+0000 PhimTatUITests-Runner[25086:76685] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-02 12:15:05.353.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:15:05.354.
-Test Suite 'ShortcutUITests' started at 2027-01-02 12:15:05.354.
+Test Suite 'Selected tests' started at 2027-01-02 12:34:52.131.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:34:52.131.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:34:52.132.
 Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' started.
-    t =     0.04s Start Test at 2027-01-02 12:15:05.395
-    t =     0.21s Set Up
-    t =     0.22s Opening default application for URL shortcuts://open-shortcut?name=Dung
-    t =     0.51s     Wait for com.apple.shortcuts to idle
-objc[29178]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105a34310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105adc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =     9.82s Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =    11.31s Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =    11.53s Swipe up Application 'com.apple.shortcuts'
-    t =    11.53s     Wait for com.apple.shortcuts to idle
-    t =    11.53s     Find the Application 'com.apple.shortcuts'
-    t =    11.63s     Check for interrupting elements affecting "Phím tắt" Application
-    t =    11.83s     Synthesize event
-    t =    12.31s     Wait for com.apple.shortcuts to idle
-    t =    13.62s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' passed (13.638 seconds).
-Test Suite 'ShortcutUITests' passed at 2027-01-02 12:15:19.032.
-	 Executed 1 test, with 0 failures (0 unexpected) in 13.638 (13.678) seconds
-Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:15:19.034.
-	 Executed 1 test, with 0 failures (0 unexpected) in 13.638 (13.680) seconds
-Test Suite 'Selected tests' passed at 2027-01-02 12:15:19.035.
-	 Executed 1 test, with 0 failures (0 unexpected) in 13.638 (13.682) seconds
-2027-01-02 12:15:19.670 xcodebuild[28404:85707] [MT] IDETestOperationsObserverDebug: 31.887 elapsed -- Testing started completed.
-2027-01-02 12:15:19.670 xcodebuild[28404:85707] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 12:15:19.670 xcodebuild[28404:85707] [MT] IDETestOperationsObserverDebug: 31.887 sec, +31.887 sec -- end
+    t =     0.02s Start Test at 2027-01-02 12:34:52.149
+    t =     0.12s Set Up
+    t =     0.12s Opening default application for URL shortcuts://open-shortcut?name=Dung
+    t =     0.32s     Wait for com.apple.shortcuts to idle
+objc[25086]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108758310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108800398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    12.13s Requesting snapshot of accessibility hierarchy for app with pid 9960
+    t =    13.07s Requesting snapshot of accessibility hierarchy for app with pid 9960
+    t =    13.23s Swipe up Application 'com.apple.shortcuts'
+    t =    13.23s     Wait for com.apple.shortcuts to idle
+    t =    13.23s     Find the Application 'com.apple.shortcuts'
+    t =    13.32s     Check for interrupting elements affecting "Shortcuts" Application
+    t =    13.39s     Synthesize event
+    t =    13.84s     Wait for com.apple.shortcuts to idle
+    t =    15.71s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testXemPhimTat]' passed (15.902 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:35:08.050.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.902 (15.918) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:35:08.051.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.902 (15.919) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:35:08.051.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.902 (15.920) seconds
+2027-01-02 12:35:08.600 xcodebuild[23611:73191] [MT] IDETestOperationsObserverDebug: 37.021 elapsed -- Testing started completed.
+2027-01-02 12:35:08.601 xcodebuild[23611:73191] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:35:08.601 xcodebuild[23611:73191] [MT] IDETestOperationsObserverDebug: 37.021 sec, +37.021 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-14-43-+0000.xcresult
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-34-27-+0000.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 

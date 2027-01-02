@@ -4,168 +4,77 @@ Command line invocation:
 --- xcodebuild: WARNING: Using the first of multiple matching destinations:
 { platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
 { platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
-2027-01-02 12:10:23.530134+0000 PhimTatUITests-Runner[15026:52004] [Default] Running tests...
-2027-01-02 12:10:23.707340+0000 PhimTatUITests-Runner[15026:52207] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2027-01-02 12:10:23.750793+0000 PhimTatUITests-Runner[15026:52208] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2027-01-02 12:29:37.570567+0000 PhimTatUITests-Runner[13386:45834] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'Selected tests' started at 2027-01-02 12:10:25.813.
-Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:10:25.814.
-Test Suite 'ShortcutUITests' started at 2027-01-02 12:10:25.814.
+Test Suite 'Selected tests' started at 2027-01-02 12:29:41.609.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:29:41.611.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:29:41.612.
 Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
-    t =     0.00s Start Test at 2027-01-02 12:10:25.815
-    t =     0.33s Set Up
-    t =     0.35s Opening default application for URL shortcuts://run-shortcut?name=Dung
-    t =     3.42s     Wait for com.apple.shortcuts to idle
-    t =     3.88s Find the Application 'com.apple.springboard'
-    t =     4.14s Find the Application 'com.apple.shortcuts'
-objc[15026]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10afe4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a30c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-    t =     4.91s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 489.0)
-    t =     4.91s     Wait for com.apple.springboard to idle
-    t =     4.92s     Find the Application 'com.apple.springboard'
-    t =     4.99s     Check for interrupting elements affecting " " Application
-    t =     5.00s         Wait for com.apple.shortcuts to idle
-    t =     5.09s     Found 1 interrupting element:
-    t =     5.09s         Find the "Tệp không tồn tại." Alert
-    t =     5.16s "Tệp không tồn tại." Alert from Application 'com.apple.shortcuts'
-    t =     5.16s     Invoking UI interruption monitors for "Tệp không tồn tại." Alert from Application 'com.apple.shortcuts'
-    t =     5.16s         Find the "Tệp không tồn tại." Alert
-    t =     5.22s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
-    t =     5.30s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-    t =     5.39s         Checking existence of `"OK" Button`
-    t =     5.50s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
-    t =     5.50s         Tap "OK" Button
-    t =     5.51s             Wait for com.apple.shortcuts to idle
-    t =     5.51s             Find the "OK" Button
-    t =     5.61s             Check for interrupting elements affecting "OK" Button
-    t =     5.69s             Synthesize event
-    t =     6.01s             Wait for com.apple.shortcuts to idle
-    t =     6.83s         Waiting 1.0s for "Tệp không tồn tại." Alert to not exist
-    t =     7.83s             Checking `Expect predicate `existsNoRetry == 0` for object "Tệp không tồn tại." Alert`
-    t =     7.84s                 Checking existence of `"Tệp không tồn tại." Alert`
-    t =     7.89s                 Capturing element debug description
-    t =     7.90s                     Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.03s                     Find: Descendants matching type Alert
-    t =     8.03s                     Find: Identity Binding
-    t =     8.03s                     Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.13s                     Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.14s             Checking existence of `"Tệp không tồn tại." Alert`
-    t =     8.20s         Collecting debug information to assist test failure triage
-    t =     8.20s             Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.40s         Checking existence of `Button (Elements matching predicate 'label CONTAINS[d] "Don’t" OR label CONTAINS "Cancel"')`
-    t =     8.44s         Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.54s         Find: Descendants matching type Alert
-    t =     8.54s         Find: Identity Binding
-    t =     8.66s         Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.78s         Find: Descendants matching type Alert
-    t =     8.78s         Find: Identity Binding
-    t =     8.79s         Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     8.92s         Find: Descendants matching type Alert
-    t =     8.92s         Requesting snapshot of accessibility hierarchy for app with pid 10424
-    t =     9.07s Default interruption handler not attempting to dismiss alert: unable to find any qualified button in Attributes: Alert, 0x1169bf980, {{41.0, 373.0}, {320.0, 156.0}}, label: 'Tệp không tồn tại.'
-Element subtree:
- →Alert, 0x1169bf980, {{41.0, 373.0}, {320.0, 156.0}}, label: 'Tệp không tồn tại.'
-    Other, 0x1169bfac0, {{41.0, 373.0}, {320.0, 156.0}}
-      Other, 0x1169bfc00, {{41.0, 373.0}, {320.0, 156.0}}
-        Other, 0x1169bfd40, {{41.0, 373.0}, {320.0, 156.0}}
-        Other, 0x1169bfe80, {{41.0, 373.0}, {320.0, 156.0}}
-          ScrollView, 0x1169c4000, {{41.0, 373.0}, {320.0, 76.0}}
-            Other, 0x1169c4140, {{41.0, 373.0}, {320.0, 76.0}}
-              StaticText, 0x1169c4280, {{71.0, 396.7}, {260.0, 22.3}}, label: 'Tệp không tồn tại.'
-              StaticText, 0x1169c43c0, {{71.0, 426.0}, {260.0, 20.0}}, label: 'Không thể tìm thấy phím tắt “Dung”.'
-            Other, 0x1169c4500, {{41.0, 447.0}, {320.0, 2.0}}
-            Other, 0x1169c4640, {{328.0, 373.0}, {30.0, 76.0}}, label: 'Thanh cuộn dọc, 2 trang', value: 0%
-              Other, 0x1169c4780, {{355.0, 334.0}, {3.0, 36.0}}
-            Other, 0x1169c48c0, {{41.0, 416.0}, {320.0, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
-              Other, 0x1169c4a00, {{2.0, 443.0}, {36.0, 3.0}}
-            Other, 0x1169c4b40, {{328.0, 373.0}, {30.0, 76.0}}, label: 'Thanh cuộn dọc, 2 trang', value: 0%
-              Other, 0x1169c4c80, {{355.0, 334.0}, {3.0, 36.0}}
-            Other, 0x1169c4dc0, {{41.0, 416.0}, {320.0, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
-              Other, 0x1169c4f00, {{2.0, 443.0}, {36.0, 3.0}}
-          ScrollView, 0x1169c5040, {{41.0, 449.0}, {320.0, 80.0}}
-            Other, 0x1169c5180, {{41.0, 449.0}, {320.0, 80.0}}
-              Other, 0x1169c52c0, {{57.0, 465.0}, {288.0, 48.0}}
-                Button, 0x1169c5400, {{57.0, 465.0}, {288.0, 48.0}}, label: 'OK'
-            Other, 0x1169c5540, {{328.0, 449.0}, {30.0, 80.0}}, label: 'Thanh cuộn dọc, 1 trang', value: 0%
-              Other, 0x1169c5680, {{355.0, 539.0}, {3.0, 7.0}}
-            Other, 0x1169c57c0, {{41.0, 496.0}, {320.0, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
-              Other, 0x1169c5900, {{131.0, 523.0}, {7.0, 3.0}}
-            Other, 0x1169c5a40, {{328.0, 449.0}, {30.0, 80.0}}, label: 'Thanh cuộn dọc, 1 trang', value: 0%
-              Other, 0x1169c5b80, {{355.0, 539.0}, {3.0, 7.0}}
-            Other, 0x1169c5cc0, {{41.0, 496.0}, {320.0, 30.0}}, label: 'Thanh cuộn ngang, 1 trang', value: 0%
-              Other, 0x1169c5e00, {{131.0, 523.0}, {7.0, 3.0}}
-    Other, 0x1169c5f40, {{41.0, 373.0}, {320.0, 156.0}}
-      Other, 0x1169c6080, {{41.0, 373.0}, {320.0, 156.0}}
-        Other, 0x1169c61c0, {{41.0, 373.0}, {320.0, 156.0}}
-          Other, 0x1169c6300, {{41.0, 373.0}, {320.0, 156.0}}
-            Other, 0x1169c6440, {{41.0, 373.0}, {320.0, 156.0}}
-              Other, 0x1169c6580, {{41.0, 373.0}, {402.0, 874.0}}
-          Other, 0x1169c66c0, {{41.0, 373.0}, {320.0, 156.0}}
-            Other, 0x1169c6800, {{41.0, 373.0}, {402.0, 874.0}}
-Path to element:
- →Application, 0x1169b8140, pid: 10424, label: 'Phím tắt'
-  ↳Window (Main), 0x1169b8280, {{0.0, 0.0}, {402.0, 874.0}}
-   ↳Other, 0x1169bf5c0, {{0.0, 0.0}, {402.0, 874.0}}
-    ↳Alert, 0x1169bf980, {{41.0, 373.0}, {320.0, 156.0}}, label: 'Tệp không tồn tại.'
-Query chain:
- →Find: Application 'com.apple.shortcuts'
-  Output: {
-    Application, 0x1174a7340, pid: 10424, label: 'Phím tắt'
-  }
-  ↪︎Find: Descendants matching type Alert
-    Output: {
-      Alert, 0x1174a43c0, {{41.0, 373.0}, {320.0, 156.0}}, label: 'Tệp không tồn tại.'
-    }
-    ↪︎Find: Identity Binding
-      Output: {
-        Alert, 0x116bf9cc0, {{41.0, 373.0}, {320.0, 156.0}}, label: 'Tệp không tồn tại.'
-      }
-.
-    t =     9.08s         Find the "Tệp không tồn tại." Alert
-    t =     9.15s         Find the "Tệp không tồn tại." Alert
-    t =     9.20s No monitors handled UI interruption, checking to see if element still exists...
-    t =     9.21s             Checking existence of `"Tệp không tồn tại." Alert`
-    t =     9.27s Did not handle the interruption, but will attempt to continue…
-    t =     9.27s     Synthesize event
-    t =     9.27s         Find the Application 'com.apple.springboard'
-    t =     9.31s         Find the Application 'com.apple.springboard'
-    t =     9.36s         Find the Application 'com.apple.springboard'
-    t =     9.69s     Wait for com.apple.springboard to idle
-    t =    11.44s Find the Application 'com.apple.springboard'
-    t =    11.51s Find the Application 'com.apple.shortcuts'
-    t =    12.33s Find the Application 'com.apple.springboard'
-    t =    12.41s Find the Application 'com.apple.shortcuts'
-    t =    13.21s Find the Application 'com.apple.springboard'
-    t =    13.27s Find the Application 'com.apple.shortcuts'
-    t =    14.08s Find the Application 'com.apple.springboard'
-    t =    14.17s Find the Application 'com.apple.shortcuts'
-    t =    14.98s Find the Application 'com.apple.springboard'
-    t =    15.06s Find the Application 'com.apple.shortcuts'
-    t =    15.90s Find the Application 'com.apple.springboard'
-    t =    15.96s Find the Application 'com.apple.shortcuts'
-    t =    16.74s Find the Application 'com.apple.springboard'
-    t =    16.80s Find the Application 'com.apple.shortcuts'
-    t =    17.60s Find the Application 'com.apple.springboard'
-    t =    17.68s Find the Application 'com.apple.shortcuts'
-    t =    18.49s Find the Application 'com.apple.springboard'
-    t =    18.56s Find the Application 'com.apple.shortcuts'
-    t =    19.36s Find the Application 'com.apple.springboard'
-    t =    19.44s Find the Application 'com.apple.shortcuts'
-    t =    79.43s Find the Application 'com.apple.springboard'
-    t =    80.73s Find the Application 'com.apple.shortcuts'
-    t =    81.12s Tear Down
-Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (81.231 seconds).
-Test Suite 'ShortcutUITests' passed at 2027-01-02 12:11:47.049.
-	 Executed 1 test, with 0 failures (0 unexpected) in 81.231 (81.235) seconds
-Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:11:47.051.
-	 Executed 1 test, with 0 failures (0 unexpected) in 81.231 (81.237) seconds
-Test Suite 'Selected tests' passed at 2027-01-02 12:11:47.053.
-	 Executed 1 test, with 0 failures (0 unexpected) in 81.231 (81.240) seconds
-2027-01-02 12:11:47.972 xcodebuild[13639:48491] [MT] IDETestOperationsObserverDebug: 101.638 elapsed -- Testing started completed.
-2027-01-02 12:11:47.973 xcodebuild[13639:48491] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2027-01-02 12:11:47.973 xcodebuild[13639:48491] [MT] IDETestOperationsObserverDebug: 101.638 sec, +101.638 sec -- end
+    t =     0.02s Start Test at 2027-01-02 12:29:41.636
+    t =     0.21s Set Up
+    t =     0.24s Opening default application for URL shortcuts://run-shortcut?name=Dung
+    t =     0.61s     Wait for com.apple.shortcuts to idle
+    t =     1.10s     Wait for com.apple.springboard to idle
+    t =     1.22s Find the Application 'com.apple.springboard'
+    t =     1.38s Find the Application 'com.apple.ShortcutsUI'
+    t =     1.41s Find the Application 'com.apple.shortcuts'
+    t =     2.34s Find the Application 'com.apple.springboard'
+    t =     2.48s Find the Application 'com.apple.ShortcutsUI'
+objc[13386]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b524310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10af28398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     3.01s Find the Application 'com.apple.shortcuts'
+    t =     3.98s Find the Application 'com.apple.springboard'
+    t =     4.15s Find the Application 'com.apple.ShortcutsUI'
+    t =     4.24s Find the Application 'com.apple.shortcuts'
+    t =     5.39s Find the Application 'com.apple.springboard'
+    t =     6.82s Find the Application 'com.apple.ShortcutsUI'
+    t =     8.00s Find the Application 'com.apple.shortcuts'
+    t =     9.55s Find the Application 'com.apple.springboard'
+    t =    10.33s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 689.0)
+    t =    10.33s     Wait for com.apple.springboard to idle
+    t =    10.34s     Find the Application 'com.apple.springboard'
+    t =    10.44s     Check for interrupting elements affecting " " Application
+    t =    10.46s         Wait for com.apple.shortcuts to idle
+    t =    10.68s     Synthesize event
+    t =    10.69s         Find the Application 'com.apple.springboard'
+    t =    10.78s         Find the Application 'com.apple.springboard'
+    t =    10.90s         Find the Application 'com.apple.springboard'
+    t =    11.48s     Wait for com.apple.springboard to idle
+    t =    14.17s Find the Application 'com.apple.springboard'
+    t =    17.37s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 689.0)
+    t =    17.37s     Wait for com.apple.springboard to idle
+    t =    17.38s     Find the Application 'com.apple.springboard'
+    t =    18.58s     Check for interrupting elements affecting " " Application
+    t =    18.63s         Wait for com.apple.mobilesafari to idle
+    t =    19.38s     Synthesize event
+    t =    19.40s         Find the Application 'com.apple.springboard'
+    t =    19.69s         Find the Application 'com.apple.springboard'
+    t =    19.97s         Find the Application 'com.apple.springboard'
+    t =    20.55s     Wait for com.apple.springboard to idle
+    t =    23.44s Find the Application 'com.apple.springboard'
+    t =    23.61s Find the Application 'com.apple.shortcuts'
+    t =    24.61s Find the Application 'com.apple.springboard'
+    t =    24.73s Find the Application 'com.apple.shortcuts'
+    t =    25.63s Find the Application 'com.apple.springboard'
+    t =    25.80s Find the Application 'com.apple.ShortcutsUI'
+    t =    25.82s Find the Application 'com.apple.shortcuts'
+    t =    26.75s Find the Application 'com.apple.springboard'
+    t =    26.91s Find the Application 'com.apple.ShortcutsUI'
+    t =    37.56s Find the Application 'com.apple.shortcuts'
+    t =    77.64s Find the Application 'com.apple.springboard'
+    t =    78.29s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (78.749 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:31:00.389.
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.749 (78.777) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:31:00.394.
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.749 (78.783) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:31:00.395.
+	 Executed 1 test, with 0 failures (0 unexpected) in 78.749 (78.787) seconds
+2027-01-02 12:31:02.190 xcodebuild[12447:43508] [MT] IDETestOperationsObserverDebug: 100.464 elapsed -- Testing started completed.
+2027-01-02 12:31:02.190 xcodebuild[12447:43508] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:31:02.190 xcodebuild[12447:43508] [MT] IDETestOperationsObserverDebug: 100.464 sec, +100.464 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-10-02-+0000.xcresult
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-29-11-+0000.xcresult
 
 ** TEST EXECUTE SUCCEEDED **
 
