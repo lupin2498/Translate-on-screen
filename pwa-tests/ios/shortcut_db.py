@@ -22,8 +22,9 @@ p.add_argument("page", nargs="?")
 p.add_argument("--image", help="dùng ảnh này thay cho Chụp ảnh màn hình")
 p.add_argument("--chars", type=int, help="chỉ thử Mở URL với link dài N ký tự")
 p.add_argument("--ladder", help="thử nhiều độ dài trong một Phím tắt, ví dụ 500,3000,60000")
-p.add_argument("--via", default="url", choices=["text", "url", "direct", "web"],
-               help="cách đưa link vào: Văn bản, tác vụ URL, gõ thẳng vào Mở URL, Hiển thị trang web")
+p.add_argument("--via", default="url", choices=["text", "url", "direct", "web", "content", "preview"],
+               help="cách đưa link vào: Văn bản, tác vụ URL, gõ thẳng vào Mở URL; hoặc tác vụ cuối chọn nhầm: Hiển thị trang web, Hiển thị nội dung, Xem nhanh")
+p.add_argument("--line-breaks", action="store_true", help="để nguyên Dấu xuống dòng mặc định (mỗi 76 ký tự)")
 p.add_argument("--wait", type=int, default=0, help="chờ vài giây rồi mới chụp, để kịp mở màn hình mẫu")
 p.add_argument("--width", type=int, default=828)
 p.add_argument("--quality", type=float, default=0.5)
@@ -117,7 +118,8 @@ else:
         action("image.resize", UUID=b, WFImage=source, WFImageResizeKey="Size", WFImageResizeWidth=str(args.width)),
         action("image.convert", UUID=c, WFInput=output(b, "Resized Image"), WFImageFormat="JPEG",
                WFImageCompressionQuality=args.quality, WFImagePreserveMetadata=False),
-        action("base64encode", UUID=d, WFInput=output(c, "Converted Image"), WFEncodeMode="Encode", WFBase64LineBreakMode="None"),
+        action("base64encode", UUID=d, WFInput=output(c, "Converted Image"), WFEncodeMode="Encode",
+               WFBase64LineBreakMode="Every 76 Characters" if args.line_breaks else "None"),
     ]
     if args.via == "direct":
         actions += [action("openurl", WFInput=text(args.page + "#", d, "Base64 Encoded"))]
@@ -125,7 +127,9 @@ else:
         actions += [action("gettext", UUID=f, WFTextActionText=text(args.page + "#", d, "Base64 Encoded")), action("openurl", WFInput=output(f, "Text"))]
     else:
         link = action("url", UUID=f, WFURLActionURL=text(args.page + "#", d, "Base64 Encoded"))
-        actions += [link, action("showwebpage", WFURL=output(f, "URL")) if args.via == "web" else action("openurl", WFInput=output(f, "URL"))]
+        wrong = {"web": action("showwebpage", WFURL=output(f, "URL")), "content": action("showresult", Text=text("", f, "URL")),
+                 "preview": action("previewdocument", WFInput=output(f, "URL"))}
+        actions += [link, wrong.get(args.via) or action("openurl", WFInput=output(f, "URL"))]
 
 
 def clone(table, **change):

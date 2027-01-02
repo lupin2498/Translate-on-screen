@@ -218,18 +218,30 @@ final class ShortcutUITests: XCTestCase {
         return found
     }
 
+    /// Các ứng dụng có thể đang giữ hộp hỏi hoặc bảng kết quả của Phím tắt.
+    private var hosts: [XCUIApplication] {
+        let sheet = XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")
+        return [board] + (sheet.state.rawValue >= XCUIApplication.State.runningBackground.rawValue ? [sheet] : [])
+            + (app.state == .runningForeground ? [app] : [])
+    }
+
+    /// Bảng kết quả ("Hiển thị nội dung", Xem nhanh) nằm trên mọi ứng dụng tới khi bấm Xong.
+    private func closePanel() {
+        for host in hosts {
+            let all = buttons(in: host)
+            log("nút đang hiện: " + all.map { $0.label }.filter { !$0.isEmpty }.prefix(12).joined(separator: " · "))
+            if let b = all.first(where: { ["Xong", "Done"].contains($0.label) }) { tapPoint(b.x, b.y, in: board); log("bấm “\(b.label)”"); sleep(2); return }
+        }
+    }
+
     /// Bấm đồng ý ở các hộp hỏi quyền hiện ra trong khoảng thời gian cho trước.
     private func agree(_ name: String, seconds: Double) {
         let always = ["Always Allow", "Luôn cho phép"], once = ["Allow", "Cho phép", "OK"]
-        let sheet = XCUIApplication(bundleIdentifier: "com.apple.ShortcutsUI")
         let end = Date().addingTimeInterval(seconds)
         var quiet = Date().addingTimeInterval(20)
         var seen = 0
         // Có thể hỏi vài lần liền (gửi ảnh, mở link, trả kết quả). Hết hộp hỏi thì thôi dò giao diện để không làm chậm Safari
         while Date() < end && Date() < quiet {
-            var hosts = [board]
-            if sheet.state.rawValue >= XCUIApplication.State.runningBackground.rawValue { hosts.append(sheet) }
-            if app.state == .runningForeground { hosts.append(app) }
             for host in hosts {
                 let all = buttons(in: host)
                 guard let b = all.first(where: { always.contains($0.label) }) ?? all.first(where: { once.contains($0.label) }) else { continue }
@@ -253,6 +265,7 @@ final class ShortcutUITests: XCTestCase {
             startShortcut(name)
             agree(name, seconds: runSeconds)
             note("sau-khi-chay-\(name)", tree: false)
+            closePanel()
         }
     }
 
@@ -278,6 +291,7 @@ final class ShortcutUITests: XCTestCase {
         app.swipeUp()
         sleep(1)
         note("cuon-xuong", tree: false)
+        if env["LOOK"] != nil { return }
         app.swipeDown()
         sleep(1)
         expandOptions()

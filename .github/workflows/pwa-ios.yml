@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Chạy
+        timeout-minutes: 50
         run: |
           mkdir -p "$REPORT"
           pwa-tests/ios/${{ inputs.task }}.sh "$REPORT"
@@ -39,4 +40,7 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/publish-report.sh "pwa-ios-${{ inputs.task }}-${{ matrix.os }}" "$REPORT"/*
+        # Hết giờ thì máy mô phỏng còn chạy, chiếm hết máy: tắt trước rồi mới lưu
+        run: |
+          killall -9 xcodebuild launchd_sim 2>/dev/null || true
+          bash .github/scripts/publish-report.sh "pwa-ios-${{ inputs.task }}-${{ matrix.os }}" "$REPORT"/*
