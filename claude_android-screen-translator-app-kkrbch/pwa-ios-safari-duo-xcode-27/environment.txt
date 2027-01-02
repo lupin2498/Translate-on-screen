@@ -1,2 +1,4 @@
     iPhone Duo (02705C03-0C87-48E3-9E18-DA670F27CAE9) (Shutdown) 
 13:01:10 khởi động: 0, iOS 27.1
+13:02:11 trang đã sẵn sàng: 1
+13:04:12 zh_chat: link 85107 ký tự, mở: 0, có bản dịch: 0
