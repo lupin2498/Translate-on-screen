@@ -1,0 +1,25 @@
+    iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
+11:58:54 máy: 26.7.3, 3 nhân, 7 GB
+11:59:18 dựng: 0
+12:00:57 khởi động lần 1: 0
+12:00:59 tải: { 165.24 79.20 34.96 }, System-wide memory free percentage: 59%
+12:01:54 mở Phím tắt: 0
+12:02:24 phím tắt có sẵn: 1
+đã thêm Dung gồm 6 tác vụ, dòng 2
+đã thêm Dong 76 gồm 6 tác vụ, dòng 3
+đã thêm Hien thi noi dung gồm 6 tác vụ, dòng 4
+đã thêm Xem nhanh gồm 6 tác vụ, dòng 5
+đã thêm Hien thi trang web gồm 6 tác vụ, dòng 6
+12:04:03 khởi động lần 2: 0
+12:04:04 tải: { 321.42 207.73 99.21 }, System-wide memory free percentage: 56%
+12:06:15 trang đã sẵn sàng: 1
+12:06:17 tải: { 367.61 249.60 130.59 }, System-wide memory free percentage: 36%
+12:09:44 dung-1 RUN=Dung RUN_SECONDS=75: 0
+12:11:48 dung-2 RUN=Dung RUN_SECONDS=75: 0
+12:11:48 tải: { 135.19 207.72 154.62 }, System-wide memory free percentage: 33%
+12:13:37 nham RUN=Hien thi noi dung|Xem nhanh|Hien thi trang web RUN_SECONDS=25: 0
+12:14:37 trinh-sua OPEN=Hien thi noi dung LOOK=1: 0
+12:15:20 trinh-sua-dung OPEN=Dung LOOK=1: 0
+12:16:54 dong-76 RUN=Dong 76 RUN_SECONDS=60: 0
+12:16:54 xong
+12:16:54 tải: { 65.65 123.70 132.05 }, System-wide memory free percentage: 30%

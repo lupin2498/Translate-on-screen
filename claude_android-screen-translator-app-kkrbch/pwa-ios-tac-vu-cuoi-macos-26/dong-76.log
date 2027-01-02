@@ -1,0 +1,129 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/runner/work/Translate-on-screen/Translate-on-screen/pwa-tests/ios/ui/PhimTat.xcodeproj -scheme PhimTat -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:PhimTatUITests/ShortcutUITests/testChayPhimTat" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2027-01-02 12:15:47.763876+0000 PhimTatUITests-Runner[30864:92154] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2027-01-02 12:15:51.659.
+Test Suite 'PhimTatUITests.xctest' started at 2027-01-02 12:15:51.661.
+Test Suite 'ShortcutUITests' started at 2027-01-02 12:15:51.662.
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' started.
+    t =     0.01s Start Test at 2027-01-02 12:15:51.670
+    t =     0.13s Set Up
+    t =     0.14s Opening default application for URL shortcuts://run-shortcut?name=Dong%2076
+    t =     0.35s     Wait for com.apple.shortcuts to idle
+    t =     0.89s Find the Application 'com.apple.springboard'
+    t =     1.36s Find the Application 'com.apple.shortcuts'
+objc[30864]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a564310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ade8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     2.18s Tap Application 'com.apple.springboard'[0.00, 0.00] -> (201.0, 500.0)
+    t =     2.18s     Wait for com.apple.springboard to idle
+    t =     2.18s     Find the Application 'com.apple.springboard'
+    t =     2.24s     Check for interrupting elements affecting " " Application
+    t =     2.25s         Wait for com.apple.shortcuts to idle
+    t =     2.45s     Found 1 interrupting element:
+    t =     2.45s         Find the "Tệp không tồn tại." Alert
+    t =     2.57s "Tệp không tồn tại." Alert from Application 'com.apple.shortcuts'
+    t =     2.57s     Invoking UI interruption monitors for "Tệp không tồn tại." Alert from Application 'com.apple.shortcuts'
+    t =     2.57s         Find the "Tệp không tồn tại." Alert
+    t =     2.66s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =     2.79s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =     3.02s         Checking existence of `"OK" Button`
+    t =     3.15s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
+    t =     3.15s         Tap "OK" Button
+    t =     3.15s             Wait for com.apple.shortcuts to idle
+    t =     3.15s             Find the "OK" Button
+    t =     3.29s             Check for interrupting elements affecting "OK" Button
+    t =     3.46s             Synthesize event
+    t =     3.86s             Wait for com.apple.shortcuts to idle
+    t =     4.13s         Waiting 1.0s for Alert to not exist
+    t =     5.14s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =     5.14s                 Checking existence of `Alert`
+    t =     5.26s             Checking existence of `Alert`
+    t =     5.32s         Verifying handling...
+    t =     5.33s             Wait for com.apple.shortcuts to idle
+    t =     5.45s Confirmed successful handling of interrupting element
+    t =     5.46s     Find the "Tệp không tồn tại." Alert
+    t =     5.53s     Invoking UI interruption monitors for "Tệp không tồn tại." Alert from Application 'com.apple.shortcuts'
+    t =     5.53s         Find the "Tệp không tồn tại." Alert
+    t =     5.60s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =     5.68s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =     5.79s         Checking existence of `"OK" Button`
+    t =     5.88s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
+    t =     5.88s         Tap "OK" Button
+    t =     5.88s             Wait for com.apple.shortcuts to idle
+    t =     5.89s             Find the "OK" Button
+    t =     6.00s             Check for interrupting elements affecting "OK" Button
+    t =     6.08s             Synthesize event
+    t =     6.38s             Wait for com.apple.shortcuts to idle
+    t =     6.63s         Waiting 1.0s for Alert to not exist
+    t =     7.64s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =     7.64s                 Checking existence of `Alert`
+    t =     7.71s             Checking existence of `Alert`
+    t =     7.76s         Verifying handling...
+    t =     7.82s             Wait for com.apple.shortcuts to idle
+    t =     7.91s Confirmed successful handling of interrupting element
+    t =     7.91s     Find the "Tệp không tồn tại." Alert
+    t =     7.99s     Invoking UI interruption monitors for "Tệp không tồn tại." Alert from Application 'com.apple.shortcuts'
+    t =     7.99s         Find the "Tệp không tồn tại." Alert
+    t =     8.05s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =     8.16s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =     8.24s         Checking existence of `"OK" Button`
+    t =     8.35s Default interruption handler attempting to dismiss alert by tapping "OK" Button.
+    t =     8.35s         Tap "OK" Button
+    t =     8.35s             Wait for com.apple.shortcuts to idle
+    t =     8.37s             Find the "OK" Button
+    t =     8.49s             Check for interrupting elements affecting "OK" Button
+    t =     8.58s             Synthesize event
+    t =     8.88s             Wait for com.apple.shortcuts to idle
+    t =     9.44s         Waiting 1.0s for Alert to not exist
+    t =    10.45s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    10.45s                 Checking existence of `Alert`
+    t =    10.51s             Checking existence of `Alert`
+    t =    10.57s         Verifying handling...
+    t =    10.58s             Wait for com.apple.shortcuts to idle
+    t =    10.66s Confirmed successful handling of interrupting element
+    t =    10.66s     Synthesize event
+    t =    10.67s         Find the Application 'com.apple.springboard'
+    t =    10.71s         Find the Application 'com.apple.springboard'
+    t =    10.75s         Find the Application 'com.apple.springboard'
+    t =    11.07s     Wait for com.apple.springboard to idle
+    t =    12.80s Find the Application 'com.apple.springboard'
+    t =    12.97s Find the Application 'com.apple.shortcuts'
+    t =    13.90s Find the Application 'com.apple.springboard'
+    t =    14.04s Find the Application 'com.apple.shortcuts'
+    t =    14.89s Find the Application 'com.apple.springboard'
+    t =    14.96s Find the Application 'com.apple.shortcuts'
+    t =    15.77s Find the Application 'com.apple.springboard'
+    t =    15.86s Find the Application 'com.apple.shortcuts'
+    t =    16.66s Find the Application 'com.apple.springboard'
+    t =    16.75s Find the Application 'com.apple.shortcuts'
+    t =    17.58s Find the Application 'com.apple.springboard'
+    t =    17.65s Find the Application 'com.apple.shortcuts'
+    t =    18.45s Find the Application 'com.apple.springboard'
+    t =    18.51s Find the Application 'com.apple.shortcuts'
+    t =    19.36s Find the Application 'com.apple.springboard'
+    t =    19.43s Find the Application 'com.apple.shortcuts'
+    t =    20.24s Find the Application 'com.apple.springboard'
+    t =    20.34s Find the Application 'com.apple.shortcuts'
+    t =    61.13s Find the Application 'com.apple.springboard'
+    t =    61.26s Find the Application 'com.apple.shortcuts'
+    t =    61.44s Tear Down
+Test Case '-[PhimTatUITests.ShortcutUITests testChayPhimTat]' passed (61.488 seconds).
+Test Suite 'ShortcutUITests' passed at 2027-01-02 12:16:53.156.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.488 (61.494) seconds
+Test Suite 'PhimTatUITests.xctest' passed at 2027-01-02 12:16:53.157.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.488 (61.496) seconds
+Test Suite 'Selected tests' passed at 2027-01-02 12:16:53.158.
+	 Executed 1 test, with 0 failures (0 unexpected) in 61.488 (61.499) seconds
+2027-01-02 12:16:53.832 xcodebuild[30136:90401] [MT] IDETestOperationsObserverDebug: 80.914 elapsed -- Testing started completed.
+2027-01-02 12:16:53.832 xcodebuild[30136:90401] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:16:53.832 xcodebuild[30136:90401] [MT] IDETestOperationsObserverDebug: 80.914 sec, +80.914 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-PhimTat-2027.01.02_12-15-28-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
