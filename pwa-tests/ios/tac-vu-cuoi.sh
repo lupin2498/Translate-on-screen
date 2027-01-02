@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cùng một Phím tắt, chỉ khác tác vụ cuối: Mở URL thì ra bản dịch, còn chọn nhầm "Hiển thị nội dung", "Xem nhanh" thì hiện gì?
+# Cùng một Phím tắt, chỉ khác tác vụ cuối (Mở URL hay chọn nhầm "Hiển thị nội dung") và Dấu xuống dòng (Không có hay để mặc định): iPhone hiện gì?
 # Máy iOS 27 của GitHub rất chậm: bước nào cũng có giới hạn giờ để luôn kịp lưu báo cáo.
 set -u
 REPORT="$1"; UI="$RUNNER_TEMP/ui"; WWW="$RUNNER_TEMP/www"; DD="$RUNNER_TEMP/dd"; mkdir -p "$REPORT/shots" "$UI" "$WWW"
@@ -29,7 +29,7 @@ say "phím tắt trống: $(count)"; sim 60 io "$UDID" screenshot "$UI/tao-trong
 sim 60 terminate "$UDID" com.apple.shortcuts; sleep 2; sim 120 shutdown "$UDID"
 add() { python3 "$HERE/shortcut_db.py" "$DB" add "$@" 2>&1 | tail -1 | tee -a "$REPORT/environment.txt"; }
 P=http://localhost:8123/
-add "Dung" $P --row 1; add "Hien thi noi dung" $P --via content --row 2; add "Dong 76" $P --line-breaks --row 3; add "Xem nhanh" $P --via preview --row 4
+add "Dung" $P --row 1; add "Hien thi noi dung" $P --via content --row 2; add "Dong 76" $P --line-breaks --row 3; add "Hien thi dong 76" $P --via content --line-breaks --row 4
 { sim 60 boot "$UDID"; sim 600 bootstatus "$UDID" -b; } >> "$REPORT/boot.log" 2>&1; say "khởi động lần 2: $?"; load
 
 python3 "$HERE/server.py" 8123 "$WWW" "$REPORT/received.jsonl" 2> "$REPORT/server.log" & SERVER=$!
@@ -47,10 +47,10 @@ ui() {
 }
 # Máy chậm thì lượt đầu có khi không kịp mở bài thử
 for k in 1 2; do ui testChayPhimTat 420 "dung-$k" "RUN=Dung" RUN_SECONDS=75; grep -q '"rows": \[\[' "$REPORT/received.jsonl" && break; done; load
-ui testChayPhimTat 400 nham "RUN=Hien thi noi dung|Xem nhanh" RUN_SECONDS=30
+ui testChayPhimTat 400 nham "RUN=Hien thi noi dung|Hien thi dong 76" RUN_SECONDS=40
 ui testXemPhimTat 240 trinh-sua "OPEN=Hien thi noi dung" LOOK=1
 ui testXemPhimTat 200 trinh-sua-dung "OPEN=Dung" LOOK=1
-ui testChayPhimTat 300 dong-76 "RUN=Dong 76" RUN_SECONDS=60
+ui testChayPhimTat 330 dong-76 "RUN=Dong 76" RUN_SECONDS=150
 kill $SERVER; say "xong"; load
 xcrun simctl shutdown all & sleep 15
 cut -c1-400 "$REPORT/received.jsonl"
